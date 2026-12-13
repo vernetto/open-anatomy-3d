@@ -13,12 +13,12 @@ const dir = process.argv[2];
 const out = process.argv[3] || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'js', 'model.male.js');
 await MeshoptSimplifier.ready;
 
-const ZMIN = 540, ZMAX = 1055;      // fetta di corpo: da metà coscia alla regione lombare (z di BodyParts3D, mm); i bordi restano fuori inquadratura
+const ZMIN = 400, ZMAX = 1200;      // fetta di corpo: dalla coscia all'addome (z di BodyParts3D, mm); i bordi restano fuori dall'inquadratura più ampia
 const MARGIN = 4;                   // mm oltre il piano mediano (il taglio netto lo fa il piano di clipping)
 
 // id, FMA, nome, colore, colore del taglio, cut = tagliato sul piano mediano, tris = triangoli massimi, penis = segue l'angolo del pene
 const PARTS = [
-  ['skin', '7163', 'Skin', 0xe8b89a, 0xf0c8ac, true, 48000, true],
+  ['skin', '7163', 'Skin', 0xe8b89a, 0xf0c8ac, true, 64000, true],
   ['bladder', '15900', 'Urinary bladder', 0xd9a868, 0xf3d98a, true, 4016, false],
   ['prostate', '9600', 'Prostate', 0xb9785c, 0xc98a6c, true, 1754, false],
   ['urethra', '19667', 'Urethra', 0xd77a84, 0xf2b0b6, true, 1186, true],

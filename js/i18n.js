@@ -20,6 +20,8 @@ window.VCT = window.VCT || {};
     ['Paziente', 'Patient'], ['Donna', 'Woman'], ['Uomo', 'Man'], ['Modalità', 'Mode'],
     ['Allenamento (con suggerimenti)', 'Training (with hints)'], ['Esame (senza suggerimenti)', 'Exam (no hints)'],
     ['Scenario clinico', 'Clinical scenario'], ['Inizia', 'Start'],
+    ['Ingrandisci', 'Zoom in'], ['Riduci', 'Zoom out'], ['Inquadratura iniziale', 'Reset view'],
+    ['Ctrl + rotella per ingrandire, trascina con il tasto destro per spostare', 'Ctrl + wheel to zoom, drag with the right button to pan'],
     ['Salta la preparazione e vai direttamente alla procedura (catetere corretto già scelto)', 'Skip the preparation and go straight to the procedure (correct catheter already chosen)'],
     ['Preparazione saltata: il punteggio riguarda la sola procedura ({0} punti su {1}, riportati su 100).', 'Preparation skipped: the score covers the procedure only ({0} of {1} points, scaled to 100).'],
     ['Fase 1 del progetto: comandi con mouse, rotella o frecce e indicatore grafico della resistenza. Fase 2: dispositivo aptico 3D Systems Touch / Phantom Omni collegato tramite bridge locale (vedi documentazione).',

@@ -53,6 +53,10 @@ resistenze, ed **Esame**, senza aiuti.
 * La spinta funziona come una molla tra mano e catetere: la punta avanza solo se la forza supera la resistenza
   locale. Quando si rilascia, la forza si scarica.
 
+* **Zoom della vista 3D**: pulsanti + / − / ⟲ in basso a sinistra, oppure Ctrl + rotella (pizzico sul trackpad)
+  sul punto da ingrandire; si sposta l'immagine trascinando con il tasto destro (in Anatomia anche con il sinistro).
+  L'inquadratura iniziale è la più ampia: comprende il catetere fino al raccordo e le gocce di urina.
+
 ## Modello anatomico
 * **Uomo**: sezione sagittale mediana in 3D di un corpo reale (BodyParts3D, CC BY-SA 2.1 Japan): cute, vescica,
   prostata, uretra, corpi cavernosi e spongioso, glande, retto, sacro, vertebre, anca, pavimento pelvico. Il catetere

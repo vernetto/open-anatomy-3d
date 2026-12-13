@@ -78,7 +78,7 @@ window.VCT = window.VCT || {};
   }
 
   /* ---------------- Scena anatomica: 3D (se disponibile) oppure disegno 2D ---------------- */
-  function makeStage(sex) {
+  function makeStage(sex, panLeft) {
     const cv = h('canvas', { width: 900, height: 560, class: 'cv', tabindex: 0 });
     let view = null, gl = null;
     if (VCT.render3d && VCT.render3d.available(sex)) {
@@ -90,7 +90,27 @@ window.VCT = window.VCT || {};
     const credit = view ? h('div', { class: 'credit' }, sex === 'female'
       ? 'Anatomia: HuBMAP Human Reference Atlas (Visible Human Female), CC BY 4.0; uretra aggiunta'
       : 'Anatomia: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan') : '';
-    const st = { cv, ctx: cv.getContext('2d'), view, wrap: h('div', { class: 'cvwrap' }, gl || '', cv, credit) };
+    const st = { cv, ctx: cv.getContext('2d'), view, onView: null };
+    // zoom e spostamento della vista 3D: pulsanti, Ctrl + rotella (o pizzico sul trackpad), trascinamento con il tasto destro
+    // (in Anatomia anche con il sinistro, che lì non spinge il catetere)
+    let zoomBox = '';
+    if (view) {
+      const changed = () => { if (st.onView) st.onView(); };
+      const btn = (label, title, fn) => h('button', { type: 'button', title: tr(title), 'aria-label': tr(title), onclick: () => { fn(); changed(); } }, label);
+      zoomBox = h('div', { class: 'zoombox' }, btn('+', 'Ingrandisci', () => view.zoomAt(1.4)), btn('−', 'Riduci', () => view.zoomAt(1 / 1.4)),
+        btn('⟲', 'Inquadratura iniziale', () => view.resetView()));
+      zoomBox.title = tr('Ctrl + rotella per ingrandire, trascina con il tasto destro per spostare');
+      const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 900 / r.width, (e.clientY - r.top) * 560 / r.height]; };
+      cv.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); view.zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, ...pt(e)); changed(); }, { passive: false });
+      let drag = null;
+      cv.addEventListener('pointerdown', e => { if (e.button === 2 || e.button === 1 || (e.button === 0 && panLeft)) { drag = pt(e); cv.setPointerCapture(e.pointerId); e.preventDefault(); } });
+      cv.addEventListener('pointermove', e => { if (!drag) return; const p = pt(e); view.panBy(p[0] - drag[0], p[1] - drag[1]); drag = p; changed(); });
+      ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => drag = null));
+      cv.addEventListener('contextmenu', e => e.preventDefault());
+      if (panLeft) cv.classList.add('pan');
+    }
+    st.wrap = h('div', { class: 'cvwrap' }, gl || '', cv, zoomBox, credit);
+    st.showZoom = on => { if (zoomBox) zoomBox.style.display = on ? '' : 'none'; };   // nascosto sulle viste 2D della vulva
     // disegna la scena e restituisce la funzione cm -> punto del canvas
     st.draw = (state, opts) => {
       if (view) {
@@ -291,12 +311,13 @@ window.VCT = window.VCT || {};
     const st = VCT.sim.createState({ sex: S.sex, prostate: S.scenario.prostate });
     if (S.sex === 'male') { st.angle = 60; st.foreskinRetracted = false; }
     let view = 'sag';
-    const stage = makeStage(S.sex), cv = stage.cv, ctx = stage.ctx;
+    const stage = makeStage(S.sex, true), cv = stage.cv, ctx = stage.ctx;
     const info = h('div', { class: 'info' }, 'Seleziona una struttura per leggerne la descrizione.');
     const list = h('div', { class: 'landmarks' }, VCT.data.anatomy[S.sex].landmarks.map(l =>
       h('button', { class: 'chip', onclick: () => { info.innerHTML = tr('<b>{0}</b> – a circa {1} cm dal meato.<br>{2}', l.label, l.cm, l.info); hl = l.cm; draw(); } }, l.label)));
     let hl = null;
     const draw = () => {
+      stage.showZoom(view !== 'ext');
       if (view === 'ext') { VCT.render.drawVulva(ctx, true); VCT.render.vulvaLabels(ctx); return; }
       const at = stage.draw(st, { labels: true });
       if (hl != null) { const p = at(hl); ctx.beginPath(); ctx.arc(p.x, p.y, 12, 0, 7); ctx.strokeStyle = '#d32f2f'; ctx.lineWidth = 3; ctx.stroke(); }
@@ -309,6 +330,7 @@ window.VCT = window.VCT || {};
       h('p', { class: 'small' }, stage.view ? 'Sezione sagittale mediana di un modello 3D reale, persona supina (testa a sinistra, addome in alto).' : 'Sezione sagittale schematica, persona supina (testa a sinistra, addome in alto).'), viewBtns, angle,
       h('div', { class: 'stage' }, stage.wrap, h('div', { class: 'side' }, list, info)),
       h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: () => go('proc') }, 'Vai alla procedura'))));
+    stage.onView = draw;
     draw();
   }
   const segOn = e => { [...e.target.parentNode.children].forEach(b => b.classList.remove('on')); e.target.classList.add('on'); };
@@ -465,6 +487,7 @@ window.VCT = window.VCT || {};
     let last = performance.now();
     const frame = now => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      stage.showZoom(!(phase === 'orient' && S.sex === 'female'));
       if (phase === 'orient' && S.sex === 'female') {
         VCT.render.drawVulva(ctx, separated, marks);
       } else {

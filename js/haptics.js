@@ -16,7 +16,8 @@ window.VCT = window.VCT || {};
       this._down = e => { if (e.button !== 0) return; this.active = true; this.lastY = e.clientY; el.setPointerCapture(e.pointerId); };
       this._move = e => { if (!this.active) return; this.delta += -(e.clientY - this.lastY) * this.sensitivity; this.lastY = e.clientY; };
       this._up = () => { this.active = false; };
-      this._wheel = e => { e.preventDefault(); this.delta += -e.deltaY * 0.004; this.wheelT = 0.25; };
+      this._wheel = e => { if (e.ctrlKey || e.metaKey) return; e.preventDefault();   // Ctrl + rotella = zoom della vista
+      this.delta += -e.deltaY * 0.004; this.wheelT = 0.25; };
       this._kd = e => { if (['ArrowUp', 'ArrowDown', 'w', 's', 'W', 'S'].includes(e.key)) { this.keys[e.key.toLowerCase()] = true; e.preventDefault(); } };
       this._ku = e => { this.keys[e.key.toLowerCase()] = false; };
     }

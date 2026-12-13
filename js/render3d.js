@@ -17,7 +17,7 @@ window.VCT = window.VCT || {};
   const dec = (b64, Type) => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Type(u.buffer); };
   const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-  const VIEW_MALE = { cy: 800, cz: 82, halfH: 150 };   // centro (Y, Z in mm) e mezza altezza dell'inquadratura
+  const VIEW_MALE = { cy: 800, cz: 165, halfH: 225 };  // centro (Y, Z in mm) e mezza altezza dell'inquadratura iniziale (zoom 1)
 
   function create(canvas, sex) {
     const T = window.THREE, M = modelOf(sex || 'male'), VIEW = M.view || VIEW_MALE, hasPenis = !!M.pivot;
@@ -30,6 +30,22 @@ window.VCT = window.VCT || {};
     const halfW = VIEW.halfH * 900 / 560;
     const cam = new T.OrthographicCamera(-halfW, halfW, VIEW.halfH, -VIEW.halfH, 1, 3000);
     cam.up.set(0, 0, 1); cam.position.set(-1200, VIEW.cy, VIEW.cz); cam.lookAt(0, VIEW.cy, VIEW.cz);  // da destra: piedi a destra, addome in alto
+    /* ---- zoom e spostamento dell'utente: l'inquadratura iniziale (zoom 1) è la più ampia, non si va oltre ---- */
+    let zoom = 1, panY = 0, panZ = 0;
+    const hw = () => halfW / zoom, hh = () => VIEW.halfH / zoom, cY = () => VIEW.cy + panY, cZ = () => VIEW.cz + panZ;
+    function applyCam() {
+      const mY = halfW - hw(), mZ = VIEW.halfH - hh();
+      panY = Math.max(-mY, Math.min(mY, panY)); panZ = Math.max(-mZ, Math.min(mZ, panZ));
+      cam.left = -hw(); cam.right = hw(); cam.top = hh(); cam.bottom = -hh();
+      cam.position.set(-1200, cY(), cZ()); cam.lookAt(0, cY(), cZ()); cam.updateProjectionMatrix();
+    }
+    const toModel = (x, y) => [cY() - (x - 450) * hw() / 450, cZ() - (y - 280) * hh() / 280];   // coordinate del canvas 900×560 -> (Y, Z)
+    function zoomAt(f, x = 450, y = 280) {
+      const a = toModel(x, y); zoom = Math.max(1, Math.min(8, zoom * f));
+      const b = toModel(x, y); panY += a[0] - b[0]; panZ += a[1] - b[1]; applyCam();
+    }
+    function panBy(dx, dy) { panY += dx * hw() / 450; panZ += dy * hh() / 280; applyCam(); }
+    function resetView() { zoom = 1; panY = panZ = 0; applyCam(); }
     scene.add(new T.HemisphereLight(0xffffff, 0x8a7a70, 1.5));
     const sun = new T.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 300, 500); scene.add(sun);
     const cutPlane = new T.Plane(new T.Vector3(1, 0, 0), 0);    // resta la metà sinistra (x >= 0)
@@ -203,15 +219,16 @@ window.VCT = window.VCT || {};
       const flow = !!(show && st.urineFlow && !st.balloonInUrethra), e = hub.position, k = (performance.now() / 500) % 1;
       // le gocce escono dall'apertura del raccordo (estremità libera del cilindro) e cadono verso il letto (-Z)
       const mouth = new T.Vector3(0, 7, 0).applyQuaternion(hub.quaternion).add(e);
-      drops.forEach((d, i) => { d.visible = flow; if (flow) { const f = (k + i / 3) % 1; d.position.set(-6, mouth.y, mouth.z - 3 - f * 34); } });
+      drops.forEach((d, i) => { d.visible = flow; if (flow) { d.scale.setScalar(hh() / 110);   // stessa grandezza sullo schermo a ogni zoom
+        const f = (k + i / 3) % 1; d.position.set(-6, mouth.y, mouth.z - 3 - f * 34); } });
       renderer.render(scene, cam);
     }
     // coordinate del canvas (900×560) di un punto a "cm" lungo l'uretra: per etichette ed evidenziazioni
-    function project(cm) { const p = pointAtCm(cm); return { x: 450 - (p[0] - VIEW.cy) * 450 / halfW, y: 280 - (p[1] - VIEW.cz) * 280 / VIEW.halfH }; }
+    function project(cm) { const p = pointAtCm(cm); return { x: 450 - (p[0] - cY()) * 450 / hw(), y: 280 - (p[1] - cZ()) * 280 / hh() }; }
     function dispose() { renderer.dispose(); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
 
     setAngle(40);
-    return { draw, project, dispose, theta0 };
+    return { draw, project, dispose, theta0, zoomAt, panBy, resetView, get zoom() { return zoom; } };
   }
 
   VCT.render3d = { available, create };

@@ -72,6 +72,17 @@ async function prepare(sex, scen, cat, mode = 'training') {
   await ev(`T.chips(VCT.data.asepsis['${sex}']); T.btn('Conferma')`); await shot(sex + '-4-asepsi');
   if (mode === 'training') await ev(`T.btn('Avanti')`);
   await sleep(300); await shot(sex + '-5-anatomia');
+  if (sex === 'female') {   // zoom: pulsante +, Ctrl + rotella su un punto, spostamento con il tasto destro, ripristino
+    await ev(`document.querySelector('.zoombox button').click()`);
+    const p = await ev(`JSON.stringify(T.canvasPt(500,250))`).then(JSON.parse);
+    await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: p.x, y: p.y, deltaX: 0, deltaY: -300, modifiers: 2 }); await sleep(200);
+    await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: p.x, y: p.y, button: 'right', buttons: 2, clickCount: 1 });
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: p.x - 60, y: p.y + 20, button: 'right', buttons: 2 });
+    await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: p.x - 60, y: p.y + 20, button: 'right', buttons: 0, clickCount: 1 }); await sleep(200);
+    const z = await ev(`VCT._view.zoom`); console.log('Zoom dopo + e Ctrl+rotella:', z.toFixed(2)); if (!(z > 1.5)) { console.log('ZOOM NON RIUSCITO'); process.exitCode = 1; }
+    await shot(sex + '-5b-anatomia-zoom');
+    await ev(`document.querySelectorAll('.zoombox button')[2].click()`); console.log('Zoom dopo ripristino:', await ev(`VCT._view.zoom`));
+  }
   await ev(`T.btn('Vai alla procedura')`); await sleep(500);
 }
 

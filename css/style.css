@@ -66,6 +66,9 @@ select, input[type=text], #wsurl { font:inherit; padding:6px; border-radius:6px;
 /* scena 3D con canvas 2D sovrapposto (etichette, messaggi, input) */
 .cv.gl { display:block; } .cv.over { position:absolute; left:0; top:0; background:transparent; }
 .skip { display:flex; align-items:center; gap:6px; margin:12px 0 4px; cursor:pointer; } .skip input { width:auto; margin:0; }
+.zoombox { position:absolute; left:8px; bottom:26px; display:flex; flex-direction:column; gap:4px; z-index:3; }
+.zoombox button { width:34px; height:34px; padding:0; font-size:18px; line-height:1; border-radius:8px; background:rgba(255,255,255,.88); }
+.cv.pan { cursor:grab; } .cv.pan:active { cursor:grabbing; }
 .credit { font-size:11px; color:#667; margin-top:2px; }
 .draghint { position:absolute; left:50%; transform:translateX(-50%); bottom:34px; background:#0b4f6cdd; color:#fff; padding:6px 14px; border-radius:16px; font-size:13px; opacity:0; transition:opacity .4s; pointer-events:none; white-space:nowrap; }
 .draghint.show { opacity:1; }
