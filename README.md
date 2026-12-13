@@ -54,7 +54,10 @@ resistenze, ed **Esame**, senza aiuti.
 * **Uomo**: sezione sagittale mediana in 3D di un corpo reale (BodyParts3D, CC BY-SA 2.1 Japan): cute, vescica,
   prostata, uretra, corpi cavernosi e spongioso, glande, retto, sacro, vertebre, anca, pavimento pelvico. Il catetere
   segue l'asse reale dell'uretra e l'angolo del pene deforma il modello. Senza WebGL si torna al disegno 2D.
-* **Donna**: disegno 2D schematico (BodyParts3D contiene solo un corpo maschile).
+* **Donna**: sezione sagittale mediana in 3D del Visible Human Female (HuBMAP Human Reference Atlas, CC BY 4.0):
+  vescica, vagina, utero, retto, ovaio e tuba, uretere, sacro, coccige, vertebre lombari, anca, profilo del corpo.
+  L'atlante non contiene l'uretra femminile: è aggiunta come tubo di 4 cm dal collo vescicale al meato. La vista
+  esterna della vulva (orientamento) resta un disegno 2D.
 * Le sequenze (preparazione, asepsi, chiusura) si compongono con un clic e si riordinano trascinando le righe,
   oppure con i pulsanti ▲ ▼ (anche da tastiera e touch). Nella procedura i pulsanti *Spingi* / *Ritira* affiancano il trascinamento.
 
@@ -69,10 +72,12 @@ js/data.en.js   contenuti didattici in inglese
 js/i18n.js      scelta della lingua, traduzioni dell'interfaccia
 js/sim.js       geometria del percorso uretrale e motore di resistenza (indipendente dall'input)
 js/render.js    disegno schematico (sagittale, vulva, profilo resistenze)
-js/render3d.js  vista 3D del bacino maschile (sezione sagittale di un modello reale, three.js)
+js/render3d.js  vista 3D del bacino (sezione sagittale di un modello reale, three.js)
 js/model.male.js  modello 3D derivato da BodyParts3D (CC BY-SA 2.1 JP, vedi ATTRIBUTION.md) – generato, non modificare
+js/model.female.js  modello 3D derivato dal HuBMAP Human Reference Atlas (CC BY 4.0) – generato, non modificare
 js/vendor/      three.js r160 (MIT)
-tools/model/    genera js/model.male.js dagli STL di BodyParts3D (npm install; node build-male.mjs <cartella STL>)
+tools/model/    genera i modelli 3D (npm install): node build-male.mjs <cartella STL di BodyParts3D>;
+                node build-female.mjs <VH_F_United.glb dell'HRA, cartella VH_Female/v1.2>
 tests/view3d.html, tests/shot.sh  pagina di prova e istantanee della sola vista 3D
 js/haptics.js   dispositivi: MouseDevice (fase 1), WebSocketHapticDevice (fase 2)
 js/app.js       flusso: preparazione, anatomia, procedura, valutazione

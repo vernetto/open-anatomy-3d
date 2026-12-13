@@ -55,6 +55,7 @@ window.VCT = window.VCT || {};
     ["↑ trascina verso l'alto per spingere · ↓ verso il basso per ritrarre", '↑ drag up to push · ↓ drag down to withdraw'],
     ['▲ Spingi', '▲ Push'], ['▼ Ritira', '▼ Withdraw'],
     ['Anatomia: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan', 'Anatomy: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan'],
+    ['Anatomia: HuBMAP Human Reference Atlas (Visible Human Female), CC BY 4.0; uretra aggiunta', 'Anatomy: HuBMAP Human Reference Atlas (Visible Human Female), CC BY 4.0; urethra added'],
     ['Costruisci la sequenza.', 'Build the sequence.'], ['Sequenza corretta al {0}%.', 'Sequence {0}% correct.'],
     ['Manca: {0}', 'Missing: {0}'], ['Da non fare: {0}', 'Should not be done: {0}'], ['Ordine corretto: {0}', 'Correct order: {0}'],
     ['Posizione della persona', 'Patient position'], ['Prepara la persona', 'Prepare the patient'],

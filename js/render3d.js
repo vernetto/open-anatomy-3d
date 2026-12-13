@@ -1,12 +1,13 @@
-/* Virtual Catheter Trainer – vista 3D del bacino maschile (sezione sagittale mediana, paziente supino).
-   Anatomia reale: BodyParts3D (CC BY-SA 2.1 JP), vedi ATTRIBUTION.md. Richiede three.js (js/vendor/three.min.js).
+/* Virtual Catheter Trainer – vista 3D del bacino (sezione sagittale mediana, paziente supino).
+   Anatomia reale: uomo da BodyParts3D (CC BY-SA 2.1 JP), donna dal HuBMAP Human Reference Atlas (CC BY 4.0), vedi ATTRIBUTION.md. Richiede three.js (js/vendor/three.min.js).
    La metà destra del corpo è rimossa da un piano di taglio: le facce interne delle strutture tagliate sono
    disegnate a tinta piatta, così il taglio appare come una sezione piena.
    Il catetere segue l'asse reale dell'uretra; l'angolo del pene deforma pene, uretra e cute attorno alla radice. */
 window.VCT = window.VCT || {};
 
 (function () {
-  const available = () => !!(window.THREE && VCT.modelMale && webglOk());
+  const modelOf = sex => sex === 'female' ? VCT.modelFemale : VCT.modelMale;
+  const available = sex => !!(window.THREE && modelOf(sex || 'male') && webglOk());
   let _gl = null;
   function webglOk() {
     if (_gl !== null) return _gl;
@@ -16,10 +17,10 @@ window.VCT = window.VCT || {};
   const dec = (b64, Type) => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Type(u.buffer); };
   const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-  const VIEW = { cy: 800, cz: 82, halfH: 150 };   // centro (Y, Z in mm) e mezza altezza dell'inquadratura
+  const VIEW_MALE = { cy: 800, cz: 82, halfH: 150 };   // centro (Y, Z in mm) e mezza altezza dell'inquadratura
 
-  function create(canvas) {
-    const T = window.THREE, M = VCT.modelMale;
+  function create(canvas, sex) {
+    const T = window.THREE, M = modelOf(sex || 'male'), VIEW = M.view || VIEW_MALE, hasPenis = !!M.pivot;
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(900, 560, false);
@@ -37,18 +38,22 @@ window.VCT = window.VCT || {};
        Il pene non viene ruotato rigidamente (resterebbe curvo, con una gobba alla radice): ogni vertice è espresso
        rispetto all'asse (ascissa s, scostamento d) e ricostruito lungo un asse nuovo, che parte dalla radice con
        la direzione originale, piega verso l'angolo scelto nei primi millimetri e poi prosegue diritto. */
-    const P = M.pivot, line0 = M.urethra.map(p => p.slice());
-    let ip = 0; line0.forEach((p, i) => { if (Math.hypot(p[0] - P[0], p[1] - P[1]) < Math.hypot(line0[ip][0] - P[0], line0[ip][1] - P[1])) ip = i; });
-    const dist = line0.slice(0, ip + 1).reverse(), dArc = [0];
+    const line0 = M.urethra.map(p => p.slice());
+    let ip = 0, dist = [], dArc = [0], L = 0, NS = 0, C0 = [], T0 = [], phi0 = 0, theta0 = 0, C1 = [], T1 = [];
+    const BEND = 40;
+    if (hasPenis) {
+    const P = M.pivot;
+    ip = 0; line0.forEach((p, i) => { if (Math.hypot(p[0] - P[0], p[1] - P[1]) < Math.hypot(line0[ip][0] - P[0], line0[ip][1] - P[1])) ip = i; });
+    dist = line0.slice(0, ip + 1).reverse();
     for (let i = 1; i < dist.length; i++) dArc.push(dArc[i - 1] + Math.hypot(dist[i][0] - dist[i - 1][0], dist[i][1] - dist[i - 1][1]));
-    const L = dArc[dArc.length - 1], NS = Math.round(L), BEND = 40;
+    L = dArc[dArc.length - 1]; NS = Math.round(L);
     const at0 = sv => { let i = 1; while (i < dArc.length - 1 && dArc[i] < sv) i++; const f = (sv - dArc[i - 1]) / ((dArc[i] - dArc[i - 1]) || 1); return [dist[i - 1][0] + (dist[i][0] - dist[i - 1][0]) * f, dist[i - 1][1] + (dist[i][1] - dist[i - 1][1]) * f]; };
-    const C0 = [], T0 = [];
     for (let k = 0; k <= NS; k++) C0.push(at0(k * L / NS));
     for (let k = 0; k <= NS; k++) { const a = C0[Math.max(0, k - 3)], b = C0[Math.min(NS, k + 3)], n = Math.hypot(b[0] - a[0], b[1] - a[1]); T0.push([(b[0] - a[0]) / n, (b[1] - a[1]) / n]); }
-    const phi0 = Math.atan2(T0[0][1], -T0[0][0]);                 // direzione dell'asse alla radice (0 = verso i piedi, 90° = verso l'alto)
-    const theta0 = phi0 * 180 / Math.PI;
-    let C1 = C0, T1 = T0;
+    phi0 = Math.atan2(T0[0][1], -T0[0][0]);                       // direzione dell'asse alla radice (0 = verso i piedi, 90° = verso l'alto)
+    theta0 = phi0 * 180 / Math.PI;
+    C1 = C0; T1 = T0;
+    }
     function bendTo(theta) {
       C1 = [C0[0]]; T1 = [];
       for (let k = 0; k <= NS; k++) {
@@ -76,13 +81,13 @@ window.VCT = window.VCT || {};
       g.computeVertexNormals();
       const clip = [cutPlane];
       if (p.id !== 'skin') scene.add(new T.Mesh(g, new T.MeshLambertMaterial({ color: p.color, side: T.FrontSide, clippingPlanes: clip })));
-      if (p.cut) {
+      if (p.cut && !(p.id === 'skin' && M.section)) {
         // la cute fa da sfondo (interno del corpo): non scrive la profondità, così non nasconde le strutture laterali
         const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: p.cutColor, side: T.BackSide, clippingPlanes: clip, depthWrite: p.id !== 'skin' }));
         if (p.id === 'skin') m.renderOrder = -2;
         scene.add(m);
       }
-      if (p.penis) {
+      if (p.penis && hasPenis) {
         const n = pos.length / 3, ax = new Float32Array(n * 3), w = new Float32Array(n);
         for (let i = 0; i < n; i++) {
           const [k, d, e, r] = toAxis(pos[i * 3 + 1], pos[i * 3 + 2]);
@@ -94,11 +99,24 @@ window.VCT = window.VCT || {};
       }
     });
 
+    /* ---- superficie del taglio: profilo reale del corpo sul piano mediano (modello femminile) ----
+       Disegnata per prima e senza profondità, come sfondo delle strutture tagliate. */
+    if (M.section) {
+      const sh = new T.Shape(M.section.map(([y, z]) => new T.Vector2(y, z)));
+      const g = new T.ShapeGeometry(sh), pos = g.attributes.position.array;
+      for (let i = 0; i < pos.length; i += 3) { const y = pos[i], z = pos[i + 1]; pos[i] = 0.5; pos[i + 1] = y; pos[i + 2] = z; }   // (x, y) della forma -> (Y, Z)
+      const skin = M.parts.find(q => q.id === 'skin');
+      const sec = new T.Mesh(g, new T.MeshBasicMaterial({ color: skin ? skin.cutColor : 0xf0c8ac, side: T.DoubleSide, depthWrite: false }));
+      sec.renderOrder = -2; scene.add(sec);
+    }
+
     /* ---- scroto (assente nel modello): sacca di cute attorno al testicolo, tagliata sul piano mediano ---- */
+    if (hasPenis) {
     const scr = new T.SphereGeometry(1, 28, 20); scr.scale(27, 30, 24); scr.rotateX(-0.5); scr.translate(0, 705, 152);
     const scrM = new T.Mesh(scr, new T.MeshBasicMaterial({ color: 0xe0a88c, side: T.BackSide, clippingPlanes: [cutPlane], depthWrite: false })); scrM.renderOrder = -1.5; scene.add(scrM);
     const scrIn = new T.SphereGeometry(1, 28, 20); scrIn.scale(24.5, 27.5, 21.5); scrIn.rotateX(-0.5); scrIn.translate(0, 705, 152);
     const scrI = new T.Mesh(scrIn, new T.MeshBasicMaterial({ color: 0xf0c8ac, side: T.BackSide, clippingPlanes: [cutPlane], depthWrite: false })); scrI.renderOrder = -1; scene.add(scrI);
+    }
 
     /* ---- catetere, palloncino, sfintere, segni ---- */
     const catMat = new T.MeshLambertMaterial({ color: 0xf3ead2 });
@@ -117,10 +135,11 @@ window.VCT = window.VCT || {};
     anchorArc = [[0, 0]].concat(M.anchors.map(([cm, y, z]) => {
       let best = 0, bd = Infinity; full0.forEach((p, i) => { const d = Math.hypot(p[0] - y, p[1] - z); if (d < bd) { bd = d; best = i; } });
       return [cm, arc0[best]];
-    })).concat([[25, arc0[arc0.length - 1]]]);
+    })).concat([[M.endCm || 25, arc0[arc0.length - 1]]]);
 
     function setAngle(theta) {
       if (theta === curAngle) return; curAngle = theta;
+      if (!hasPenis) { line = line0.concat(M.bladderPath); arc = arcOf(line); return; }
       bendTo(theta);
       deform.forEach(({ g, base, w, ax }) => {
         const pos = g.attributes.position.array;
@@ -175,13 +194,13 @@ window.VCT = window.VCT || {};
       const tp = pointAtCm(tip);
       balloon.visible = show && !!st.balloon;
       if (balloon.visible) { const b = pointAtCm(tip - 1); balloon.position.set(0, b[0], b[1]); balloon.material.color.set(st.balloonInUrethra ? 0xe57373 : 0x9fd0ff); balloon.scale.setScalar(st.balloonInUrethra ? 0.6 : 1); }
-      const s = pointAtCm(16.4); sph.position.set(0, s[0], s[1]); sph.material.color.set(st.tone < 0.6 ? 0x4caf50 : 0xc0392b);
+      const s = pointAtCm(M.sphincterCm || 16.4); sph.position.set(0, s[0], s[1]); sph.material.color.set(st.tone < 0.6 ? 0x4caf50 : 0xc0392b);
       while (marks.children.length > st.traumas.length) marks.remove(marks.children[marks.children.length - 1]);
       st.traumas.forEach((tr, i) => {
         if (!marks.children[i]) marks.add(new T.Mesh(new T.SphereGeometry(4.5, 12, 10), new T.MeshBasicMaterial({ color: 0xc80000 })));
         const p = pointAtCm(tr.cm); marks.children[i].position.set(-3, p[0], p[1]);
       });
-      const flow = show && st.urineFlow && !st.balloonInUrethra, e = hub.position, k = (performance.now() / 500) % 1;
+      const flow = !!(show && st.urineFlow && !st.balloonInUrethra), e = hub.position, k = (performance.now() / 500) % 1;
       drops.forEach((d, i) => { d.visible = flow; if (flow) { const f = (k + i / 3) % 1; d.position.set(-2, e.y - 2, e.z - 8 - f * 34); } });
       renderer.render(scene, cam);
     }

@@ -77,17 +77,19 @@ window.VCT = window.VCT || {};
     return { seq, seqBox, pool };
   }
 
-  /* ---------------- Scena anatomica: 3D (uomo, se disponibile) oppure disegno 2D ---------------- */
+  /* ---------------- Scena anatomica: 3D (se disponibile) oppure disegno 2D ---------------- */
   function makeStage(sex) {
     const cv = h('canvas', { width: 900, height: 560, class: 'cv', tabindex: 0 });
     let view = null, gl = null;
-    if (sex === 'male' && VCT.render3d && VCT.render3d.available()) {
+    if (VCT.render3d && VCT.render3d.available(sex)) {
       gl = h('canvas', { width: 900, height: 560, class: 'cv gl' });
-      try { view = VCT.render3d.create(gl); cv.classList.add('over'); } catch (e) { console.warn('3D non disponibile:', e); view = null; gl = null; }
+      try { view = VCT.render3d.create(gl, sex); cv.classList.add('over'); } catch (e) { console.warn('3D non disponibile:', e); view = null; gl = null; }
     }
     if (VCT._view) VCT._view.dispose();
     VCT._view = view;
-    const credit = view ? h('div', { class: 'credit' }, 'Anatomia: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan') : '';
+    const credit = view ? h('div', { class: 'credit' }, sex === 'female'
+      ? 'Anatomia: HuBMAP Human Reference Atlas (Visible Human Female), CC BY 4.0; uretra aggiunta'
+      : 'Anatomia: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan') : '';
     const st = { cv, ctx: cv.getContext('2d'), view, wrap: h('div', { class: 'cvwrap' }, gl || '', cv, credit) };
     // disegna la scena e restituisce la funzione cm -> punto del canvas
     st.draw = (state, opts) => {
