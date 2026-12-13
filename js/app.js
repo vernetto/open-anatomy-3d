@@ -117,6 +117,16 @@ window.VCT = window.VCT || {};
     };
   }
 
+  // avvio di una prova; con skip si salta la preparazione (e l'anatomia): catetere corretto per lo scenario
+  function start(sex, mode, scenarioId, skip) {
+    newSession(sex, mode, scenarioId);
+    if (!skip) { go('prep'); return; }
+    const D = VCT.data, cor = S.scenario.correct, len = [].concat(cor.length)[0];
+    S.skipPrep = true;
+    S.catheter = { type: cor.type, ch: cor.ch[0], len, mat: cor.material[0], cm: D.catheterLengths.find(l => l.id === len).cm };
+    go('proc');
+  }
+
   /* ---------------- Navigazione ---------------- */
   const STEPS = [['home', 'Inizio'], ['prep', '1 · Preparazione'], ['anat', '2 · Anatomia'], ['proc', '3 · Procedura'], ['eval', '4 · Valutazione']];
   let current = 'home', loop = null;
@@ -149,7 +159,8 @@ window.VCT = window.VCT || {};
           h('div', {}, h('h3', {}, 'Paziente'), seg('sex', [['female', 'Donna'], ['male', 'Uomo']], sex, v => { sex = v; fillScen(); })),
           h('div', {}, h('h3', {}, 'Modalità'), seg('mode', [['training', 'Allenamento (con suggerimenti)'], ['exam', 'Esame (senza suggerimenti)']], mode, v => mode = v))),
         h('h3', {}, 'Scenario clinico'), scenSel,
-        h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: () => { newSession(sex, mode, scenSel.value); go('prep'); } }, 'Inizia')),
+        h('label', { class: 'skip' }, h('input', { type: 'checkbox', id: 'skipprep' }), ' ', 'Salta la preparazione e vai direttamente alla procedura (catetere corretto già scelto)'),
+        h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: () => start(sex, mode, scenSel.value, $('#skipprep').checked) }, 'Inizia')),
         h('p', { class: 'small' }, 'Fase 1 del progetto: comandi con mouse, rotella o frecce e indicatore grafico della resistenza. Fase 2: dispositivo aptico 3D Systems Touch / Phantom Omni collegato tramite bridge locale (vedi documentazione).'),
         h('p', { class: 'warn small' }, 'Strumento didattico con anatomia schematica. Forze e resistenze sono simulate e da validare con professionisti esperti. Non sostituisce l\'esercitazione su manichino né la supervisione in tirocinio.')),
       historyCard());
@@ -518,11 +529,13 @@ window.VCT = window.VCT || {};
     const pr = S.proc, P = VCT.data.physics, items = [], crit = [];
     const row = (area, got, max, notes) => items.push({ area, got: Math.max(0, Math.min(max, Math.round(got * 10) / 10)), max, notes });
     const p = S.prep;
+    if (!S.skipPrep) {
     row('Materiale', p.materials.score, 10, [...p.materials.missing.map(m => tr('Mancante: {0}', m)), ...p.materials.wrong.map(m => tr('Superfluo o errato: {0}', m))]);
     row('Scelta del catetere', p.catheter.score, 10, p.catheter.fb.filter(f => f[0] !== true).map(f => f[1]));
     if (p.catheter.latexError) crit.push(tr('Catetere in lattice a una persona allergica al lattice.'));
     row('Preparazione della persona', p.patient.score, 10, [...p.patient.missing.map(t => tr('Manca: {0}', t)), ...p.patient.wrong.map(t => tr('Da non fare: {0}', t)), tr('Posizione: {0}', p.patient.position)]);
     row('Igiene e asepsi', p.asepsis.score, 10, [...p.asepsis.missing.map(t => tr('Manca: {0}', t)), ...p.asepsis.wrong.map(t => tr('Da non fare: {0}', t))]);
+    }
 
     // orientamento
     let o = 8; const on = [];
@@ -562,22 +575,24 @@ window.VCT = window.VCT || {};
     row('Completamento e documentazione', cl.ratio * 10 - cl.wrong.length * 2, 10, [...cl.missing.map(t => tr('Manca: {0}', t)), ...cl.wrong.map(t => tr('Da non fare: {0}', t))]);
     if (S.sex === 'male' && cl.missing.includes(VCT.data.closing.male[0])) crit.push(tr('Prepuzio non riposizionato: rischio di parafimosi.'));
 
-    const total = Math.round(items.reduce((a, i) => a + i.got, 0));
+    // senza preparazione il punteggio della sola procedura è riportato su 100
+    const max = items.reduce((a, i) => a + i.max, 0), total = Math.round(items.reduce((a, i) => a + i.got, 0) * 100 / max);
     const passed = total >= 70 && !crit.length;
     const hist = JSON.parse(localStorage.getItem('vct.history') || '[]');
-    hist.push({ date: Date.now(), scenario: S.scenario.title, mode: S.mode, score: total, critical: crit.length });
+    hist.push({ date: Date.now(), scenario: S.scenario.title, mode: S.mode, score: total, critical: crit.length, skipPrep: !!S.skipPrep });
     localStorage.setItem('vct.history', JSON.stringify(hist.slice(-100)));
 
     main.append(h('section', { class: 'card' },
       h('div', { class: 'result ' + (passed ? 'pass' : 'fail') }, h('div', { class: 'big' }, total + '/100'),
         h('div', {}, h('b', {}, passed ? 'Prova superata' : 'Prova da ripetere'), h('br'), S.scenario.title, h('br'),
           h('span', { class: 'small' }, tr(S.mode === 'exam' ? 'Modalità esame · durata {0} min {1} s · catetere {2} Ch' : 'Modalità allenamento · durata {0} min {1} s · catetere {2} Ch', Math.floor(S.durationS / 60), S.durationS % 60, S.catheter.ch)))),
+      S.skipPrep ? h('p', { class: 'small' }, tr('Preparazione saltata: il punteggio riguarda la sola procedura ({0} punti su {1}, riportati su 100).', Math.round(items.reduce((a, i) => a + i.got, 0)), max)) : '',
       crit.length ? h('div', { class: 'crit' }, h('h4', {}, 'Errori critici'), h('ul', {}, crit.map(c => h('li', {}, c)))) : '',
       h('table', { class: 'tbl' }, h('tr', {}, h('th', {}, 'Area'), h('th', {}, 'Punti'), h('th', {}, 'Osservazioni')),
         items.map(i => h('tr', {}, h('td', {}, i.area), h('td', { class: 'num' }, i.got + ' / ' + i.max), h('td', {}, i.notes.length ? h('ul', {}, i.notes.map(n => h('li', {}, n))) : '✓')))),
       h('p', { class: 'small' }, 'Soglia indicativa: 70/100 e nessun errore critico. Punteggi e soglie sono da concordare con i docenti.'),
       h('div', { class: 'actions' }, h('button', { onclick: () => window.print() }, 'Stampa / PDF'),
-        h('button', { onclick: () => { newSession(S.sex, S.mode, S.scenario.id); go('prep'); } }, 'Ripeti lo stesso scenario'),
+        h('button', { onclick: () => start(S.sex, S.mode, S.scenario.id, S.skipPrep) }, 'Ripeti lo stesso scenario'),
         h('button', { class: 'primary', onclick: () => go('home') }, 'Nuova prova'))));
   }
 

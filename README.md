@@ -41,6 +41,9 @@ i contenuti didattici inglesi in `js/data.en.js`, con la stessa struttura di `js
 4. **Valutazione**: punteggio su 100 diviso per aree, errori critici, osservazioni, storico delle prove (salvato
    nel browser) e stampa in PDF.
 
+Nella home si può spuntare **Salta la preparazione**: si va direttamente alla procedura con il catetere corretto
+per lo scenario e il punteggio della sola procedura è riportato su 100.
+
 Ci sono due modalità: **Allenamento**, con verifiche immediate, suggerimenti e grafico del profilo delle
 resistenze, ed **Esame**, senza aiuti.
 

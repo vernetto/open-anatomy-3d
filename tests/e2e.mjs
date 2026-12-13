@@ -115,6 +115,20 @@ async function run() {
   console.log('Donna, punteggio:', await ev(`document.querySelector('.result .big').textContent`));
   await shot('female-9-valutazione');
 
+  /* ---------- Donna, preparazione saltata: dalla home direttamente alla procedura ---------- */
+  await ev(`location.reload()`); await sleep(800); await ev(HELPERS);
+  await ev(`T.btn('Donna'); document.querySelector('#scen').value='F2'; document.querySelector('#skipprep').checked=true; T.btn('Inizia')`); await sleep(500);
+  const skip = await ev(`JSON.stringify({ step: document.querySelector('.step.on').textContent, cat: VCT.app.session.catheter })`);
+  console.log('Preparazione saltata:', skip);
+  if (!/3/.test(JSON.parse(skip).step) || JSON.parse(skip).cat.mat !== 'silicone') { console.log('SALTO DELLA PREPARAZIONE NON RIUSCITO'); process.exitCode = 1; }
+  await ev(`T.btn('Divarica le piccole labbra')`); await clickCanvas(450, 228); await sleep(300);
+  await ev(`T.btn('Lubrifica la punta del catetere')`); await sleep(400); await ev(`T.btn('Respiro profondo')`);
+  await drag(330, 60, 30, async () => parseFloat((await ev(`T.depth()`)).match(/([\d.]+) cm/)[1]) >= 6.2);
+  await ev(`T.btn('Gonfia il palloncino')`); await sleep(300); await drag(-160, 40, 30); await sleep(1600);
+  await ev(`T.chips(VCT.data.closing.female); T.btn('Concludi e valuta')`); await sleep(500);
+  console.log('Donna senza preparazione, punteggio:', await ev(`document.querySelector('.result .big').textContent`), '| righe:', await ev(`document.querySelectorAll('.tbl tr').length - 1`));
+  await shot('female-skip-valutazione');
+
   /* ---------- Uomo: pene non sollevato -> trauma atteso ---------- */
   await prepare('male', 'M1', { type: 'foley2', len: 'male', ch: 14, mat: 'silicone' });
   await ev(`T.btn('Retrai il prepuzio')`); await ev(`T.btn('Instilla il gel in uretra')`); await sleep(5600);

@@ -20,6 +20,8 @@ window.VCT = window.VCT || {};
     ['Paziente', 'Patient'], ['Donna', 'Woman'], ['Uomo', 'Man'], ['Modalità', 'Mode'],
     ['Allenamento (con suggerimenti)', 'Training (with hints)'], ['Esame (senza suggerimenti)', 'Exam (no hints)'],
     ['Scenario clinico', 'Clinical scenario'], ['Inizia', 'Start'],
+    ['Salta la preparazione e vai direttamente alla procedura (catetere corretto già scelto)', 'Skip the preparation and go straight to the procedure (correct catheter already chosen)'],
+    ['Preparazione saltata: il punteggio riguarda la sola procedura ({0} punti su {1}, riportati su 100).', 'Preparation skipped: the score covers the procedure only ({0} of {1} points, scaled to 100).'],
     ['Fase 1 del progetto: comandi con mouse, rotella o frecce e indicatore grafico della resistenza. Fase 2: dispositivo aptico 3D Systems Touch / Phantom Omni collegato tramite bridge locale (vedi documentazione).',
      'Project phase 1: mouse, wheel or arrow-key control with a graphic resistance gauge. Phase 2: 3D Systems Touch / Phantom Omni haptic device connected through a local bridge (see the documentation).'],
     ["Strumento didattico con anatomia schematica. Forze e resistenze sono simulate e da validare con professionisti esperti. Non sostituisce l'esercitazione su manichino né la supervisione in tirocinio.",
