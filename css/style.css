@@ -59,3 +59,7 @@ select, input[type=text], #wsurl { font:inherit; padding:6px; border-radius:6px;
 .result.pass { background:#d7ecdd; } .result.fail { background:#fbe3e3; } .result .big { font-size:42px; font-weight:800; color:var(--blue); }
 .crit { background:#fbe3e3; border-left:5px solid var(--red); padding:6px 14px; border-radius:6px; margin-top:12px; }
 @media print { header nav, .actions, footer { display:none; } body { background:#fff; } .card { box-shadow:none; } }
+.hright { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.langbtn { background:#fff2; color:#fff; border-color:#fff6; font-size:13px; padding:4px 12px; border-radius:14px; }
+.langbtn:hover { background:#fff3; }
+@media print { .langbtn { display:none; } }

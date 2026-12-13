@@ -44,7 +44,7 @@ window.VCT = window.VCT || {};
     poly(ctx, [[300, 430], [380, 445, 470, 430], [540, 415], [470, 418, 380, 425]], C.bone, C.boneLine, 1.5);
     // sinfisi pubica
     ell(ctx, 566, 222, 14, 34, -0.45, C.bone, C.boneLine, 2);
-    ctx.fillStyle = '#8a7a58'; ctx.font = '11px Segoe UI, Arial'; ctx.fillText('sinfisi', 528, 186);
+    ctx.fillStyle = '#8a7a58'; ctx.font = '11px Segoe UI, Arial'; ctx.fillText(VCT.tr('sinfisi'), 528, 186);
   }
 
   function drawMale(ctx, st, opts) {
@@ -205,13 +205,13 @@ window.VCT = window.VCT || {};
 
   function vulvaLabels(ctx) {
     ctx.font = '13px Segoe UI, Arial'; ctx.fillStyle = C.label;
-    const L = [['Clitoride', VULVA.clitoride], ['Meato uretrale', VULVA.meato], ['Orifizio vaginale', VULVA.vagina], ['Ano', VULVA.ano]];
+    const L = [['Clitoride', VULVA.clitoride], ['Meato uretrale', VULVA.meato], ['Orifizio vaginale', VULVA.vagina], ['Ano', VULVA.ano]].map(([t, p]) => [VCT.tr(t), p]);
     L.forEach(([t, p], i) => {
       const lx = 640, ly = p.y;
       ctx.strokeStyle = 'rgba(11,79,108,.5)'; ctx.beginPath(); ctx.moveTo(p.x + 12, p.y); ctx.lineTo(lx - 6, ly); ctx.stroke();
       ctx.fillText(t, lx, ly + 4);
     });
-    ctx.fillText('Grandi labbra', 140, 250); ctx.fillText('Piccole labbra', 140, 280);
+    ctx.fillText(VCT.tr('Grandi labbra'), 140, 250); ctx.fillText(VCT.tr('Piccole labbra'), 140, 280);
   }
 
   function draw(ctx, st, opts) {
@@ -231,7 +231,7 @@ window.VCT = window.VCT || {};
     ctx.strokeStyle = '#d32f2f'; ctx.beginPath(); ctx.moveTo(X(ti), 6); ctx.lineTo(X(ti), h - 18); ctx.stroke();
     ctx.fillStyle = '#555'; ctx.font = '10px Segoe UI, Arial';
     for (let s = 0; s <= prof.values.length * prof.step; s += st.sex === 'male' ? 5 : 2) ctx.fillText(s + ' cm', X(s / prof.step) - 8, h - 4);
-    ctx.fillText('R (N sim.)', 2, 10);
+    ctx.fillText(VCT.tr('R (N sim.)'), 2, 10);
   }
 
   VCT.render = { draw, drawVulva, vulvaHit, vulvaLabels, drawProfile, CH_COLORS };

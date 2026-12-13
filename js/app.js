@@ -3,13 +3,14 @@ window.VCT = window.VCT || {};
 
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
+  const tr = VCT.tr;
   const h = (tag, attrs = {}, ...kids) => {
     const e = document.createElement(tag);
     Object.entries(attrs).forEach(([k, v]) => {
       if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
       else if (k === 'html') e.innerHTML = v; else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
     });
-    kids.flat().forEach(c => e.append(c && c.nodeType ? c : document.createTextNode(c == null ? '' : c)));
+    kids.flat().forEach(c => e.append(c && c.nodeType ? c : document.createTextNode(c == null ? '' : typeof c === 'string' ? tr(c) : c)));
     return e;
   };
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -18,14 +19,14 @@ window.VCT = window.VCT || {};
     return m[a.length][b.length]; };
 
   const DISTRACTORS = {
-    patient: ['Indossare subito i guanti sterili per l\'igiene intima', 'Eseguire la tricotomia della zona genitale'],
+    patient: [tr('Indossare subito i guanti sterili per l\'igiene intima'), tr('Eseguire la tricotomia della zona genitale')],
     asepsis: {
-      female: ['Disinfettare dal basso verso l\'alto (dall\'ano verso il meato)', 'Usare la stessa garza per più passaggi'],
-      male: ['Disinfettare dall\'esterno verso il meato', 'Lubrificare solo la punta del catetere, senza gel in uretra']
+      female: [tr('Disinfettare dal basso verso l\'alto (dall\'ano verso il meato)'), tr('Usare la stessa garza per più passaggi')],
+      male: [tr('Disinfettare dall\'esterno verso il meato'), tr('Lubrificare solo la punta del catetere, senza gel in uretra')]
     },
     closing: {
-      female: ['Appoggiare la sacca sul letto, sopra il livello della vescica', 'Sgonfiare e rigonfiare il palloncino per prova'],
-      male: ['Lasciare il prepuzio retratto', 'Appoggiare la sacca sul letto, sopra il livello della vescica']
+      female: [tr('Appoggiare la sacca sul letto, sopra il livello della vescica'), tr('Sgonfiare e rigonfiare il palloncino per prova')],
+      male: [tr('Lasciare il prepuzio retratto'), tr('Appoggiare la sacca sul letto, sopra il livello della vescica')]
     }
   };
 
@@ -83,7 +84,7 @@ window.VCT = window.VCT || {};
     if (!hist.length) return h('span');
     return h('section', { class: 'card' }, h('h3', {}, 'Ultime prove'),
       h('table', { class: 'tbl' }, h('tr', {}, h('th', {}, 'Data'), h('th', {}, 'Scenario'), h('th', {}, 'Modalità'), h('th', {}, 'Punteggio')),
-        hist.map(r => h('tr', {}, h('td', {}, new Date(r.date).toLocaleString('it-IT')), h('td', {}, r.scenario), h('td', {}, r.mode === 'exam' ? 'Esame' : 'Allenamento'), h('td', {}, r.score + '/100')))));
+        hist.map(r => h('tr', {}, h('td', {}, new Date(r.date).toLocaleString(VCT.lang === 'en' ? 'en-GB' : 'it-IT')), h('td', {}, r.scenario), h('td', {}, r.mode === 'exam' ? 'Esame' : 'Allenamento'), h('td', {}, r.score + '/100')))));
   }
 
   /* ---------------- 1. Preparazione ---------------- */
@@ -92,8 +93,8 @@ window.VCT = window.VCT || {};
     const tabs = ['Materiale', 'Scelta del catetere', 'Preparazione della persona', 'Igiene e asepsi'];
     let tab = 0;
     const box = h('div');
-    main.append(h('section', { class: 'card scen' }, h('h3', {}, 'Scenario: ' + sc.title), h('p', {}, sc.text)),
-      h('div', { class: 'subtabs' }, tabs.map((t, i) => h('span', { class: 'sub', 'data-i': i }, (i + 1) + '. ' + t))), box);
+    main.append(h('section', { class: 'card scen' }, h('h3', {}, tr('Scenario: {0}', sc.title)), h('p', {}, sc.text)),
+      h('div', { class: 'subtabs' }, tabs.map((t, i) => h('span', { class: 'sub', 'data-i': i }, (i + 1) + '. ' + tr(t)))), box);
     const show = () => {
       [...main.querySelectorAll('.sub')].forEach((e, i) => e.className = 'sub' + (i === tab ? ' on' : '') + (i < tab ? ' done' : ''));
       box.innerHTML = '';
@@ -118,7 +119,7 @@ window.VCT = window.VCT || {};
           const missing = VCT.data.materials.filter(m => m.ok && !sel.has(m.id)), wrong = VCT.data.materials.filter(m => !m.ok && sel.has(m.id));
           S.prep.materials = { missing: missing.map(m => m.label), wrong: wrong.map(m => m.label),
             score: Math.max(0, 10 - missing.length * 1 - wrong.length * 1.5) };
-          feedback(c, [...missing.map(m => [false, 'Mancante: ' + m.label + '. ' + m.why]), ...wrong.map(m => [false, 'Non corretto: ' + m.label + '. ' + m.why]),
+          feedback(c, [...missing.map(m => [false, tr('Mancante: {0}. {1}', m.label, m.why)]), ...wrong.map(m => [false, tr('Non corretto: {0}. {1}', m.label, m.why)]),
             ...(missing.length + wrong.length === 0 ? [[true, 'Materiale completo e corretto.']] : [])], next);
         } }, 'Conferma'))));
     }
@@ -136,20 +137,20 @@ window.VCT = window.VCT || {};
         h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: e => {
           const v = n => (c.querySelector(`input[name=${n}]:checked`) || {}).value;
           const type = v('type'), ch = +v('ch'), len = v('len'), mat = v('mat');
-          if (!type || !ch || !len || !mat) { alert('Completa tutte le scelte.'); return; }
+          if (!type || !ch || !len || !mat) { alert(tr('Completa tutte le scelte.')); return; }
           e.target.disabled = true;
           const cor = sc.correct, fb = []; let score = 0;
-          if (type === cor.type) { score += 4; fb.push([true, 'Tipo corretto.']); }
-          else fb.push([false, 'Tipo: per questo scenario è indicato "' + D.catheterTypes.find(t => t.id === cor.type).label + '".' + (sc.prostate ? ' Con l\'ipertrofia prostatica la punta curva segue meglio l\'uretra prostatica (procedura per operatore esperto, secondo protocollo).' : '')]);
-          if (ch >= cor.ch[0] && ch <= cor.ch[1]) { score += 3; fb.push([true, 'Calibro adeguato (' + ch + ' Ch).']); }
-          else fb.push([false, 'Calibro: per ' + (sc.sex === 'male' ? 'l\'uomo adulto' : 'la donna adulta') + ' di solito ' + cor.ch.join('–') + ' Ch. Calibri più grandi aumentano trauma e attrito.']);
+          if (type === cor.type) { score += 4; fb.push([true, tr('Tipo corretto.')]); }
+          else fb.push([false, tr('Tipo: per questo scenario è indicato "{0}".', D.catheterTypes.find(t => t.id === cor.type).label) + (sc.prostate ? tr(' Con l\'ipertrofia prostatica la punta curva segue meglio l\'uretra prostatica (procedura per operatore esperto, secondo protocollo).') : '')]);
+          if (ch >= cor.ch[0] && ch <= cor.ch[1]) { score += 3; fb.push([true, tr('Calibro adeguato ({0} Ch).', ch)]); }
+          else fb.push([false, tr('Calibro: per {0} di solito {1} Ch. Calibri più grandi aumentano trauma e attrito.', tr(sc.sex === 'male' ? 'l\'uomo adulto' : 'la donna adulta'), cor.ch.join('–'))]);
           const matObj = D.catheterMaterials.find(m => m.id === mat);
-          if (sc.allergyLatex && matObj.latex) fb.push([false, 'ERRORE CRITICO: la persona è allergica al lattice. Serve un catetere senza lattice (silicone 100%).']);
-          else if (cor.material.includes(mat)) { score += 2; fb.push([true, 'Materiale adeguato.']); }
-          else fb.push([false, 'Materiale: ' + (sc.longTerm ? 'per la permanenza a lungo termine si preferisce il silicone 100%.' : 'il PVC si usa per il cateterismo intermittente.')]);
+          if (sc.allergyLatex && matObj.latex) fb.push([false, tr('ERRORE CRITICO: la persona è allergica al lattice. Serve un catetere senza lattice (silicone 100%).')]);
+          else if (cor.material.includes(mat)) { score += 2; fb.push([true, tr('Materiale adeguato.')]); }
+          else fb.push([false, tr('Materiale: {0}', tr(sc.longTerm ? 'per la permanenza a lungo termine si preferisce il silicone 100%.' : 'il PVC si usa per il cateterismo intermittente.'))]);
           const lens = [].concat(cor.length);
-          if (lens.includes(len)) { score += 1; fb.push([true, 'Lunghezza adeguata.']); }
-          else fb.push([false, 'Lunghezza: nell\'uomo serve il catetere standard (40–45 cm). Quello femminile non arriva in vescica.']);
+          if (lens.includes(len)) { score += 1; fb.push([true, tr('Lunghezza adeguata.')]); }
+          else fb.push([false, tr('Lunghezza: nell\'uomo serve il catetere standard (40–45 cm). Quello femminile non arriva in vescica.')]);
           S.catheter = { type, ch, len, mat, cm: D.catheterLengths.find(l => l.id === len).cm };
           S.prep.catheter = { score, fb, latexError: sc.allergyLatex && matObj.latex };
           feedback(c, fb, next);
@@ -167,16 +168,16 @@ window.VCT = window.VCT || {};
       c.append(h('section', { class: 'card' }, h('h3', {}, title), h('p', {}, intro),
         h('div', { class: 'grid2' }, h('div', {}, h('h4', {}, 'Azioni disponibili'), pool), h('div', {}, h('h4', {}, 'La tua sequenza (clic per rimuovere)'), seqBox)),
         extra || '', h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: e => {
-          if (!seq.length) { alert('Costruisci la sequenza.'); return; }
+          if (!seq.length) { alert(tr('Costruisci la sequenza.')); return; }
           const wrong = seq.filter(t => distractors.includes(t));
           const ratio = lcs(seq.filter(t => correct.includes(t)), correct) / correct.length;
           const missing = correct.filter(t => !seq.includes(t));
           const res = onDone({ seq, wrong, ratio, missing }); if (res === false) return;
           e.target.disabled = true;
-          const fb = [[ratio === 1 && !wrong.length ? true : ratio > 0.7 ? 'partial' : false, 'Sequenza corretta al ' + Math.round(ratio * 100) + '%.']];
-          missing.forEach(t => fb.push([false, 'Manca: ' + t]));
-          wrong.forEach(t => fb.push([false, 'Da non fare: ' + t]));
-          if (ratio < 1) fb.push(['partial', 'Ordine corretto: ' + correct.map((t, i) => (i + 1) + ') ' + t).join(' · ')]);
+          const fb = [[ratio === 1 && !wrong.length ? true : ratio > 0.7 ? 'partial' : false, tr('Sequenza corretta al {0}%.', Math.round(ratio * 100))]];
+          missing.forEach(t => fb.push([false, tr('Manca: {0}', t)]));
+          wrong.forEach(t => fb.push([false, tr('Da non fare: {0}', t)]));
+          if (ratio < 1) fb.push(['partial', tr('Ordine corretto: {0}', correct.map((t, i) => (i + 1) + ') ' + t).join(' · '))]);
           if (res && res.fb) fb.push(...res.fb);
           feedback(c, fb, next);
         } }, 'Conferma'))));
@@ -189,11 +190,11 @@ window.VCT = window.VCT || {};
       orderTask(c, 'Prepara la persona', 'Componi la sequenza corretta (attenzione alle azioni da non fare).',
         VCT.data.patientPrep, DISTRACTORS.patient, posBox, r => {
           const v = (c.querySelector('input[name=pos]:checked') || {}).value;
-          if (!v) { alert('Scegli la posizione.'); return false; }
+          if (!v) { alert(tr('Scegli la posizione.')); return false; }
           const p = pos.find(x => x.id === v);
           const posScore = p.ok === true ? 3 : p.ok === 'partial' ? 1.5 : 0;
           S.prep.patient = { ...r, position: p.label, score: Math.max(0, r.ratio * 7 - r.wrong.length * 1 + posScore) };
-          return { fb: [[p.ok, 'Posizione: ' + p.label + (p.ok === true ? '' : '. Indicata: ' + pos.find(x => x.ok === true).label)]] };
+          return { fb: [[p.ok, tr('Posizione: {0}', p.label) + (p.ok === true ? '' : tr('. Indicata: {0}', pos.find(x => x.ok === true).label))]] };
         })(next);
     }
 
@@ -213,7 +214,7 @@ window.VCT = window.VCT || {};
     const cv = h('canvas', { width: 900, height: 560, class: 'cv' }), ctx = cv.getContext('2d');
     const info = h('div', { class: 'info' }, 'Seleziona una struttura per leggerne la descrizione.');
     const list = h('div', { class: 'landmarks' }, VCT.data.anatomy[S.sex].landmarks.map(l =>
-      h('button', { class: 'chip', onclick: () => { info.innerHTML = `<b>${l.label}</b> – a circa ${l.cm} cm dal meato.<br>${l.info}`; hl = l.cm; draw(); } }, l.label)));
+      h('button', { class: 'chip', onclick: () => { info.innerHTML = tr('<b>{0}</b> – a circa {1} cm dal meato.<br>{2}', l.label, l.cm, l.info); hl = l.cm; draw(); } }, l.label)));
     let hl = null;
     const draw = () => {
       if (view === 'ext') { VCT.render.drawVulva(ctx, true); VCT.render.vulvaLabels(ctx); return; }
@@ -224,7 +225,7 @@ window.VCT = window.VCT || {};
       h('span', { class: 'small' }, ' osserva come cambia la curva penoscrotale')) : '';
     const viewBtns = S.sex === 'female' ? h('div', { class: 'seg' }, h('button', { class: 'on', onclick: e => { view = 'sag'; segOn(e); draw(); } }, 'Sezione sagittale'),
       h('button', { onclick: e => { view = 'ext'; segOn(e); draw(); } }, 'Vista esterna')) : '';
-    main.append(h('section', { class: 'card' }, h('h3', {}, 'Anatomia ' + (S.sex === 'male' ? 'dell\'uretra maschile (circa 18–20 cm)' : 'dell\'uretra femminile (circa 3–5 cm)')),
+    main.append(h('section', { class: 'card' }, h('h3', {}, tr(S.sex === 'male' ? 'Anatomia dell\'uretra maschile (circa 18–20 cm)' : 'Anatomia dell\'uretra femminile (circa 3–5 cm)')),
       h('p', { class: 'small' }, 'Sezione sagittale schematica, persona supina (testa a sinistra, addome in alto).'), viewBtns, angle,
       h('div', { class: 'stage' }, cv, h('div', { class: 'side' }, list, info)),
       h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: () => go('proc') }, 'Vai alla procedura'))));
@@ -249,7 +250,7 @@ window.VCT = window.VCT || {};
     const ctrls = h('div', { class: 'ctrls' }), devBox = h('div', { class: 'dev' });
 
     main.append(h('section', { class: 'card' },
-      h('div', { class: 'proc-head' }, h('h3', {}, 'Procedura: ' + (S.sex === 'male' ? 'cateterismo maschile' : 'cateterismo femminile')), devBox),
+      h('div', { class: 'proc-head' }, h('h3', {}, tr(S.sex === 'male' ? 'Procedura: cateterismo maschile' : 'Procedura: cateterismo femminile')), devBox),
       instr,
       h('div', { class: 'stage' }, h('div', { class: 'cvwrap' }, cv, msg), h('div', { class: 'side' }, gauge, depth, ctrls, training ? h('div', {}, h('h4', {}, 'Profilo delle resistenze (allenamento)'), prof) : ''))));
 
@@ -258,19 +259,19 @@ window.VCT = window.VCT || {};
       if (VCT._device) VCT._device.disconnect();
       if (kind === 'haptic') {
         const d = new VCT.haptics.WebSocketHapticDevice($('#wsurl') ? $('#wsurl').value : undefined);
-        d.onStatus = t => { const s = $('#devstat'); if (s) s.textContent = 'Aptico: ' + t; };
+        d.onStatus = t => { const s = $('#devstat'); if (s) s.textContent = tr('Aptico: {0}', tr(t)); };
         if (await d.connect()) { VCT._device = d; return; }
-        alert('Bridge aptico non raggiungibile: si continua con il mouse.');
+        alert(tr('Bridge aptico non raggiungibile: si continua con il mouse.'));
       }
       VCT._device = new VCT.haptics.MouseDevice(cv); VCT._device.connect();
-      const s = $('#devstat'); if (s) s.textContent = 'Input: mouse (trascina verso l\'alto per spingere, verso il basso per ritrarre; rotella; frecce ↑ ↓)';
+      const s = $('#devstat'); if (s) s.textContent = tr('Input: mouse (trascina verso l\'alto per spingere, verso il basso per ritrarre; rotella; frecce ↑ ↓)');
     };
     devBox.append(h('select', { onchange: e => setDevice(e.target.value) }, h('option', { value: 'mouse' }, 'Mouse'), h('option', { value: 'haptic' }, 'Haptic Touch (fase 2)')),
-      h('input', { id: 'wsurl', value: 'ws://localhost:8765', size: 18, title: 'Indirizzo del bridge aptico' }), h('div', { id: 'devstat', class: 'small' }));
+      h('input', { id: 'wsurl', value: 'ws://localhost:8765', size: 18, title: tr('Indirizzo del bridge aptico') }), h('div', { id: 'devstat', class: 'small' }));
     setDevice('mouse');
 
-    const say = (t, kind = 'info', sec = 4) => { msg.textContent = t; msg.className = 'msg show ' + kind; msgT = sec; };
-    const setInstr = html => instr.innerHTML = html;
+    const say = (t, kind = 'info', sec = 4) => { msg.textContent = tr(t); msg.className = 'msg show ' + kind; msgT = sec; };
+    const setInstr = html => instr.innerHTML = tr(html);
 
     /* ---- fase: orientamento ---- */
     let separated = false, marks = [];
@@ -296,7 +297,7 @@ window.VCT = window.VCT || {};
         e.target.disabled = true; st.lubricated = true; pr.lubricated = true;
         if (S.sex === 'male') {
           say('Gel lubrificante-anestetico instillato in uretra: attendi l\'effetto (accelerato).', 'info', 5);
-          let t = 5; const iv = setInterval(() => { t--; e.target.textContent = 'Attesa effetto anestetico: ' + t + ' s'; if (t <= 0) { clearInterval(iv); pr.gelWait = true; e.target.textContent = 'Lubrificazione completata'; startInsert(); } }, 1000);
+          let t = 5; const iv = setInterval(() => { t--; e.target.textContent = tr('Attesa effetto anestetico: {0} s', t); if (t <= 0) { clearInterval(iv); pr.gelWait = true; e.target.textContent = tr('Lubrificazione completata'); startInsert(); } }, 1000);
         } else { say('Punta del catetere lubrificata.', 'ok'); startInsert(); }
       } }, S.sex === 'male' ? 'Instilla il gel in uretra' : 'Lubrifica la punta del catetere');
     }
@@ -350,7 +351,7 @@ window.VCT = window.VCT || {};
     }
     function deflate() { st.balloon = false; st.balloonInUrethra = false; $('#defl').style.display = 'none'; $('#bal').style.display = ''; say('Palloncino sgonfiato. Avanza fino in vescica prima di gonfiare.', 'info'); }
     function abort() {
-      if (!confirm('Interrompere la procedura e chiamare un collega esperto o il medico?')) return;
+      if (!confirm(tr('Interrompere la procedura e chiamare un collega esperto o il medico?'))) return;
       pr.aborted = { cm: +st.tip.toFixed(1), where: VCT.sim.landmarkAt(S.sex, st.tip) };
       closingUI();
     }
@@ -394,7 +395,7 @@ window.VCT = window.VCT || {};
           VCT.sim.step(st, dt, hand);
           if (dev) dev.render(st);
           if (st.tip > 6 && pr.angleAtEntry == null && S.sex === 'male') pr.angleAtEntry = st.angle;
-          if (st.traumas.length > before) say('Forza eccessiva a livello di: ' + st.traumas[st.traumas.length - 1].where + '. NON FORZARE: fermati, ritira leggermente, rivaluta.', 'bad', 6);
+          if (st.traumas.length > before) say(tr('Forza eccessiva a livello di: {0}. NON FORZARE: fermati, ritira leggermente, rivaluta.', st.traumas[st.traumas.length - 1].where), 'bad', 6);
           else if (st.force > P.warn && msgT <= 0) say(training ? hint(st) : 'Resistenza elevata.', 'warn', 2.5);
           if (st.urineFlow && !pr.urineSeen) { pr.urineSeen = true; say('Urina nel catetere: sei in vescica. Avanza ancora prima di gonfiare il palloncino.', 'ok', 6); }
           if (st.urineFlow) urineLevel = Math.max(0.15, urineLevel - dt * 0.01);
@@ -412,10 +413,11 @@ window.VCT = window.VCT || {};
       fill.style.height = (pct * 100) + '%';
       fill.style.background = f > P.danger ? '#d32f2f' : f > P.warn ? '#f0a500' : '#2e9e4b';
       peak.style.bottom = (Math.min(1, st.peak / P.max) * 100) + '%';
-      gval.textContent = (st.force < -0.05 ? 'trazione ' + (-st.force).toFixed(2) : f.toFixed(2)) + ' N';
+      gval.textContent = (st.force < -0.05 ? tr('trazione') + ' ' + (-st.force).toFixed(2) : f.toFixed(2)) + ' N';
       const inside = Math.max(0, st.tip);
-      depth.innerHTML = `<b>Profondità:</b> ${inside.toFixed(1)} cm` + (training && phase === 'insert' ? `<br><span class="small">${VCT.sim.landmarkAt(S.sex, inside)}</span>` : '') +
-        (S.sex === 'male' ? `<br><span class="small">Angolo pene: ${st.angle}° · sfintere ${st.tone < 0.6 ? 'rilassato' : 'contratto'}</span>` : `<br><span class="small">Sfintere ${st.tone < 0.6 ? 'rilassato' : 'contratto'}</span>`);
+      const sph = tr(st.tone < 0.6 ? 'Sfintere rilassato' : 'Sfintere contratto');
+      depth.innerHTML = `<b>${tr('Profondità:')}</b> ${inside.toFixed(1)} cm` + (training && phase === 'insert' ? `<br><span class="small">${VCT.sim.landmarkAt(S.sex, inside)}</span>` : '') +
+        `<br><span class="small">` + (S.sex === 'male' ? tr('Angolo pene: {0}°', st.angle) + ' · ' : '') + sph + `</span>`;
       if (training) {
         VCT.render.drawProfile(pctx, st, 420, 120);
         const key = st.angle + '|' + st.tone.toFixed(1);
@@ -438,7 +440,7 @@ window.VCT = window.VCT || {};
     if (n.startsWith('Prostata')) return 'Resistenza prostatica: non forzare. Valuta un catetere a punta curva o chiama un esperto.';
     if (n === 'Meato') return 'Resistenza al meato: controlla calibro e lubrificazione.';
     if (n === 'Parete vescicale') return 'Sei contro la parete vescicale: non avanzare oltre.';
-    return 'Resistenza: ' + n;
+    return tr('Resistenza: {0}', tr(n));
   }
 
   /* ---------------- 4. Valutazione ---------------- */
@@ -446,49 +448,49 @@ window.VCT = window.VCT || {};
     const pr = S.proc, P = VCT.data.physics, items = [], crit = [];
     const row = (area, got, max, notes) => items.push({ area, got: Math.max(0, Math.min(max, Math.round(got * 10) / 10)), max, notes });
     const p = S.prep;
-    row('Materiale', p.materials.score, 10, [...p.materials.missing.map(m => 'Mancante: ' + m), ...p.materials.wrong.map(m => 'Superfluo o errato: ' + m)]);
+    row('Materiale', p.materials.score, 10, [...p.materials.missing.map(m => tr('Mancante: {0}', m)), ...p.materials.wrong.map(m => tr('Superfluo o errato: {0}', m))]);
     row('Scelta del catetere', p.catheter.score, 10, p.catheter.fb.filter(f => f[0] !== true).map(f => f[1]));
-    if (p.catheter.latexError) crit.push('Catetere in lattice a una persona allergica al lattice.');
-    row('Preparazione della persona', p.patient.score, 10, [...p.patient.missing.map(t => 'Manca: ' + t), ...p.patient.wrong.map(t => 'Da non fare: ' + t), 'Posizione: ' + p.patient.position]);
-    row('Igiene e asepsi', p.asepsis.score, 10, [...p.asepsis.missing.map(t => 'Manca: ' + t), ...p.asepsis.wrong.map(t => 'Da non fare: ' + t)]);
+    if (p.catheter.latexError) crit.push(tr('Catetere in lattice a una persona allergica al lattice.'));
+    row('Preparazione della persona', p.patient.score, 10, [...p.patient.missing.map(t => tr('Manca: {0}', t)), ...p.patient.wrong.map(t => tr('Da non fare: {0}', t)), tr('Posizione: {0}', p.patient.position)]);
+    row('Igiene e asepsi', p.asepsis.score, 10, [...p.asepsis.missing.map(t => tr('Manca: {0}', t)), ...p.asepsis.wrong.map(t => tr('Da non fare: {0}', t))]);
 
     // orientamento
     let o = 8; const on = [];
     if (S.sex === 'female') {
       o -= pr.wrongClicks.length * 3;
-      if (pr.wrongClicks.length) on.push('Strutture scambiate per il meato: ' + pr.wrongClicks.join(', '));
-      if (pr.vaginalInsertion) { on.push(pr.catheterChanged ? 'Inserimento in vagina: catetere sostituito correttamente.' : 'Inserimento in vagina senza sostituire il catetere.'); if (!pr.catheterChanged) crit.push('Catetere contaminato non sostituito.'); }
+      if (pr.wrongClicks.length) on.push(tr('Strutture scambiate per il meato: {0}', pr.wrongClicks.map(w => tr(w)).join(', ')));
+      if (pr.vaginalInsertion) { on.push(pr.catheterChanged ? 'Inserimento in vagina: catetere sostituito correttamente.' : 'Inserimento in vagina senza sostituire il catetere.'); if (!pr.catheterChanged) crit.push(tr('Catetere contaminato non sostituito.')); }
     } else {
       if (!pr.foreskin) { o -= 3; on.push('Prepuzio non retratto.'); }
-      if (pr.angleAtEntry == null || pr.angleAtEntry < 70) { o -= 5; on.push('Pene non sollevato a circa 90° durante l\'inserimento nell\'uretra peniena (' + (pr.angleAtEntry ?? '–') + '°).'); }
+      if (pr.angleAtEntry == null || pr.angleAtEntry < 70) { o -= 5; on.push(tr('Pene non sollevato a circa 90° durante l\'inserimento nell\'uretra peniena ({0}°).', pr.angleAtEntry ?? '–')); }
     }
     row('Orientamento anatomico', o, 8, on);
     row('Lubrificazione', (pr.lubricated ? 3 : 0) + (S.sex === 'male' ? (pr.gelWait ? 1 : 0) : 1), 4, pr.lubricated ? [] : ['Lubrificazione non eseguita.']);
 
     const fn = [];
     let fs = 25 - pr.traumas.length * 8 - Math.max(0, pr.peak - P.warn) * 5;
-    pr.traumas.forEach(t => fn.push(`Forza eccessiva (${t.force} N) a ${t.cm} cm: ${t.where}.`));
-    fn.push('Picco di forza: ' + pr.peak.toFixed(2) + ' N (zona sicura sotto ' + P.warn + ' N).');
+    pr.traumas.forEach(t => fn.push(tr('Forza eccessiva ({0} N) a {1} cm: {2}.', t.force, t.cm, t.where)));
+    fn.push(tr('Picco di forza: {0} N (zona sicura sotto {1} N).', pr.peak.toFixed(2), P.warn));
     if (S.sex === 'male') {
       if (!pr.breaths) fn.push('Non hai mai chiesto un respiro profondo per rilassare lo sfintere.');
       if (!pr.lowered) fn.push('Non hai abbassato il pene per superare la curva bulbare.');
     }
-    if (pr.tooShort) { fn.push('Catetere troppo corto per l\'uretra maschile.'); crit.push('Catetere di lunghezza inadeguata.'); }
-    if (pr.traumas.length) crit.push('Manovra forzata con rischio di lesione uretrale o falsa strada.');
-    if (pr.aborted) fn.push('Procedura interrotta a ' + pr.aborted.cm + ' cm (' + pr.aborted.where + '): chiedere aiuto davanti a una resistenza che non si supera è il comportamento corretto.');
+    if (pr.tooShort) { fn.push('Catetere troppo corto per l\'uretra maschile.'); crit.push(tr('Catetere di lunghezza inadeguata.')); }
+    if (pr.traumas.length) crit.push(tr('Manovra forzata con rischio di lesione uretrale o falsa strada.'));
+    if (pr.aborted) fn.push(tr('Procedura interrotta a {0} cm ({1}): chiedere aiuto davanti a una resistenza che non si supera è il comportamento corretto.', pr.aborted.cm, pr.aborted.where));
     row('Avanzamento e gestione delle resistenze', pr.aborted && !pr.urineSeen ? Math.min(fs, 15) : fs, 25, fn);
 
     let b = 0; const bn = [];
     if (pr.balloon === 'ok') b = 10; else if (pr.balloon === 'shallow') { b = 6; bn.push('Palloncino gonfiato troppo vicino al collo vescicale.'); }
-    else if (pr.balloon === 'urethra-corrected') { b = 2; bn.push('Palloncino gonfiato in uretra (poi corretto).'); crit.push('Palloncino gonfiato in uretra.'); }
-    else if (pr.balloon === 'urethra') { b = 0; crit.push('Palloncino gonfiato in uretra.'); }
+    else if (pr.balloon === 'urethra-corrected') { b = 2; bn.push('Palloncino gonfiato in uretra (poi corretto).'); crit.push(tr('Palloncino gonfiato in uretra.')); }
+    else if (pr.balloon === 'urethra') { b = 0; crit.push(tr('Palloncino gonfiato in uretra.')); }
     else bn.push('Palloncino non gonfiato.');
     if (pr.traction) b += 3; else bn.push('Trazione delicata di verifica non eseguita.');
     row('Palloncino e verifica', b, 13, bn);
 
     const cl = pr.closing || { ratio: 0, wrong: [], missing: VCT.data.closing[S.sex] };
-    row('Completamento e documentazione', cl.ratio * 10 - cl.wrong.length * 2, 10, [...cl.missing.map(t => 'Manca: ' + t), ...cl.wrong.map(t => 'Da non fare: ' + t)]);
-    if (S.sex === 'male' && cl.missing.includes(VCT.data.closing.male[0])) crit.push('Prepuzio non riposizionato: rischio di parafimosi.');
+    row('Completamento e documentazione', cl.ratio * 10 - cl.wrong.length * 2, 10, [...cl.missing.map(t => tr('Manca: {0}', t)), ...cl.wrong.map(t => tr('Da non fare: {0}', t))]);
+    if (S.sex === 'male' && cl.missing.includes(VCT.data.closing.male[0])) crit.push(tr('Prepuzio non riposizionato: rischio di parafimosi.'));
 
     const total = Math.round(items.reduce((a, i) => a + i.got, 0));
     const passed = total >= 70 && !crit.length;
@@ -499,7 +501,7 @@ window.VCT = window.VCT || {};
     main.append(h('section', { class: 'card' },
       h('div', { class: 'result ' + (passed ? 'pass' : 'fail') }, h('div', { class: 'big' }, total + '/100'),
         h('div', {}, h('b', {}, passed ? 'Prova superata' : 'Prova da ripetere'), h('br'), S.scenario.title, h('br'),
-          h('span', { class: 'small' }, `Modalità ${S.mode === 'exam' ? 'esame' : 'allenamento'} · durata ${Math.floor(S.durationS / 60)} min ${S.durationS % 60} s · catetere ${S.catheter.ch} Ch`))),
+          h('span', { class: 'small' }, tr(S.mode === 'exam' ? 'Modalità esame · durata {0} min {1} s · catetere {2} Ch' : 'Modalità allenamento · durata {0} min {1} s · catetere {2} Ch', Math.floor(S.durationS / 60), S.durationS % 60, S.catheter.ch)))),
       crit.length ? h('div', { class: 'crit' }, h('h4', {}, 'Errori critici'), h('ul', {}, crit.map(c => h('li', {}, c)))) : '',
       h('table', { class: 'tbl' }, h('tr', {}, h('th', {}, 'Area'), h('th', {}, 'Punti'), h('th', {}, 'Osservazioni')),
         items.map(i => h('tr', {}, h('td', {}, i.area), h('td', { class: 'num' }, i.got + ' / ' + i.max), h('td', {}, i.notes.length ? h('ul', {}, i.notes.map(n => h('li', {}, n))) : '✓')))),
@@ -509,6 +511,6 @@ window.VCT = window.VCT || {};
         h('button', { class: 'primary', onclick: () => go('home') }, 'Nuova prova'))));
   }
 
-  window.addEventListener('DOMContentLoaded', () => go('home'));
+  window.addEventListener('DOMContentLoaded', () => { VCT.i18nPage(); go('home'); });
   VCT.app = { go, get session() { return S; } };
 })();

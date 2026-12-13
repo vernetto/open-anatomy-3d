@@ -4,8 +4,15 @@ Simulatore didattico dell'inserimento del catetere vescicale **nell'uomo e nella
 Segue il progetto descritto in *virtual_catheter_trainer_conversazione.pdf*: anatomia maschile e femminile, avanzamento
 del catetere, riconoscimento delle resistenze, astrazione dell'hardware aptico e valutazione.
 
+**Online (in inglese, con selettore per l'italiano):** https://open-anatomy-3d.pages.dev/catheter/
+
 ## Avvio
 Aprire `index.html` con Chrome o Edge (doppio clic). Non serve un server né un'installazione.
+
+## Lingue
+Italiano e inglese. La lingua si sceglie con il pulsante in alto a destra; si può anche forzare con `?lang=it`
+o `?lang=en`. Se non si sceglie, si usa la lingua del browser. I testi dell'interfaccia sono in `js/i18n.js`,
+i contenuti didattici inglesi in `js/data.en.js`, con la stessa struttura di `js/data.js`.
 
 ## Contenuti
 1. **Preparazione**
@@ -50,13 +57,24 @@ Si seleziona *Haptic Touch* nella procedura e si avvia il bridge: vedere [haptic
 ```
 index.html, css/style.css
 js/data.js      contenuti didattici, scenari, parametri di forza
+js/data.en.js   contenuti didattici in inglese
+js/i18n.js      scelta della lingua, traduzioni dell'interfaccia
 js/sim.js       geometria del percorso uretrale e motore di resistenza (indipendente dall'input)
 js/render.js    disegno schematico (sagittale, vulva, profilo resistenze)
 js/haptics.js   dispositivi: MouseDevice (fase 1), WebSocketHapticDevice (fase 2)
 js/app.js       flusso: preparazione, anatomia, procedura, valutazione
 haptic-bridge/  bridge Python per 3D Systems Touch (OpenHaptics) e simulatore di stilo
-tests/e2e.mjs   test end-to-end con Chrome headless (node tests/e2e.mjs [--haptic])
+tests/e2e.mjs   test end-to-end con Chrome headless (node tests/e2e.mjs [--en] [--haptic])
+tools/build-single.py  pagina HTML unica (CSS e JS incorporati) per Open Anatomy 3D
 ```
+
+## Pubblicazione su Open Anatomy 3D
+```
+python3 tools/build-single.py ../infermieristica-aosta/siti/open-anatomy-3d/src/catheter/index.html
+cd ../infermieristica-aosta && python3 siti/open-anatomy-3d/build.py catheter
+cd siti/open-anatomy-3d && npx wrangler pages deploy public --project-name open-anatomy-3d --branch main --commit-dirty=true
+```
+`build.py` imposta l'inglese come lingua predefinita e aggiunge i meta per le anteprime nei social.
 
 ## Scelta tecnologica rispetto al piano iniziale
 Il piano prevedeva Unity e C#. Per la fase 1 si è scelta un'applicazione web per tre motivi: si apre con un doppio

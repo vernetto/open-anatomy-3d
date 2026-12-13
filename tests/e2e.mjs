@@ -10,6 +10,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'tests', 'out'); mkdirSync(out, { recursive: true });
 const CHROME = process.env.CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const PORT = 9339;
+const LANG = process.argv.includes('--en') ? 'en' : 'it';
+const P = s => LANG + '-' + s;
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + path.join(out, 'profile'),
   '--window-size=1400,1100', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -24,12 +26,12 @@ async function connect() {
 }
 const send = (method, params = {}) => new Promise((res, rej) => { const i = ++id; pending.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async expr => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || JSON.stringify(r.exceptionDetails)); return r.result.value; };
-const shot = async name => { const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true }); writeFileSync(path.join(out, name + '.png'), Buffer.from(r.data, 'base64')); };
+const shot = async name => { const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true }); writeFileSync(path.join(out, P(name) + '.png'), Buffer.from(r.data, 'base64')); };
 const errors = [];
 
 const HELPERS = `
 window.T = {
-  btn(t){ const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim().startsWith(t) && !b.disabled && b.offsetParent); if(!b) throw new Error('bottone non trovato: '+t); b.click(); return true; },
+  btn(t){ t=VCT.tr(t); const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim().startsWith(t) && !b.disabled && b.offsetParent); if(!b) throw new Error('bottone non trovato: '+t); b.click(); return true; },
   chips(labels){ labels.forEach(l=>{ const b=[...document.querySelectorAll('.chips .chip')].find(b=>b.textContent===l); if(!b) throw new Error('chip: '+l); b.click(); }); },
   radio(n,v){ const r=document.querySelector('input[name='+n+'][value="'+v+'"]'); r.checked=true; },
   canvasPt(x,y){ const c=document.querySelector('canvas.cv'); const r=c.getBoundingClientRect(); return {x:r.left+x*r.width/900, y:r.top+y*r.height/560}; },
@@ -51,7 +53,7 @@ async function drag(px, steps, pauseMs = 30, onStep) {
 
 async function prepare(sex, scen, cat, mode = 'training') {
   await ev(`location.reload()`); await sleep(800); await ev(HELPERS);
-  await ev(`T.btn('${sex === 'male' ? 'Uomo' : 'Donna'}'); document.querySelector('#scen').value='${scen}'; T.btn('${mode === 'exam' ? 'Esame' : 'Allenamento'}'); T.btn('Inizia')`);
+  await ev(`T.btn('${sex === 'male' ? 'Uomo' : 'Donna'}'); document.querySelector('#scen').value='${scen}'; T.btn('${mode === 'exam' ? 'Esame (senza suggerimenti)' : 'Allenamento (con suggerimenti)'}'); T.btn('Inizia')`);
   await ev(`T.chips(VCT.data.materials.filter(m=>m.ok).map(m=>m.label)); T.btn('Conferma')`); await shot(sex + '-1-materiale');
   if (mode === 'training') await ev(`T.btn('Avanti')`);
   await ev(`T.radio('type','${cat.type}'); T.radio('len','${cat.len}'); T.radio('ch','${cat.ch}'); T.radio('mat','${cat.mat}'); T.btn('Conferma')`); await shot(sex + '-2-catetere');
@@ -72,12 +74,12 @@ async function run() {
   await new Promise(r => ws.onopen = r);
   await send('Runtime.enable'); await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1100, deviceScaleFactor: 1, mobile: false });
-  await send('Page.navigate', { url: pathToFileURL(path.join(root, 'index.html')).href }); await sleep(1000);
+  await send('Page.navigate', { url: pathToFileURL(path.join(root, 'index.html')).href + '?lang=' + LANG }); await sleep(1000);
   await ev(HELPERS); await shot('0-home');
 
   if (process.argv.includes('--haptic')) {   // richiede: python haptic-bridge/bridge.py --simulate
     await prepare('female', 'F1', { type: 'foley2', len: 'female', ch: 12, mat: 'silicone' });
-    await ev(`T.btn('Divarica le piccole labbra')`); await clickCanvas(450, 228); await ev(`T.btn('Lubrifica')`); await sleep(300);
+    await ev(`T.btn('Divarica le piccole labbra')`); await clickCanvas(450, 228); await ev(`T.btn('Lubrifica la punta del catetere')`); await sleep(300);
     await ev(`(()=>{const s=document.querySelector('.dev select'); s.value='haptic'; s.dispatchEvent(new Event('change'));})()`);
     for (let i = 0; i < 6; i++) { await sleep(1500); console.log('aptico:', await ev(`document.querySelector('#devstat').textContent + ' | ' + T.depth() + ' | ' + document.querySelector('.gval').textContent`)); }
     await shot('haptic-female');
@@ -92,27 +94,27 @@ async function run() {
   await ev(`T.btn('Sostituisci il catetere')`);
   await ev(`T.btn('Divarica le piccole labbra')`);
   await clickCanvas(450, 228); await sleep(300);
-  await ev(`T.btn('Lubrifica')`); await sleep(400);
+  await ev(`T.btn('Lubrifica la punta del catetere')`); await sleep(400);
   await ev(`T.btn('Respiro profondo')`);
-  await drag(330, 60, 30, async () => (await ev(`VCT.app.session && document.querySelector('.depth').textContent`)).match(/Profondità: ([\d.]+)/) && parseFloat((await ev(`T.depth()`)).match(/([\d.]+) cm/)[1]) >= 6.2);
+  await drag(330, 60, 30, async () => parseFloat((await ev(`T.depth()`)).match(/([\d.]+) cm/)[1]) >= 6.2);
   console.log('Donna, dopo spinta:', await ev(`T.depth()`)); await shot('female-7-inserimento');
   await ev(`T.btn('Gonfia il palloncino')`); await sleep(300);
   await drag(-160, 40, 30); await sleep(1600);
   console.log('Donna, sessione:', await ev(`T.sess()`));
   await shot('female-8-chiusura');
-  await ev(`T.chips(VCT.data.closing.female); T.btn('Concludi')`); await sleep(500);
+  await ev(`T.chips(VCT.data.closing.female); T.btn('Concludi e valuta')`); await sleep(500);
   console.log('Donna, punteggio:', await ev(`document.querySelector('.result .big').textContent`));
   await shot('female-9-valutazione');
 
   /* ---------- Uomo: pene non sollevato -> trauma atteso ---------- */
   await prepare('male', 'M1', { type: 'foley2', len: 'male', ch: 14, mat: 'silicone' });
-  await ev(`T.btn('Retrai il prepuzio')`); await ev(`T.btn('Instilla')`); await sleep(5600);
+  await ev(`T.btn('Retrai il prepuzio')`); await ev(`T.btn('Instilla il gel in uretra')`); await sleep(5600);
   await shot('male-6-orientamento');
   await drag(420, 60, 25); console.log('Uomo (pene basso):', await ev(`T.depth()`), await ev(`JSON.stringify(VCT.app.session.proc)`)); await shot('male-7-trauma');
 
   /* ---------- Uomo: manovra corretta ---------- */
   await prepare('male', 'M1', { type: 'foley2', len: 'male', ch: 14, mat: 'silicone' });
-  await ev(`T.btn('Retrai il prepuzio')`); await ev(`T.btn('Instilla')`); await sleep(5600);
+  await ev(`T.btn('Retrai il prepuzio')`); await ev(`T.btn('Instilla il gel in uretra')`); await sleep(5600);
   const setAng = a => ev(`(()=>{const r=document.querySelector('#ang'); r.value=${a}; r.dispatchEvent(new Event('input')); })()`);
   await setAng(90);
   const dep = async () => parseFloat((await ev(`T.depth()`)).match(/([\d.]+) cm/)[1]);
@@ -124,12 +126,17 @@ async function run() {
     return d >= 22.6;
   });
   console.log('Uomo corretto:', await ev(`T.depth()`)); await shot('male-8-vescica');
+  if (LANG === 'en') {   // immagine di anteprima 1200×630 (Open Graph) per Open Anatomy 3D
+    const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 88, clip: { x: 74, y: 136, width: 1256, height: 660, scale: 1200 / 1256 } });
+    writeFileSync(path.join(out, 'og-catheter.jpg'), Buffer.from(r.data, 'base64'));
+  }
   await ev(`T.btn('Gonfia il palloncino')`); await sleep(300);
   await drag(-200, 40, 30); await sleep(1600);
-  await ev(`T.chips(VCT.data.closing.male); T.btn('Concludi')`); await sleep(500);
+  await ev(`T.chips(VCT.data.closing.male); T.btn('Concludi e valuta')`); await sleep(500);
   console.log('Uomo, punteggio:', await ev(`document.querySelector('.result .big').textContent`), await ev(`document.querySelector('.crit')?.textContent || 'nessun errore critico'`));
   await shot('male-9-valutazione');
 
+  if (LANG === 'en') console.log('Testi forse non tradotti:', await ev(`JSON.stringify([...VCT.i18nMissing].filter(s=>/\\b(il|la|di|del|della|non|per|con|che|sono|una?)\\b/i.test(s)))`));
   console.log(errors.length ? 'ERRORI JS:\n' + errors.join('\n') : 'Nessun errore JavaScript.');
 }
 
