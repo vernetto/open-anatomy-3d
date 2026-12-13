@@ -156,15 +156,18 @@ window.VCT = window.VCT || {};
     }
   }
 
-  function labels(ctx, st, nodes) {
-    const A = VCT.data.anatomy[st.sex];
+  function labels(ctx, st, nodes) { drawLabels(ctx, st.sex, cm => VCT.sim.pointAt(nodes, cm)); }
+  // etichette dei punti di riferimento; pointAt(cm) -> {x, y} sul canvas (disegno 2D o proiezione della vista 3D)
+  function drawLabels(ctx, sex, pointAt, lx0) {
+    const A = VCT.data.anatomy[sex];
     ctx.font = '11.5px Segoe UI, Arial';
     A.landmarks.forEach((l, i) => {
-      const p = VCT.sim.pointAt(nodes, l.cm);
-      const lx = 768, ly = 34 + i * 22;
+      const p = pointAt(l.cm);
+      const lx = lx0 || 768, ly = (lx0 ? 26 : 34) + i * (lx0 ? 19 : 22);
       ctx.strokeStyle = 'rgba(11,79,108,.45)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(lx - 6, ly - 4); ctx.stroke();
       ell(ctx, p.x, p.y, 3.5, 3.5, 0, C.label);
+      if (lx0) { ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeText(l.label, lx, ly); }
       ctx.fillStyle = C.label; ctx.fillText(l.label, lx, ly);
     });
   }
@@ -234,5 +237,5 @@ window.VCT = window.VCT || {};
     ctx.fillText(VCT.tr('R (N sim.)'), 2, 10);
   }
 
-  VCT.render = { draw, drawVulva, vulvaHit, vulvaLabels, drawProfile, CH_COLORS };
+  VCT.render = { draw, drawLabels, drawVulva, vulvaHit, vulvaLabels, drawProfile, CH_COLORS };
 })();

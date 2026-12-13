@@ -50,6 +50,14 @@ resistenze, ed **Esame**, senza aiuti.
 * La spinta funziona come una molla tra mano e catetere: la punta avanza solo se la forza supera la resistenza
   locale. Quando si rilascia, la forza si scarica.
 
+## Modello anatomico
+* **Uomo**: sezione sagittale mediana in 3D di un corpo reale (BodyParts3D, CC BY-SA 2.1 Japan): cute, vescica,
+  prostata, uretra, corpi cavernosi e spongioso, glande, retto, sacro, vertebre, anca, pavimento pelvico. Il catetere
+  segue l'asse reale dell'uretra e l'angolo del pene deforma il modello. Senza WebGL si torna al disegno 2D.
+* **Donna**: disegno 2D schematico (BodyParts3D contiene solo un corpo maschile).
+* Le sequenze (preparazione, asepsi, chiusura) si compongono con un clic e si riordinano trascinando le righe,
+  oppure con i pulsanti ▲ ▼ (anche da tastiera e touch). Nella procedura i pulsanti *Spingi* / *Ritira* affiancano il trascinamento.
+
 ## Fase 2: dispositivo aptico
 Si seleziona *Haptic Touch* nella procedura e si avvia il bridge: vedere [haptic-bridge/README.md](haptic-bridge/README.md).
 
@@ -61,6 +69,11 @@ js/data.en.js   contenuti didattici in inglese
 js/i18n.js      scelta della lingua, traduzioni dell'interfaccia
 js/sim.js       geometria del percorso uretrale e motore di resistenza (indipendente dall'input)
 js/render.js    disegno schematico (sagittale, vulva, profilo resistenze)
+js/render3d.js  vista 3D del bacino maschile (sezione sagittale di un modello reale, three.js)
+js/model.male.js  modello 3D derivato da BodyParts3D (CC BY-SA 2.1 JP, vedi ATTRIBUTION.md) – generato, non modificare
+js/vendor/      three.js r160 (MIT)
+tools/model/    genera js/model.male.js dagli STL di BodyParts3D (npm install; node build-male.mjs <cartella STL>)
+tests/view3d.html, tests/shot.sh  pagina di prova e istantanee della sola vista 3D
 js/haptics.js   dispositivi: MouseDevice (fase 1), WebSocketHapticDevice (fase 2)
 js/app.js       flusso: preparazione, anatomia, procedura, valutazione
 haptic-bridge/  bridge Python per 3D Systems Touch (OpenHaptics) e simulatore di stilo

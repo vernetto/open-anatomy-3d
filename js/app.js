@@ -30,6 +30,78 @@ window.VCT = window.VCT || {};
     }
   };
 
+  /* ---------------- Editor di sequenze: clic per aggiungere, trascinamento (o frecce) per riordinare ---------------- */
+  function sequenceEditor(options) {
+    const seq = [];
+    const seqBox = h('ol', { class: 'seq' }), pool = h('div', { class: 'chips' });
+    const empty = () => h('li', { class: 'seq-empty' }, 'Fai clic sulle azioni per aggiungerle qui; poi trascinale per cambiare l\'ordine.');
+    const move = (i, d) => { const j = i + d; if (j < 0 || j >= seq.length) return; [seq[i], seq[j]] = [seq[j], seq[i]]; redraw(); const b = seqBox.children[j]; if (b) b.querySelector(d < 0 ? '.up' : '.down').focus(); };
+    function item(t, i) {
+      const li = h('li', { class: 'seq-item' },
+        h('span', { class: 'grip', title: tr('Trascina per riordinare') }, '⠿'), h('span', { class: 'num' }, (i + 1) + '.'), h('span', { class: 'txt' }, t),
+        h('span', { class: 'seq-btns' },
+          h('button', { class: 'up', title: tr('Sposta su'), 'aria-label': tr('Sposta su'), disabled: i === 0, onclick: () => move(i, -1) }, '▲'),
+          h('button', { class: 'down', title: tr('Sposta giù'), 'aria-label': tr('Sposta giù'), disabled: i === seq.length - 1, onclick: () => move(i, 1) }, '▼'),
+          h('button', { class: 'del', title: tr('Rimuovi'), 'aria-label': tr('Rimuovi'), onclick: () => { seq.splice(i, 1); redraw(); } }, '✕')));
+      li._val = t;
+      li.addEventListener('pointerdown', e => {
+        if (e.target.closest('button') || e.button > 0) return;
+        const y0 = e.clientY; let dragging = false;
+        const onMove = ev => {
+          if (!dragging && Math.abs(ev.clientY - y0) < 5) return;
+          if (!dragging) { dragging = true; li.classList.add('dragging'); try { li.setPointerCapture(e.pointerId); } catch (x) {} }
+          ev.preventDefault();
+          for (const sib of [...seqBox.children]) {       // l'elemento trascinato si sposta nella lista mentre il puntatore supera la metà dei vicini
+            if (sib === li) continue;
+            const r = sib.getBoundingClientRect(), mid = r.top + r.height / 2;
+            const before = li.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_FOLLOWING;
+            if (before && ev.clientY > mid) { seqBox.insertBefore(li, sib.nextSibling); }
+            else if (!before && ev.clientY < mid) { seqBox.insertBefore(li, sib); break; }
+          }
+          [...seqBox.children].forEach((c, k) => { const n = c.querySelector('.num'); if (n) n.textContent = (k + 1) + '.'; });
+        };
+        const onUp = () => {
+          li.removeEventListener('pointermove', onMove); li.removeEventListener('pointerup', onUp); li.removeEventListener('pointercancel', onUp);
+          if (dragging) { seq.splice(0, seq.length, ...[...seqBox.children].map(c => c._val)); redraw(); }
+        };
+        li.addEventListener('pointermove', onMove); li.addEventListener('pointerup', onUp); li.addEventListener('pointercancel', onUp);
+      });
+      return li;
+    }
+    function redraw() {
+      seqBox.innerHTML = ''; if (!seq.length) seqBox.append(empty()); seq.forEach((t, i) => seqBox.append(item(t, i)));
+      pool.innerHTML = ''; options.filter(o => !seq.includes(o)).forEach(o => pool.append(h('button', { class: 'chip', onclick: () => { seq.push(o); redraw(); } }, o)));
+      if (!pool.children.length) pool.append(h('span', { class: 'small' }, 'Tutte le azioni sono nella sequenza.'));
+    }
+    redraw();
+    return { seq, seqBox, pool };
+  }
+
+  /* ---------------- Scena anatomica: 3D (uomo, se disponibile) oppure disegno 2D ---------------- */
+  function makeStage(sex) {
+    const cv = h('canvas', { width: 900, height: 560, class: 'cv', tabindex: 0 });
+    let view = null, gl = null;
+    if (sex === 'male' && VCT.render3d && VCT.render3d.available()) {
+      gl = h('canvas', { width: 900, height: 560, class: 'cv gl' });
+      try { view = VCT.render3d.create(gl); cv.classList.add('over'); } catch (e) { console.warn('3D non disponibile:', e); view = null; gl = null; }
+    }
+    if (VCT._view) VCT._view.dispose();
+    VCT._view = view;
+    const credit = view ? h('div', { class: 'credit' }, 'Anatomia: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan') : '';
+    const st = { cv, ctx: cv.getContext('2d'), view, wrap: h('div', { class: 'cvwrap' }, gl || '', cv, credit) };
+    // disegna la scena e restituisce la funzione cm -> punto del canvas
+    st.draw = (state, opts) => {
+      if (view) {
+        st.ctx.clearRect(0, 0, 900, 560); view.draw(state, opts);
+        if (opts.labels) VCT.render.drawLabels(st.ctx, state.sex, view.project, 672);
+        return view.project;
+      }
+      const nodes = VCT.render.draw(st.ctx, state, opts);
+      return cm => VCT.sim.pointAt(nodes, cm);
+    };
+    return st;
+  }
+
   /* ---------------- Stato della sessione ---------------- */
   let S = null;
   function newSession(sex, mode, scenarioId) {
@@ -49,6 +121,7 @@ window.VCT = window.VCT || {};
   function go(step) {
     if (loop) { cancelAnimationFrame(loop); loop = null; }
     if (VCT._device) { VCT._device.disconnect(); VCT._device = null; }
+    if (VCT._view) { VCT._view.dispose(); VCT._view = null; }
     current = step;
     const nav = $('#steps'); nav.innerHTML = '';
     STEPS.forEach(([id, label]) => nav.append(h('span', { class: 'step' + (id === step ? ' on' : '') }, label)));
@@ -158,15 +231,9 @@ window.VCT = window.VCT || {};
     }
 
     function orderTask(c, title, intro, correct, distractors, extra, onDone) {
-      const options = shuffle(correct.concat(distractors)), seq = [];
-      const seqBox = h('ol', { class: 'seq' }), pool = h('div', { class: 'chips' });
-      const redraw = () => {
-        seqBox.innerHTML = ''; seq.forEach((t, i) => seqBox.append(h('li', { onclick: () => { seq.splice(i, 1); redraw(); } }, t)));
-        pool.innerHTML = ''; options.filter(o => !seq.includes(o)).forEach(o => pool.append(h('button', { class: 'chip', onclick: () => { seq.push(o); redraw(); } }, o)));
-      };
-      redraw();
+      const { seq, seqBox, pool } = sequenceEditor(shuffle(correct.concat(distractors)));
       c.append(h('section', { class: 'card' }, h('h3', {}, title), h('p', {}, intro),
-        h('div', { class: 'grid2' }, h('div', {}, h('h4', {}, 'Azioni disponibili'), pool), h('div', {}, h('h4', {}, 'La tua sequenza (clic per rimuovere)'), seqBox)),
+        h('div', { class: 'grid2' }, h('div', {}, h('h4', {}, 'Azioni disponibili'), pool), h('div', {}, h('h4', {}, 'La tua sequenza (trascina per riordinare)'), seqBox)),
         extra || '', h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: e => {
           if (!seq.length) { alert(tr('Costruisci la sequenza.')); return; }
           const wrong = seq.filter(t => distractors.includes(t));
@@ -211,23 +278,23 @@ window.VCT = window.VCT || {};
     const st = VCT.sim.createState({ sex: S.sex, prostate: S.scenario.prostate });
     if (S.sex === 'male') { st.angle = 60; st.foreskinRetracted = false; }
     let view = 'sag';
-    const cv = h('canvas', { width: 900, height: 560, class: 'cv' }), ctx = cv.getContext('2d');
+    const stage = makeStage(S.sex), cv = stage.cv, ctx = stage.ctx;
     const info = h('div', { class: 'info' }, 'Seleziona una struttura per leggerne la descrizione.');
     const list = h('div', { class: 'landmarks' }, VCT.data.anatomy[S.sex].landmarks.map(l =>
       h('button', { class: 'chip', onclick: () => { info.innerHTML = tr('<b>{0}</b> – a circa {1} cm dal meato.<br>{2}', l.label, l.cm, l.info); hl = l.cm; draw(); } }, l.label)));
     let hl = null;
     const draw = () => {
       if (view === 'ext') { VCT.render.drawVulva(ctx, true); VCT.render.vulvaLabels(ctx); return; }
-      const nodes = VCT.render.draw(ctx, st, { labels: true });
-      if (hl != null) { const p = VCT.sim.pointAt(nodes, hl); ctx.beginPath(); ctx.arc(p.x, p.y, 12, 0, 7); ctx.strokeStyle = '#d32f2f'; ctx.lineWidth = 3; ctx.stroke(); }
+      const at = stage.draw(st, { labels: true });
+      if (hl != null) { const p = at(hl); ctx.beginPath(); ctx.arc(p.x, p.y, 12, 0, 7); ctx.strokeStyle = '#d32f2f'; ctx.lineWidth = 3; ctx.stroke(); }
     };
     const angle = S.sex === 'male' ? h('label', { class: 'ctl' }, 'Angolo del pene: ', h('input', { type: 'range', min: 0, max: 100, value: 60, oninput: e => { st.angle = +e.target.value; draw(); } }),
       h('span', { class: 'small' }, ' osserva come cambia la curva penoscrotale')) : '';
     const viewBtns = S.sex === 'female' ? h('div', { class: 'seg' }, h('button', { class: 'on', onclick: e => { view = 'sag'; segOn(e); draw(); } }, 'Sezione sagittale'),
       h('button', { onclick: e => { view = 'ext'; segOn(e); draw(); } }, 'Vista esterna')) : '';
     main.append(h('section', { class: 'card' }, h('h3', {}, tr(S.sex === 'male' ? 'Anatomia dell\'uretra maschile (circa 18–20 cm)' : 'Anatomia dell\'uretra femminile (circa 3–5 cm)')),
-      h('p', { class: 'small' }, 'Sezione sagittale schematica, persona supina (testa a sinistra, addome in alto).'), viewBtns, angle,
-      h('div', { class: 'stage' }, cv, h('div', { class: 'side' }, list, info)),
+      h('p', { class: 'small' }, stage.view ? 'Sezione sagittale mediana di un modello 3D reale, persona supina (testa a sinistra, addome in alto).' : 'Sezione sagittale schematica, persona supina (testa a sinistra, addome in alto).'), viewBtns, angle,
+      h('div', { class: 'stage' }, stage.wrap, h('div', { class: 'side' }, list, info)),
       h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: () => go('proc') }, 'Vai alla procedura'))));
     draw();
   }
@@ -241,18 +308,24 @@ window.VCT = window.VCT || {};
     let phase = 'orient', msgT = 0, urineLevel = 0.85, lastProfileKey = '';
     const pr = S.proc;
 
-    const cv = h('canvas', { width: 900, height: 560, class: 'cv', tabindex: 0 }), ctx = cv.getContext('2d');
+    const stage = makeStage(S.sex), cv = stage.cv, ctx = stage.ctx;
     const prof = h('canvas', { width: 420, height: 120, class: 'prof' }), pctx = prof.getContext('2d');
     const fill = h('div', { class: 'gfill' }), peak = h('div', { class: 'gpeak' }), gval = h('div', { class: 'gval' }, '0.00 N');
     const gauge = h('div', { class: 'gauge' }, h('div', { class: 'gz' }, h('div', { class: 'zr' }), h('div', { class: 'zy' }), h('div', { class: 'zg' }), fill, peak), gval,
       h('div', { class: 'glab' }, 'Resistenza'));
     const depth = h('div', { class: 'depth' }), msg = h('div', { class: 'msg' }), instr = h('div', { class: 'instr' });
     const ctrls = h('div', { class: 'ctrls' }), devBox = h('div', { class: 'dev' });
+    const dragHint = h('div', { class: 'draghint' }, '↑ trascina verso l\'alto per spingere · ↓ verso il basso per ritrarre');
+    // pulsanti da tenere premuti: alternativa al trascinamento (touch, trackpad)
+    const hold = (label, key, cls) => { const b = h('button', { class: 'hold ' + cls }, label);
+      const set = v => e => { e.preventDefault(); const d = VCT._device; if (d && d.keys) d.keys[key] = v; dragHint.classList.remove('show'); };
+      b.addEventListener('pointerdown', set(true)); ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => b.addEventListener(n, set(false))); return b; };
+    const pushBtns = h('div', { class: 'pushbtns', style: 'display:none' }, hold('▲ Spingi', 'arrowup', 'push'), hold('▼ Ritira', 'arrowdown', 'pull'));
 
     main.append(h('section', { class: 'card' },
       h('div', { class: 'proc-head' }, h('h3', {}, tr(S.sex === 'male' ? 'Procedura: cateterismo maschile' : 'Procedura: cateterismo femminile')), devBox),
       instr,
-      h('div', { class: 'stage' }, h('div', { class: 'cvwrap' }, cv, msg), h('div', { class: 'side' }, gauge, depth, ctrls, training ? h('div', {}, h('h4', {}, 'Profilo delle resistenze (allenamento)'), prof) : ''))));
+      h('div', { class: 'stage' }, (stage.wrap.append(msg, dragHint), stage.wrap), h('div', { class: 'side' }, gauge, depth, pushBtns, ctrls, training ? h('div', {}, h('h4', {}, 'Profilo delle resistenze (allenamento)'), prof) : ''))));
 
     // dispositivo di input
     const setDevice = async kind => {
@@ -324,7 +397,8 @@ window.VCT = window.VCT || {};
     /* ---- fase: inserimento ---- */
     function startInsert() {
       if (S.sex === 'female' && pr.vaginalInsertion && !pr.catheterChanged) { say('Sostituisci prima il catetere contaminato.', 'bad'); return; }
-      phase = 'insert'; ctrls.innerHTML = '';
+      phase = 'insert'; ctrls.innerHTML = ''; pushBtns.style.display = ''; dragHint.classList.add('show');
+      cv.addEventListener('pointerdown', () => dragHint.classList.remove('show'), { once: true });
       setInstr(S.sex === 'male'
         ? '<b>Inserimento.</b> Tieni il pene sollevato e fai avanzare il catetere con delicatezza. Se incontri resistenza allo sfintere, fai fare alla persona un <b>respiro profondo</b>; a livello della curva bulbare <b>abbassa il pene</b> verso le gambe. <b>Non forzare mai.</b> Quando vedi l\'urina, avanza fino alla biforcazione (+2–3 cm), poi gonfia il palloncino.'
         : '<b>Inserimento.</b> Fai avanzare il catetere verso l\'alto e indietro, con delicatezza. Se senti resistenza, chiedi un <b>respiro profondo</b>. Quando vedi l\'urina, avanza ancora di 2–3 cm, poi gonfia il palloncino.');
@@ -357,15 +431,9 @@ window.VCT = window.VCT || {};
     }
 
     function closingUI() {
-      phase = 'closing'; ctrls.innerHTML = '';
+      phase = 'closing'; ctrls.innerHTML = ''; pushBtns.style.display = 'none'; dragHint.classList.remove('show');
       const correct = VCT.data.closing[S.sex], dis = DISTRACTORS.closing[S.sex];
-      const options = shuffle(correct.concat(dis)), seq = [];
-      const seqBox = h('ol', { class: 'seq' }), pool = h('div', { class: 'chips' });
-      const redraw = () => {
-        seqBox.innerHTML = ''; seq.forEach((t, i) => seqBox.append(h('li', { onclick: () => { seq.splice(i, 1); redraw(); } }, t)));
-        pool.innerHTML = ''; options.filter(o => !seq.includes(o)).forEach(o => pool.append(h('button', { class: 'chip', onclick: () => { seq.push(o); redraw(); } }, o)));
-      };
-      redraw();
+      const { seq, seqBox, pool } = sequenceEditor(shuffle(correct.concat(dis)));
       setInstr(pr.aborted ? '<b>Procedura interrotta.</b> Completa comunque il riordino e la documentazione.' : '<b>Completamento.</b> Componi la sequenza finale.');
       ctrls.append(h('h4', {}, 'Azioni'), pool, h('h4', {}, 'Sequenza'), seqBox, h('button', { class: 'primary', onclick: () => {
         if (!seq.length) return;
@@ -405,7 +473,7 @@ window.VCT = window.VCT || {};
           }
           if (pr.angleAtEntry != null && pr.lowered == null && st.tip > 14 && st.tip < 17.5 && st.angle <= 60) pr.lowered = true;
         }
-        VCT.render.draw(ctx, st, { showCatheter: phase !== 'orient' || S.sex === 'male', urineLevel });
+        stage.draw(st, { showCatheter: phase !== 'orient' || S.sex === 'male', urineLevel });
         if (phase === 'orient' && S.sex === 'male') st.tip = -1.5, st.hand = -1.5;
       }
       // indicatore

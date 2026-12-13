@@ -58,7 +58,16 @@ async function prepare(sex, scen, cat, mode = 'training') {
   if (mode === 'training') await ev(`T.btn('Avanti')`);
   await ev(`T.radio('type','${cat.type}'); T.radio('len','${cat.len}'); T.radio('ch','${cat.ch}'); T.radio('mat','${cat.mat}'); T.btn('Conferma')`); await shot(sex + '-2-catetere');
   if (mode === 'training') await ev(`T.btn('Avanti')`);
-  await ev(`T.chips(VCT.data.patientPrep); document.querySelector('input[name=pos]').checked=true; T.btn('Conferma')`);
+  // sequenza inserita con le prime due azioni scambiate, poi corretta trascinando la seconda sopra la prima
+  await ev(`(()=>{ const pp=VCT.data.patientPrep; T.chips([pp[1], pp[0], ...pp.slice(2)]); })()`);
+  const r = JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('.seq-item')].slice(0,2).map(e=>{const r=e.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height/2};}))`));
+  await mouse('mousePressed', r[1].x, r[1].y);
+  for (let i = 1; i <= 8; i++) { await mouse('mouseMoved', r[1].x, r[1].y + (r[0].y - 6 - r[1].y) * i / 8); await sleep(25); }
+  if (sex === 'male') await shot(sex + '-3-trascinamento');
+  await mouse('mouseReleased', r[0].x, r[0].y - 6, 0); await sleep(150);
+  const okOrder = await ev(`JSON.stringify([...document.querySelectorAll('.seq-item .txt')].map(e=>e.textContent))===JSON.stringify(VCT.data.patientPrep)`);
+  console.log('Riordino per trascinamento (' + sex + '):', okOrder ? 'OK' : 'NON RIUSCITO'); if (!okOrder) process.exitCode = 1;
+  await ev(`document.querySelector('input[name=pos]').checked=true; T.btn('Conferma')`);
   if (mode === 'training') await ev(`T.btn('Avanti')`);
   await ev(`T.chips(VCT.data.asepsis['${sex}']); T.btn('Conferma')`); await shot(sex + '-4-asepsi');
   if (mode === 'training') await ev(`T.btn('Avanti')`);
