@@ -8,5 +8,5 @@ const q = new URLSearchParams(location.search), sex = q.get('sex') || 'male', M 
 if (q.get('only')) { const k = q.get('only').split(','); M.parts = M.parts.filter(p => k.includes(p.id)); }
 if (q.get('hide')) { const k = q.get('hide').split(','); M.parts = M.parts.filter(p => !k.includes(p.id)); }
 const v = VCT.render3d.create(document.getElementById('c'), sex);
-v.draw({ angle: +(q.get('angle') || 40), tip: +(q.get('tip') || 0), ch: 16, catheterCm: 40, traumas: [], tone: 1, balloon: q.has('balloon') }, { showCatheter: q.has('tip') });
+v.draw({ angle: +(q.get('angle') || 40), tip: +(q.get('tip') || 0), ch: 16, catheterCm: 40, traumas: [], tone: 1, balloon: q.has('balloon'), urineFlow: q.has('flow') }, { showCatheter: q.has('tip') });
 </script>

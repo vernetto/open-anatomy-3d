@@ -175,7 +175,7 @@ window.VCT = window.VCT || {};
       setAngle(st.angle);
       const show = !!opts.showCatheter, r = Math.max(1.6, st.ch / 6);     // Ch/3 = diametro in mm
       cat.visible = hub.visible = tipBall.visible = show;
-      const tip = st.tip, outCm = Math.min(Math.max(0, st.catheterCm - Math.max(0, tip)), 13);
+      const tip = st.tip, outCm = Math.min(Math.max(0, st.catheterCm - Math.max(0, tip)), M.outMaxCm || 13);   // tratto esterno visibile: il raccordo resta inquadrato
       if (show) {
         const key = [tip.toFixed(2), st.angle, st.ch, outCm.toFixed(1)].join('|');
         if (key !== lastKey) {
@@ -201,7 +201,9 @@ window.VCT = window.VCT || {};
         const p = pointAtCm(tr.cm); marks.children[i].position.set(-3, p[0], p[1]);
       });
       const flow = !!(show && st.urineFlow && !st.balloonInUrethra), e = hub.position, k = (performance.now() / 500) % 1;
-      drops.forEach((d, i) => { d.visible = flow; if (flow) { const f = (k + i / 3) % 1; d.position.set(-2, e.y - 2, e.z - 8 - f * 34); } });
+      // le gocce escono dall'apertura del raccordo (estremità libera del cilindro) e cadono verso il letto (-Z)
+      const mouth = new T.Vector3(0, 7, 0).applyQuaternion(hub.quaternion).add(e);
+      drops.forEach((d, i) => { d.visible = flow; if (flow) { const f = (k + i / 3) % 1; d.position.set(-6, mouth.y, mouth.z - 3 - f * 34); } });
       renderer.render(scene, cam);
     }
     // coordinate del canvas (900×560) di un punto a "cm" lungo l'uretra: per etichette ed evidenziazioni

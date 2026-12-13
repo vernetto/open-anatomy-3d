@@ -178,7 +178,7 @@ const model = {
   urethra: line.map(p => [r2(p[1]), r2(p[2])]),               // [Y, Z] dal meato al collo vescicale, sul piano mediano
   anchors: [[4, r2(neck[1]), r2(neck[2])]],                    // [cm del simulatore, Y, Z]
   bladderPath: [inner.map(r2), dome.map(r2)],                  // prosecuzione dell'asse dentro la vescica (fino a endCm)
-  endCm: 10, sphincterCm: 3,
+  endCm: 10, sphincterCm: 3, outMaxCm: 8,          // tratto esterno visibile del catetere (raccordo e gocce nell'inquadratura)
   section: outline.map(q => [+q[0].toFixed(1), +q[1].toFixed(1)]),   // profilo del corpo sul piano mediano [Y, Z]: superficie del taglio
   view: { cy: r2(neck[1] - 5), cz: r2(neck[2] - 14), halfH: 92 },
   parts
