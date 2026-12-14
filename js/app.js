@@ -287,7 +287,8 @@ window.VCT = window.VCT || {};
     function patient(c, next) {
       const pos = VCT.data.positions[S.sex];
       const posBox = h('div', {}, h('h4', {}, 'Posizione della persona'), h('div', { class: 'radios' }, pos.map(p => h('label', {}, h('input', { type: 'radio', name: 'pos', value: p.id }), ' ' + p.label))));
-      c.append(h('aside', { class: 'learning-note' },
+      // solo in allenamento: in esame la nota rivelerebbe la sequenza da comporre
+      if (training) c.append(h('aside', { class: 'learning-note' },
         h('h4', {}, 'Perché due paia di guanti?'),
         h('ol', {},
           h('li', {}, 'Guanti non sterili per l’igiene intima: proteggono dal contatto con secrezioni e materiale contaminato.'),
