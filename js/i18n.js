@@ -32,6 +32,12 @@ window.VCT = window.VCT || {};
     // preparazione
     ['Materiale', 'Equipment'], ['Scelta del catetere', 'Choice of catheter'], ['Preparazione della persona', 'Patient preparation'], ['Igiene e asepsi', 'Hygiene and asepsis'],
     ['Scenario: {0}', 'Scenario: {0}'], ['Verifica', 'Check'], ['Avanti', 'Next'], ['Conferma', 'Confirm'],
+    ['Perché due paia di guanti?', 'Why two pairs of gloves?'],
+    ['Guanti non sterili per l’igiene intima: proteggono dal contatto con secrezioni e materiale contaminato.', 'Non-sterile gloves for perineal hygiene: they protect from contact with secretions and contaminated material.'],
+    ['A igiene conclusa, toglili ed esegui l’igiene delle mani: così non trasferisci contaminanti al campo sterile.', 'After hygiene, remove them and perform hand hygiene: this prevents transferring contaminants to the sterile field.'],
+    ['Indossa i guanti sterili per la fase asettica, la pulizia del meato e la gestione del catetere.', 'Wear sterile gloves for the aseptic phase, cleaning the meatus and handling the catheter.'],
+    ['Nel simulatore i due paia si usano in successione, mai uno sopra l’altro. Nella pratica segui il protocollo della tua sede: la sequenza può variare.', 'In this simulator the two pairs are used in sequence, never one over the other. In practice, follow your local protocol: the sequence may vary.'],
+    ['Fasi della procedura', 'Procedure stages'], ['Orientamento', 'Orientation'], ['Inserimento', 'Insertion'], ['Completamento', 'Completion'],
     ['Prepara il materiale', 'Prepare the equipment'], ['Seleziona tutto e solo il materiale necessario.', 'Select all the equipment you need, and nothing else.'],
     ['Mancante: {0}. {1}', 'Missing: {0}. {1}'], ['Non corretto: {0}. {1}', 'Not correct: {0}. {1}'], ['Materiale completo e corretto.', 'Equipment complete and correct.'],
     ['Scegli il catetere', 'Choose the catheter'],

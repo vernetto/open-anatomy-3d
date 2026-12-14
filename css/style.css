@@ -57,6 +57,39 @@ select, input[type=text], #wsurl { font:inherit; padding:6px; border-radius:6px;
 .result { display:flex; gap:20px; align-items:center; padding:14px; border-radius:10px; }
 .result.pass { background:#d7ecdd; } .result.fail { background:#fbe3e3; } .result .big { font-size:42px; font-weight:800; color:var(--blue); }
 .crit { background:#fbe3e3; border-left:5px solid var(--red); padding:6px 14px; border-radius:6px; margin-top:12px; }
+
+.procedure-card { padding:22px 24px; }
+.procedure-card .proc-head h3 { font-size:20px; margin:0; }
+.proc-progress { display:flex; position:relative; list-style:none; padding:0; margin:18px 0 16px; }
+.proc-progress::before { content:""; position:absolute; top:17px; left:16.5%; right:16.5%; height:2px; background:#d8e2e8; }
+.proc-progress li { position:relative; z-index:1; display:flex; flex:1; flex-direction:column; align-items:center; gap:6px; color:#667780; text-align:center; font-size:13px; }
+.proc-step-number { display:grid; place-items:center; width:36px; height:36px; border:2px solid #c5d3dc; border-radius:50%; background:#fff; font-weight:700; color:#5f707a; }
+.proc-progress li.current { color:var(--blue); font-weight:700; }
+.proc-progress li.current .proc-step-number { border-color:var(--blue); background:var(--blue); color:#fff; box-shadow:0 0 0 4px #0b4f6c1a; }
+.proc-progress li.done .proc-step-number { border-color:var(--green); background:var(--green); color:#fff; }
+.procedure-card .instr { padding:12px 16px; font-size:15px; line-height:1.55; }
+.proc-side { position:sticky; top:12px; padding:14px; border:1px solid #d5e0e6; border-radius:10px; background:#f8fbfc; }
+.proc-side .gauge { display:flex; align-items:center; gap:10px; width:100%; margin:0 0 12px; text-align:left; }
+.proc-side .gz { order:2; flex:1; width:auto; height:22px; border-radius:6px; }
+.proc-side .gval { order:3; min-width:68px; margin:0; }
+.proc-side .glab { order:1; min-width:72px; }
+.proc-side .zg { left:0; top:0; right:auto; bottom:0; width:48.9%; height:auto; }
+.proc-side .zy { left:48.9%; top:0; right:auto; bottom:0; width:22.2%; height:auto; }
+.proc-side .zr { left:71.1%; top:0; right:0; bottom:0; width:auto; height:auto; }
+.proc-side .gfill { left:4px; right:auto; top:3px; bottom:3px; width:0; height:auto; }
+.proc-side .gpeak { left:0; right:auto; top:0; bottom:0; width:2px; height:auto; }
+.proc-side .depth { display:block; padding:9px 10px; margin:8px 0; border-radius:7px; background:#fff; line-height:1.55; }
+.proc-side .ctrls button { width:100%; min-height:42px; margin:4px 0; text-align:left; }
+.proc-side .pushbtns { margin:8px 0; }
+.proc-side .pushbtns .hold { text-align:center; }
+.proc-side .prof { display:block; }
+.learning-note { margin:0 0 14px; padding:14px 18px; border:1px solid #b8d5e2; border-left:5px solid var(--blue); border-radius:9px; background:#f2f8fb; }
+.learning-note h4 { margin:0 0 8px; color:var(--blue); }
+.learning-note ol { margin:0; padding-left:22px; }
+.learning-note li { padding:3px 0; line-height:1.45; }
+.learning-note .small { margin:9px 0 0; line-height:1.45; }
+@media (max-width:900px) { .procedure-card { padding:16px; } .proc-side { position:static; } }
+@media (max-width:520px) { .proc-progress li { font-size:11px; } .procedure-card .proc-head { align-items:flex-start; } .proc-side .glab { min-width:64px; } .proc-side .gval { min-width:62px; font-size:13px; } }
 @media print { header nav, .actions, footer { display:none; } body { background:#fff; } .card { box-shadow:none; } }
 .hright { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
 .langbtn { background:#fff2; color:#fff; border-color:#fff6; font-size:13px; padding:4px 12px; border-radius:14px; }
