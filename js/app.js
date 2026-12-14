@@ -287,6 +287,13 @@ window.VCT = window.VCT || {};
     function patient(c, next) {
       const pos = VCT.data.positions[S.sex];
       const posBox = h('div', {}, h('h4', {}, 'Posizione della persona'), h('div', { class: 'radios' }, pos.map(p => h('label', {}, h('input', { type: 'radio', name: 'pos', value: p.id }), ' ' + p.label))));
+      c.append(h('aside', { class: 'learning-note' },
+        h('h4', {}, 'Perché due paia di guanti?'),
+        h('ol', {},
+          h('li', {}, 'Guanti non sterili per l’igiene intima: proteggono dal contatto con secrezioni e materiale contaminato.'),
+          h('li', {}, 'A igiene conclusa, toglili ed esegui l’igiene delle mani: così non trasferisci contaminanti al campo sterile.'),
+          h('li', {}, 'Indossa i guanti sterili per la fase asettica, la pulizia del meato e la gestione del catetere.')),
+        h('p', { class: 'small' }, 'Nel simulatore i due paia si usano in successione, mai uno sopra l’altro. Nella pratica segui il protocollo della tua sede: la sequenza può variare.')));
       orderTask(c, 'Prepara la persona', 'Componi la sequenza corretta (attenzione alle azioni da non fare).',
         VCT.data.patientPrep, DISTRACTORS.patient, posBox, r => {
           const v = (c.querySelector('input[name=pos]:checked') || {}).value;
@@ -342,6 +349,19 @@ window.VCT = window.VCT || {};
     st.foreskinRetracted = false; st.angle = S.sex === 'male' ? 25 : 0;
     let phase = 'orient', msgT = 0, urineLevel = 0.85, lastProfileKey = '';
     const pr = S.proc;
+    const phaseOrder = ['orient', 'insert', 'closing'];
+    const progress = h('ol', { class: 'proc-progress', 'aria-label': tr('Fasi della procedura') },
+      [['orient', 'Orientamento'], ['insert', 'Inserimento'], ['closing', 'Completamento']].map(([id, label], i) =>
+        h('li', { 'data-phase': id }, h('span', { class: 'proc-step-number' }, String(i + 1)), h('span', { class: 'proc-step-label' }, label))));
+    const updateProgress = () => {
+      const current = phaseOrder.indexOf(phase);
+      [...progress.children].forEach((item, i) => {
+        item.classList.toggle('current', i === current);
+        item.classList.toggle('done', i < current);
+        if (i === current) item.setAttribute('aria-current', 'step');
+        else item.removeAttribute('aria-current');
+      });
+    };
 
     const stage = makeStage(S.sex), cv = stage.cv, ctx = stage.ctx;
     const prof = h('canvas', { width: 420, height: 120, class: 'prof' }), pctx = prof.getContext('2d');
@@ -357,10 +377,12 @@ window.VCT = window.VCT || {};
       b.addEventListener('pointerdown', set(true)); ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => b.addEventListener(n, set(false))); return b; };
     const pushBtns = h('div', { class: 'pushbtns', style: 'display:none' }, hold('▲ Spingi', 'arrowup', 'push'), hold('▼ Ritira', 'arrowdown', 'pull'));
 
-    main.append(h('section', { class: 'card' },
+    main.append(h('section', { class: 'card procedure-card' },
       h('div', { class: 'proc-head' }, h('h3', {}, tr(S.sex === 'male' ? 'Procedura: cateterismo maschile' : 'Procedura: cateterismo femminile')), devBox),
+      progress,
       instr,
-      h('div', { class: 'stage' }, (stage.wrap.append(msg, dragHint), stage.wrap), h('div', { class: 'side' }, gauge, depth, pushBtns, ctrls, training ? h('div', {}, h('h4', {}, 'Profilo delle resistenze (allenamento)'), prof) : ''))));
+      h('div', { class: 'stage' }, (stage.wrap.append(msg, dragHint), stage.wrap), h('div', { class: 'side proc-side' }, gauge, depth, pushBtns, ctrls, training ? h('div', {}, h('h4', {}, 'Profilo delle resistenze (allenamento)'), prof) : ''))));
+    updateProgress();
 
     // dispositivo di input
     const setDevice = async kind => {
@@ -432,7 +454,7 @@ window.VCT = window.VCT || {};
     /* ---- fase: inserimento ---- */
     function startInsert() {
       if (S.sex === 'female' && pr.vaginalInsertion && !pr.catheterChanged) { say('Sostituisci prima il catetere contaminato.', 'bad'); return; }
-      phase = 'insert'; ctrls.innerHTML = ''; pushBtns.style.display = ''; dragHint.classList.add('show');
+      phase = 'insert'; updateProgress(); ctrls.innerHTML = ''; pushBtns.style.display = ''; dragHint.classList.add('show');
       cv.addEventListener('pointerdown', () => dragHint.classList.remove('show'), { once: true });
       setInstr(S.sex === 'male'
         ? '<b>Inserimento.</b> Tieni il pene sollevato e fai avanzare il catetere con delicatezza. Se incontri resistenza allo sfintere, fai fare alla persona un <b>respiro profondo</b>; a livello della curva bulbare <b>abbassa il pene</b> verso le gambe. <b>Non forzare mai.</b> Quando vedi l\'urina, avanza fino alla biforcazione (+2–3 cm), poi gonfia il palloncino.'
@@ -466,7 +488,7 @@ window.VCT = window.VCT || {};
     }
 
     function closingUI() {
-      phase = 'closing'; ctrls.innerHTML = ''; pushBtns.style.display = 'none'; dragHint.classList.remove('show');
+      phase = 'closing'; updateProgress(); ctrls.innerHTML = ''; pushBtns.style.display = 'none'; dragHint.classList.remove('show');
       const correct = VCT.data.closing[S.sex], dis = DISTRACTORS.closing[S.sex];
       const { seq, seqBox, pool } = sequenceEditor(shuffle(correct.concat(dis)));
       setInstr(pr.aborted ? '<b>Procedura interrotta.</b> Completa comunque il riordino e la documentazione.' : '<b>Completamento.</b> Componi la sequenza finale.');
@@ -514,9 +536,9 @@ window.VCT = window.VCT || {};
       }
       // indicatore
       const f = Math.max(0, st.force), pct = Math.min(1, f / P.max);
-      fill.style.height = (pct * 100) + '%';
+      fill.style.width = (pct * 100) + '%';
       fill.style.background = f > P.danger ? '#d32f2f' : f > P.warn ? '#f0a500' : '#2e9e4b';
-      peak.style.bottom = (Math.min(1, st.peak / P.max) * 100) + '%';
+      peak.style.left = (Math.min(1, st.peak / P.max) * 100) + '%';
       gval.textContent = (st.force < -0.05 ? tr('trazione') + ' ' + (-st.force).toFixed(2) : f.toFixed(2)) + ' N';
       const inside = Math.max(0, st.tip);
       const sph = tr(st.tone < 0.6 ? 'Sfintere rilassato' : 'Sfintere contratto');
