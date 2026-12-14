@@ -1,0 +1,123 @@
+{
+ "gloves_ns": {
+  "file": "gloves_ns.webp",
+  "author": "Tjwood (photo), Ash (deep-etch)",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Disposable_nitrile_glove_with_transparent_background.png",
+  "title": "Disposable nitrile glove with transparent background.png"
+ },
+ "gloves_s": {
+  "file": "gloves_s.webp",
+  "author": "Werneuchen",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Surgical_gloves_11.JPG",
+  "title": "Surgical gloves 11.JPG"
+ },
+ "hygiene": {
+  "file": "hygiene.webp",
+  "author": "Joho345",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Waschlappen.jpg",
+  "title": "Waschlappen.jpg"
+ },
+ "catheter": {
+  "file": "catheter.webp",
+  "author": "Saltanat ebli",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Urinary_catheterization_01.JPG",
+  "title": "Urinary catheterization 01.JPG"
+ },
+ "antiseptic": {
+  "file": "antiseptic.webp",
+  "author": "Mayyskiyysergeyy",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%BB%D0%BE%D1%80%D0%B3%D0%B5%D0%BA%D1%81%D0%B8%D0%B4%D0%B8%D0%BD%D0%B0_%D0%B1%D0%B8%D0%B3%D0%BB%D1%8E%D0%BA%D0%BE%D0%BD%D0%B0%D1%82.png",
+  "title": "Хлоргексидина биглюконат.png"
+ },
+ "lube": {
+  "file": "lube.webp",
+  "author": "Whispyhistory",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Instillagel.jpg",
+  "title": "Instillagel.jpg"
+ },
+ "syringe_w": {
+  "file": "syringe_w.webp",
+  "author": "Erich Schulz",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Syringe.jpg",
+  "title": "Syringe.jpg"
+ },
+ "bag": {
+  "file": "bag.webp",
+  "author": "26RIJNA2020",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Urine_bag_B.jpg",
+  "title": "Urine bag B.jpg"
+ },
+ "waste": {
+  "file": "waste.webp",
+  "author": "Similitude01",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Biohazards_container.jpg",
+  "title": "Biohazards container.jpg"
+ },
+ "alcohol": {
+  "file": "alcohol.webp",
+  "author": "Example1234567",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hand_Sanitizer_1.jpg",
+  "title": "Hand Sanitizer 1.jpg"
+ },
+ "vaseline": {
+  "file": "vaseline.webp",
+  "author": "Kgw1226",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Petroleum_jelly_by_Vi-Jon_Laboratories.jpg",
+  "title": "Petroleum jelly by Vi-Jon Laboratories.jpg"
+ },
+ "openbag": {
+  "file": "openbag.webp",
+  "author": "Edithobayaa1",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Urine_bag_used_in_hospitals_in_Ghana.jpg",
+  "title": "Urine bag used in hospitals in Ghana.jpg"
+ },
+ "syringe_air": {
+  "file": "syringe_air.webp",
+  "author": "Nadina Wiórkiewicz (Nadine90)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Disposable_syringe_5ml_1.jpg",
+  "title": "Disposable syringe 5ml 1.jpg"
+ },
+ "saline": {
+  "file": "saline.webp",
+  "author": "Stefan Reitzner Xy01",
+  "license": "CC BY-SA 2.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:NaCl-Infusion.jpg",
+  "title": "NaCl-Infusion.jpg"
+ },
+ "razor": {
+  "file": "razor.webp",
+  "author": "Mx. Granger",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bic_razor.jpg",
+  "title": "Bic razor.jpg"
+ },
+ "pad": {
+  "file": "pad.svg",
+  "illustration": true
+ },
+ "kit": {
+  "file": "kit.svg",
+  "illustration": true
+ },
+ "fix": {
+  "file": "fix.svg",
+  "illustration": true
+ },
+ "tourniquet": {
+  "file": "tourniquet.svg",
+  "illustration": true
+ }
+}

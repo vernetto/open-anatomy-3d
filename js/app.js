@@ -218,10 +218,22 @@ window.VCT = window.VCT || {};
     function materials(c, next) {
       const sel = new Set();
       const list = shuffle(VCT.data.materials);
+      // scheda con foto (o illustrazione) del materiale; i crediti della foto sono nel tooltip
+      const photo = m => { const p = VCT.photos && VCT.photos[m.id]; if (!p) return '';
+        return h('span', { class: 'mat-img' + (p.illustration ? ' ill' : '') }, h('img', { src: p.src, alt: '', loading: 'lazy', draggable: 'false',
+          title: p.illustration ? tr('Illustrazione') : tr('Foto: {0} ({1})', p.author, p.license) })); };
+      const grid = h('div', { class: 'mats' });
+      const cards = list.map(m => { const b = h('button', { class: 'mat', 'aria-pressed': 'false', onclick: () => {
+          if (grid.classList.contains('locked')) return;
+          const on = !sel.has(m.id); on ? sel.add(m.id) : sel.delete(m.id); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); } },
+        photo(m), h('span', { class: 'mat-label' }, m.label)); b.mat = m; return b; });
+      grid.append(...cards);
       c.append(h('section', { class: 'card' }, h('h3', {}, 'Prepara il materiale'), h('p', {}, 'Seleziona tutto e solo il materiale necessario.'),
-        h('div', { class: 'chips' }, list.map(m => h('button', { class: 'chip', onclick: e => { sel.has(m.id) ? sel.delete(m.id) : sel.add(m.id); e.target.classList.toggle('on'); } }, m.label))),
+        grid,
         h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: e => {
-          e.target.disabled = true;
+          e.target.disabled = true; grid.classList.add('locked');
+          // in allenamento le schede mostrano l'esito: verde giusto, rosso da non prendere, tratteggio arancione dimenticato
+          if (training) cards.forEach(b => b.classList.add(b.mat.ok ? (sel.has(b.mat.id) ? 'good' : 'missed') : (sel.has(b.mat.id) ? 'bad' : 'skip')));
           const missing = VCT.data.materials.filter(m => m.ok && !sel.has(m.id)), wrong = VCT.data.materials.filter(m => !m.ok && sel.has(m.id));
           S.prep.materials = { missing: missing.map(m => m.label), wrong: wrong.map(m => m.label),
             score: Math.max(0, 10 - missing.length * 1 - wrong.length * 1.5) };

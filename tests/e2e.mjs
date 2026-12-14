@@ -32,6 +32,7 @@ const errors = [];
 const HELPERS = `
 window.T = {
   btn(t){ t=VCT.tr(t); const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim().startsWith(t) && !b.disabled && b.offsetParent); if(!b) throw new Error('bottone non trovato: '+t); b.click(); return true; },
+  mats(labels){ labels.forEach(l=>{ const b=[...document.querySelectorAll('.mats .mat')].find(b=>b.querySelector('.mat-label').textContent===l); if(!b) throw new Error('materiale: '+l); b.click(); }); },
   chips(labels){ labels.forEach(l=>{ const b=[...document.querySelectorAll('.chips .chip')].find(b=>b.textContent===l); if(!b) throw new Error('chip: '+l); b.click(); }); },
   radio(n,v){ const r=document.querySelector('input[name='+n+'][value="'+v+'"]'); r.checked=true; },
   canvasPt(x,y){ const c=document.querySelector('canvas.cv'); const r=c.getBoundingClientRect(); return {x:r.left+x*r.width/900, y:r.top+y*r.height/560}; },
@@ -54,7 +55,7 @@ async function drag(px, steps, pauseMs = 30, onStep) {
 async function prepare(sex, scen, cat, mode = 'training') {
   await ev(`location.reload()`); await sleep(800); await ev(HELPERS);
   await ev(`T.btn('${sex === 'male' ? 'Uomo' : 'Donna'}'); document.querySelector('#scen').value='${scen}'; T.btn('${mode === 'exam' ? 'Esame (senza suggerimenti)' : 'Allenamento (con suggerimenti)'}'); T.btn('Inizia')`);
-  await ev(`T.chips(VCT.data.materials.filter(m=>m.ok).map(m=>m.label)); T.btn('Conferma')`); await shot(sex + '-1-materiale');
+  await ev(`T.mats(VCT.data.materials.filter(m=>m.ok).map(m=>m.label)); T.btn('Conferma')`); await shot(sex + '-1-materiale');
   if (mode === 'training') await ev(`T.btn('Avanti')`);
   await ev(`T.radio('type','${cat.type}'); T.radio('len','${cat.len}'); T.radio('ch','${cat.ch}'); T.radio('mat','${cat.mat}'); T.btn('Conferma')`); await shot(sex + '-2-catetere');
   if (mode === 'training') await ev(`T.btn('Avanti')`);
