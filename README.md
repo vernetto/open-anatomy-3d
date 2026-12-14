@@ -92,7 +92,9 @@ haptic-bridge/  bridge Python per 3D Systems Touch (OpenHaptics) e simulatore di
 tests/e2e.mjs   test end-to-end con Chrome headless (node tests/e2e.mjs [--en] [--haptic])
 tools/build-single.py  pagina HTML unica (CSS e JS incorporati) per Open Anatomy 3D
 img/materiali/   foto (WebP, Wikimedia Commons) e illustrazioni (SVG) del materiale, con crediti.json
-tools/build-photos.py  rigenera js/photos.js (immagini incorporate) da img/materiali/
+img/illustrazioni/  illustrazioni SVG delle fasi 2–4 (tipi di catetere, lunghezze, materiali, posizioni, disinfezione)
+tools/draw-illustrations.py  disegna le illustrazioni di img/illustrazioni/
+tools/build-photos.py  rigenera js/photos.js (immagini incorporate) da img/materiali/ e img/illustrazioni/
 ```
 
 ## Pubblicazione su Open Anatomy 3D

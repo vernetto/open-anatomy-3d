@@ -196,6 +196,14 @@ window.VCT = window.VCT || {};
   /* ---------------- 1. Preparazione ---------------- */
   function prep(main) {
     const sc = S.scenario, training = S.mode === 'training';
+    // immagine (foto o illustrazione) per una chiave di VCT.photos; i crediti della foto sono nel tooltip
+    const photoOf = key => { const p = VCT.photos && VCT.photos[key]; if (!p) return '';
+      return h('span', { class: 'mat-img' + (p.illustration ? ' ill' : '') }, h('img', { src: p.src, alt: '', loading: 'lazy', draggable: 'false',
+        title: p.illustration ? tr('Illustrazione') : tr('Foto: {0} ({1})', p.author, p.license) })); };
+    // scelta singola come schede illustrate: radio nascosto (stesso name/value di prima), immagine prefisso+id
+    const optCards = (name, opts, prefix, cls = '') => h('div', { class: 'mats opts ' + cls }, opts.map(o =>
+      h('label', { class: 'mat opt' }, h('input', { type: 'radio', name, value: o.id }), photoOf(prefix + o.id), h('span', { class: 'mat-label' }, o.label))));
+
     const tabs = ['Materiale', 'Scelta del catetere', 'Preparazione della persona', 'Igiene e asepsi'];
     let tab = 0;
     const box = h('div');
@@ -218,10 +226,7 @@ window.VCT = window.VCT || {};
     function materials(c, next) {
       const sel = new Set();
       const list = shuffle(VCT.data.materials);
-      // scheda con foto (o illustrazione) del materiale; i crediti della foto sono nel tooltip
-      const photo = m => { const p = VCT.photos && VCT.photos[m.id]; if (!p) return '';
-        return h('span', { class: 'mat-img' + (p.illustration ? ' ill' : '') }, h('img', { src: p.src, alt: '', loading: 'lazy', draggable: 'false',
-          title: p.illustration ? tr('Illustrazione') : tr('Foto: {0} ({1})', p.author, p.license) })); };
+      const photo = m => photoOf(m.id);
       const grid = h('div', { class: 'mats' });
       const cards = list.map(m => { const b = h('button', { class: 'mat', 'aria-pressed': 'false', onclick: () => {
           if (grid.classList.contains('locked')) return;
@@ -244,14 +249,17 @@ window.VCT = window.VCT || {};
 
     function catheter(c, next) {
       const D = VCT.data;
-      const radios = (name, opts) => h('div', { class: 'radios' }, opts.map(o => h('label', {}, h('input', { type: 'radio', name, value: o.id }), ' ' + o.label)));
       c.append(h('section', { class: 'card' }, h('h3', {}, 'Scegli il catetere'),
         h('p', { class: 'small' }, 'Calibro in Charrière (Ch = French): 1 Ch = 1/3 di mm di diametro esterno. Si sceglie il calibro più piccolo che garantisce un drenaggio efficace. Il colore del raccordo indica il calibro.'),
+        h('h4', {}, 'Tipo'), optCards('type', D.catheterTypes, 'cat_', 'wide'),
         h('div', { class: 'grid2' },
-          h('div', {}, h('h4', {}, 'Tipo'), radios('type', D.catheterTypes), h('h4', {}, 'Lunghezza'), radios('len', D.catheterLengths)),
-          h('div', {}, h('h4', {}, 'Calibro (Ch)'), h('div', { class: 'radios row' }, D.chSizes.map(ch => h('label', { class: 'ch' },
-            h('input', { type: 'radio', name: 'ch', value: ch }), h('span', { class: 'dot', style: 'background:' + VCT.render.CH_COLORS[ch] }), ' ' + ch))),
-            h('h4', {}, 'Materiale'), radios('mat', D.catheterMaterials))),
+          h('div', {}, h('h4', {}, 'Lunghezza'), optCards('len', D.catheterLengths, 'len_', 'wide')),
+          h('div', {}, h('h4', {}, 'Calibro (Ch)'), h('div', { class: 'radios row chs' }, D.chSizes.map(ch => h('label', { class: 'ch' },
+            h('input', { type: 'radio', name: 'ch', value: ch }),
+            // cerchio in scala: diametro esterno Ch/3 mm, 4 px per mm
+            h('span', { class: 'dot', style: `background:${VCT.render.CH_COLORS[ch]};width:${(ch / 3 * 4).toFixed(1)}px;height:${(ch / 3 * 4).toFixed(1)}px` }), ' ' + ch))),
+            h('p', { class: 'small' }, 'Cerchi in scala: diametro esterno del catetere (1 Ch = 1/3 di mm), con il colore del raccordo.'))),
+        h('h4', {}, 'Materiale'), optCards('mat', D.catheterMaterials, 'mat_'),
         h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: e => {
           const v = n => (c.querySelector(`input[name=${n}]:checked`) || {}).value;
           const type = v('type'), ch = +v('ch'), len = v('len'), mat = v('mat');
@@ -298,7 +306,7 @@ window.VCT = window.VCT || {};
 
     function patient(c, next) {
       const pos = VCT.data.positions[S.sex];
-      const posBox = h('div', {}, h('h4', {}, 'Posizione della persona'), h('div', { class: 'radios' }, pos.map(p => h('label', {}, h('input', { type: 'radio', name: 'pos', value: p.id }), ' ' + p.label))));
+      const posBox = h('div', {}, h('h4', {}, 'Posizione della persona'), optCards('pos', pos, 'pos_'));
       // solo in allenamento: in esame la nota rivelerebbe la sequenza da comporre
       if (training) c.append(h('aside', { class: 'learning-note' },
         h('h4', {}, 'Perché due paia di guanti?'),
@@ -322,6 +330,9 @@ window.VCT = window.VCT || {};
       orderTask(c, 'Igiene e asepsi', 'Sequenza della tecnica asettica fino alla lubrificazione.',
         VCT.data.asepsis[S.sex], DISTRACTORS.asepsis[S.sex], null, r => {
           S.prep.asepsis = { ...r, score: Math.max(0, r.ratio * 10 - r.wrong.length * 2) };
+          if (training) c.append(h('figure', { class: 'technique' }, photoOf('ase_' + S.sex), h('figcaption', {},
+            S.sex === 'female' ? 'Disinfezione: dall\'alto verso il basso (dal clitoride verso l\'ano), una garza nuova per ogni passaggio: prima i due lati (1, 2), per ultimo al centro sul meato (3).'
+              : 'Disinfezione: dal meato verso l\'esterno con movimento circolare, una garza nuova per ogni passaggio. Il prepuzio resta retratto fino alla fine.')));
         })(next);
     }
   }
@@ -417,7 +428,7 @@ window.VCT = window.VCT || {};
     const setInstr = html => instr.innerHTML = tr(html);
 
     /* ---- fase: orientamento ---- */
-    let separated = false, marks = [];
+    let separated = false, meatusFound = false, marks = [], closingSeq = null;
     function orientUI() {
       ctrls.innerHTML = '';
       if (S.sex === 'female') {
@@ -434,9 +445,20 @@ window.VCT = window.VCT || {};
       return h('label', { class: 'ctl' }, 'Angolo del pene rispetto all\'addome ', h('input', { type: 'range', min: 0, max: 100, value: st.angle, id: 'ang',
         oninput: e => { st.angle = +e.target.value; out.textContent = st.angle + '°'; } }), out);
     }
+    const contaminated = () => S.sex === 'female' && pr.vaginalInsertion && !pr.catheterChanged;
+    // catetere contaminato (toccata la vagina): il pulsante resta in cima ai comandi finché non lo si sostituisce
+    function showReplace() {
+      if (ctrls.querySelector('.replace')) return;
+      ctrls.prepend(h('button', { class: 'danger replace', onclick: e => {
+        pr.catheterChanged = true; e.target.remove();
+        say('Catetere sostituito con uno nuovo sterile. Alcuni protocolli lasciano il primo catetere in vagina come riferimento.', 'info', 6);
+        setInstr(meatusFound ? '<b>Catetere sostituito.</b> Ora lubrifica la punta del nuovo catetere.' : '<b>Catetere sostituito.</b> Divarica le piccole labbra e fai clic sul <b>meato uretrale</b>, tra il clitoride e l\'orifizio vaginale.');
+      } }, 'Sostituisci il catetere'));
+    }
     function lubeBtn() {
       return h('button', { onclick: e => {
         if (S.sex === 'male' && !st.foreskinRetracted) { say('Prima retrai il prepuzio.', 'warn'); return; }
+        if (contaminated()) { say('Sostituisci prima il catetere contaminato.', 'bad'); showReplace(); return; }
         e.target.disabled = true; st.lubricated = true; pr.lubricated = true;
         if (S.sex === 'male') {
           say('Gel lubrificante-anestetico instillato in uretra: attendi l\'effetto (accelerato).', 'info', 5);
@@ -450,16 +472,18 @@ window.VCT = window.VCT || {};
       const hit = VCT.render.vulvaHit(x, y);
       if (!hit) return;
       if (hit === 'meato' && separated) {
-        marks.push({ x, y, ok: true }); say('Meato identificato.', 'ok');
+        marks.push({ x, y, ok: true }); say('Meato identificato.', 'ok'); meatusFound = true;
         ctrls.innerHTML = ''; ctrls.append(lubeBtn());
-        setInstr('<b>Meato identificato.</b> Lubrifica la punta del catetere.');
+        if (contaminated()) { showReplace(); setInstr('<b>Meato identificato.</b> Prima sostituisci il catetere contaminato, poi lubrifica la punta di quello nuovo.'); }
+        else setInstr('<b>Meato identificato.</b> Lubrifica la punta del catetere.');
       } else if (hit === 'meato') { say('Divarica prima le piccole labbra per vedere bene il meato.', 'warn'); }
       else {
         marks.push({ x, y, ok: false }); pr.wrongClicks.push(hit);
         if (hit === 'vagina') {
-          pr.vaginalInsertion = true;
+          pr.vaginalInsertion = true; pr.catheterChanged = false;
           say('Catetere inserito in vagina: il catetere è contaminato e va sostituito con uno nuovo sterile.', 'bad', 7);
-          ctrls.append(h('button', { class: 'danger', onclick: e => { pr.catheterChanged = true; e.target.remove(); say('Catetere sostituito. Alcuni protocolli lasciano il primo catetere in vagina come riferimento.', 'info', 6); } }, 'Sostituisci il catetere'));
+          showReplace();
+          setInstr('<b>Catetere contaminato.</b> Premi <b>Sostituisci il catetere</b> (pulsante rosso a destra) per prenderne uno nuovo sterile, poi individua il meato.');
         } else say(training ? 'Non è il meato: il meato si trova tra il clitoride e l\'orifizio vaginale.' : 'Struttura errata.', 'bad');
       }
     });
@@ -504,6 +528,7 @@ window.VCT = window.VCT || {};
       phase = 'closing'; updateProgress(); ctrls.innerHTML = ''; pushBtns.style.display = 'none'; dragHint.classList.remove('show');
       const correct = VCT.data.closing[S.sex], dis = DISTRACTORS.closing[S.sex];
       const { seq, seqBox, pool } = sequenceEditor(shuffle(correct.concat(dis)));
+      closingSeq = seq;
       setInstr(pr.aborted ? '<b>Procedura interrotta.</b> Completa comunque il riordino e la documentazione.' : '<b>Completamento.</b> Componi la sequenza finale.');
       ctrls.append(h('h4', {}, 'Azioni'), pool, h('h4', {}, 'Sequenza'), seqBox, h('button', { class: 'primary', onclick: () => {
         if (!seq.length) return;
@@ -546,6 +571,8 @@ window.VCT = window.VCT || {};
         }
         stage.draw(st, { showCatheter: phase !== 'orient' || S.sex === 'male', urineLevel });
         if (phase === 'orient' && S.sex === 'male') st.tip = -1.5, st.hand = -1.5;
+        // completamento: il prepuzio torna sul glande non appena l'azione è nella sequenza
+        if (phase === 'closing' && S.sex === 'male' && closingSeq) st.foreskinRetracted = !closingSeq.includes(VCT.data.closing.male[0]);
       }
       // indicatore
       const f = Math.max(0, st.force), pct = Math.min(1, f / P.max);

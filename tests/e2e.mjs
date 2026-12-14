@@ -61,6 +61,7 @@ async function prepare(sex, scen, cat, mode = 'training') {
   if (mode === 'training') await ev(`T.btn('Avanti')`);
   // sequenza inserita con le prime due azioni scambiate, poi corretta trascinando la seconda sopra la prima
   await ev(`(()=>{ const pp=VCT.data.patientPrep; T.chips([pp[1], pp[0], ...pp.slice(2)]); })()`);
+  await ev(`document.querySelector('.seq').scrollIntoView({ block: 'center' })`); await sleep(100);   // la sequenza deve essere visibile per il trascinamento
   const r = JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('.seq-item')].slice(0,2).map(e=>{const r=e.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height/2};}))`));
   await mouse('mousePressed', r[1].x, r[1].y);
   for (let i = 1; i <= 8; i++) { await mouse('mouseMoved', r[1].x, r[1].y + (r[0].y - 6 - r[1].y) * i / 8); await sleep(25); }
@@ -110,12 +111,16 @@ async function run() {
 
   /* ---------- Donna ---------- */
   await prepare('female', 'F1', { type: 'foley2', len: 'female', ch: 12, mat: 'silicone' });
+  await ev(`T.btn('Divarica le piccole labbra')`);
   await clickCanvas(450, 290); await sleep(400);              // errore voluto: vagina
   await shot('female-6-errore-vagina');
-  await ev(`T.btn('Sostituisci il catetere')`);
-  await ev(`T.btn('Divarica le piccole labbra')`);
+  // percorso di una studentessa: dopo l'errore clicca il meato e prova a lubrificare senza sostituire il catetere
   await clickCanvas(450, 228); await sleep(300);
+  await ev(`T.btn('Lubrifica la punta del catetere')`); await sleep(300);
+  if ((await ev(`document.querySelector('.proc-progress .current')?.dataset.phase`)) !== 'orient') throw new Error('inserimento iniziato con il catetere contaminato');
+  await ev(`T.btn('Sostituisci il catetere')`);                // deve essere ancora disponibile
   await ev(`T.btn('Lubrifica la punta del catetere')`); await sleep(400);
+  console.log('Catetere contaminato, meato, sostituzione: OK');
   await ev(`T.btn('Respiro profondo')`);
   await drag(330, 60, 30, async () => parseFloat((await ev(`T.depth()`)).match(/([\d.]+) cm/)[1]) >= 6.2);
   console.log('Donna, dopo spinta:', await ev(`T.depth()`)); await shot('female-7-inserimento');

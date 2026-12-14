@@ -57,3 +57,4 @@ CC BY-SA restano sotto la stessa licenza.
 | Rasoio per tricotomia | [Bic razor.jpg](https://commons.wikimedia.org/wiki/File:Bic_razor.jpg) | Mx. Granger | CC0 |
 
 Le illustrazioni (Traversa impermeabile monouso, Set sterile per cateterismo (telino fenestrato, garze, pinza, arcella), Sistema di fissaggio del catetere, Laccio emostatico) sono disegnate per il simulatore (SVG in `img/materiali/`) e seguono la licenza del progetto.
+Lo stesso vale per le illustrazioni delle fasi 2–4 (`img/illustrazioni/`, generate da `tools/draw-illustrations.py`).

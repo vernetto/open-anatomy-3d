@@ -70,6 +70,16 @@ select, input[type=text], #wsurl { font:inherit; padding:6px; border-radius:6px;
 .mat.bad { border-color:var(--red); background:#fbe3e3; } .mat.bad::after { content:"✗"; background:var(--red); }
 .mat.missed { border-style:dashed; border-color:var(--amber); background:#fff6e0; }
 .mat.skip { opacity:.55; }
+.opt { cursor:pointer; }
+.opt input { position:absolute; opacity:0; pointer-events:none; }
+.opt:has(input:checked) { border-color:var(--green); background:#eef7f1; box-shadow:0 0 0 3px #2e9e4b26; }
+.opt:has(input:checked)::after { content:"✓"; position:absolute; top:7px; right:7px; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--green); color:#fff; font-size:14px; font-weight:700; }
+.opt:has(input:focus-visible) { outline:3px solid #0b4f6c66; outline-offset:2px; }
+.opts .mat-img { height:110px; }
+.opts.wide { grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); }
+.chs { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; } .chs label { display:inline-flex; align-items:center; gap:3px; margin:0; }
+.technique { margin:14px 0 0; padding:12px; border:1px solid #d5e0e6; border-radius:10px; background:#fff; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+.technique .mat-img { width:260px; height:150px; border:0; flex:none; } .technique figcaption { flex:1 1 240px; line-height:1.5; }
 .crit { background:#fbe3e3; border-left:5px solid var(--red); padding:6px 14px; border-radius:6px; margin-top:12px; }
 
 .procedure-card { padding:22px 24px; }

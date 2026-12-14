@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>3D debug</title>
-<!-- Pagina di prova della vista 3D: ?sex=female  ?only=hip,skin  ?angle=90  ?tip=22  -->
+<!-- Pagina di prova della vista 3D: ?sex=female  ?only=hip,skin  ?angle=90  ?tip=22  ?retracted  ?zoom=3&zx=600&zy=200 -->
 <body style="margin:0;background:#fff"><canvas id="c" width="900" height="560"></canvas>
 <script>window.VCT = { render: { CH_COLORS: {} } };</script>
 <script src="../js/vendor/three.min.js"></script><script src="../js/model.male.js"></script><script src="../js/model.female.js"></script><script src="../js/render3d.js"></script>
@@ -8,5 +8,7 @@ const q = new URLSearchParams(location.search), sex = q.get('sex') || 'male', M 
 if (q.get('only')) { const k = q.get('only').split(','); M.parts = M.parts.filter(p => k.includes(p.id)); }
 if (q.get('hide')) { const k = q.get('hide').split(','); M.parts = M.parts.filter(p => !k.includes(p.id)); }
 const v = VCT.render3d.create(document.getElementById('c'), sex);
-v.draw({ angle: +(q.get('angle') || 40), tip: +(q.get('tip') || 0), ch: 16, catheterCm: 40, traumas: [], tone: 1, balloon: q.has('balloon'), urineFlow: q.has('flow') }, { showCatheter: q.has('tip') });
+if (q.get('zoom')) v.zoomAt(+q.get('zoom'), +(q.get('zx') || 450), +(q.get('zy') || 280));
+v.draw({ foreskinRetracted: q.has('retracted'), angle: +(q.get('angle') || 40), tip: +(q.get('tip') || 0), ch: 16, catheterCm: 40, traumas: [], tone: 1, balloon: q.has('balloon'), urineFlow: q.has('flow') }, { showCatheter: q.has('tip') });
 </script>
+

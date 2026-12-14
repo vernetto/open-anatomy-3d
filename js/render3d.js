@@ -86,14 +86,38 @@ window.VCT = window.VCT || {};
     }
     const fromAxis = (k, d, e) => { const c = C1[k], t = T1[k]; return [c[0] + t[0] * e - t[1] * d, c[1] + t[1] * e + t[0] * d]; };
 
+    /* suddivisione a punto medio dei triangoli che toccano i vertici scelti (ogni livello: 1 -> 4 triangoli).
+       Serve alla cute del pene, troppo rada per deformarsi bene quando il prepuzio viene retratto. */
+    function subdivide(pos, idx, pick, levels) {
+      let P = Array.from(pos), I = Array.from(idx), sel = new Set();
+      for (let i = 0; i < P.length / 3; i++) if (pick(P[i * 3], P[i * 3 + 1], P[i * 3 + 2])) sel.add(i);
+      for (let lv = 0; lv < levels; lv++) {
+        const mid = new Map(), out = [], nextSel = new Set(sel);
+        const m = (a, b) => { const key = a < b ? a + '_' + b : b + '_' + a; let v = mid.get(key);
+          if (v === undefined) { v = P.length / 3; P.push((P[a * 3] + P[b * 3]) / 2, (P[a * 3 + 1] + P[b * 3 + 1]) / 2, (P[a * 3 + 2] + P[b * 3 + 2]) / 2); mid.set(key, v); nextSel.add(v); }
+          return v; };
+        for (let t = 0; t < I.length; t += 3) {
+          const a = I[t], b = I[t + 1], c = I[t + 2];
+          if (!(sel.has(a) || sel.has(b) || sel.has(c))) { out.push(a, b, c); continue; }
+          const ab = m(a, b), bc = m(b, c), ca = m(c, a);
+          out.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca);
+        }
+        I = out; sel = nextSel;
+      }
+      return [new Float32Array(P), new Uint32Array(I)];
+    }
+
     /* ---- strutture ---- */
-    const deform = [];
+    const deform = [], RETR = 32;    // RETR: mm di cute (prepuzio) oltre la corona, dalla punta
     M.parts.forEach(p => {
-      const q = dec(p.pos, Uint16Array), pos = new Float32Array(q.length);
+      const q = dec(p.pos, Uint16Array);
+      let pos = new Float32Array(q.length), index = dec(p.idx, p.idx32 ? Uint32Array : Uint16Array);
       for (let i = 0; i < q.length; i++) pos[i] = M.min[i % 3] + q[i] / 65535 * M.size[i % 3];
+      if (p.id === 'skin' && p.penis && hasPenis)          // cute del pene più fitta (vicino all'asse, oltre la radice)
+        [pos, index] = subdivide(pos, index, (x, y, z) => { const [k, , e, r] = toAxis(y, z); return k > 0 && Math.hypot(x, r) < 42 && e > -10; }, 3);
       const g = new T.BufferGeometry();
       g.setAttribute('position', new T.BufferAttribute(pos, 3));
-      g.setIndex(new T.BufferAttribute(dec(p.idx, p.idx32 ? Uint32Array : Uint16Array), 1));
+      g.setIndex(new T.BufferAttribute(index, 1));
       g.computeVertexNormals();
       const clip = [cutPlane];
       if (p.id !== 'skin') scene.add(new T.Mesh(g, new T.MeshLambertMaterial({ color: p.color, side: T.FrontSide, clippingPlanes: clip })));
@@ -111,7 +135,22 @@ window.VCT = window.VCT || {};
           // la cute segue il pene solo vicino all'asse (non addome e cosce); ciò che sta dietro la radice resta fermo
           w[i] = (k === 0 && e <= 0) ? 0 : (p.id === 'skin' ? 1 - smooth(30, 40, Math.hypot(pos[i * 3], r)) : 1);
         }
-        deform.push({ g, base: pos.slice(), w, ax });
+        const d = { g, base: pos.slice(), w, ax };
+        if (p.id === 'skin') {
+          // prepuzio retratto: la cute oltre un piano perpendicolare al pene, RETR mm prima della punta, viene
+          // riportata dietro quel piano (anello di 5 mm, un po' più largo). Posizione a riposo calcolata una volta sola.
+          const tipR = C0[NS], tR = T0[NS], ax2 = new Float32Array(n * 3), moved = new Uint8Array(n);
+          for (let i = 0; i < n; i++) {
+            const y = pos[i * 3 + 1], z = pos[i * 3 + 2], proj = (y - tipR[0]) * tR[0] + (z - tipR[1]) * tR[1];
+            if (w[i] === 0 || proj <= -RETR || ax[i * 3] * L / NS + ax[i * 3 + 2] < L - RETR - 8) continue;   // oltre il piano e nell'ultimo tratto dell'asse
+            const f = Math.min(1, (proj + RETR) / (RETR + 10)), p2 = -RETR - 5 * Math.sin(f * Math.PI / 2), bulge = 1 + 0.08 * Math.sin(f * Math.PI);
+            const qy = y - tipR[0] - tR[0] * proj, qz = z - tipR[1] - tR[1] * proj;
+            const [k, dd, e] = toAxis(tipR[0] + tR[0] * p2 + qy * bulge, tipR[1] + tR[1] * p2 + qz * bulge);
+            ax2[i * 3] = k; ax2[i * 3 + 1] = dd; ax2[i * 3 + 2] = e; moved[i] = 1;
+          }
+          d.ax2 = ax2; d.moved = moved;
+        }
+        deform.push(d);
       }
     });
 
@@ -134,6 +173,14 @@ window.VCT = window.VCT || {};
     const scrI = new T.Mesh(scrIn, new T.MeshBasicMaterial({ color: 0xf0c8ac, side: T.BackSide, clippingPlanes: [cutPlane], depthWrite: false })); scrI.renderOrder = -1; scene.add(scrI);
     }
 
+    /* ---- prepuzio: nel modello la cute copre la punta del pene (prepuzio non retratto). Per retrarlo, la cute
+       degli ultimi RETR mm è spinta indietro in un anello dietro la corona (vedi le strutture): si scopre il glande. */
+    let retracted = false;
+    function axisPoint(sv, d) {                             // (Y, Z) a distanza sv (mm) dalla radice lungo l'asse piegato, scostato di d
+      const k = Math.max(0, Math.min(NS, Math.floor(sv * NS / L))), e = sv - k * L / NS;
+      return fromAxis(k, d, e);
+    }
+
     /* ---- catetere, palloncino, sfintere, segni ---- */
     const catMat = new T.MeshLambertMaterial({ color: 0xf3ead2 });
     const cat = new T.Mesh(new T.BufferGeometry(), catMat); scene.add(cat);
@@ -153,15 +200,16 @@ window.VCT = window.VCT || {};
       return [cm, arc0[best]];
     })).concat([[M.endCm || 25, arc0[arc0.length - 1]]]);
 
-    function setAngle(theta) {
-      if (theta === curAngle) return; curAngle = theta;
+    function setAngle(theta, retr = retracted) {
+      if (theta === curAngle && retr === retracted) return; curAngle = theta; retracted = retr;
       if (!hasPenis) { line = line0.concat(M.bladderPath); arc = arcOf(line); return; }
       bendTo(theta);
-      deform.forEach(({ g, base, w, ax }) => {
+      deform.forEach(({ g, base, w, ax, ax2, moved }) => {
         const pos = g.attributes.position.array;
         for (let i = 0; i < w.length; i++) {
           if (w[i] === 0) continue;
-          const r = fromAxis(ax[i * 3], ax[i * 3 + 1], ax[i * 3 + 2]), by = base[i * 3 + 1], bz = base[i * 3 + 2];
+          const A = retracted && moved && moved[i] ? ax2 : ax, r = fromAxis(A[i * 3], A[i * 3 + 1], A[i * 3 + 2]);
+          const by = base[i * 3 + 1], bz = base[i * 3 + 2];
           pos[i * 3 + 1] = by + (r[0] - by) * w[i]; pos[i * 3 + 2] = bz + (r[1] - bz) * w[i];
         }
         g.attributes.position.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere();
@@ -188,7 +236,7 @@ window.VCT = window.VCT || {};
     let lastKey = '';
     function draw(st, opts) {
       opts = opts || {};
-      setAngle(st.angle);
+      setAngle(st.angle, hasPenis && !!st.foreskinRetracted);
       const show = !!opts.showCatheter, r = Math.max(1.6, st.ch / 6);     // Ch/3 = diametro in mm
       cat.visible = hub.visible = tipBall.visible = show;
       const tip = st.tip, outCm = Math.min(Math.max(0, st.catheterCm - Math.max(0, tip)), M.outMaxCm || 13);   // tratto esterno visibile: il raccordo resta inquadrato
