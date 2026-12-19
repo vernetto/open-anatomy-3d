@@ -44,3 +44,4 @@ Modelli anatomici derivati: CC BY-SA 4.0. Foto e librerie: vedi [ATTRIBUTION.md]
 
 ## Sviluppi
 - [Siringa reale e braccio di silicone](docs/siringa-reale.md): progetto e lista dei componenti per guidare il simulatore con una siringa vera dotata di sensori.
+- Software già pronto: `js/device.js` (Web Serial, calibrazione in due pose, sensore simulato), pannello «Siringa reale con sensori» nella procedura, firmware in `firmware/siringa/siringa.ino` (non ancora provato sull'hardware), test `tests/t20.mjs`.

@@ -108,6 +108,18 @@ tutor, valutazione) resta com'è.
 
 ---
 
+## 6 bis. Stato del software (20/12/2026)
+
+Già fatto e provato con il sensore simulato (`tests/t20.mjs`):
+- `js/device.js`: lettura Web Serial delle righe JSON, calcolo di angolo con la cute e direzione dal quaternione,
+  calibrazione in due pose (salvata nel browser), **sensore simulato** con tre cursori che produce le stesse righe del dispositivo vero.
+- Nella procedura con l'ago, pannello **«Siringa reale con sensori»**: collega (USB) o sensore simulato, calibra, valori in diretta.
+  Con la siringa calibrata angolo e direzione seguono la siringa finché l'ago è fuori dalla cute, la profondità segue il sensore,
+  i pulsanti ▲/▼ spariscono; tornando a profondità 0 l'ago risulta estratto. Il punto d'ingresso si sceglie con un clic (fase 1).
+  I contatti del braccio (vena, arteria, nervo) producono i messaggi e le correzioni della tutor.
+- `firmware/siringa/siringa.ino`: firmware Arduino per QT Py RP2040 o Pico con BNO085 + TMAG5273 (o VL6180X) e contatti;
+  **non ancora compilato né provato sull'hardware**. La tabella campo → millimetri dell'ago retrattile va misurata (comando `r`).
+
 ## 7. Percorso consigliato
 
 1. **Prototipo (1–2 settimane, circa 50–60 €).**

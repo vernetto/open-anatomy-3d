@@ -131,3 +131,12 @@ figure.ill figcaption { font-size:13.5px; line-height:1.45; margin-top:6px; } fi
 #tutor.muted .tu-av { background:#8a98a2; }
 @media print { #tutor { display:none; } }
 .tu-intro { background:#eef6fa; border-radius:8px; padding:8px 12px; max-width:980px; line-height:1.5; }
+/* siringa reale */
+.devbox .dev { background:#f3f7fa; border:1px solid #d3e1ea; border-radius:8px; padding:6px 10px; margin:6px 0; }
+.devbox .dev.on { background:#e9f6ee; border-color:#9fd3b0; }
+.devbox summary { cursor:pointer; font-weight:600; }
+.proc-side.dev-on .pushbtns { display:none; }
+.devcal { position:fixed; inset:0; background:rgba(10,30,40,.45); z-index:60; display:flex; align-items:center; justify-content:center; }
+.devcal-box { background:#fff; border-radius:12px; padding:18px 22px; max-width:480px; box-shadow:0 8px 30px rgba(0,0,0,.3); line-height:1.5; }
+.devsim { position:fixed; left:16px; bottom:16px; z-index:55; background:#fff; border:1px solid #cfe0ea; border-radius:10px; padding:10px 14px; box-shadow:0 4px 14px rgba(0,0,0,.18); display:grid; gap:4px; font-size:13px; width:280px; }
+.devsim[hidden] { display:none; } .devsim input[type=range] { width:100%; }

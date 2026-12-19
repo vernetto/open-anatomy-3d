@@ -499,6 +499,7 @@ window.VAP = window.VAP || {};
     const btn = (id, label, cls = '') => `<button id="${id}" class="${cls}" type="button">${label}</button>`;
     side.innerHTML = `
       <div class="status" id="status"></div>
+      <div class="devbox" id="devbox"></div>
       <label class="ctl">${tt(U.angle)}: <b id="angV"></b><input type="range" id="ang" min="5" max="90" value="${sim.st.angle}"></label>
       ${p.id !== 'imvg' ? `<label class="ctl">${tt(U.direction)}: <b id="azV"></b><input type="range" id="az" min="-90" max="90" value="0"></label>` : ''}
       <div class="pushbtns"><button class="hold push" id="push" type="button">${tt(U.push)}</button><button class="hold pull" id="pull" type="button">${tt(U.pull)}</button></div>
@@ -564,8 +565,9 @@ window.VAP = window.VAP || {};
       const s = sim.st;
       progress(labels, R.phase); $('#instr').innerHTML = t(instr[R.phase]);
       if (R.saidPhase !== R.phase) { TU.say(instr[R.phase], { prio: R.saidPhase === undefined ? 'replace' : 'low', repeatMs: 0 }); R.saidPhase = R.phase; }
-      $('#angV').textContent = Math.round(s.angle) + '°'; $('#ang').disabled = s.depth > 0.3;
-      if ($('#azV')) { $('#azV').textContent = (s.az > 0 ? '+' : '') + Math.round(s.az) + '°'; $('#az').disabled = s.depth > 0.3; }
+      const dv = devOn();
+      $('#angV').textContent = Math.round(s.angle) + '°'; $('#ang').disabled = s.depth > 0.3 || dv; if (dv) $('#ang').value = s.angle;
+      if ($('#azV')) { $('#azV').textContent = (s.az > 0 ? '+' : '') + Math.round(s.az) + '°'; $('#az').disabled = s.depth > 0.3 || dv; if (dv) $('#az').value = s.az; }
       const tip = s.inside ? (s.inside.id === 'subcutis' ? t(U.fat) : s.inside.id === 'skin' ? t(U.skin) : sim.partName(s.inside.id) + (s.inside.cls === 'vein' || s.inside.cls === 'artery' ? ' (' + t(U.lumen) + ')' : '')) : '—';
       $('#status').innerHTML = `<b>${tt(U.depth)}:</b> ${s.depth.toFixed(1)} mm / ${s.len} mm · ${P.needle.gauge}<br><b>${tt(U.tipIn)}:</b> ${esc(tip)}<br><span class="small">${tt(U.attempts)}: ${s.attempts}${R.tq ? ` · ${tt(L('laccio', 'tourniquet'))} ${Math.round(R.tqSec)} s` : ''}${p.id === 'abg' && R.fillT > 0 ? ` · ${tt(L('campione', 'sample'))} ${(R.fillT * 1.5).toFixed(1)} ml` : ''}</span>`;
       $('#acts').innerHTML = acts(); bindActs();
@@ -579,6 +581,7 @@ window.VAP = window.VAP || {};
       } else $('#aheadBox').innerHTML = '';
     }
     ctl.refresh = refresh;
+    deviceLink(p, st, sim, R);
     /* suggerimento della tutor se lo studente resta fermo (solo in allenamento) */
     if (training()) TU.setHint(() => {
       const s = sim.st, ang = Math.round(s.angle), [a0, a1] = P.okAngle, inside = s.depth > 0.3;
@@ -624,6 +627,89 @@ window.VAP = window.VAP || {};
     if (p.id === 'imvg') drawLandmarks();
     st.showHint(t(p.id === 'imvg' ? L('Clicca sulle prominenze ossee per palparle', 'Click on the bony prominences to palpate them') : U.pickSite), true); setTimeout(() => st.showHint('', false), 4000);
     sim.update(); refresh();
+  }
+
+  /* ---- siringa reale con sensori (js/device.js): pannello, calibrazione, letture → simulazione ---- */
+  const devOn = () => !!(VAP.device && VAP.device.connected && VAP.device.cal);
+  function deviceLink(p, st, sim, R) {
+    const D = VAP.device, box = $('#devbox'); if (!D || !box) return;
+    const P = p.proc, cl = (x, a, b) => Math.max(a, Math.min(b, x));
+    const toward = p.id === 'imvg' ? L('verso i piedi del paziente', 'towards the patient\'s feet') : L('verso la spalla', 'towards the shoulder');
+    function draw() {
+      $('#side').classList.toggle('dev-on', devOn());
+      if (!D.connected) {
+        box.innerHTML = `<details class="dev"><summary>🖊️ ${tt(L('Siringa reale con sensori', 'Real syringe with sensors'))}</summary>
+          <p class="small">${tt(L('Collega la siringa con i sensori al computer (USB) e usala sul braccio di silicone: inclinazione e profondità arrivano qui. Senza hardware puoi provare il sensore simulato.', 'Connect the sensor syringe to the computer (USB) and use it on the silicone arm: tilt and depth come through here. Without hardware you can try the simulated sensor.'))}</p>
+          <button id="devSer" type="button">🔌 ${tt(L('Collega la siringa (USB)', 'Connect the syringe (USB)'))}</button><button id="devSim" type="button">🧪 ${tt(L('Sensore simulato', 'Simulated sensor'))}</button>
+          ${D.error ? `<p class="warn small">${esc(D.error)}</p>` : ''}</details>`;
+        box.querySelector('#devSer').onclick = async () => { try { await D.connectSerial(); } catch (e) { D.error = e.message; draw(); } };
+        box.querySelector('#devSim').onclick = () => D.startSim();
+        return;
+      }
+      box.innerHTML = `<div class="dev on"><b>🖊️ ${tt(D.source === 'sim' ? L('Sensore simulato', 'Simulated sensor') : L('Siringa collegata', 'Syringe connected'))}</b> <span class="small" id="devRate"></span>
+        <div id="devVal" class="small"></div>
+        <button id="devCal" type="button" class="${D.cal ? '' : 'primary'}">${tt(D.cal ? L('Ricalibra', 'Recalibrate') : L('Calibra', 'Calibrate'))}</button><button id="devOff" type="button" class="ghost">${tt(L('Scollega', 'Disconnect'))}</button></div>`;
+      box.querySelector('#devCal').onclick = calWizard;
+      box.querySelector('#devOff').onclick = () => D.disconnect();
+      values();
+    }
+    function values() {
+      const v = box.querySelector('#devVal'), r = box.querySelector('#devRate'), x = D.last; if (!v) return;
+      r.textContent = D.rate ? `· ${D.rate} ${t(L('letture/s', 'readings/s'))}` : `· ${t(L('in attesa di dati…', 'waiting for data…'))}`;
+      v.innerHTML = !x ? '' : !D.cal ? tt(L('Da calibrare: premi «Calibra».', 'Needs calibration: press «Calibrate».'))
+        : `${tt(U.angle)}: <b>${Math.round(x.angle)}°</b> · ${tt(U.direction)}: <b>${x.az > 0 ? '+' : ''}${Math.round(x.az)}°</b> · ${tt(U.depth)}: <b>${x.d.toFixed(1)} mm</b>${x.c ? ` · ${tt(L('contatto', 'contact'))}: <b>${esc(x.c)}</b>` : ''}`;
+    }
+    function calWizard() {
+      const m = document.createElement('div'); m.className = 'devcal'; document.body.appendChild(m);
+      let qA = null;
+      const steps = [
+        L(`<b>Posa 1 di 2.</b> Appoggia la siringa <b>piatta sulla cute</b>, lungo la vena, con la punta ${t(toward)}. Tienila ferma e premi «Registra».`, `<b>Pose 1 of 2.</b> Lay the syringe <b>flat on the skin</b>, along the vein, with the tip ${t(toward)}. Hold it still and press «Record».`),
+        L('<b>Posa 2 di 2.</b> Tieni la siringa <b>perpendicolare alla cute, punta in giù</b>, ferma, e premi «Registra».', '<b>Pose 2 of 2.</b> Hold the syringe <b>perpendicular to the skin, tip down</b>, still, and press «Record».')];
+      const show = i => {
+        m.innerHTML = `<div class="devcal-box"><h3>${tt(L('Calibrazione della siringa', 'Syringe calibration'))}</h3><p>${t(steps[i])}</p>
+          <p class="small">${tt(L('Il braccio di silicone deve stare fermo sulla sua base, con la cute del punto di puntura rivolta verso l\'alto.', 'The silicone arm must stay still on its base, with the skin of the puncture site facing up.'))}</p>
+          <button class="primary" id="cRec" type="button">${tt(L('Registra', 'Record'))}</button><button id="cX" type="button">${tt(L('Annulla', 'Cancel'))}</button><p id="cMsg" class="small"></p></div>`;
+        m.querySelector('#cX').onclick = () => m.remove();
+        m.querySelector('#cRec').onclick = async () => {
+          const b = m.querySelector('#cRec'); b.disabled = true; m.querySelector('#cMsg').textContent = t(L('Tieni ferma la siringa…', 'Hold the syringe still…'));
+          const q = await D.sampleQ(400);
+          if (!q) { m.querySelector('#cMsg').textContent = t(L('Nessun dato dalla siringa: controlla il collegamento.', 'No data from the syringe: check the connection.')); b.disabled = false; return; }
+          if (i === 0) { qA = q; TU.say(steps[1], { prio: 'replace', repeatMs: 0 }); return show(1); }
+          const c = D.calibrate(qA, q); m.remove();
+          if (c.quality < 0.8) TU.say(L('Le due pose non mi convincono: la siringa non era piatta nella prima o verticale nella seconda. Ripeti la calibrazione.', 'I am not convinced by the two poses: the syringe was not flat in the first or vertical in the second. Repeat the calibration.'), { prio: 'replace', repeatMs: 0 });
+          else TU.say(L('Calibrazione fatta. Ora scegli sullo schermo il punto d\'ingresso con un clic, poi lavora con la siringa vera: angolo e profondità li leggo io.', 'Calibration done. Now pick the entry point on the screen with a click, then work with the real syringe: I read the angle and the depth.'), { prio: 'replace', repeatMs: 0 });
+          draw(); refresh2();
+        };
+        TU.say(steps[i], { prio: 'replace', repeatMs: 0 });
+      };
+      show(0);
+    }
+    const refresh2 = () => sim.update();
+    /* letture → simulazione, 20 volte al secondo */
+    let lastD = 0, lastC = null, warned = false, tick = 0;
+    S.timers.push(setInterval(() => {
+      if (++tick % 4 === 0) values();
+      if (!devOn() || !D.last || D.last.angle == null) return;
+      const x = D.last, s = sim.st; let changed = false;
+      if (s.depth <= 0.5) {
+        const a = Math.round(cl(x.angle, 5, 90) * 2) / 2, z = Math.round(cl(x.az, -90, 90) * 2) / 2;
+        if (Math.abs(a - s.angle) >= 0.5 || Math.abs(z - s.az) >= 0.5) { s.angle = a; s.az = z; changed = true; }
+      }
+      if (!s.entry) { if (x.d > 1 && !warned) { warned = true; TU.say(L('Prima di pungere scegli sullo schermo, con un clic, il punto d\'ingresso che corrisponde a quello del braccio di silicone.', 'Before puncturing, click on the screen to choose the entry point matching the one on the silicone arm.'), { prio: 'high' }); } if (changed) sim.update(); return; }
+      if (Math.abs(x.d - lastD) > 0.15) {
+        if (x.d < 0.3 && s.depth > 1) sim.withdrawAll(); else sim.advance(x.d - s.depth);
+        lastD = x.d; changed = false;
+      }
+      if (changed) sim.update();
+      if (x.c !== lastC) {
+        lastC = x.c;
+        if (x.c === 'nerve') st.say('⚡ ' + t(L('Contatto con il nervo nel braccio di silicone: scossa! Estrai subito l\'ago.', 'Contact with the nerve in the silicone arm: shock! Remove the needle at once.')), 'bad', 5000);
+        else if (x.c === 'artery') st.say(t(L('Contatto con l\'arteria del braccio di silicone.', 'Contact with the artery of the silicone arm.')), p.id === 'abg' ? 'ok' : 'bad', 4000);
+        else if (x.c === 'vein') st.say(t(L('Contatto con la vena del braccio di silicone.', 'Contact with the vein of the silicone arm.')), p.id === 'venipuncture' ? 'ok' : 'warn', 4000);
+      }
+    }, 50));
+    const off = D.onChange(() => { if (S.step === 3 && document.body.contains(box)) { draw(); if (D.connected && !D.cal) TU.say(L('Siringa collegata. Prima di cominciare va calibrata: premi «Calibra» e segui le due pose.', 'Syringe connected. Before starting it needs calibrating: press «Calibrate» and follow the two poses.'), { prio: 'replace' }); } else off(); });
+    draw();
   }
 
   /* ---- sondino naso-gastrico ---- */
