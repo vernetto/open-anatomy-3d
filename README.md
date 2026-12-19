@@ -15,12 +15,19 @@ Flusso per ogni procedura: **Preparazione** (materiale con foto, sequenza, compi
 strutture chiave, schemi e foto) → **Procedura** (3D, con la striscia «che cosa attraversi») → **Valutazione** (punteggio, errori critici,
 punti chiave, stampa). Modalità allenamento (linea di mira e anteprima degli strati) o esame.
 
+**Spiegazioni e tutor vocale.** Ogni oggetto del materiale ha una scheda «che cos'è e a che cosa serve» (tasto *i*) e, dopo la
+verifica, il motivo per cui serve o non serve in quella procedura; ogni passaggio della sequenza ha il suo «perché».
+Giulia, la tutor, parla con la voce del browser (Web Speech API, nessun audio registrato) e scrive in un fumetto quello che dice:
+presenta il caso, legge le istruzioni di ogni fase, spiega le strutture anatomiche cliccate, corregge gli errori mentre accadono
+(nervo, arteria, vena trapassata, laccio troppo lungo, trachea…) e, in allenamento, dopo 16 s di inattività suggerisce la mossa
+successiva. In esame tace sugli errori e non dà suggerimenti. Voce e velocità si scelgono dal fumetto; si può silenziare (restano i sottotitoli).
+
 ## Uso
 Aprire `index.html` in un browser recente (WebGL). Nessun server necessario. `?lang=it|en` forza la lingua.
 Per i test: `?proc=venipuncture|abg|imvg|ngt&step=1..4&skip=1`.
 
 ## Struttura
-- `js/data.js` testi, scenari, materiale, sequenze, parametri; `js/i18n.js` lingua; `js/illus.js` schemi SVG; `js/photos.js` foto (generato)
+- `js/data.js` testi, scenari, materiale, sequenze, parametri; `js/explain.js` spiegazioni del materiale e dei passaggi; `js/tutor.js` tutor vocale; `js/i18n.js` lingua; `js/illus.js` schemi SVG; `js/photos.js` foto (generato)
 - `js/engine3d.js` scena three.js, cute ricostruita, analisi della traiettoria dell'ago (intersezioni raggio/triangolo, distanza dai nervi)
 - `js/procs.js` simulazioni (ago, sondino), `js/app.js` flusso e valutazione
 - `js/model.{arm,wrist,hip,head}.js` modelli regionali (generati)

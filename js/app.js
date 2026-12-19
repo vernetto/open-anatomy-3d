@@ -7,6 +7,9 @@ window.VAP = window.VAP || {};
   const main = () => $('#main');
   const S = { proc: null, mode: 'training', skipPrep: false, step: 0, prepTab: 0, prep: {}, stages: {}, sim: null, result: null, timers: [] };
   VAP.app = S;
+  const TU = VAP.tutor, training = () => S.mode === 'training';
+  const once = (key, text, o = { prio: 'replace' }) => { S.spoken ||= new Set(); if (S.spoken.has(key)) return; S.spoken.add(key); TU.say(text, o); };
+  const lst = a => a.map(x => t(x)).join('; ');
 
   function photoHtml(key, cls = '') {
     const p = VAP.photos[key]; if (!p) return '';
@@ -23,10 +26,10 @@ window.VAP = window.VAP || {};
     $('footer').textContent = t(U.footer);
     document.title = `${t(U.title)} – ${t(L('simulatore di procedure infermieristiche', 'nursing procedure simulator'))}`;
   }
-  $('#lang').addEventListener('click', () => { VAP.setLang(VAP.lang === 'it' ? 'en' : 'it'); render(); });
+  $('#lang').addEventListener('click', () => { VAP.setLang(VAP.lang === 'it' ? 'en' : 'it'); TU.stop(); TU.labels(); S.spoken = new Set(); render(); });
 
   function render() {
-    stopTimers(); header();
+    stopTimers(); header(); TU.setHint(null);
     if (S.kd) { document.removeEventListener('keydown', S.kd); S.kd = null; }
     [renderHome, renderPrep, renderAnatomy, renderProcedure, renderAssessment][S.step]();
     window.scrollTo(0, 0);
@@ -38,6 +41,7 @@ window.VAP = window.VAP || {};
   function renderHome() {
     main().innerHTML = `
       <section class="card hero"><h1>${tt(U.heroTitle)}</h1><p>${tt(U.heroText)}</p>
+        <p class="tu-intro">👩‍⚕️ ${tt(L('Giulia, la tutor, ti accompagna a voce: ti presenta il caso, ti spiega a che cosa serve il materiale e perché si fa ogni passaggio, ti corregge mentre lavori e, se ti blocchi, ti suggerisce la mossa successiva. Puoi silenziarla dal fumetto in basso a destra: i sottotitoli restano.', 'Giulia, your tutor, guides you by voice: she introduces the case, explains what each piece of equipment is for and why each step is done, corrects you as you work and, if you get stuck, suggests the next move. You can mute her from the bubble at the bottom right: the subtitles stay.'))}</p>
         <div class="modes"><b>${tt(U.mode)}:</b>
           <label class="radio"><input type="radio" name="mode" value="training" ${S.mode === 'training' ? 'checked' : ''}> ${tt(U.training)} <span class="small">– ${tt(U.trainingHint)}</span></label>
           <label class="radio"><input type="radio" name="mode" value="exam" ${S.mode === 'exam' ? 'checked' : ''}> ${tt(U.exam)} <span class="small">– ${tt(U.examHint)}</span></label>
@@ -57,7 +61,7 @@ window.VAP = window.VAP || {};
   }
   function start(id) {
     S.proc = VAP.procs[id]; S.prep = { equip: new Set(), seq: [], equipDone: null, seqDone: null, special: null, habitus: 'average', needleLen: 38, tubeOrder: [], allen: null };
-    S.prepTab = 0; S.sim = null; S.result = null;
+    S.prepTab = 0; S.sim = null; S.result = null; S.spoken = new Set();
     if (S.stages[id]) { S.stages[id].wrap.remove(); delete S.stages[id]; }
     go(S.skipPrep ? 2 : 1);
   }
@@ -80,20 +84,43 @@ window.VAP = window.VAP || {};
     box.innerHTML = `<h3>${tt(L('Prepara il materiale', 'Prepare the equipment'))}</h3><p>${tt(U.equipIntro)}</p>
       <div class="mats ${locked ? 'locked' : ''}">${order.map(id => { const e = p.equipment.find(x => x.id === id);
         let c = sel.has(id) ? 'on' : ''; if (locked) c = sel.has(id) ? (e.ok ? 'on good' : 'bad') : (e.ok ? 'missed' : 'skip');
-        return `<button class="mat ${c}" data-id="${id}" type="button">${photoHtml(e.photo)}<span class="mat-label">${tt(e.label)}</span></button>`; }).join('')}</div>
+        return `<button class="mat ${c}" data-id="${id}" type="button" title="${esc(t(e.desc || ''))}">${photoHtml(e.photo)}<span class="mat-label">${tt(e.label)}</span>${e.desc ? `<span class="mat-i" data-info="${id}" title="${tt(L('Che cos\'è e a che cosa serve', 'What it is and what it is for'))}">i</span>` : ''}</button>`; }).join('')}</div>
+      <div class="matinfo" id="matinfo"></div>
       <div class="actions">${locked ? `<button class="primary" id="nx">${tt(U.next)}</button>` : `<button class="primary" id="ok">${tt(U.confirm)}</button>`}</div><div id="fb"></div>`;
-    if (!locked) box.querySelectorAll('.mat').forEach(b => b.onclick = () => { const id = b.dataset.id; sel.has(id) ? sel.delete(id) : sel.add(id); b.classList.toggle('on'); });
+    const info = id => { const e = p.equipment.find(x => x.id === id);
+      box.querySelector('#matinfo').innerHTML = `<b>${tt(e.label)}</b><br>${tt(e.desc)}${locked && e.ok && e.use ? `<br><b>${tt(L('In questa procedura', 'In this procedure'))}:</b> ${tt(e.use)}` : ''}${locked && !e.ok && e.why ? `<br><b>${tt(L('Qui non serve', 'Not needed here'))}:</b> ${tt(e.why)}` : ''}`;
+      TU.say(t(e.label) + '. ' + t(e.desc) + (locked && e.ok && e.use ? ' ' + t(e.use) : '') + (locked && !e.ok && e.why ? ' ' + t(L('Qui però non serve: ', 'But it is not needed here: ')) + t(e.why) : ''), { prio: 'replace', repeatMs: 0 }); };
+    box.querySelectorAll('.mat').forEach(b => b.onclick = ev => {
+      const id = b.dataset.id;
+      if (ev.target.closest('.mat-i')) { ev.stopPropagation(); return info(id); }
+      if (locked) return info(id);
+      sel.has(id) ? sel.delete(id) : sel.add(id); b.classList.toggle('on');
+      const e = p.equipment.find(x => x.id === id);
+      if (training() && sel.has(id) && !e.ok) TU.say(L('Mmh… sei sicuro che serva? Tocca la «i» sulla scheda e pensa a che cosa ti serve davvero.', 'Hmm… are you sure you need that? Tap the «i» on the card and think about what you really need.'), { prio: 'replace', key: 'doubt', repeatMs: 4000 });
+    });
+    if (!locked) once('equip', t(p.scenario.title) + '. ' + t(p.scenario.text) + ' ' + t(L('Cominciamo dal carrello: seleziona tutto il materiale che serve, e niente altro. Se non riconosci un oggetto, tocca la «i»: ti dico che cos\'è.', 'Let us start with the trolley: select all the equipment you need, and nothing else. If you do not recognise an item, tap the «i» and I will tell you what it is.')));
     const fb = () => {
       const miss = p.equipment.filter(e => e.ok && !sel.has(e.id)), wrong = p.equipment.filter(e => !e.ok && sel.has(e.id));
       return `<div class="feedback"><b>${tt(U.feedback)}</b><ul>${!miss.length && !wrong.length ? `<li class="ok">${tt(U.complete)}</li>` : ''}
-        ${miss.map(e => `<li class="ko">${tt(U.missing)}: ${tt(e.label)}</li>`).join('')}
+        ${miss.map(e => `<li class="ko">${tt(U.missing)}: ${tt(e.label)}${e.use ? `<span class="use">${tt(L('A che cosa serve', 'What it is for'))}: ${tt(e.use)}</span>` : ''}</li>`).join('')}
         ${wrong.map(e => `<li class="ko">${tt(U.wrong)}: ${tt(e.label)} – ${tt(e.why)}</li>`).join('')}
-        ${S.mode === 'training' ? p.equipment.filter(e => !e.ok && !sel.has(e.id)).map(e => `<li class="ok small">✓ ${tt(e.label)}: ${tt(e.why)}</li>`).join('') : ''}</ul></div>`;
+        ${p.equipment.filter(e => e.ok && sel.has(e.id)).map(e => `<li class="ok small">✓ ${tt(e.label)}${e.use ? ` – ${tt(e.use)}` : ''}</li>`).join('')}
+        ${p.equipment.filter(e => !e.ok && !sel.has(e.id)).map(e => `<li class="ok small">✗ ${tt(L('Giustamente lasciato fuori', 'Rightly left out'))}: ${tt(e.label)} – ${tt(e.why)}</li>`).join('')}</ul>
+        <p class="small">${tt(L('Clicca una scheda per rileggere che cos\'è e perché serve (o perché no).', 'Click a card to read again what it is and why it is needed (or not).'))}</p></div>`;
+    };
+    const equipSpeech = () => {
+      const miss = p.equipment.filter(e => e.ok && !sel.has(e.id)), wrong = p.equipment.filter(e => !e.ok && sel.has(e.id));
+      if (!miss.length && !wrong.length) return TU.praise() + ' ' + t(L('Il carrello è completo e non c\'è niente di superfluo. Passiamo alla sequenza.', 'The trolley is complete with nothing extra. Let us move on to the sequence.'));
+      let x = '';
+      if (miss.length) x += t(L('Ti è sfuggito qualcosa. ', 'You missed something. ')) + miss.slice(0, 3).map(e => t(e.label) + ': ' + t(e.use || e.desc)).join(' ') + ' ';
+      if (wrong.length) x += t(L('E hai preso qualcosa che non serve. ', 'And you took something you do not need. ')) + wrong.slice(0, 3).map(e => t(e.label) + ': ' + t(e.why)).join(' ');
+      return x;
     };
     if (locked) box.querySelector('#fb').innerHTML = fb();
     const ok = box.querySelector('#ok'); if (ok) ok.onclick = () => {
       const good = p.equipment.filter(e => e.ok), right = good.filter(e => sel.has(e.id)).length, wrong = p.equipment.filter(e => !e.ok && sel.has(e.id)).length;
       S.prep.equipDone = { score: Math.max(0, (right - wrong) / good.length), miss: good.length - right, wrong };
+      TU.say(equipSpeech(), { prio: 'replace', repeatMs: 0 });
       renderPrep();
     };
     const nx = box.querySelector('#nx'); if (nx) nx.onclick = nextPrep;
@@ -128,21 +155,36 @@ window.VAP = window.VAP || {};
     const correct = sq.steps.map(s => s.id);
     box.innerHTML = `<h3>${tt(sq.title)}</h3><p>${tt(U.seqIntro)}</p><div id="sq"></div><div class="actions">${locked ? `<button class="primary" id="nx">${tt(U.next)}</button>` : `<button class="primary" id="ok">${tt(U.check)}</button>`}</div><div id="fb"></div>`;
     seqWidget(box.querySelector('#sq'), items, S.prep.seq, { locked, correct });
+    if (!locked) once('seq', t(U.seqIntro) + ' ' + t(L('Per ogni passaggio chiediti perché si fa: se non trovi un motivo, forse è un\'azione sbagliata.', 'For each step ask yourself why it is done: if you cannot find a reason, it may be a wrong action.')));
     if (locked) {
       const wrong = S.prep.seq.filter(id => !correct.includes(id)).map(id => sq.distractors.find(d => d.id === id));
       const miss = sq.steps.filter(s => !S.prep.seq.includes(s.id));
       box.querySelector('#fb').innerHTML = `<div class="feedback"><b>${tt(U.feedback)}</b><ul>
         ${S.prep.seqDone.score > 0.98 ? `<li class="ok">${tt(U.seqOk)}</li>` : ''}
-        ${miss.map(s => `<li class="ko">${tt(U.seqMissing)}: ${tt(s.label)}</li>`).join('')}
+        ${miss.map(s => `<li class="ko">${tt(U.seqMissing)}: ${tt(s.label)}${s.why ? `<span class="use">${tt(L('Perché', 'Why'))}: ${tt(s.why)}</span>` : ''}</li>`).join('')}
         ${wrong.map(d => `<li class="ko">${tt(U.seqWrong)}: ${tt(d.label)} – ${tt(d.why)}</li>`).join('')}</ul>
-        <p><b>${tt(L('Sequenza corretta', 'Correct sequence'))}:</b></p><ol class="small">${sq.steps.map(s => `<li>${tt(s.label)}</li>`).join('')}</ol>
+        <p><b>${tt(L('Sequenza corretta, e perché', 'Correct sequence, and why'))}:</b></p><ol class="small">${sq.steps.map(s => `<li>${tt(s.label)}${s.why ? `<span class="seq-why">→ ${tt(s.why)}</span>` : ''}</li>`).join('')}</ol>
         ${S.mode === 'training' ? `<p class="small">${sq.distractors.map(d => `✗ ${tt(d.label)}: ${tt(d.why)}`).join('<br>')}</p>` : ''}</div>`;
       box.querySelector('#nx').onclick = nextPrep;
-    } else box.querySelector('#ok').onclick = () => { S.prep.seqDone = { score: seqScore(S.prep.seq, correct) }; renderPrep(); };
+    } else box.querySelector('#ok').onclick = () => {
+      S.prep.seqDone = { score: seqScore(S.prep.seq, correct) };
+      const wrong = S.prep.seq.filter(id => !correct.includes(id)).map(id => sq.distractors.find(d => d.id === id)), miss = sq.steps.filter(s => !S.prep.seq.includes(s.id));
+      const misplaced = S.prep.seq.filter((id, i) => correct.includes(id) && correct.indexOf(id) !== i).length;
+      let x = S.prep.seqDone.score > 0.98 ? TU.praise() + ' ' + t(L('Sequenza perfetta.', 'Perfect sequence.')) : '';
+      if (wrong.length) x += t(L('Attenzione a queste azioni, che non vanno fatte. ', 'Careful with these actions, which must not be done. ')) + wrong.slice(0, 2).map(d => t(d.label) + ': ' + t(d.why)).join(' ') + ' ';
+      if (miss.length) x += t(L('Hai dimenticato dei passaggi. ', 'You left out some steps. ')) + miss.slice(0, 2).map(s => t(s.label) + (s.why ? ': ' + t(s.why) : '')).join(' ') + ' ';
+      if (!wrong.length && !miss.length && misplaced) x += t(L('Ci sono tutti i passaggi, ma alcuni sono fuori posto: guarda la sequenza corretta qui sotto, con il perché di ciascuno.', 'All the steps are there, but some are out of place: look at the correct sequence below, with the reason for each.'));
+      TU.say(x, { prio: 'replace', repeatMs: 0 });
+      renderPrep();
+    };
   }
 
   function prepSpecial(box) {
     const p = S.proc;
+    setTimeout(() => {
+      const q = box.querySelector('p'); if (q && !S.prep.special) once('special', t(SPECIAL[p.special]) + '. ' + q.textContent);
+      const fb = box.querySelector('.feedback'); if (fb && S.prep.special) once('specialfb:' + JSON.stringify(S.prep.special), fb.textContent.replace(/\s+/g, ' '));
+    }, 0);
     if (p.special === 'orderOfDraw') {
       const tubes = VAP.tubes, locked = !!S.prep.special;
       box.innerHTML = `<h3>${tt(SPECIAL.orderOfDraw)}</h3><p>${tt(L('Sono prescritti emocromo, PT/INR, glicemia, elettroliti e funzionalità renale. In che ordine riempi le provette?', 'Full blood count, PT/INR, glucose, electrolytes and renal function are prescribed. In which order do you fill the tubes?'))}</p>
@@ -217,6 +259,7 @@ window.VAP = window.VAP || {};
     const v = p.proc.view || {};
     const opts = { dir: v.dir, up: v.up, dist: v.dist, cut: p.region === 'head', skinBlur: p.region === 'head' ? 8 : p.region === 'hip' ? 4 : undefined, clipX: p.region === 'hip' ? 2 : undefined, fat: p.region === 'hip' ? p.proc.habitus[S.prep.habitus || 'average'] : undefined, minDist: 60 };
     const st = VAP.sim.Stage(p.region, opts), eng = st.eng;
+    const say0 = st.say; st.say = (x, k, ms) => { say0(x, k, ms); if (S.step === 3) TU.react(x, k); };
     let target = null;
     if (v.focus) target = VAP.sim.anchorOf(eng, v.focus);
     if (p.region === 'hip') { const gt = eng.extreme('s267', q => q[0], q => q[1] > 850); target = [gt[0], gt[1] + 55, gt[2] + 5]; }
@@ -256,6 +299,7 @@ window.VAP = window.VAP || {};
         <p class="small"><b>${tt(U.references)}:</b> ${p.refs.map(esc).join(' · ')}</p>
         <div class="actions"><button class="primary" id="goProc">${tt(U.anatomyGo)} →</button></div></section>`;
     $('#goProc').onclick = () => go(3);
+    once('anatomy', t(a.intro) + ' ' + t(L('Clicca le strutture chiave nell\'elenco: per ognuna ti dico perché conta. Quando hai capito dove sono bersaglio e pericoli, passa alla procedura.', 'Click the key structures in the list: for each one I will tell you why it matters. When you know where the target and the dangers are, go on to the procedure.')));
     if (!st) { $('#cvslot').innerHTML = `<p class="warn">${tt(U.noWebgl)}</p>`; return; }
     $('#cvslot').appendChild(st.wrap);
     const eng = st.eng, av = VAP.sim.AnatomyView(p, st);
@@ -273,6 +317,7 @@ window.VAP = window.VAP || {};
       $('#sinfo').innerHTML = `<b>${esc(VAP.lang === 'it' ? part.it : part.en)}</b> <i class="small">${esc(part.la || '')}</i><br><span class="small">${tt(VAP.clsName[part.cls] || '')}</span>${s ? `<p>${tt(s.text)}</p>` : ''}`;
       main().querySelectorAll('.sitem').forEach(b => b.classList.toggle('on', b.dataset.s === id));
       st.draw();
+      TU.say((VAP.lang === 'it' ? part.it : part.en) + '. ' + (s ? t(s.text) : t(VAP.clsName[part.cls] || '')), { prio: 'replace', repeatMs: 0 });
     }
     main().querySelectorAll('.sitem').forEach(b => b.onclick = () => showStruct(b.dataset.s));
     apply();
@@ -311,7 +356,7 @@ window.VAP = window.VAP || {};
     const eng = st.eng, P = p.proc, R = { tq: false, tqStart: 0, tqSec: 0, tqMax: 0, anchored: false, palp: false, wristExt: false, phase: 0, landmarks: {}, filledTubes: 0, sampleArterial: false, sampleVenous: false,
       pressed: false, bubbles: false, injected: null, ztrack: false, aspirated: false, removed: false, veinsHit: new Set(), flashCol: null, fillT: 0, done: false, firstSite: null, site: null };
     S.R = R;
-    const ctl = { mode: S.mode, armed: false };
+    const ctl = { mode: S.mode, armed: false, onEvent: (k, kind, text) => { if (training()) TU.react(t(text), kind, 'event'); } };
     if (p.id === 'imvg') { eng.setFat(P.habitus[S.prep.habitus || 'average']); }
     const sim = VAP.sim.NeedleSim(p, st, ctl); S.sim = sim;
     if (p.id === 'imvg') sim.setLen(S.prep.needleLen || 38);
@@ -439,7 +484,7 @@ window.VAP = window.VAP || {};
     /* riempimento animato: provette, siringa arteriosa, iniezione */
     S.timers.push(setInterval(() => {
       const s = sim.st;
-      if (R.tq) { R.tqSec = (Date.now() - R.tqStart) / 1000; R.tqMax = Math.max(R.tqMax, R.tqSec); if (R.tqSec > 60 && !s.log.has('tqLong')) sim.ev('tqLong', 'warn', L('Laccio stretto per più di 1 minuto: emoconcentrazione, valori alterati.', 'Tourniquet on for over 1 minute: haemoconcentration, altered results.')); }
+      if (R.tq) { R.tqSec = (Date.now() - R.tqStart) / 1000; R.tqMax = Math.max(R.tqMax, R.tqSec); if (training() && R.tqSec > 45 && !R.tqWarned) { R.tqWarned = true; TU.say(L('Attenzione: il laccio è stretto da quasi un minuto. Sbrigati, o rilascialo e riapplicalo fra due minuti.', 'Careful: the tourniquet has been on for almost a minute. Hurry, or release it and reapply it in two minutes.'), { prio: 'high' }); } if (R.tqSec > 60 && !s.log.has('tqLong')) sim.ev('tqLong', 'warn', L('Laccio stretto per più di 1 minuto: emoconcentrazione, valori alterati.', 'Tourniquet on for over 1 minute: haemoconcentration, altered results.')); }
       if (p.id === 'abg' && R.inArtery && R.fillT < 1) { R.fillT = Math.min(1, R.fillT + 0.045 * (1 + 0.6 * Math.sin(Date.now() / 140))); eng.setFill(0.05 + R.fillT * 0.55, 0xd2141c); if (R.fillT >= 1) { R.sampleArterial = true; R.phase = 2; st.say(t(L('Campione arterioso raccolto (1,5 ml). Estrai l\'ago.', 'Arterial sample collected (1.5 ml). Remove the needle.')), 'ok'); } st.draw(); refresh(); }
       if (p.id === 'venipuncture' && R.filling) {
         if (!R.inVein) { R.filling = false; st.say(t(L('Il flusso si è fermato: la punta è uscita dalla vena.', 'Flow stopped: the tip left the vein.')), 'warn'); }
@@ -518,6 +563,7 @@ window.VAP = window.VAP || {};
     function refresh() {
       const s = sim.st;
       progress(labels, R.phase); $('#instr').innerHTML = t(instr[R.phase]);
+      if (R.saidPhase !== R.phase) { TU.say(instr[R.phase], { prio: R.saidPhase === undefined ? 'replace' : 'low', repeatMs: 0 }); R.saidPhase = R.phase; }
       $('#angV').textContent = Math.round(s.angle) + '°'; $('#ang').disabled = s.depth > 0.3;
       if ($('#azV')) { $('#azV').textContent = (s.az > 0 ? '+' : '') + Math.round(s.az) + '°'; $('#az').disabled = s.depth > 0.3; }
       const tip = s.inside ? (s.inside.id === 'subcutis' ? t(U.fat) : s.inside.id === 'skin' ? t(U.skin) : sim.partName(s.inside.id) + (s.inside.cls === 'vein' || s.inside.cls === 'artery' ? ' (' + t(U.lumen) + ')' : '')) : '—';
@@ -533,6 +579,48 @@ window.VAP = window.VAP || {};
       } else $('#aheadBox').innerHTML = '';
     }
     ctl.refresh = refresh;
+    /* suggerimento della tutor se lo studente resta fermo (solo in allenamento) */
+    if (training()) TU.setHint(() => {
+      const s = sim.st, ang = Math.round(s.angle), [a0, a1] = P.okAngle, inside = s.depth > 0.3;
+      if (p.id === 'venipuncture') {
+        if (R.removed) return R.pressed ? L('Hai finito. Vai alla valutazione e guarda dove puoi migliorare.', 'You have finished. Go to the assessment and see where you can improve.') : L('Ora premi «Comprimi con la garza»: braccio disteso, due o tre minuti.', 'Now press «Press with gauze»: arm straight, two or three minutes.');
+        if (R.filledTubes >= 5) return R.tq ? L('Le provette sono piene. Prima rilascia il laccio, poi estrai l\'ago.', 'The tubes are full. First release the tourniquet, then remove the needle.') : L('Laccio rilasciato: ora estrai l\'ago con «Estrai l\'ago».', 'Tourniquet released: now remove the needle with «Remove the needle».');
+        if (R.inVein && !R.filling) return L('Sei in vena: vedi il reflusso scuro. Premi «Inserisci le provette» e tieni fermo l\'ago.', 'You are in the vein: you can see the dark flashback. Press «Push in the tubes» and keep the needle still.');
+        if (!R.tq && !s.entry) return L('Cominciamo dal laccio: premi «Applica il laccio», così la vena si gonfia. Da quel momento hai un minuto.', 'Let us start with the tourniquet: press «Apply the tourniquet» so the vein fills. From then on you have one minute.');
+        if (!s.entry) return L('Ora clicca sulla cute sopra la vena mediana del gomito: è quella che attraversa in diagonale il centro della piega del gomito.', 'Now click on the skin over the median cubital vein: the one that crosses the middle of the elbow crease diagonally.');
+        if (!R.anchored && !inside) return L('Prima di pungere ancora la vena con «Ancora la vena»: tendendo la cute non ti scappa.', 'Before puncturing, anchor the vein with «Anchor the vein»: with the skin taut it will not roll away.');
+        if (!inside && (ang < a0 || ang > a1)) return L(`L'angolo ora è ${ang}°: portalo fra 15 e 30° con il cursore.`, `The angle is now ${ang}°: bring it between 15 and 30° with the slider.`);
+        if (!inside) return L('È tutto pronto: avanza l\'ago piano, trascinando verso l\'alto o con il tasto ▲, e guarda la striscia «Che cosa attraversi».', 'All set: advance the needle slowly, dragging up or with the ▲ key, and watch the «What you go through» strip.');
+        return L('Avanza ancora, a piccoli passi: quando la punta entra nella vena vedi il reflusso scuro nel cono. Se l\'hai superata, ritira piano.', 'Keep advancing in small steps: when the tip enters the vein you see dark flashback in the hub. If you have gone past it, withdraw slowly.');
+      }
+      if (p.id === 'abg') {
+        if (R.removed) return !R.pressed ? L('Ora comprimi il punto per almeno 3–5 minuti: premi «Comprimi 5 minuti».', 'Now press on the site for at least 3–5 minutes: press «Press for 5 minutes».') : !R.bubbles ? L('Resta da espellere le bolle e tappare la siringa, se no i gas risultano falsi.', 'You still need to expel the bubbles and cap the syringe, or the gases will be wrong.') : L('Campione pronto: vai alla valutazione. Ricorda che va analizzato entro 15–30 minuti.', 'Sample ready: go to the assessment. Remember it must be analysed within 15–30 minutes.');
+        if (R.sampleArterial) return L('La siringa è piena: estrai l\'ago.', 'The syringe is full: remove the needle.');
+        if (!R.wristExt) return L('Comincia estendendo il polso sul telino: l\'arteria sale in superficie e resta ferma.', 'Start by extending the wrist over the towel: the artery comes to the surface and stays still.');
+        if (!R.palpFound) return R.palp ? L('Clicca sulla cute del polso dal lato del pollice, 1–2 cm sopra la piega, e cerca il punto dove il polso è più forte.', 'Click on the skin of the wrist on the thumb side, 1–2 cm above the crease, and find where the pulse is strongest.') : L('Attiva «Palpa il polso radiale» e cerca il polso cliccando sulla cute.', 'Turn on «Palpate the radial pulse» and feel for the pulse by clicking on the skin.');
+        if (R.palp) return L('Hai trovato il polso. Disattiva «Palpa» e clicca proprio lì per scegliere il punto di puntura.', 'You have found the pulse. Turn off «Palpate» and click right there to choose the puncture site.');
+        if (!s.entry) return L('Clicca sul punto dove hai sentito il polso più forte.', 'Click on the point where you felt the strongest pulse.');
+        if (!inside && (ang < a0 || ang > a1)) return L(`L'angolo è ${ang}°: per l'arteria radiale serve 30–45°.`, `The angle is ${ang}°: the radial artery needs 30–45°.`);
+        if (R.inVeinAbg) return L('Il sangue scuro che non pulsa viene da una vena: ritira e punta un poco più vicino al polso che hai sentito.', 'Dark blood that does not pulse comes from a vein: withdraw and aim a little closer to the pulse you felt.');
+        return L('Avanza a piccoli passi: quando sei nell\'arteria la siringa si riempie da sola, rosso vivo, a ogni battito.', 'Advance in small steps: in the artery the syringe fills by itself, bright red, with each beat.');
+      }
+      if (p.id === 'imvg') {
+        if (R.removed) return L('Fatto. Non massaggiare il punto. Vai alla valutazione.', 'Done. Do not rub the site. Go to the assessment.');
+        if (R.injecting) return null;
+        if (R.injected) return L('Hai iniettato: aspetta qualche secondo, poi estrai con «Estrai l\'ago».', 'You have injected: wait a few seconds, then withdraw with «Remove the needle».');
+        const miss = ['asis', 'tub', 'gt'].filter(k => !R.landmarks[k]);
+        if (miss.length) return L('Ti manca da palpare: ' + miss.map(k => LM[k].name.it.toLowerCase()).join(', ') + '. Clicca sulla cute sopra quella prominenza ossea.', 'You still need to palpate: ' + miss.map(k => LM[k].name.en.toLowerCase()).join(', ') + '. Click on the skin over that bony prominence.');
+        if (R.palp) return L('Hai tutti i reperi e la V è disegnata. Disattiva «Palpa i reperi ossei» e clicca al centro del cerchio verde.', 'You have all the landmarks and the V is drawn. Turn off «Palpate the bony landmarks» and click in the centre of the green circle.');
+        if (!s.entry) return L('Clicca al centro della V, nel cerchio verde.', 'Click in the centre of the V, inside the green circle.');
+        if (!R.ztrack && !inside) return L('Prima di pungere attiva la tecnica a Z: sposta la cute di due o tre centimetri.', 'Before puncturing, use the Z-track: pull the skin two or three centimetres aside.');
+        if (!inside && ang < a0) return L(`L'ago è a ${ang}°: per l'intramuscolo va a 90°.`, `The needle is at ${ang}°: an intramuscular injection goes in at 90°.`);
+        if (!inside) return L('Avanza con un gesto deciso fino al muscolo.', 'Advance with a firm movement into the muscle.');
+        if (s.inside && s.inside.cls === 'muscle' && P.targets.includes(s.inside.id)) return L('Sei nel medio gluteo: premi «Inietta il farmaco».', 'You are in gluteus medius: press «Inject the drug».');
+        if (s.inside && (s.inside.cls === 'fat' || s.inside.cls === 'skin')) return L('Sei ancora nel sottocute: avanza fino al muscolo. Se l\'ago è tutto dentro e non ci arrivi, era troppo corto per questa corporatura.', 'You are still in the fat: advance into the muscle. If the needle is all the way in and you cannot reach it, it was too short for this build.');
+        return L('Continua ad avanzare fino al medio gluteo.', 'Keep advancing into gluteus medius.');
+      }
+      return null;
+    });
     if (p.id === 'imvg') drawLandmarks();
     st.showHint(t(p.id === 'imvg' ? L('Clicca sulle prominenze ossee per palparle', 'Click on the bony prominences to palpate them') : U.pickSite), true); setTimeout(() => st.showHint('', false), 4000);
     sim.update(); refresh();
@@ -571,7 +659,7 @@ window.VAP = window.VAP || {};
     $('#toAss').onclick = () => { S.result = scoreNgt(p, R, s, sim); go(4); };
     const kd = e => { if (S.step !== 3) return document.removeEventListener('keydown', kd); if (['ArrowUp', 'w', 'W'].includes(e.key)) { sim.advance(2.5); e.preventDefault(); } if (['ArrowDown', 's', 'S'].includes(e.key)) { sim.advance(-2.5); e.preventDefault(); } if (e.key === ' ') { sim.swallow(); e.preventDefault(); } };
     S.kd = kd; document.addEventListener('keydown', kd);
-    ctl.onEvent = () => {};
+    ctl.onEvent = (k, kind, text) => { if (training()) TU.react(t(text), kind, 'event'); };
     S.timers.push(setInterval(() => sim.tick(), 200));
     function acts() {
       const a = [];
@@ -625,6 +713,7 @@ window.VAP = window.VAP || {};
     function refresh() {
       follow();
       progress(labels, R.phase); $('#instr').innerHTML = t(instr[R.phase]);
+      if (R.saidPhase !== R.phase) { TU.say(instr[R.phase], { prio: R.saidPhase === undefined ? 'replace' : 'low', repeatMs: 0 }); R.saidPhase = R.phase; }
       $('#aimV').textContent = s.aim + '°' + (s.aim <= 10 ? ' ✓' : ''); $('#aim').disabled = s.s > 10;
       const w = sim.where(), cm = (s.s / 10).toFixed(1);
       const WN = { out: L('fuori dal naso', 'outside the nose'), nose: L('cavità nasale', 'nasal cavity'), turbinates: L('contro i turbinati', 'against the turbinates'), pharynx: L('faringe', 'pharynx'), mouth: L('arrotolata in bocca', 'coiled in the mouth'), larynx: L('laringe', 'larynx'), trachea: L('trachea', 'trachea'), bronchus: L('bronco principale destro', 'right main bronchus'), ues: L('sfintere esofageo superiore', 'upper oesophageal sphincter'), oesophagus: L('esofago', 'oesophagus'), stomach: L('stomaco', 'stomach') };
@@ -636,6 +725,27 @@ window.VAP = window.VAP || {};
       $('#acts').innerHTML = acts(); $('#verify').innerHTML = verifyHtml(); bind();
     }
     ctl.refresh = refresh;
+    if (training()) TU.setHint(() => {
+      if (s.phase === 'nex') return s.nexLen ? L('Misura fatta. Premi «Lubrifica e inizia l\'inserimento».', 'Measurement done. Press «Lubricate and start inserting».') : [L('Clicca la punta del naso per cominciare la misura NEX.', 'Click the tip of the nose to start the NEX measurement.'), L('Ora clicca il lobo dell\'orecchio.', 'Now click the earlobe.'), L('Ora clicca il processo xifoideo, in fondo allo sterno.', 'Now click the xiphoid process, at the bottom of the breastbone.')][Math.min(2, s.nex.length)];
+      if (s.phase === 'insert') {
+        if (s.branch === 'air') return L('Tosse e saturazione in calo: sei in trachea. Ritira subito la sonda.', 'Coughing and falling saturation: you are in the trachea. Pull the tube back at once.');
+        if (s.branch === 'coil') return L('La sonda si è arrotolata in bocca: ritira fino in faringe, poi fai deglutire e avanza mentre deglutisce.', 'The tube has coiled in the mouth: pull back to the pharynx, then ask her to swallow and advance as she swallows.');
+        if (s.branch === 'up') return L('Stai spingendo contro i turbinati: ritira la sonda e puntala verso la nuca, parallela al palato.', 'You are pushing against the turbinates: pull the tube out and aim it towards the back of the head, parallel to the palate.');
+        if (s.s <= 0 && s.aim > 15) return L(`La direzione è ${s.aim}°, troppo verso l'alto: abbassala sotto 10°, parallela al palato.`, `The direction is ${s.aim}°, too far upwards: bring it below 10°, parallel to the palate.`);
+        if (s.s <= 0) return L('Avanza la sonda lungo il pavimento del naso, verso la nuca.', 'Advance the tube along the floor of the nose, towards the back of the head.');
+        if (s.s < sim.sJ && s.s > sim.sNaso - 10 && !s.flexed) return L('Sei vicino alla faringe: chiedi la flessione del capo, mento al petto.', 'You are near the pharynx: ask her to flex her head, chin to chest.');
+        if (s.s < sim.sJ) return L('Ora premi «Deglutisca!», o la barra spaziatrice, e subito dopo avanza mentre deglutisce.', 'Now press «Swallow!», or the space bar, and advance straight away while she swallows.');
+        if (s.nexLen && s.s >= s.nexLen * 10 - 25) return L('Sei arrivato al segno: premi «Sono al segno: verifica la posizione».', 'You have reached the mark: press «At the mark: check the position».');
+        return L('Sei in esofago: continua ad avanzare fino al segno.', 'You are in the oesophagus: keep advancing to the mark.');
+      }
+      if (s.phase === 'verify') {
+        if (R.fixed) return L('Ottimo lavoro. Vai alla valutazione.', 'Great work. Go to the assessment.');
+        if (R.phOk) return L('Posizione confermata: ora fissa il sondino e documenta il segno esterno.', 'Position confirmed: now secure the tube and record the external mark.');
+        if (!R.verify.includes('ph')) return L('Come verifichi la posizione? Il metodo di prima linea è aspirare e misurare il pH.', 'How do you check the position? The first-line method is to aspirate and test the pH.');
+        return L('Il pH non conferma lo stomaco: torna all\'inserimento, avanza di qualche centimetro e ripeti la verifica.', 'The pH does not confirm the stomach: go back to insertion, advance a few centimetres and check again.');
+      }
+      return null;
+    });
     st.showHint(t(L('Clicca la punta del naso, il lobo dell\'orecchio e lo xifoide', 'Click the tip of the nose, the earlobe and the xiphoid')), true); setTimeout(() => st.showHint('', false), 4000);
     refresh(); sim.drawTube(); st.draw();
   }
@@ -721,7 +831,12 @@ window.VAP = window.VAP || {};
       ${res.events.filter(e => e.kind !== 'bad').length ? `<h4>${tt(U.notes)}</h4><ul>${res.events.filter(e => e.kind !== 'bad').map(e => `<li>${esc(e.text)}</li>`).join('')}</ul>` : ''}
       <h4>${tt(U.keyPoints)}</h4><ul>${p.learn.map(l => `<li>${tt(l)}</li>`).join('')}</ul>
       <div class="actions"><button class="primary" id="again">${tt(U.retry)}</button><button id="home">${tt(U.home)}</button><button id="print">${tt(U.print)}</button></div></section>`;
-    $('#again').onclick = () => start(p.id); $('#home').onclick = () => go(0); $('#print').onclick = () => window.print();
+    $('#again').onclick = () => start(p.id); $('#home').onclick = () => go(0);
+    const weak = [...pr, ...proc].filter(x => x.max && x.pts < x.max).sort((a, b) => a.pts / a.max - b.pts / b.max).slice(0, 2);
+    TU.say(t(L(`Hai totalizzato ${total} su 100: `, `You scored ${total} out of 100: `)) + t(pass ? L('prova superata. ', 'passed. ') : L('da ripetere. ', 'to repeat. '))
+      + (res.critical.length ? t(L('Ci sono errori critici, che da soli non fanno superare la prova: ', 'There are critical errors, which alone mean a fail: ')) + res.critical.slice(0, 2).join(' ') + ' ' : '')
+      + (weak.length ? t(L('Da ripassare: ', 'To revise: ')) + weak.map(x => t(x.area)).join(t(L(' e ', ' and '))) + '. ' : '')
+      + t(pass ? L('Ottimo lavoro. Rileggi i punti chiave qui sotto e prova anche la modalità esame.', 'Really well done. Read the key points below and try exam mode too.') : L('Non scoraggiarti: rileggi i punti chiave qui sotto e riprova, si impara proprio sbagliando qui e non sul paziente.', 'Do not be discouraged: read the key points below and try again; this is the place to make mistakes, not on a patient.')), { prio: 'replace', repeatMs: 0 }); $('#print').onclick = () => window.print();
   }
   function historyHtml() {
     let h = []; try { h = JSON.parse(localStorage.getItem('vap-history') || '[]'); } catch (e) {}
