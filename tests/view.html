@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#eef3f6}</style></head><body>
+<canvas id="c" width="900" height="700"></canvas>
+<script src="../js/vendor/three.min.js"></script>
+<script>const q=new URLSearchParams(location.search);document.write('<script src="../js/model.'+(q.get('m')||'arm')+'.js"><\/script>');</script>
+<script>
+const T=THREE,q2=new URLSearchParams(location.search),M=VAP.models[q2.get('m')||'arm'];
+const dec=(b,Ty)=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Ty(u.buffer)};
+const r=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setClearColor(0xeef3f6);
+const sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x887766,1.4));const sun=new T.DirectionalLight(0xffffff,1.5);sun.position.set(1,2,3);sc.add(sun);
+const COL={bone:0xe9dfc8,cartilage:0xbfd8e0,muscle:0xc0504a,tendon:0xe8e0d0,artery:0xd8262a,vein:0x2f5fc0,nerve:0xf2c230,gut:0xe9a0a0,airway:0x9ccbe0,lung:0xf0b8c0,organ:0xa86040,skin:0xf1c7a8,fascia:0xd98a7a};
+const hide=(q2.get('hide')||'').split(',');
+const bb=new T.Box3();
+M.parts.forEach(p=>{ if(hide.includes(p.cls)||hide.includes(p.id))return;
+ const qq=dec(p.pos,Uint16Array),pos=new Float32Array(qq.length);for(let i=0;i<qq.length;i++)pos[i]=M.min[i%3]+qq[i]/65535*M.size[i%3];
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setIndex(new T.BufferAttribute(dec(p.idx,p.idx32?Uint32Array:Uint16Array),1));g.computeVertexNormals();
+ const tr=p.cls==='skin'?+(q2.get('so')||0.25):p.cls==='fascia'?+(q2.get('fo')||0):p.cls==='muscle'?+(q2.get('mo')||0.55):1;
+ if(tr<=0)return;
+ const m=new T.Mesh(g,new T.MeshLambertMaterial({color:COL[p.cls],transparent:tr<1,opacity:tr,depthWrite:tr>=1,side:p.cls==='skin'?T.DoubleSide:T.FrontSide}));
+ sc.add(m); if(p.cls!=='skin')bb.expandByObject(m);});
+const ctr=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3());
+const v=(q2.get('v')||'0,0,1').split(',').map(Number),dir=new T.Vector3(...v).normalize();
+const cam=new T.PerspectiveCamera(30,900/700,1,5000);const D=Math.max(sz.x,sz.y,sz.z)*2.2/(+(q2.get('z')||1));
+cam.position.copy(ctr).addScaledVector(dir,D);cam.up.set(...(q2.get('up')||'0,1,0').split(',').map(Number));cam.lookAt(ctr);r.render(sc,cam);
+</script></body></html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#eef3f6}</style></head><body>
+<canvas id="c" width="900" height="600"></canvas><pre id="o" style="font:12px monospace;position:absolute;top:0;left:0;margin:0;color:#000"></pre>
+<script src="../js/vendor/three.min.js"></script>
+<script>const q=new URLSearchParams(location.search);document.write('<script src="../js/model.'+(q.get('m')||'arm')+'.js"><\/script>');</script>
+<script src="../js/engine3d.js"></script>
+<script>
+const P=k=>q.get(k)?q.get(k).split(',').map(Number):undefined;
+const e=VAP.engine.create(c,q.get('m')||'arm',{cut:q.get('cut')==='1',target:P('t'),dir:P('d'),up:P('u'),dist:+(q.get('dist')||400),fat:q.get('fat')?+q.get('fat'):undefined,clipX:q.get('clipX')?+q.get('clipX'):undefined});
+if(q.get('so'))e.setOpacity('skin',+q.get('so'));if(q.get('mo'))e.setOpacity('muscle',+q.get('mo'));
+(q.get('hide')||'').split(',').filter(Boolean).forEach(h=>e.setLayer(h,false));
+if(q.get('js'))eval(q.get('js'));
+e.render();
+</script></body></html>

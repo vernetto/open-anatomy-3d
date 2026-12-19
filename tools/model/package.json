@@ -1,0 +1,12 @@
+{
+  "name": "vct-model-tools",
+  "private": true,
+  "type": "module",
+  "description": "Estrae dal modello Z-Anatomy (Corpo umano 3D) le strutture pelviche usate dal simulatore",
+  "dependencies": {
+    "@gltf-transform/core": "^4.1.0",
+    "@gltf-transform/extensions": "^4.1.0",
+    "meshoptimizer": "^0.22.0",
+    "three": "0.160.0"
+  }
+}
