@@ -41,3 +41,6 @@ l'esercitazione su manichino né la supervisione in tirocinio; seguire i protoco
 
 ## Licenze
 Modelli anatomici derivati: CC BY-SA 4.0. Foto e librerie: vedi [ATTRIBUTION.md](ATTRIBUTION.md).
+
+## Sviluppi
+- [Siringa reale e braccio di silicone](docs/siringa-reale.md): progetto e lista dei componenti per guidare il simulatore con una siringa vera dotata di sensori.
