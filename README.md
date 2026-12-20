@@ -50,3 +50,8 @@ Traduzioni delle animazioni di fisiologia: blocchi `@@ / testo italiano / == / t
   The 3D vertebrae come from BodyParts3D (credits in the app).
 - Photos in Kidney & fluids: Wikimedia Commons, credits shown in the app.
 - three.js (MIT).
+
+## License / Licenza
+
+Original code, texts and images: public domain ([CC0 1.0](LICENSE)). 3D models (Z-Anatomy / BodyParts3D, CC BY-SA),
+Wikimedia Commons photos and three.js (MIT) keep their own licences: see [LICENSE](LICENSE).
