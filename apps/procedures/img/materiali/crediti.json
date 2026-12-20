@@ -1,0 +1,265 @@
+{
+ "gloves_ns": {
+  "file": "gloves_ns.webp",
+  "author": "Tjwood (photo), Ash (deep-etch)",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Disposable_nitrile_glove_with_transparent_background.png",
+  "title": "Disposable nitrile glove with transparent background.png"
+ },
+ "gloves_s": {
+  "file": "gloves_s.webp",
+  "author": "Werneuchen",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Surgical_gloves_11.JPG",
+  "title": "Surgical gloves 11.JPG"
+ },
+ "lube": {
+  "file": "lube.webp",
+  "author": "Whispyhistory",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Instillagel.jpg",
+  "title": "Instillagel.jpg"
+ },
+ "vaseline": {
+  "file": "vaseline.webp",
+  "author": "Kgw1226",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Petroleum_jelly_by_Vi-Jon_Laboratories.jpg",
+  "title": "Petroleum jelly by Vi-Jon Laboratories.jpg"
+ },
+ "syringe_w": {
+  "file": "syringe_w.webp",
+  "author": "Erich Schulz",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Syringe.jpg",
+  "title": "Syringe.jpg"
+ },
+ "pad": {
+  "file": "pad.svg",
+  "illustration": true
+ },
+ "syringe50": {
+  "file": "syringe_w.webp",
+  "author": "Erich Schulz",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Syringe.jpg",
+  "title": "Syringe.jpg"
+ },
+ "syringe5": {
+  "file": "syringe5.svg",
+  "illustration": true
+ },
+ "syringe10": {
+  "file": "syringe_w.webp",
+  "author": "Erich Schulz",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Syringe.jpg",
+  "title": "Syringe.jpg"
+ },
+ "lidocaine": {
+  "file": "lube.webp",
+  "author": "Whispyhistory",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Instillagel.jpg",
+  "title": "Instillagel.jpg"
+ },
+ "holder": {
+  "file": "holder.webp",
+  "author": "AfroBrazilian",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vacuette_needle_with_blood_collection_tube_01.jpg",
+  "title": "Vacuette needle with blood collection tube 01.jpg"
+ },
+ "tourniquet": {
+  "file": "tourniquet.webp",
+  "author": "me Ernstl",
+  "license": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Stauschlauch.JPG",
+  "title": "Stauschlauch.JPG"
+ },
+ "butterfly": {
+  "file": "butterfly.webp",
+  "author": "Whispyhistory",
+  "license": "CC BY 3.0 us",
+  "source": "https://commons.wikimedia.org/wiki/File:Vacutainer_with_blood_collection_tube.jpg",
+  "title": "Vacutainer with blood collection tube.jpg"
+ },
+ "artven": {
+  "file": "artven.webp",
+  "author": "Wesalius",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Venous_and_arterial_blood_rotated_and_cropped.jpg",
+  "title": "Venous and arterial blood rotated and cropped.jpg"
+ },
+ "venip_photo": {
+  "file": "venip_photo.webp",
+  "author": "MatthewLammers",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Venipuncture_using_a_BD_Vacutainer.JPG",
+  "title": "Venipuncture using a BD Vacutainer.JPG"
+ },
+ "vg_diagram": {
+  "file": "vg_diagram.webp",
+  "author": "British Columbia Institute of Technology (BCIT). Download this book for free at",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Im-ventrogluteal-300x244.png",
+  "title": "Im-ventrogluteal-300x244.png"
+ },
+ "ngtube": {
+  "file": "ngtube.webp",
+  "author": "AlexNB at English Wikipedia",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Kendall_stomach_tube_Fr18.jpg",
+  "title": "Kendall stomach tube Fr18.jpg"
+ },
+ "ng_diagram": {
+  "file": "ng_diagram.webp",
+  "author": "BruceBlaus",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nasogastric_Intubation.png",
+  "title": "Nasogastric Intubation.png"
+ },
+ "ng_xray": {
+  "file": "ng_xray.webp",
+  "author": "James Heilman, MD",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:ETTubeandNGtubeMarked.png",
+  "title": "ETTubeandNGtubeMarked.png"
+ },
+ "ng_fixed": {
+  "file": "ng_fixed.webp",
+  "author": "Pagemaker787",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Man_with_NG_feeding_tube_wearing_a_zebra_baseball_cap.jpg",
+  "title": "Man with NG feeding tube wearing a zebra baseball cap.jpg"
+ },
+ "ph": {
+  "file": "ph.webp",
+  "author": "SAHAYA RAJAN S",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ph_test_strips.jpg",
+  "title": "Ph test strips.jpg"
+ },
+ "ph_chart": {
+  "file": "ph_chart.webp",
+  "author": "Madowiki",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Universal_indicator_3,8-5,8.jpg",
+  "title": "Universal indicator 3,8-5,8.jpg"
+ },
+ "sharps": {
+  "file": "sharps.webp",
+  "author": "Photographed by William Rafti of the William Rafti Institute.",
+  "license": "CC BY 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Sharps_Container.jpg",
+  "title": "Sharps Container.jpg"
+ },
+ "stethoscope": {
+  "file": "stethoscope.webp",
+  "author": "HujiStat",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Stethoscope-2.jpg",
+  "title": "Stethoscope-2.jpg"
+ },
+ "enteral": {
+  "file": "enteral.webp",
+  "author": "BrokenSphere",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Amsino_AMSure_piston_enteral_irrigation_syringe.JPG",
+  "title": "Amsino AMSure piston enteral irrigation syringe.JPG"
+ },
+ "water": {
+  "file": "water.webp",
+  "author": "Derek Jensen (Tysto)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Glass-of-water.jpg",
+  "title": "Glass-of-water.jpg"
+ },
+ "kidney": {
+  "file": "kidney.webp",
+  "author": "Kiyok",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Metallic_Kidney_Dish.jpg",
+  "title": "Metallic Kidney Dish.jpg"
+ },
+ "swab": {
+  "file": "swab.webp",
+  "author": "CHONION ANTOINE",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tampon_alcoolis%C3%A9_rob%C3%A9_m%C3%A9dical.jpg",
+  "title": "Tampon alcoolisé robé médical.jpg"
+ },
+ "cotton": {
+  "file": "cotton.webp",
+  "author": "R (Wikimedia Commons user)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Watte_2.jpg",
+  "title": "Watte 2.jpg"
+ },
+ "cannula": {
+  "file": "cannula.webp",
+  "author": "PoisonVampire",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Intravenous_catheter.jpg",
+  "title": "Intravenous catheter.jpg"
+ },
+ "insulin": {
+  "file": "insulin.webp",
+  "author": "أمين",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Insulin_syringes_001.jpg",
+  "title": "Insulin syringes 001.jpg"
+ },
+ "abgsyringe": {
+  "file": "abgsyringe.svg",
+  "illustration": true
+ },
+ "capbubble": {
+  "file": "capbubble.svg",
+  "illustration": true
+ },
+ "needles": {
+  "file": "needles.svg",
+  "illustration": true
+ },
+ "needle_draw": {
+  "file": "needle_draw.svg",
+  "illustration": true
+ },
+ "ampoule": {
+  "file": "ampoule.svg",
+  "illustration": true
+ },
+ "tubes": {
+  "file": "tubes.svg",
+  "illustration": true
+ },
+ "tape": {
+  "file": "tape.svg",
+  "illustration": true
+ },
+ "plaster": {
+  "file": "plaster.svg",
+  "illustration": true
+ },
+ "gauze": {
+  "file": "gauze.svg",
+  "illustration": true
+ },
+ "towel": {
+  "file": "towel.svg",
+  "illustration": true
+ },
+ "ice": {
+  "file": "ice.svg",
+  "illustration": true
+ },
+ "litmus": {
+  "file": "litmus.svg",
+  "illustration": true
+ },
+ "drainbag": {
+  "file": "drainbag.svg",
+  "illustration": true
+ }
+}
