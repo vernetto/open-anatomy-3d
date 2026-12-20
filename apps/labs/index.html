@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esami del sangue e delle urine – leggere un referto</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.paper{overflow-x:auto;background:#fbfaf6;color:#1d2328;border-radius:10px;padding:14px 16px;box-shadow:0 4px 18px #0006;font-size:.9rem}
+.paper h3{color:#1d2328;margin:0}
+.paper .hd{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #1d2328;padding-bottom:6px;margin-bottom:6px;flex-wrap:wrap}
+.paper .hd small{color:#5b6570}
+.paper table{border-collapse:collapse;width:100%}
+.paper td,.paper th{padding:4px 6px;text-align:left;border-bottom:1px solid #e3e0d6;vertical-align:middle}
+.paper th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#6b747c;font-weight:700}
+.paper tr.g td{background:#ecebe4;font-weight:800;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:#47515a}
+.paper tr.r{cursor:pointer}
+.paper tr.r:hover td{background:#f1efe6}
+.paper tr.sel td{background:#fff1c9!important}
+.paper td.v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper .H{color:#c0322a}.paper .L{color:#1f5fb8}
+.paper tr.crit td.v{background:#ffd9d5}
+.paper .fl{font-weight:800;font-size:.8rem}
+.paper .ref,.paper .un{color:#6b747c;font-size:.8rem;white-space:nowrap}
+.paper .note{margin-top:8px;padding:6px 8px;background:#fff3cd;border-left:4px solid #d9a400;font-size:.85rem}
+.lvb{font-size:.7rem;padding:0 6px;border-radius:999px;margin-left:4px}
+.lv1{background:#1e3a2a;color:#8fe0b0}.lv2{background:#3a321e;color:#f2c66d}.lv3{background:#3a1f1e;color:#ff9b8f}
+.tube{display:inline-flex;align-items:center;gap:6px;font-size:.82rem}
+.tube i{width:12px;height:22px;border-radius:3px 3px 6px 6px;display:inline-block;border:1px solid #0006;background:linear-gradient(#ddd 0 30%,#c33 30%)}
+.expl h4{margin:10px 0 3px;font-size:.82rem;color:var(--acc2);text-transform:uppercase;letter-spacing:.04em}
+.expl p{margin:0 0 6px;font-size:.9rem}
+.big{font-size:1.5rem;font-weight:800}
+.stepl p{margin:0 0 8px;padding:8px 10px;background:var(--card2);border-radius:8px;border-left:3px solid var(--blue)}
+.chips2 button{margin:0 5px 6px 0;font-size:.82rem;padding:5px 9px}
+.chips2 button.pk{background:#24405a;border-color:var(--blue)}
+.chips2 button.r-must{background:#1e3a2a;border-color:var(--ok)}
+.chips2 button.r-miss{background:#3a321e;border-color:var(--acc2);border-style:dashed}
+.chips2 button.r-ok{background:#1f3140;border-color:var(--blue)}
+.chips2 button.r-bad{background:#3a1f1e;border-color:var(--acc)}
+.og{margin:0 0 8px}.og b{display:block;font-size:.75rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.fbl li{margin:0 0 5px;font-size:.88rem}
+.mini{background:#0f171c;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.mini .tt{display:flex;justify-content:space-between;font-size:.82rem}
+.tl input{width:100%}
+.noteBox{font-size:1rem;line-height:1.5;padding:12px 14px;border-radius:10px;background:var(--card2);border-left:4px solid var(--acc2);min-height:90px}
+.tubes{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.tubes button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;min-width:96px;font-size:.75rem}
+.tubes button.ok{border-color:var(--ok);background:#173023}
+.srch{width:100%;margin-bottom:8px}
+.dlist{max-height:60vh;overflow:auto}
+.dlist button{display:block;width:100%;text-align:left;margin:0 0 4px;font-size:.85rem;padding:5px 8px}
+.kvr{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header id="top"><h1 id="ttl"></h1><nav id="tabs"></nav><span class="sp"></span><button id="bVoice"></button><button id="bSet">⚙</button><button id="bLang"></button></header>
+<main id="main"></main>
+<div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">✕</button></div>
+<div id="toast"></div><div id="set"></div>
+<script src="content.js"></script>
+<script src="panels.js"></script>
+<script src="trends.js"></script>
+<script src="teach.js"></script>
+<script>
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('labs-lang', urlLang); } catch (e) {}
+let lang = localStorage.getItem('labs-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+
+const S = { panel: 'ida', sel: null, ans: null, nSteps: 0, onlyAbn: false,
+  trend: 'mi', ti: 0, alt: false, comb: false, play: false,
+  ord: 'acs', pick: [], checked: false, tubeDone: [],
+  dict: 'hb', dq: '', dg: '', dsub: 'tests' };
+
+const APP = {
+  key: 'labs', icon: '🧪', title: ['Esami del sangue e delle urine', 'Blood and urine tests'],
+  tabs: { report: ['Referti', 'Reports'], trend: ['Andamento', 'Trends'], order: ['Prescrivi', 'Order tests'], dict: ['Dizionario', 'Dictionary'] },
+  order: ['report', 'trend', 'order', 'dict'],
+  intro: ['Impara a leggere un referto come un detective: ogni valore alterato è un indizio. Apri i referti di 22 pazienti, tocca ogni valore per sapere che cosa misura e perché qui è alterato, poi decidi che problema ha il paziente e ripercorri il ragionamento passo per passo. Guarda come cambiano gli esami ripetuti a distanza di ore (infarto, chetoacidosi, emorragia, sepsi), scegli tu gli esami giusti per un sospetto clinico e prepara le provette nell\'ordine corretto. Lezioni guidate da una voce, casi, quiz e un manuale.',
+    'Learn to read a lab report like a detective: every abnormal value is a clue. Open the reports of 22 patients, tap each value to learn what it measures and why it is abnormal here, then decide what is wrong and retrace the reasoning step by step. Watch how repeated tests change over hours (heart attack, ketoacidosis, bleeding, sepsis), pick the right tests yourself for a clinical suspicion and prepare the tubes in the correct order. Voice-guided lessons, cases, a quiz and a manual.'],
+  cards: [['report', ['22 referti da interpretare, dal semplice al difficile', '22 reports to interpret, from easy to hard']], ['trend', ['7 storie di esami ripetuti nel tempo', '7 stories of tests repeated over time']], ['order', ['14 sospetti clinici: quali esami chiedi?', '14 clinical suspicions: which tests do you order?']], ['dict', ['85 esami, 10 provette, 10 errori da evitare', '85 tests, 10 tubes, 10 errors to avoid']], ['cases', ['Casi clinici a tappe', 'Step-by-step clinical cases']], ['manual', ['Manuale di formazione', 'Training manual']]],
+  foot: ['Valori di riferimento indicativi dell\'adulto: ogni laboratorio ha i propri, scritti sul referto. Casi didattici inventati. Non sostituisce il giudizio del medico né i protocolli locali.', 'Indicative adult reference values: every laboratory has its own, printed on the report. Invented teaching cases. It does not replace the doctor\'s judgement or local protocols.'],
+  action(k, v) {
+    if (k === 'panel') { S.panel = v; S.sel = null; S.ans = null; S.nSteps = 0; }
+    else if (k === 'sel') S.sel = v === 'none' ? null : v;
+    else if (k === 'ans') { const P = PAN[S.panel]; S.ans = v === 'c' ? P.c : +v; }
+    else if (k === 'steps') S.nSteps = +v;
+    else if (k === 'trend') { S.trend = v; S.ti = 0; S.alt = false; S.comb = false; }
+    else if (k === 'ti') S.ti = +v;
+    else if (k === 'alt' || k === 'comb' || k === 'onlyAbn') S[k] = v === '1';
+    else if (k === 'ord') { S.ord = v; S.pick = []; S.checked = false; S.tubeDone = []; }
+    else if (k === 'pick') S.pick = v ? v.split(',') : [];
+    else if (k === 'check') S.checked = true;
+    else if (k === 'dict') { S.dict = v; S.dsub = 'tests'; }
+    else if (k === 'dsub') S.dsub = v;
+  },
+  leave() { stopPlay(); },
+  views: {}
+};
+const PAN = Object.fromEntries(PANELS.map(p => [p.id, p]));
+const TRD = Object.fromEntries(TRENDS.map(p => [p.id, p]));
+const ORS = Object.fromEntries(ORDERS.map(p => [p.id, p]));
+</script>
+<script src="kit.js"></script>
+<script>
+/* ---------- utilità per gli esami ---------- */
+const L2 = s => { s = String(s); if (!s.includes('|')) return s; const [a, b] = s.split('|'); return IT() ? a : b; };
+const num = (x, dp = 0) => { const s = (+x).toFixed(dp); return IT() ? s.replace('.', ',') : s; };
+const ref = (k, sex) => { const T = TESTS[k]; return T.r !== undefined ? T.r : (sex === 'f' ? T.rf : T.rm) || T.rm || null; };
+const unpack = v => Array.isArray(v) ? { i: v[0], txt: v[1] } : { i: v, txt: null };
+function fmtV(k, v) {
+  const T = TESTS[k], u = unpack(v);
+  if (u.txt) return L2(u.txt);
+  if (T.q) return t(T.q[u.i] || ['?', '?']);
+  return num(u.i, T.dp || 0);
+}
+function fmtRef(k, sex) {
+  const T = TESTS[k], r = ref(k, sex); if (!r) return '—';
+  if (T.q) return T.q.slice(r[0], r[1] + 1).map(t).join(' / ');
+  const d = T.dp || 0;
+  if (r[0] == null || (r[0] === 0 && r[1] != null)) return (r[0] === 0 ? '< ' : '< ') + num(r[1], d);
+  if (r[1] == null) return '> ' + num(r[0], d);
+  return num(r[0], d) + ' – ' + num(r[1], d);
+}
+/* '' normale, H alto, L basso; crit = valore critico */
+function flag(k, v, sex) {
+  const T = TESTS[k], x = unpack(v).i, r = ref(k, sex); let f = '', crit = false;
+  if (r) { if (r[1] != null && x > r[1]) f = 'H'; else if (r[0] != null && x < r[0] && !(r[0] === 0)) f = 'L'; }
+  if (T.crit && !T.q) { if (T.crit[0] != null && x < T.crit[0]) crit = true; if (T.crit[1] != null && x > T.crit[1]) crit = true; }
+  return { f, crit };
+}
+const tubeChip = tk => { const T = TUBES[tk]; return `<span class="tube"><i style="background:linear-gradient(${T.c} 0 32%, ${tk === 'abg' ? '#b22' : tk.startsWith('uri') ? '#f2d14b' : '#8a1c1c'} 32%)"></i>${t(T.n)}</span>`; };
+const tName = k => t(TESTS[k].n);
+function readout(k, v, sex) { const T = TESTS[k], fl = flag(k, v, sex); return fmtV(k, v) + (T.u && !T.q ? ' ' + T.u : '') + (fl.f ? ' ' + (fl.f === 'H' ? '↑' : '↓') : ''); }
+
+/* posizione del valore su una barra a tre zone (basso | normale | alto), con scala log per i valori molto alti */
+function barPos(k, x, sex) {
+  const r = ref(k, sex); if (!r || TESTS[k].q) return null;
+  const lo = r[0] == null ? 0 : r[0], hi = r[1];
+  if (hi == null) { return x >= lo ? .5 + Math.min(1, (x - lo) / (lo || 1)) / 2 : Math.max(0, x / lo) / 2; }
+  if (x >= lo && x <= hi) return 1 / 3 + (hi > lo ? (x - lo) / (hi - lo) : .5) / 3;
+  if (x > hi) return 2 / 3 + Math.min(1, Math.log10(x / hi) / 1.5 + .04) / 3;
+  return lo > 0 ? Math.max(0, 1 / 3 - Math.min(1, (lo - x) / lo * 2) / 3) : 1 / 3;
+}
+function bar(k, v, sex, w = 72) {
+  const x = unpack(v).i, p = barPos(k, x, sex); if (p == null) return '';
+  const r = ref(k, sex), two = r[1] == null, fl = flag(k, v, sex);
+  const zones = two ? `<rect x="0" y="3" width="${w / 2}" height="6" fill="#bcd3ef"/><rect x="${w / 2}" y="3" width="${w / 2}" height="6" fill="#bfe3c9"/>` :
+    `<rect x="0" y="3" width="${w / 3}" height="6" fill="#bcd3ef"/><rect x="${w / 3}" y="3" width="${w / 3}" height="6" fill="#bfe3c9"/><rect x="${2 * w / 3}" y="3" width="${w / 3}" height="6" fill="#f3c4bf"/>`;
+  return `<svg width="${w}" height="12" viewBox="0 0 ${w} 12">${zones}<circle cx="${clamp(p, .02, .98) * w}" cy="6" r="4.5" fill="${fl.f === 'H' ? '#c0322a' : fl.f === 'L' ? '#1f5fb8' : '#2f8a4f'}" stroke="#fff" stroke-width="1.5"/></svg>`;
+}
+
+/* lo stick delle urine: colore di ogni tampone */
+const PADS = [['usg', '#2f6f6a', '#c9b438'], ['uph', '#e3893a', '#2a5fa8'], ['uleu', '#f1ead2', '#7d4a8f'], ['unit', '#fbf6ee', '#e0739a'], ['upro', '#e8e36a', '#3f9b7a'], ['uglu', '#7fd1c7', '#7a4a1e'], ['uket', '#f2dcc6', '#7a1f3c'], ['ubil', '#f4e8c8', '#b07a4a'], ['uubg', '#f7d7c2', '#d9507a'], ['ublo', '#f0d64a', '#2a5a2a']];
+function mix(a, b, f) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((x, i) => Math.round(x + (B[i] - x) * f).toString(16).padStart(2, '0')).join(''); }
+function padFrac(k, v) {
+  const T = TESTS[k], x = unpack(v).i;
+  if (k === 'usg') return clamp((x - 1.000) / .035, 0, 1); if (k === 'uph') return clamp((x - 5) / 4, 0, 1);
+  if (k === 'uubg') return clamp((x - 1) / 2, 0, 1) * .9 + .05;
+  return T.q ? x / (T.q.length - 1) : 0;
+}
+function stickSVG(v) {
+  const pads = PADS.filter(([k]) => v[k] != null); if (!pads.length) return '';
+  const w = 40 + pads.length * 34;
+  return `<svg viewBox="0 0 ${w} 74" style="width:100%;max-width:${w * 1.2}px;display:block;margin:4px 0 8px"><rect x="2" y="22" width="${w - 4}" height="24" rx="3" fill="#f7f7f2" stroke="#bbb"/><rect x="2" y="22" width="26" height="24" rx="3" fill="#ddd"/>
+    ${pads.map(([k, a, b], i) => `<rect x="${34 + i * 34}" y="25" width="24" height="18" rx="2" fill="${mix(a, b, padFrac(k, v[k]))}" stroke="#0003"/><text x="${46 + i * 34}" y="16" font-size="9" text-anchor="middle" fill="#555">${TESTS[k].ab.split(' ')[0]}</text><text x="${46 + i * 34}" y="60" font-size="9" text-anchor="middle" fill="#222" font-weight="700">${esc(fmtV(k, v[k]))}</text>`).join('')}</svg>`;
+}
+
+/* ================= REFERTI ================= */
+function rowsOf(P) {
+  const keys = Object.keys(P.v), out = [];
+  for (const g of Object.keys(GROUPS)) { const ks = keys.filter(k => TESTS[k].g === g); if (ks.length) out.push([g, ks]); }
+  return out;
+}
+function renderReport() {
+  const P = PAN[S.panel], done = store.get('panels', {});
+  const lvName = l => t([['', ''], ['base', 'basic'], ['intermedio', 'intermediate'], ['avanzato', 'advanced']][l]);
+  const list = PANELS.map(p => `<button data-pan="${p.id}" class="${p.id === S.panel ? 'on' : ''}">${p.icon} ${esc(t(p.t))}<span class="lvb lv${p.lv}">${lvName(p.lv)}</span>${done[p.id] != null ? ` <span class="done">${done[p.id] ? '✓' : '·'}</span>` : ''}</button>`).join('');
+  const rows = rowsOf(P).map(([g, ks]) => {
+    const vis = ks.filter(k => !S.onlyAbn || flag(k, P.v[k], P.sex).f);
+    if (!vis.length) return '';
+    return `<tr class="g"><td colspan="5">${t(GROUPS[g])}</td></tr>` + vis.map(k => { const fl = flag(k, P.v[k], P.sex), T = TESTS[k];
+      return `<tr class="r ${S.sel === k ? 'sel' : ''} ${fl.crit ? 'crit' : ''}" data-k="${k}"><td>${esc(tName(k))}</td><td class="v ${fl.f}">${esc(fmtV(k, P.v[k]))} <span class="fl">${fl.crit ? '‼' : fl.f === 'H' ? 'H' : fl.f === 'L' ? 'L' : ''}</span></td><td class="un">${T.q ? '' : esc(T.u)}</td><td class="ref">${esc(fmtRef(k, P.sex))}</td><td>${bar(k, P.v[k], P.sex)}</td></tr>`; }).join('');
+  }).join('');
+  const abn = Object.keys(P.v).filter(k => flag(k, P.v[k], P.sex).f).length;
+  const hasUrine = Object.keys(P.v).some(k => TESTS[k].g === 'urine');
+  return `<div class="wrap"><h2>${t(APP.tabs.report)}</h2>
+  <div class="lay" style="grid-template-columns:250px minmax(0,1fr) 340px">
+    <div><div class="card list" style="max-height:72vh;overflow:auto">${list}</div>
+      <div class="card" style="margin-top:12px">${[0, 1, 2].map(lessonBtn).join('<div style="height:6px"></div>')}</div></div>
+    <div>
+      <div class="card" style="margin-bottom:12px"><h3>${P.icon} ${esc(t(P.t))}</h3><p style="margin:4px 0 0">${esc(t(P.story))}</p></div>
+      <div class="paper" id="paper"><div class="hd"><div><h3>${IT() ? 'Laboratorio analisi' : 'Clinical laboratory'}</h3><small>${IT() ? 'Paziente' : 'Patient'}: ${P.sex === 'f' ? (IT() ? 'F' : 'F') : 'M'}, ${P.age} ${IT() ? 'anni' : 'years'} · ${IT() ? 'referto n.' : 'report no.'} ${1000 + PANELS.indexOf(P) * 37}</small></div>
+        <div style="text-align:right"><small>${abn} ${IT() ? 'valori fuori dall\'intervallo' : 'values out of range'}</small><br><label class="small"><input type="checkbox" id="onlyAbn" ${S.onlyAbn ? 'checked' : ''}> ${IT() ? 'solo i valori alterati' : 'abnormal values only'}</label></div></div>
+        ${hasUrine ? stickSVG(P.v) : ''}
+        <table><tr><th>${IT() ? 'Esame' : 'Test'}</th><th>${IT() ? 'Risultato' : 'Result'}</th><th>${IT() ? 'Unità' : 'Units'}</th><th>${IT() ? 'Riferimento' : 'Reference'}</th><th></th></tr>${rows}</table>
+        ${P.note ? `<div class="note">${esc(t(P.note))}</div>` : ''}
+        <p class="small" style="color:#6b747c;margin:8px 0 0">H ${IT() ? 'alto' : 'high'} · L ${IT() ? 'basso' : 'low'} · ‼ ${IT() ? 'valore critico: avvisare subito il medico' : 'critical value: inform the doctor at once'} · ${IT() ? 'tocca una riga per la spiegazione' : 'tap a row for the explanation'}</p></div>
+      ${renderQuestion(P)}
+    </div>
+    <div class="card expl" id="expl">${explain(P)}</div>
+  </div></div>`;
+}
+function explain(P) {
+  const k = S.sel;
+  if (!k) return `<h3>${IT() ? 'Come leggere un referto' : 'How to read a report'}</h3>
+    <p class="small">${IT() ? '1. Leggi la storia: chi è il paziente, che cosa sente, che farmaci prende.' : '1. Read the story: who the patient is, what they feel, what drugs they take.'}</p>
+    <p class="small">${IT() ? '2. Cerca i valori segnati H, L e ‼. I critici prima di tutto.' : '2. Look for values marked H, L and ‼. Critical ones first.'}</p>
+    <p class="small">${IT() ? '3. Per ogni valore alterato chiediti: che cosa misura? perché qui è alterato?' : '3. For each abnormal value ask: what does it measure? why is it abnormal here?'}</p>
+    <p class="small">${IT() ? '4. Metti insieme gli indizi: quali valori raccontano la stessa storia?' : '4. Put the clues together: which values tell the same story?'}</p>
+    <p class="small">${IT() ? '5. Controlla che non sia un errore: emolisi, provetta sbagliata, prelievo dal braccio con la flebo.' : '5. Check it is not an error: haemolysis, wrong tube, sample from the arm with the drip.'}</p>
+    <p class="small muted">${IT() ? 'Tocca una riga del referto.' : 'Tap a row of the report.'}</p>`;
+  const T = TESTS[k], v = P.v[k], fl = flag(k, v, P.sex);
+  const why = P.why && P.why[k];
+  return `<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(tName(k))}</h3><span class="pill">${esc(T.ab)}</span></div>
+    <div class="big" style="color:${fl.f === 'H' ? 'var(--acc)' : fl.f === 'L' ? 'var(--blue)' : 'var(--ok)'}">${esc(fmtV(k, v))} <span class="small muted">${T.q ? '' : esc(T.u)}</span> ${fl.crit ? '‼' : ''}</div>
+    <div class="small muted">${IT() ? 'Riferimento' : 'Reference'}: ${esc(fmtRef(k, P.sex))} ${T.q ? '' : esc(T.u)} · ${fl.f === 'H' ? (IT() ? 'alto' : 'high') : fl.f === 'L' ? (IT() ? 'basso' : 'low') : (IT() ? 'nella norma' : 'within range')}</div>
+    ${fl.crit ? `<div class="fb small" style="border-color:var(--acc)">${IT() ? 'Valore critico: va comunicato subito al medico, a voce, con lettura di ritorno, e documentato.' : 'Critical value: report it to the doctor at once, verbally, with read-back, and document it.'}</div>` : ''}
+    <h4>${IT() ? 'Che cosa misura' : 'What it measures'}</h4><p>${esc(t(T.d))}</p>
+    ${why ? `<h4>${IT() ? 'In questo paziente' : 'In this patient'}</h4><p>${esc(t(why))}</p>` : fl.f ? `<h4>${fl.f === 'H' ? (IT() ? 'Perché può salire' : 'Why it can rise') : (IT() ? 'Perché può scendere' : 'Why it can fall')}</h4><p>${esc(t(fl.f === 'H' ? T.hi : T.lo))}</p>` : ''}
+    ${T.tip ? `<h4>${IT() ? 'Per l\'infermiere' : 'For the nurse'}</h4><p>${esc(t(T.tip))}</p>` : ''}
+    <h4>${IT() ? 'Provetta' : 'Tube'}</h4><p>${tubeChip(T.tube)}</p>
+    <div class="row" style="margin-top:8px"><button id="eRead">🔊</button><button id="eDict">${IT() ? 'Nel dizionario' : 'In the dictionary'} →</button></div>`;
+}
+function renderQuestion(P) {
+  const a = S.ans;
+  return `<div class="card" style="margin-top:12px"><h3>🕵️ ${esc(t(P.q))}</h3>
+    ${P.o.map((o, j) => `<button class="opt ${a != null ? (j === P.c ? 'good' : j === a ? 'bad' : '') : ''}" data-ans="${j}">${esc(t(o))}</button>`).join('')}
+    ${a == null ? `<p class="small muted">${IT() ? 'Prima tocca i valori alterati e leggi che cosa significano.' : 'First tap the abnormal values and read what they mean.'}</p>` : `<div class="fb">${a === P.c ? '✓ ' : '✗ '}${esc(t(P.f))}</div>
+      <h3 style="margin-top:14px">🧠 ${IT() ? 'Il ragionamento, passo per passo' : 'The reasoning, step by step'}</h3>
+      <div class="stepl">${P.steps.slice(0, S.nSteps).map(s => `<p>${esc(t(s))}</p>`).join('')}</div>
+      <div class="row">${S.nSteps < P.steps.length ? `<button class="pri" id="nStep">${IT() ? 'Passo successivo' : 'Next step'} (${S.nSteps + 1}/${P.steps.length})</button><button id="allSteps">${IT() ? 'Mostra tutti' : 'Show all'}</button>` : ''}<button id="readSteps">🔊 ${IT() ? 'Ascolta il ragionamento' : 'Listen to the reasoning'}</button></div>
+      ${S.nSteps >= P.steps.length ? `<div class="fb" style="border-color:var(--ok);margin-top:12px"><b>🩺 ${IT() ? 'Che cosa fa l\'infermiere' : 'What the nurse does'}:</b> ${esc(t(P.nurse))}</div>
+        <div class="row" style="margin-top:10px">${PANELS.indexOf(P) < PANELS.length - 1 ? `<button class="pri" id="nextPan">${IT() ? 'Prossimo referto' : 'Next report'} →</button>` : ''}${TRENDS.some(x => x.story && t(x.story).includes(t(P.t))) ? '' : ''}</div>` : ''}`}
+  </div>`;
+}
+function bindReport() {
+  document.querySelectorAll('[data-pan]').forEach(b => b.onclick = () => { APP.action('panel', b.dataset.pan); shutUp(); caption(''); render(); });
+  document.querySelectorAll('[data-k]').forEach(r => r.onclick = () => { S.sel = r.dataset.k; render(); });
+  $('onlyAbn').onchange = e => { S.onlyAbn = e.target.checked; render(); };
+  const P = PAN[S.panel];
+  document.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { if (S.ans != null) return; S.ans = +b.dataset.ans; S.nSteps = 0;
+    const d = store.get('panels', {}); if (d[P.id] == null) { d[P.id] = S.ans === P.c ? 1 : 0; store.set('panels', d); } render(); say(t(P.f)); });
+  const ns = $('nStep'); if (ns) ns.onclick = () => { S.nSteps++; render(); say(t(P.steps[S.nSteps - 1])); };
+  const as = $('allSteps'); if (as) as.onclick = () => { S.nSteps = P.steps.length; render(); };
+  const rs = $('readSteps'); if (rs) rs.onclick = () => { S.nSteps = P.steps.length; render(); const ps = [...P.steps.map(t), t(P.nurse)]; let i = 0; const nx = () => { if (i >= ps.length) { caption(''); return; } say(ps[i], { head: t(P.t) + ` · ${i + 1}/${ps.length}`, cb: () => { i++; setTimeout(nx, 350); } }); }; nx(); };
+  const np = $('nextPan'); if (np) np.onclick = () => { APP.action('panel', PANELS[PANELS.indexOf(P) + 1].id); render(); $('main').scrollTop = 0; };
+  const er = $('eRead'); if (er) er.onclick = () => { const k = S.sel, T = TESTS[k]; say(`${tName(k)}: ${readout(k, P.v[k], P.sex)}. ${t(T.d)} ${P.why && P.why[k] ? t(P.why[k]) : ''}`); };
+  const ed = $('eDict'); if (ed) ed.onclick = () => { S.dict = S.sel; S.dsub = 'tests'; go('dict'); };
+}
+APP.views.report = { html: renderReport, bind: bindReport };
+
+/* ================= ANDAMENTO ================= */
+const COLS = ['#ff6f5e', '#f2c66d', '#6fb6ff', '#5ec98b', '#b07ad8', '#ff9fd0', '#8fd3d0'];
+const COMB = ['mi', 'sepsis', 'panc'];
+function seriesOf(T) { if (!S.alt || !T.alt) return T.s; return T.s.map(s => T.alt.s[s.k] ? Object.assign({}, s, { v: T.alt.s[s.k] }) : s); }
+function noteOf(T, i) { return S.alt && T.alt && T.alt['n' + i] ? T.alt['n' + i] : T.n[i]; }
+function xpos(T, i, w, pad) { const xs = T.x, f = T.xs === 'sqrt' ? Math.sqrt : (x => x), a = f(xs[0]), b = f(xs[xs.length - 1]); return pad + (b > a ? (f(xs[i]) - a) / (b - a) : .5) * (w - 2 * pad); }
+function miniChart(T, s, ci) {
+  const W = 300, H = 128, pad = 22, k = s.k, r = ref(k, 'm') || [null, null], lo = r[0], hi = r[1];
+  const vals = s.v, mx = Math.max(...vals, hi || 0), mn = Math.min(...vals, lo != null ? lo : Infinity);
+  const useLog = hi && mx / hi > 15 && Math.min(...vals) > 0;
+  let y0, y1; if (useLog) { y0 = Math.log10(Math.min(...vals, hi) * .7); y1 = Math.log10(mx * 1.3); } else { const span = (mx - mn) || 1; y0 = mn - span * .15; y1 = mx + span * .15; if (y0 < 0 && mn >= 0) y0 = 0; }
+  const Y = v => { const q = useLog ? Math.log10(Math.max(v, 1e-6)) : v; return H - 18 - (q - y0) / (y1 - y0) * (H - 30); };
+  const band = (lo != null || hi != null) ? `<rect x="${pad}" y="${Y(hi != null ? Math.min(hi, useLog ? 10 ** y1 : y1) : (useLog ? 10 ** y1 : y1))}" width="${W - 2 * pad}" height="${Math.max(0, Y(lo != null && lo > (useLog ? 10 ** y0 : y0) ? lo : (useLog ? 10 ** y0 : y0)) - Y(hi != null ? Math.min(hi, useLog ? 10 ** y1 : y1) : (useLog ? 10 ** y1 : y1)))}" fill="#5ec98b22"/>` : '';
+  const pts = vals.map((v, i) => [xpos(T, i, W, pad), Y(v)]);
+  const cur = pts[S.ti], v = vals[S.ti], fl = flag(k, v, 'm');
+  return `<div class="mini"><div class="tt"><b style="color:${COLS[ci % COLS.length]}">${esc(s.lab ? t(s.lab) : tName(k))}</b><span class="${fl.f ? '' : 'muted'}" style="color:${fl.f === 'H' ? 'var(--acc)' : fl.f === 'L' ? 'var(--blue)' : ''}">${esc(fmtV(k, v))} ${esc(TESTS[k].u)}</span></div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">${band}
+      ${hi != null ? `<line x1="${pad}" x2="${W - pad}" y1="${Y(hi)}" y2="${Y(hi)}" stroke="#5ec98b" stroke-dasharray="3 3" stroke-width="1"/>` : ''}
+      <line x1="${cur[0]}" x2="${cur[0]}" y1="6" y2="${H - 16}" stroke="#fff5" stroke-width="1"/>
+      <polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${COLS[ci % COLS.length]}" stroke-width="2.4"/>
+      ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === S.ti ? 5.5 : 3}" fill="${i === S.ti ? '#fff' : COLS[ci % COLS.length]}" stroke="${COLS[ci % COLS.length]}" stroke-width="2"/>`).join('')}
+      ${(() => { let last = -99; return T.x.map((x, i) => { const px = xpos(T, i, W, pad); if (px - last < 30) return ''; last = px; return `<text x="${px}" y="${H - 3}" font-size="9" fill="#9aa6ae" text-anchor="middle">${esc(L2(T.xl[i]))}</text>`; }).join(''); })()}
+      ${useLog ? `<text x="${W - pad}" y="12" font-size="8.5" fill="#9aa6ae" text-anchor="end">${IT() ? 'scala log' : 'log scale'}</text>` : ''}
+    </svg></div>`;
+}
+function combChart(T) {
+  const W = 760, H = 300, pad = 46, ss = seriesOf(T).filter(s => (ref(s.k, 'm') || [])[1]);
+  const all = ss.flatMap(s => s.v.map(v => v / ref(s.k, 'm')[1])), y0 = Math.log10(Math.max(.05, Math.min(...all) * .7)), y1 = Math.log10(Math.max(...all) * 1.4);
+  const Y = q => H - 28 - (Math.log10(Math.max(q, 1e-3)) - y0) / (y1 - y0) * (H - 44);
+  const ticks = [0.1, 0.3, 1, 3, 10, 30, 100, 300].filter(q => Math.log10(q) >= y0 && Math.log10(q) <= y1);
+  return `<svg viewBox="0 0 ${W} ${H}" class="fig">${ticks.map(q => `<line x1="${pad}" x2="${W - 10}" y1="${Y(q)}" y2="${Y(q)}" stroke="${q === 1 ? '#5ec98b' : '#2a343d'}" ${q === 1 ? 'stroke-dasharray="5 4" stroke-width="1.5"' : ''}/><text x="${pad - 6}" y="${Y(q) + 3}" font-size="10" fill="#9aa6ae" text-anchor="end">${num(q, q < 1 ? 1 : 0)}×</text>`).join('')}
+    <text x="${W - 14}" y="${Y(1) - 5}" font-size="10" fill="#5ec98b" text-anchor="end">${IT() ? 'limite superiore' : 'upper limit'}</text>
+    ${(() => { let last = -99; return T.x.map((x, i) => { const px = xpos(T, i, W - 10, pad); if (px - last < 26 && i !== S.ti) return ''; last = px; return `<text x="${px}" y="${H - 8}" font-size="10" fill="${i === S.ti ? '#fff' : '#9aa6ae'}" text-anchor="middle">${esc(L2(T.xl[i]))}</text>`; }).join(''); })()}
+    <line x1="${xpos(T, S.ti, W - 10, pad)}" x2="${xpos(T, S.ti, W - 10, pad)}" y1="8" y2="${H - 24}" stroke="#fff6"/>
+    ${ss.map((s, ci) => { const hi = ref(s.k, 'm')[1], c = COLS[T.s.indexOf(T.s.find(z => z.k === s.k)) % COLS.length]; const pts = s.v.map((v, i) => [xpos(T, i, W - 10, pad), Y(v / hi)]);
+      return `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="2.6"/>${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === S.ti ? 5 : 2.6}" fill="${c}"/>`).join('')}`; }).join('')}
+    <text x="12" y="16" font-size="10" fill="#9aa6ae">${IT() ? 'volte il limite superiore (scala logaritmica)' : 'times the upper limit (log scale)'}</text></svg>
+    <div class="legend" style="margin-top:6px">${ss.map(s => `<span><b style="background:${COLS[T.s.indexOf(T.s.find(z => z.k === s.k)) % COLS.length]}"></b>${esc(TESTS[s.k].ab)} · ${esc(fmtV(s.k, s.v[S.ti]))} ${esc(TESTS[s.k].u)}</span>`).join('')}</div>`;
+}
+let playT = 0;
+function stopPlay() { S.play = false; clearTimeout(playT); }
+function renderTrend() {
+  const T = TRD[S.trend], ss = seriesOf(T); S.ti = clamp(S.ti, 0, T.x.length - 1);
+  return `<div class="wrap"><h2>${t(APP.tabs.trend)}</h2>
+  <div class="lay" style="grid-template-columns:250px minmax(0,1fr)">
+    <div><div class="card list">${TRENDS.map(x => `<button data-tr="${x.id}" class="${x.id === S.trend ? 'on' : ''}">${x.icon} ${esc(t(x.t))}</button>`).join('')}</div>
+      <div class="card" style="margin-top:12px">${[3, 4].map(lessonBtn).join('<div style="height:6px"></div>')}</div></div>
+    <div>
+      <div class="card" style="margin-bottom:12px"><h3>${T.icon} ${esc(t(T.t))}</h3><p style="margin:4px 0 0">${esc(t(T.story))}</p></div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="row" style="justify-content:space-between"><div class="row"><button id="tPrev">◀</button><button class="pri" id="tPlay">${S.play ? '⏸' : '▶'}</button><button id="tNext">▶|</button>
+          <span class="clock" style="font-size:1.4rem;margin-left:8px">${esc(L2(T.xl[S.ti]))}</span></div>
+          <div class="row">${T.alt ? `<label class="small"><input type="checkbox" id="tAlt" ${S.alt ? 'checked' : ''}> ${esc(t(T.alt.n))}</label>` : ''}${COMB.includes(T.id) ? `<label class="small"><input type="checkbox" id="tComb" ${S.comb ? 'checked' : ''}> ${IT() ? 'tutti insieme (× limite)' : 'all together (× limit)'}</label>` : ''}</div></div>
+        <div class="tl" style="margin-top:8px"><input type="range" id="tSl" min="0" max="${T.x.length - 1}" step="1" value="${S.ti}"></div>
+        <div class="noteBox" id="tNote">${esc(t(noteOf(T, S.ti)))}</div>
+        <div class="row" style="margin-top:8px"><button id="tRead">🔊 ${IT() ? 'Ascolta' : 'Listen'}</button><span class="small muted">${IT() ? 'Fascia verde = intervallo di riferimento. Linea bianca = momento scelto.' : 'Green band = reference range. White line = chosen moment.'}</span></div></div>
+      ${S.comb ? `<div class="card" style="margin-bottom:12px">${combChart(T)}</div>` : ''}
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr))">${ss.map((s, i) => miniChart(T, s, i)).join('')}</div>
+    </div></div></div>`;
+}
+function stepTrend(d) { const T = TRD[S.trend]; S.ti = clamp(S.ti + d, 0, T.x.length - 1); render(); }
+function bindTrend() {
+  const T = TRD[S.trend];
+  document.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { stopPlay(); APP.action('trend', b.dataset.tr); shutUp(); caption(''); render(); });
+  $('tPrev').onclick = () => { stopPlay(); stepTrend(-1); };
+  $('tNext').onclick = () => { stopPlay(); stepTrend(1); };
+  $('tSl').oninput = e => { stopPlay(); S.ti = +e.target.value; render(); };
+  $('tPlay').onclick = () => { if (S.play) { stopPlay(); shutUp(); render(); return; } S.play = true; if (S.ti >= T.x.length - 1) S.ti = 0; render();
+    const nx = () => { if (!S.play || tab !== 'trend') return; say(t(noteOf(T, S.ti)), { head: t(T.t) + ' · ' + L2(T.xl[S.ti]), cb: () => { if (!S.play) return; if (S.ti >= T.x.length - 1) { stopPlay(); render(); caption(''); return; } playT = setTimeout(() => { if (!S.play) return; S.ti++; render(); nx(); }, 600); } }); }; nx(); };
+  const a = $('tAlt'); if (a) a.onchange = e => { S.alt = e.target.checked; render(); };
+  const c = $('tComb'); if (c) c.onchange = e => { S.comb = e.target.checked; render(); };
+  $('tRead').onclick = () => say(t(noteOf(T, S.ti)), { head: t(T.t) + ' · ' + L2(T.xl[S.ti]) });
+}
+APP.views.trend = { html: renderTrend, bind: bindTrend };
+
+/* ================= PRESCRIVI ================= */
+const ordName = k => ORD[k].n ? t(ORD[k].n) : tName(k);
+const ordTests = k => ORD[k].tests || [k];
+const ordTube = k => TESTS[ordTests(k)[0]].tube;
+function judge(O, k) { const p = S.pick.includes(k); if (O.must.includes(k)) return p ? 'must' : 'miss'; if (!p) return ''; return O.ok.includes(k) ? 'ok' : 'bad'; }
+function renderOrder() {
+  const O = ORS[S.ord], best = store.get('orders', {});
+  const chips = ORDG.map(([g, ks]) => `<div class="og"><b>${t(GROUPS[g])}</b><div class="chips2">${ks.map(k => { const j = S.checked ? judge(O, k) : ''; const cls = S.checked ? (j ? 'r-' + j : '') : (S.pick.includes(k) ? 'pk' : '');
+    return `<button data-o="${k}" class="${cls}">${S.checked ? ({ must: '✓ ', miss: '＋ ', ok: '✓ ', bad: '✗ ' }[j] || '') : (S.pick.includes(k) ? '✓ ' : '')}${esc(ordName(k))}</button>`; }).join('')}</div></div>`).join('');
+  let res = '';
+  if (S.checked) {
+    const hit = O.must.filter(k => S.pick.includes(k)), miss = O.must.filter(k => !S.pick.includes(k)), oks = O.ok.filter(k => S.pick.includes(k)), bad = S.pick.filter(k => !O.must.includes(k) && !O.ok.includes(k));
+    const W = (k, o) => o && o[k] ? t(o[k]) : '';
+    res = `<div class="card" style="margin-top:12px"><h3>${IT() ? 'Risultato' : 'Result'}: ${hit.length}/${O.must.length} ${IT() ? 'indispensabili' : 'essential'} · ${bad.length} ${IT() ? 'non necessari' : 'unnecessary'}</h3>
+      <div class="legend small" style="margin-bottom:8px"><span><b style="background:var(--ok)"></b>${IT() ? 'indispensabile, scelto' : 'essential, chosen'}</span><span><b style="background:var(--acc2)"></b>${IT() ? 'indispensabile, mancava' : 'essential, missing'}</span><span><b style="background:var(--blue)"></b>${IT() ? 'utile' : 'useful'}</span><span><b style="background:var(--acc)"></b>${IT() ? 'non serve qui' : 'not needed here'}</span></div>
+      <ul class="fbl">${hit.map(k => `<li>✓ <b>${esc(ordName(k))}</b>: ${esc(W(k, O.why))}</li>`).join('')}
+        ${miss.map(k => `<li style="color:var(--acc2)">＋ <b>${esc(ordName(k))}</b> — ${IT() ? 'mancava' : 'missing'}: ${esc(W(k, O.why))}</li>`).join('')}
+        ${oks.map(k => `<li style="color:#9cc9f0">✓ <b>${esc(ordName(k))}</b>: ${esc(W(k, O.why))}</li>`).join('')}
+        ${bad.map(k => `<li style="color:#ff9b8f">✗ <b>${esc(ordName(k))}</b>: ${esc(W(k, O.no) || (IT() ? 'Non cambia le decisioni in questo caso: un prelievo in più, costi e il rischio di un falso positivo da inseguire.' : 'It does not change decisions here: extra blood, cost and the risk of a false positive to chase.'))}</li>`).join('')}</ul>
+      ${O.ok.filter(k => !S.pick.includes(k)).length ? `<p class="small muted">${IT() ? 'Utili anche' : 'Also useful'}: ${O.ok.filter(k => !S.pick.includes(k)).map(ordName).map(esc).join(', ')}.</p>` : ''}</div>
+      ${renderTubes(O)}`;
+  }
+  return `<div class="wrap"><h2>${t(APP.tabs.order)}</h2>
+  <div class="lay" style="grid-template-columns:250px minmax(0,1fr)">
+    <div><div class="card list">${ORDERS.map(x => `<button data-or="${x.id}" class="${x.id === S.ord ? 'on' : ''}">${x.icon} ${esc(t(x.t))}${best[x.id] != null ? ` <span class="pill">${best[x.id]}/${x.must.length}</span>` : ''}</button>`).join('')}</div>
+      <div class="card" style="margin-top:12px">${[5].map(lessonBtn).join('')}</div></div>
+    <div>
+      <div class="card" style="margin-bottom:12px"><h3>${O.icon} ${esc(t(O.t))}</h3><p style="margin:4px 0 0">${esc(t(O.story))}</p>
+        <p class="small muted" style="margin:6px 0 0">${IT() ? 'Scegli gli esami che servono davvero: chiedere tutto non è prudenza, è spreco di sangue e di tempo, e porta falsi allarmi.' : 'Choose the tests that are really needed: ordering everything is not caution, it wastes blood and time and brings false alarms.'}</p></div>
+      <div class="card">${chips}
+        <div class="row" style="margin-top:8px">${S.checked ? `<button id="oAgain">${IT() ? 'Riprova' : 'Try again'}</button>${ORDERS.indexOf(O) < ORDERS.length - 1 ? `<button class="pri" id="oNext">${IT() ? 'Prossimo scenario' : 'Next scenario'} →</button>` : ''}` : `<button class="pri big" id="oCheck" ${S.pick.length ? '' : 'disabled style="opacity:.5"'}>${IT() ? 'Invia la richiesta' : 'Send the request'} (${S.pick.length})</button>`}</div></div>
+      ${res}
+    </div></div></div>`;
+}
+function tubeSVG(tk, w = 34) {
+  const T = TUBES[tk];
+  if (tk === 'cult') return `<svg width="${w * 1.6}" height="64" viewBox="0 0 56 64"><rect x="4" y="16" width="20" height="44" rx="6" fill="#e9eef0" stroke="#889"/><rect x="8" y="8" width="12" height="10" fill="${T.c}"/><rect x="32" y="16" width="20" height="44" rx="6" fill="#e9eef0" stroke="#889"/><rect x="36" y="8" width="12" height="10" fill="${T.c2}"/><rect x="6" y="36" width="16" height="22" rx="4" fill="#c33a"/><rect x="34" y="36" width="16" height="22" rx="4" fill="#c33a"/></svg>`;
+  if (tk === 'abg') return `<svg width="${w * 1.6}" height="64" viewBox="0 0 56 64"><rect x="6" y="26" width="38" height="12" rx="2" fill="#eef" stroke="#889"/><rect x="10" y="28" width="20" height="8" fill="#b22"/><rect x="44" y="30" width="10" height="4" fill="#999"/><rect x="0" y="28" width="6" height="8" fill="${T.c}"/></svg>`;
+  if (tk.startsWith('uri')) return `<svg width="${w * 1.4}" height="64" viewBox="0 0 48 64"><rect x="8" y="10" width="32" height="8" rx="2" fill="${tk === 'uric' ? '#e33' : '#ddd'}"/><rect x="10" y="18" width="28" height="42" rx="4" fill="#f4f4ee" stroke="#889"/><rect x="12" y="36" width="24" height="22" rx="3" fill="#f2d14b"/></svg>`;
+  return `<svg width="${w}" height="64" viewBox="0 0 24 64"><rect x="3" y="0" width="18" height="12" rx="3" fill="${T.c}" stroke="#0005"/>${T.c2 ? `<rect x="3" y="0" width="18" height="4" rx="2" fill="${T.c2}"/>` : ''}<rect x="4" y="11" width="16" height="50" rx="7" fill="#eef2f3" stroke="#889"/><rect x="5" y="28" width="14" height="32" rx="6" fill="#9b1c1c"/>${tk === 'siero' ? '<rect x="5" y="26" width="14" height="4" fill="#e8d9a0"/>' : ''}</svg>`;
+}
+function needTubes(O) { const sel = [...new Set([...O.must, ...S.pick.filter(k => O.ok.includes(k))])]; const tb = [...new Set(sel.map(ordTube))]; return { ven: DRAW.filter(x => tb.includes(x)), oth: tb.filter(x => !DRAW.includes(x)) }; }
+let tubeShuf = {};
+function renderTubes(O) {
+  const { ven, oth } = needTubes(O); if (!ven.length && !oth.length) return '';
+  const key = O.id + ven.join(); if (!tubeShuf[key]) { tubeShuf[key] = [...ven].sort(() => Math.random() - .5); }
+  const done = S.tubeDone, all = done.length === ven.length;
+  return `<div class="card" style="margin-top:12px"><h3>🧪 ${IT() ? 'Prepara le provette: in che ordine le riempi?' : 'Prepare the tubes: in what order do you fill them?'}</h3>
+    <p class="small muted">${IT() ? 'Per gli esami indispensabili e utili scelti servono queste provette venose. Toccale nell\'ordine di prelievo.' : 'For the essential and useful tests chosen you need these venous tubes. Tap them in order of draw.'}</p>
+    <div class="tubes">${done.map((x, i) => `<button class="ok">${tubeSVG(x)}<span>${i + 1}. ${esc(t(TUBES[x].n))}</span></button>`).join('')}
+      ${tubeShuf[key].filter(x => !done.includes(x)).map(x => `<button data-tube="${x}">${tubeSVG(x)}<span>${esc(t(TUBES[x].n))}</span></button>`).join('')}</div>
+    ${all ? `<div class="fb small" style="border-color:var(--ok)">${IT() ? 'Giusto. Ordine: emocolture → citrato → siero → eparina → EDTA → fluoruro. Le emocolture prime per restare sterili; il citrato prima degli altri additivi perché la coagulazione è il test più sensibile alle contaminazioni; l\'EDTA dopo la biochimica perché porta potassio e lega il calcio.' : 'Correct. Order: blood cultures → citrate → serum → heparin → EDTA → fluoride. Blood cultures first to stay sterile; citrate before other additives because clotting is the test most sensitive to contamination; EDTA after biochemistry because it carries potassium and binds calcium.'}</div>` : ''}
+    ${oth.length ? `<h3 style="margin-top:12px">${IT() ? 'Fuori dalla sequenza venosa' : 'Outside the venous sequence'}</h3>${oth.map(x => `<div style="display:grid;grid-template-columns:64px 1fr;gap:10px;margin:6px 0"><div>${tubeSVG(x)}</div><div class="small"><b>${esc(t(TUBES[x].n))}</b><br>${esc(t(TUBES[x].d))}</div></div>`).join('')}` : ''}</div>`;
+}
+function bindOrder() {
+  const O = ORS[S.ord];
+  document.querySelectorAll('[data-or]').forEach(b => b.onclick = () => { APP.action('ord', b.dataset.or); render(); });
+  document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { if (S.checked) { const k = b.dataset.o; const T = TESTS[ordTests(k)[0]]; toast(ordName(k) + ': ' + t(T.d).split('. ')[0] + '.', 5000); return; }
+    const k = b.dataset.o; S.pick = S.pick.includes(k) ? S.pick.filter(x => x !== k) : [...S.pick, k]; render(); });
+  const c = $('oCheck'); if (c) c.onclick = () => { S.checked = true; S.tubeDone = []; const hit = O.must.filter(k => S.pick.includes(k)).length; const bad = S.pick.filter(k => !O.must.includes(k) && !O.ok.includes(k)).length;
+    const b = store.get('orders', {}); const sc = Math.max(0, hit - Math.floor(bad / 2)); b[O.id] = Math.max(b[O.id] || 0, sc); store.set('orders', b); render();
+    say(IT() ? `Indispensabili: ${hit} su ${O.must.length}. Non necessari: ${bad}.` : `Essential: ${hit} of ${O.must.length}. Unnecessary: ${bad}.`); };
+  const a = $('oAgain'); if (a) a.onclick = () => { S.checked = false; S.tubeDone = []; render(); };
+  const n = $('oNext'); if (n) n.onclick = () => { APP.action('ord', ORDERS[ORDERS.indexOf(O) + 1].id); render(); $('main').scrollTop = 0; };
+  document.querySelectorAll('[data-tube]').forEach(b => b.onclick = () => { const { ven } = needTubes(O), x = b.dataset.tube;
+    if (x === ven[S.tubeDone.length]) { S.tubeDone.push(x); render(); } else { b.classList.add('bad'); toast(IT() ? 'Non ancora: quale provetta va riempita prima? ' + t(TUBES[ven[S.tubeDone.length]].d).split('. ')[0] + '.' : 'Not yet: which tube is filled first? ' + t(TUBES[ven[S.tubeDone.length]].d).split('. ')[0] + '.', 5000); } });
+}
+APP.views.order = { html: renderOrder, bind: bindOrder };
+
+/* ================= DIZIONARIO ================= */
+function renderDict() {
+  const q = S.dq.trim().toLowerCase();
+  const ks = Object.keys(TESTS).filter(k => (!S.dg || TESTS[k].g === S.dg) && (!q || (TESTS[k].n.join(' ') + ' ' + TESTS[k].ab).toLowerCase().includes(q)));
+  const k = TESTS[S.dict] ? S.dict : 'hb', T = TESTS[k];
+  const used = PANELS.filter(p => p.v[k] != null && flag(k, p.v[k], p.sex).f);
+  const head = `<div class="row" style="margin-bottom:12px"><button class="${S.dsub === 'tests' ? 'on' : ''}" data-ds="tests">${IT() ? 'Esami' : 'Tests'}</button><button class="${S.dsub === 'tubes' ? 'on' : ''}" data-ds="tubes">${IT() ? 'Provette e ordine di prelievo' : 'Tubes and order of draw'}</button><button class="${S.dsub === 'pre' ? 'on' : ''}" data-ds="pre">${IT() ? 'Errori prima dell\'analisi' : 'Pre-analytical errors'}</button></div>`;
+  if (S.dsub === 'tubes') return `<div class="wrap"><h2>${t(APP.tabs.dict)}</h2>${head}
+    <div class="card"><h3>${IT() ? 'Ordine di prelievo venoso' : 'Venous order of draw'}</h3><div class="tubes" style="margin:8px 0 14px">${DRAW.map((x, i) => `<div style="text-align:center;font-size:.75rem;max-width:110px">${tubeSVG(x, 40)}<br><b>${i + 1}</b>. ${esc(t(TUBES[x].n))}</div>`).join('')}</div>
+      ${Object.entries(TUBES).map(([x, U]) => `<div style="display:grid;grid-template-columns:64px 1fr;gap:10px;margin:8px 0;align-items:start;border-top:1px solid var(--line);padding-top:8px"><div style="text-align:center">${tubeSVG(x)}</div><div><b>${esc(t(U.n))}</b>${U.o ? ` <span class="pill">${DRAW.indexOf(x) + 1}° ${IT() ? 'nella sequenza' : 'in sequence'}</span>` : ''}<br><span class="small">${esc(t(U.d))}</span><br><span class="small muted">${IT() ? 'Esami' : 'Tests'}: ${Object.keys(TESTS).filter(z => TESTS[z].tube === x).map(z => esc(TESTS[z].ab)).join(', ') || (IT() ? 'gli stessi della provetta da siero, quando serve il risultato in fretta' : 'the same as the serum tube, when the result is needed fast')}</span></div></div>`).join('')}
+      <p class="small muted">${IT() ? 'L\'ordine e i colori dei tappi possono variare tra i produttori e i laboratori: fa fede la procedura del tuo ospedale.' : 'Order and cap colours can vary between manufacturers and laboratories: your hospital\'s procedure is what counts.'}</p></div></div>`;
+  if (S.dsub === 'pre') return `<div class="wrap"><h2>${t(APP.tabs.dict)}</h2>${head}<div class="grid g2">${PRE.map(p => `<div class="card"><h3>${p.i} ${esc(t(p.t))}</h3><p class="small">${esc(t(p.d))}</p><p class="small"><b>${IT() ? 'Effetto' : 'Effect'}:</b> ${esc(t(p.e))}</p></div>`).join('')}</div></div>`;
+  return `<div class="wrap"><h2>${t(APP.tabs.dict)}</h2>${head}
+  <div class="lay" style="grid-template-columns:270px minmax(0,1fr)">
+    <div class="card"><input type="text" class="srch" id="dq" placeholder="${IT() ? 'Cerca un esame…' : 'Search a test…'}" value="${esc(S.dq)}">
+      <select id="dg" style="width:100%;margin-bottom:8px"><option value="">${IT() ? 'Tutti i gruppi' : 'All groups'}</option>${Object.entries(GROUPS).map(([g, n]) => `<option value="${g}" ${S.dg === g ? 'selected' : ''}>${esc(t(n))}</option>`).join('')}</select>
+      <div class="dlist">${ks.map(x => `<button data-dk="${x}" class="${x === k ? 'on' : ''}">${esc(tName(x))} <span class="muted small">${esc(TESTS[x].ab)}</span></button>`).join('') || `<p class="small muted">${IT() ? 'Nessun esame' : 'No tests'}</p>`}</div></div>
+    <div class="card expl"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(tName(k))}</h2><span class="pill">${esc(T.ab)}</span></div>
+      <div class="kvr" style="margin:10px 0"><span class="muted">${IT() ? 'Gruppo' : 'Group'}</span><b>${esc(t(GROUPS[T.g]))}</b><span class="muted">${IT() ? 'Riferimento' : 'Reference'}</span><b>${T.rm ? `${IT() ? 'M' : 'M'} ${esc(fmtRef(k, 'm'))} · F ${esc(fmtRef(k, 'f'))}` : esc(fmtRef(k, 'm'))} ${T.q ? '' : esc(T.u)}</b>
+        ${T.crit ? `<span class="muted">${IT() ? 'Valori critici' : 'Critical values'}</span><b style="color:var(--acc)">${T.crit[0] != null ? '< ' + num(T.crit[0], T.dp || 0) : ''}${T.crit[0] != null && T.crit[1] != null ? ' · ' : ''}${T.crit[1] != null ? '> ' + num(T.crit[1], T.dp || 0) : ''} ${esc(T.u)}</b>` : ''}
+        <span class="muted">${IT() ? 'Provetta' : 'Tube'}</span><span>${tubeChip(T.tube)}</span></div>
+      <h4>${IT() ? 'Che cosa misura' : 'What it measures'}</h4><p>${esc(t(T.d))}</p>
+      <h4>${IT() ? 'Alto' : 'High'}</h4><p>${esc(t(T.hi))}</p><h4>${IT() ? 'Basso' : 'Low'}</h4><p>${esc(t(T.lo))}</p>
+      ${T.tip ? `<h4>${IT() ? 'Per l\'infermiere' : 'For the nurse'}</h4><p>${esc(t(T.tip))}</p>` : ''}
+      ${used.length ? `<h4>${IT() ? 'Alterato in questi referti' : 'Abnormal in these reports'}</h4><div class="chips">${used.map(p => `<button data-gop="${p.id}">${p.icon} ${esc(t(p.t))} · <b>${esc(fmtV(k, p.v[k]))}</b></button>`).join('')}</div>` : ''}
+      <div class="row" style="margin-top:10px"><button id="dRead">🔊 ${IT() ? 'Leggi' : 'Read'}</button></div></div>
+  </div></div>`;
+}
+function bindDict() {
+  document.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { S.dsub = b.dataset.ds; render(); });
+  const q = $('dq'); if (q) { q.oninput = e => { S.dq = e.target.value; const pos = e.target.selectionStart; render(); const n = $('dq'); n.focus(); n.setSelectionRange(pos, pos); }; }
+  const g = $('dg'); if (g) g.onchange = e => { S.dg = e.target.value; render(); };
+  document.querySelectorAll('[data-dk]').forEach(b => b.onclick = () => { S.dict = b.dataset.dk; render(); });
+  document.querySelectorAll('[data-gop]').forEach(b => b.onclick = () => { APP.action('panel', b.dataset.gop); S.sel = S.dict; go('report'); });
+  const r = $('dRead'); if (r) r.onclick = () => { const T = TESTS[S.dict]; say(`${tName(S.dict)}. ${t(T.d)} ${IT() ? 'Alto' : 'High'}: ${t(T.hi)} ${IT() ? 'Basso' : 'Low'}: ${t(T.lo)} ${T.tip ? t(T.tip) : ''}`, { head: tName(S.dict) }); };
+}
+APP.views.dict = { html: renderDict, bind: bindDict };
+
+startApp();
+</script>
+</body>
+</html>

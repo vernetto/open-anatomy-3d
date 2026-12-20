@@ -1,4 +1,4 @@
-/* Ossatura comune dei moduli infermieristici di Open Anatomy 3D (stessa copia in apps/nerves e apps/handling).
+/* Ossatura comune dei moduli infermieristici di Open Anatomy 3D (stessa copia in apps/nerves, apps/handling, apps/birth, apps/digestion e apps/labs).
    Prima di questo file la pagina definisce: lang, APP = { key, title, icon, tabs:{id:[it,en]}, order:[...], views:{id:{html(),bind()}},
    action(k,v) per le lezioni, intro:[it,en], cards:[[tab,[it,en]]], foot:[it,en] }, e i dati LESSONS, CASES, QUIZ, MANUAL. */
 'use strict';
