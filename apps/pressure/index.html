@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesioni da pressione – punti di carico, tempo, stadi</title>
+<style>
+:root{--bg:#0c1216;--card:#151c22;--card2:#1b242b;--line:#2a343d;--ink:#e8e3d8;--mute:#9aa6ae;--acc:#ff6f5e;--acc2:#f2c66d;--ok:#5ec98b;--blue:#6fb6ff;--pur:#b07ad8}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#1d2a33 0%,var(--bg) 60%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 11px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);border-color:var(--acc);color:#19100e;font-weight:700}
+button.big{padding:10px 16px;font-weight:700}
+button.pri{background:var(--acc);border-color:var(--acc);color:#19100e;font-weight:700}
+select,input[type=text]{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+a{color:var(--acc2)}
+h1{font-size:1.05rem;margin:0;white-space:nowrap}
+h2{font-size:1.3rem;margin:0 0 8px}
+h3{font-size:1rem;margin:0 0 6px}
+#top{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:#101820;flex-wrap:wrap}
+#top .sp{flex:1}
+#tabs{display:flex;gap:5px;flex-wrap:wrap}
+#tabs button{border-radius:999px;padding:5px 12px;font-size:.9rem}
+#main{flex:1;overflow:auto;padding:18px 18px 90px}
+.wrap{max-width:1180px;margin:0 auto}
+.muted{color:var(--mute)}
+.small{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lay{display:grid;grid-template-columns:240px 1fr 320px;gap:14px;align-items:start}
+@media (max-width:1000px){.lay{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--line);font-size:.78rem;color:var(--ink)}
+.hl{color:var(--acc2);font-weight:700}
+svg text{font-family:system-ui,sans-serif}
+.fig{width:100%;height:auto;display:block;background:#0f171c;border-radius:12px;border:1px solid var(--line)}
+.pt{cursor:pointer}
+.pt:hover circle.core{stroke:#fff;stroke-width:3}
+@keyframes pulse{0%{r:14;opacity:.9}100%{r:34;opacity:0}}
+.pulse{animation:pulse 1.2s ease-out infinite}
+.list button{display:block;width:100%;text-align:left;margin:0 0 6px}
+.list button .pill{float:right}
+.bar{height:9px;background:#0f171c;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%}
+.legend span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:.82rem;color:var(--mute)}
+.legend b{width:12px;height:12px;border-radius:50%;display:inline-block}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px}
+.good{background:#1e3a2a!important;border-color:var(--ok)!important}
+.bad{background:#3a1f1e!important;border-color:var(--acc)!important}
+.chk{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:.85rem}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--card2);border-left:4px solid var(--acc2)}
+.brow{margin:0 0 10px}
+.brow .row button{font-size:.82rem;padding:5px 8px;flex:1 1 140px;text-align:left}
+.flip{cursor:pointer;min-height:120px}
+.flip .ans{display:none}
+.flip.open .ans{display:block}
+.flip.open .q{color:var(--mute)}
+.tag{font-weight:800;font-size:1.6rem;color:var(--acc2);margin-right:8px}
+.timeline{position:relative;height:26px;background:#0f171c;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.timeline i{position:absolute;top:0;bottom:0}
+.timeline .now{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.clock{font:700 2rem/1 ui-monospace,monospace;letter-spacing:.04em}
+#cap{position:fixed;left:0;right:0;bottom:0;background:#0b1115ee;border-top:1px solid var(--line);padding:10px 16px;display:none;gap:12px;align-items:center;z-index:20;backdrop-filter:blur(4px)}
+#cap.show{display:flex}
+#capTxt{flex:1;font-size:1.05rem;line-height:1.45}
+#capTxt .hl{color:var(--acc2)}
+#capT{font-size:.75rem;color:var(--mute)}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#22303a;border:1px solid var(--acc2);padding:9px 16px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;max-width:90vw}
+#toast.show{opacity:1}
+#set{position:fixed;right:12px;top:52px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;z-index:25;display:none;width:300px}
+#set.open{display:block}
+.prog{height:8px;background:#0f171c;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok)}
+.chap p{margin:0 0 12px;max-width:62em}
+.done{color:var(--ok)}
+.swatch{width:100%;max-width:220px;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+table.t{border-collapse:collapse;width:100%;font-size:.9rem}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+@media print{#top,#cap,#set{display:none}#main{overflow:visible}}
+</style>
+</head>
+<body>
+<header id="top">
+  <h1 id="ttl"></h1>
+  <nav id="tabs"></nav>
+  <span class="sp"></span>
+  <button id="bVoice" title=""></button>
+  <button id="bSet">⚙</button>
+  <button id="bLang"></button>
+</header>
+<main id="main"></main>
+<div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div>
+  <button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">✕</button></div>
+<div id="toast"></div>
+<div id="set"></div>
+<script src="content.js"></script>
+<script>
+'use strict';
+/* ================= lingua, utilità ================= */
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('pressure-lang', urlLang); } catch (e) {}
+let lang = localStorage.getItem('pressure-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+const t = x => Array.isArray(x) ? x[lang === 'it' ? 0 : 1] : x;
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const store = { get(k, d) { try { const v = localStorage.getItem('pressure-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('pressure-' + k, JSON.stringify(v)); } catch (e) {} } };
+let toastT = 0;
+function toast(s, ms = 3200) { const e = $('toast'); e.textContent = s; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), ms); }
+
+const UI = {
+  title: ['Lesioni da pressione', 'Pressure injuries'],
+  tabs: { home: ['Inizio', 'Start'], pose: ['Posture', 'Positions'], time: ['Tempo', 'Time'], stage: ['Stadi', 'Stages'], prev: ['Prevenzione', 'Prevention'],
+    care: ['Cura', 'Treatment'], cases: ['Casi', 'Cases'], quiz: ['Quiz', 'Quiz'], manual: ['Manuale', 'Manual'] },
+  voiceOn: ['🔊 Voce', '🔊 Voice'], voiceOff: ['🔇 Voce', '🔇 Voice'],
+  lesson: ['Lezione', 'Lesson'], lessons: ['Lezioni guidate dalla voce', 'Voice-guided lessons'],
+  play: ['▶ Ascolta', '▶ Listen'], mmHg: ['mmHg', 'mmHg'],
+  bone: ['Osso sotto', 'Bone beneath'], press: ['Pressione indicativa', 'Indicative pressure'],
+  tapPoint: ['Tocca un punto colorato per sapere che cosa c\'è sotto e come proteggerlo.', 'Tap a coloured point to see what lies beneath and how to protect it.'],
+  noVoice: ['Nessuna voce installata: i sottotitoli scorrono a tempo.', 'No voice installed: subtitles run on a timer.']
+};
+const TABS = ['home', 'pose', 'time', 'stage', 'prev', 'care', 'cases', 'quiz', 'manual'];
+let tab = 'home';
+
+/* ================= voce e sottotitoli ================= */
+const synth = window.speechSynthesis || null;
+let voiceOn = store.get('voice', true), rate = clamp(store.get('rate', 1), 0.6, 1.6);
+let queue = [], speaking = false, capTimer = 0, uid = 0;
+const langVoices = () => synth ? synth.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith(lang)) : [];
+function pickVoice() {
+  const vs = langVoices(); if (!vs.length) return null;
+  const ch = store.get('voice-' + lang, ''); if (ch) { const v = vs.find(x => x.name === ch); if (v) return v; }
+  const pref = lang === 'it' ? ['Isabella', 'Elsa', 'Google italiano', 'Alice'] : ['Libby', 'Sonia', 'Google UK English Female', 'Samantha'];
+  for (const p of pref) { const v = vs.find(x => x.name.includes(p)); if (v) return v; }
+  return vs[0];
+}
+function caption(s, head) {
+  $('capTxt').innerHTML = s ? esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>') : '';
+  $('capT').textContent = head || '';
+  $('cap').classList.toggle('show', !!s);
+}
+function say(text, { cb = null, head = '' } = {}) {
+  const clean = String(text).replace(/\*/g, '');
+  caption(text, head);
+  clearTimeout(capTimer);
+  if (!synth || !voiceOn || !pickVoice()) { capTimer = setTimeout(() => { if (cb) cb(); else if (!L.on) caption(''); }, Math.max(2600, clean.length * 62) / rate); return; }
+  queue = []; uid++; try { synth.cancel(); } catch (e) {} speaking = false;
+  queue.push({ text: clean, cb }); pump();
+}
+function pump() {
+  if (speaking || !queue.length) return;
+  const it = queue.shift(); speaking = true; const my = ++uid;
+  const u = new SpeechSynthesisUtterance(it.text); const v = pickVoice(); if (v) u.voice = v;
+  u.lang = v ? v.lang : (lang === 'it' ? 'it-IT' : 'en-GB'); u.rate = rate;
+  let fired = false; const end = () => { if (fired || my !== uid) return; fired = true; speaking = false; if (it.cb) it.cb(); else if (!L.on) capTimer = setTimeout(() => caption(''), 1500); pump(); };
+  u.onend = end; u.onerror = end;
+  try { synth.speak(u); } catch (e) { end(); }
+}
+function shutUp() { queue = []; speaking = false; uid++; clearTimeout(capTimer); try { synth && synth.cancel(); } catch (e) {} }
+if (synth) synth.onvoiceschanged = () => { if ($('set').classList.contains('open')) drawSet(); };
+
+/* ================= lezioni guidate ================= */
+const L = { on: false, li: 0, si: 0, paused: false, gen: 0 };
+function startLesson(i) { stopLesson(true); Object.assign(L, { on: true, li: i, si: 0, paused: false }); runStep(); }
+function runStep() {
+  const les = LESSONS[L.li], st = les.steps[L.si]; if (!st) return finishLesson();
+  doActions(st.do); const g = ++L.gen;
+  say(t(st.s), { head: `${t(UI.lesson)} ${L.li + 1} · ${t(les.t)} · ${L.si + 1}/${les.steps.length}`,
+    cb: () => { if (g !== L.gen || L.paused || !L.on) return; setTimeout(() => { if (g !== L.gen || L.paused || !L.on) return; L.si++; runStep(); }, 700); } });
+  $('cPause').textContent = '⏸';
+}
+function finishLesson() {
+  const done = store.get('lessons', []); if (!done.includes(LESSONS[L.li].id)) { done.push(LESSONS[L.li].id); store.set('lessons', done); }
+  L.on = false; L.gen++; caption(''); toast(lang === 'it' ? '✓ Lezione completata' : '✓ Lesson complete');
+  if (tab === 'home') render();
+}
+function stopLesson(silent) { L.on = false; L.gen++; shutUp(); clearHL(); if (!silent) caption(''); }
+$('cPrev').onclick = () => { if (!L.on) return; L.si = Math.max(0, L.si - 1); L.paused = false; shutUp(); runStep(); };
+$('cNext').onclick = () => { if (!L.on) { shutUp(); caption(''); return; } L.si++; L.paused = false; shutUp(); runStep(); };
+$('cPause').onclick = () => { if (!L.on) { shutUp(); caption(''); return; }
+  if (L.paused) { L.paused = false; runStep(); } else { L.paused = true; L.gen++; shutUp(); $('cPause').textContent = '▶'; } };
+$('cStop').onclick = () => { stopLesson(); sim.run = false; };
+
+let hlPts = [];
+function clearHL() { hlPts = []; if (tab === 'pose') drawPose(); }
+function doActions(s) {
+  if (!s) return;
+  for (const a of s.split(';')) {
+    const [k, v] = a.split('=');
+    if (k === 'tab') { hlPts = []; go(v); }
+    else if (k === 'pose') { poseSel = v; selPt = null; hlPts = []; if (tab === 'pose') render(); }
+    else if (k === 'hl') { hlPts = v.split(','); selPt = hlPts[0]; if (tab === 'pose') render(); }
+    else if (k === 'stage') { stageSel = v; if (tab === 'stage') render(); }
+    else if (k === 'braden') { braden = presetBraden(+v); if (tab === 'prev') render(); }
+    else if (k === 'sim') { if (v === 'reset') { simReset(); } else if (v === 'demo') { simReset(); Object.assign(sim.cfg, { surface: 'standard', braden: 12, heels: false, moist: true, every: 0 }); sim.speed = 8; sim.run = true; render(); }
+      else if (v === 'stop') { sim.run = false; render(); } }
+  }
+}
+
+/* ================= figure delle posture ================= */
+const SKIN = '#d7b39a', SKINL = '#e6c7b0', EDGE = '#7d5c4b', BED = '#33414c', PIL = '#a9b8c4';
+const seg = (x1, y1, x2, y2, w, c = SKIN) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${EDGE}" stroke-width="${w + 4}" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const head = (x, y, r = 30) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${SKIN}" stroke="${EDGE}" stroke-width="2"/>`;
+const pillow = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${PIL}" stroke="#6f7f8b" stroke-width="2"/>`;
+const bed = `<rect x="20" y="300" width="780" height="26" rx="6" fill="${BED}"/><rect x="30" y="326" width="12" height="60" fill="${BED}"/><rect x="778" y="326" width="12" height="60" fill="${BED}"/>`;
+const FIG = {
+  supine: { svg: () => bed + pillow(105, 291, 72, 12) + seg(135, 262, 168, 266, 24) + seg(182, 268, 380, 268, 64) + seg(398, 272, 565, 274, 48) + seg(565, 278, 725, 282, 34) + seg(733, 280, 752, 240, 20) + head(105, 252) + `<circle cx="112" cy="221" r="6" fill="${SKIN}" stroke="${EDGE}"/>` + seg(198, 260, 290, 278, 24, SKINL) + seg(290, 278, 384, 280, 20, SKINL),
+    pt: { occiput: [88, 286], scapula: [218, 300], elbow: [290, 296], sacrum: [384, 300], heel: [736, 299] } },
+  semi30: { svg: () => bed + seg(370, 306, 120, 162, 12, BED) + pillow(140, 166, 40, 12) + seg(380, 268, 214, 172, 64) + seg(200, 162, 178, 150, 24) + head(154, 136) + seg(398, 272, 565, 274, 48) + seg(565, 278, 725, 282, 34) + seg(733, 280, 752, 240, 20) + seg(230, 172, 300, 238, 22, SKINL) + seg(300, 238, 388, 262, 20, SKINL),
+    pt: { occiput: [131, 158], scapula: [214, 205], elbow: [300, 252], sacrum: [384, 300], heel: [736, 299] } },
+  fowler: { svg: () => bed + seg(372, 306, 252, 98, 12, BED) + pillow(262, 92, 16, 34) + seg(390, 268, 292, 100, 64) + seg(286, 82, 280, 64, 24) + head(282, 38) + seg(408, 272, 565, 274, 48) + seg(565, 278, 725, 282, 34) + seg(733, 280, 752, 240, 20) + seg(300, 112, 330, 205, 22, SKINL) + seg(330, 205, 440, 238, 20, SKINL) +
+      `<path d="M330 330 l60 0 m-12 -8 l12 8 l-12 8" stroke="#ff6f5e" stroke-width="4" fill="none"/>`,
+    pt: { scapula: [272, 150], elbow: [330, 220], sacrum: [372, 300], ischium: [420, 300], heel: [736, 299] } },
+  lat90: { svg: () => bed + pillow(100, 284, 74, 17) + seg(128, 245, 165, 252, 26) + seg(186, 255, 385, 262, 90) + seg(400, 278, 565, 282, 38) + seg(565, 284, 725, 288, 28) + seg(732, 289, 766, 283, 16) + head(100, 237, 32) + `<circle cx="96" cy="230" r="3" fill="#3a2a22"/>` +
+      seg(392, 252, 545, 262, 38, SKINL) + seg(545, 262, 705, 270, 28, SKINL) + seg(712, 270, 748, 264, 16, SKINL) + seg(200, 236, 255, 280, 24, SKINL) + seg(255, 280, 335, 282, 20, SKINL),
+    pt: { ear: [100, 269], acromion: [190, 300], trochanter: [396, 300], knee: [565, 300], malleolus: [726, 300] } },
+  lat30: { svg: () => bed + `<path d="M190 300 L396 300 L396 206 Q300 198 190 226 Z" fill="${PIL}" stroke="#6f7f8b" stroke-width="2"/><text x="300" y="218" text-anchor="middle" font-size="12" fill="#1d2a33" font-weight="700">${lang === 'it' ? 'cuneo 30°' : '30° wedge'}</text>` + pillow(100, 288, 74, 15) + seg(132, 256, 168, 262, 24) + seg(186, 262, 384, 266, 74) + seg(400, 276, 565, 280, 44) + seg(565, 283, 725, 288, 30) + seg(732, 287, 760, 252, 18) +
+      pillow(556, 270, 70, 10) + seg(396, 262, 545, 266, 40, SKINL) + seg(545, 266, 705, 270, 28, SKINL) + head(104, 245, 31) + `<circle cx="118" cy="226" r="5" fill="${SKIN}" stroke="${EDGE}"/>` + seg(200, 254, 270, 284, 22, SKINL) + seg(270, 284, 350, 288, 20, SKINL),
+    pt: { ear: [94, 274], acromion: [194, 300], scapula: [268, 252], trochanter: [404, 300], knee: [565, 300], malleolus: [700, 300], heel: [752, 296] } },
+  prone: { svg: () => bed + pillow(100, 292, 60, 9) + pillow(660, 290, 48, 11) + seg(132, 270, 170, 268, 24) + seg(182, 268, 380, 270, 64) + seg(398, 274, 565, 278, 46) + seg(565, 280, 715, 268, 32) + seg(722, 266, 760, 294, 18) + head(102, 262) + `<circle cx="96" cy="292" r="6" fill="${SKIN}" stroke="${EDGE}"/>` +
+      seg(196, 252, 150, 214, 22, SKINL) + seg(150, 214, 74, 214, 20, SKINL),
+    pt: { face: [100, 294], chest: [232, 300], iliac: [372, 300], knee: [565, 300], toes: [762, 300] } },
+  chair: { svg: () => `<rect x="20" y="394" width="780" height="6" fill="${BED}"/><rect x="318" y="300" width="250" height="20" rx="5" fill="${BED}"/><rect x="318" y="76" width="16" height="244" rx="5" fill="${BED}"/><rect x="330" y="320" width="12" height="74" fill="${BED}"/><rect x="548" y="320" width="12" height="74" fill="${BED}"/><rect x="334" y="208" width="170" height="12" rx="5" fill="${BED}"/>` +
+      seg(374, 268, 370, 92, 64) + seg(372, 76, 374, 66, 24) + head(376, 40) + `<circle cx="404" cy="44" r="6" fill="${SKIN}" stroke="${EDGE}"/>` + seg(392, 272, 555, 276, 46) + seg(560, 280, 572, 372, 32) + seg(580, 386, 622, 388, 16) +
+      seg(380, 104, 388, 196, 22, SKINL) + seg(388, 196, 480, 196, 20, SKINL),
+    pt: { ischium: [392, 300], sacrum: [344, 284], scapula: [338, 132], elbow: [388, 208], heel: [580, 394] } }
+};
+function heat(p) { // colore della pressione
+  if (p <= 32) return '#5ec98b';
+  const k = clamp((p - 32) / 80, 0, 1);
+  const c = k < .5 ? [94 + (242 - 94) * k * 2, 201 + (198 - 201) * k * 2, 139 + (109 - 139) * k * 2] : [242 + (255 - 242) * (k - .5) * 2, 198 + (90 - 198) * (k - .5) * 2, 109 + (80 - 109) * (k - .5) * 2];
+  return `rgb(${c.map(Math.round)})`;
+}
+const STC = { eb: '#ff9aa2', s1: '#e5484d', s2: '#c2185b', s3: '#8e24aa', s4: '#3b0a45' };
+function figSVG(pose, P, opt = {}) {
+  const f = FIG[pose]; const vb = { chair: '0 0 820 400', fowler: '0 0 820 400', semi30: '0 96 820 304' }[pose] || '0 186 820 214';
+  let pts = '';
+  for (const [id, [x, y]] of Object.entries(f.pt)) {
+    const p = P[id] || 0, r = 9 + Math.sqrt(Math.max(p, 4)) * 1.6, col = heat(p);
+    const st = opt.stage && opt.stage[id];
+    pts += `<g class="pt" data-pt="${id}">` +
+      (opt.hl && opt.hl.includes(id) ? `<circle class="pulse" cx="${x}" cy="${y}" r="14" fill="none" stroke="#fff" stroke-width="3"/>` : '') +
+      `<circle cx="${x}" cy="${y}" r="${r * 1.7}" fill="${col}" opacity=".22"/>` +
+      `<circle class="core" cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity=".85" stroke="${opt.sel === id ? '#fff' : '#0008'}" stroke-width="${opt.sel === id ? 3 : 1.5}"/>` +
+      (st ? `<circle cx="${x}" cy="${y}" r="${r + 6}" fill="none" stroke="${STC[st]}" stroke-width="5"/>` : '') +
+      `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#10161a">${Math.round(p)}</text></g>`;
+  }
+  return `<svg class="fig" viewBox="${vb}" role="img" aria-label="${esc(t(POSTURES[pose].n))}">${f.svg()}${pts}</svg>`;
+}
+
+/* ================= scheda Posture ================= */
+let poseSel = 'supine', selPt = null;
+function drawPose() {
+  const P = POSTURES[poseSel].P;
+  const el = $('poseFig'); if (!el) return;
+  el.innerHTML = figSVG(poseSel, P, { hl: hlPts, sel: selPt });
+  el.querySelectorAll('.pt').forEach(g => g.onclick = () => { selPt = g.dataset.pt; hlPts = []; drawPose(); drawPtInfo(); });
+  drawPtInfo();
+}
+function drawPtInfo() {
+  const el = $('ptInfo'); if (!el) return;
+  if (!selPt) { el.innerHTML = `<p class="muted">${t(UI.tapPoint)}</p>`; return; }
+  const p = POINTS[selPt], v = POSTURES[poseSel].P[selPt];
+  el.innerHTML = `<h3>${t(p.n)}</h3><p class="small muted">${t(UI.bone)}: ${t(p.b)}<br>${t(UI.press)}: <b style="color:${heat(v)}">${v} mmHg</b> <span class="muted">(${lang === 'it' ? 'soglia capillare ≈ 32' : 'capillary threshold ≈ 32'})</span></p><p>${t(p.tip)}</p>`;
+}
+function renderPose() {
+  const ps = POSTURES[poseSel];
+  const rank = Object.entries(ps.P).sort((a, b) => b[1] - a[1]);
+  return `<div class="wrap"><h2>${t(UI.tabs.pose)}</h2>
+  <p class="muted">${lang === 'it' ? 'Pressione d\'interfaccia indicativa su un materasso standard, in mmHg: verde sotto la pressione dei capillari, rosso dove il sangue non passa.' : 'Indicative interface pressure on a standard mattress, in mmHg: green below capillary pressure, red where blood cannot get through.'}</p>
+  <div class="row" style="margin-bottom:10px">${Object.keys(POSTURES).map(k => `<button class="${k === poseSel ? 'on' : ''}" data-pose="${k}">${t(POSTURES[k].n)}</button>`).join('')}</div>
+  <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(260px,1fr)">
+    <div><div id="poseFig"></div>
+      <div class="legend" style="margin-top:6px"><span><b style="background:#5ec98b"></b>&lt; 32</span><span><b style="background:${heat(60)}"></b>≈ 60</span><span><b style="background:${heat(110)}"></b>&gt; 100 mmHg</span></div>
+      <div class="card" style="margin-top:12px"><h3>${t(ps.n)}</h3><p style="margin:0">${t(ps.rule)}</p></div></div>
+    <div><div class="card" id="ptInfo"></div>
+      <div class="card" style="margin-top:12px"><h3>${lang === 'it' ? 'Classifica dei punti' : 'Points ranked'}</h3>
+      ${rank.map(([id, v]) => `<div class="small" style="margin:6px 0">${t(POINTS[id].n)} <b style="float:right">${v}</b><div class="bar"><i style="width:${Math.min(100, v / 1.3)}%;background:${heat(v)}"></i></div></div>`).join('')}</div>
+      <div class="card" style="margin-top:12px"><button class="pri" onclick="startLesson(1)">${t(UI.play)} · ${t(LESSONS[1].t)}</button></div></div>
+  </div></div>`;
+}
+
+/* ================= scheda Tempo: simulatore del turno ================= */
+const PATTERNS = {
+  tilt: { n: ['30° destra → schiena → 30° sinistra', '30° right → back → 30° left'], seq: ['lat30', 'supine', 'lat30'] },
+  tiltHead: { n: ['30° destra → semiseduto 30° → 30° sinistra', '30° right → head up 30° → 30° left'], seq: ['lat30', 'semi30', 'lat30'] },
+  ninety: { n: ['fianco 90° ↔ supino', '90° side ↔ supine'], seq: ['lat90', 'supine'] },
+  back: { n: ['solo supino', 'supine only'], seq: ['supine'] }
+};
+const sim = { run: false, speed: 4, t: 0, pose: 'supine', since: 0, D: {}, peak: {}, log: [], cfg: { surface: 'standard', braden: 12, heels: false, moist: true, every: 0, pattern: 'tilt' }, pi: 0, warned: {}, ended: false };
+function simReset() {
+  Object.assign(sim, { run: false, t: 0, pose: 'supine', since: 0, D: {}, peak: {}, log: [{ t: 0, pose: 'supine' }], pi: -1, warned: {}, ended: false });
+  for (const id in POINTS) { sim.D[id] = 0; sim.peak[id] = 0; }
+  if (tab === 'time') render();
+}
+const frailty = b => 0.5 + (23 - b) * 0.07;
+function effP(pose, id, cfg = sim.cfg) {
+  let p = POSTURES[pose].P[id] || 0; if (!p) return 0;
+  p *= SURFACES[cfg.surface].k;
+  if (id === 'heel' && cfg.heels && pose !== 'chair') p = 8;
+  return p;
+}
+function rateOf(pose, id, cfg = sim.cfg) {
+  const p = effP(pose, id, cfg); if (p <= 32) return 0;
+  const sh = (POSTURES[pose].shear || {})[id] || 1;
+  const m = (!cfg.moist && (id === 'sacrum' || id === 'ischium')) ? 1.25 : 1;
+  return 0.5 * Math.pow((p - 32) / 32, 1.3) * frailty(cfg.braden) * sh * m;
+}
+const TH = [[13, 's4'], [8, 's3'], [4, 's2'], [2, 's1'], [1, 'eb']];
+const stageOf = d => { for (const [v, s] of TH) if (d >= v) return s; return null; };
+const stName = s => t((STAGES.find(x => x.id === s) || { n: ['—', '—'] }).n);
+function simStep(dtMin) {
+  const h = dtMin / 60;
+  for (const id in POINTS) {
+    const r = rateOf(sim.pose, id);
+    let d = sim.D[id];
+    if (r > 0) d += r * h * (d >= 4 ? 0.5 : 1);   // oltre lo stadio 2 la lesione si approfondisce più lentamente
+    else { const pk = sim.peak[id]; if (pk >= 4) d = Math.max(pk >= 13 ? 13 : pk >= 8 ? 8 : 4, d - 0.3 * h); else if (d >= 2) d -= 0.25 * h; else d = Math.max(0, d - 1.5 * h); }
+    sim.D[id] = d; if (d > sim.peak[id]) sim.peak[id] = d;
+    const s = stageOf(d);
+    if (s && s !== 'eb' && !sim.warned[id + s]) { sim.warned[id + s] = 1; const msg = `${clockStr(sim.t)} · ${t(POINTS[id].n)}: ${stName(s)}`; toast('⚠ ' + msg, 4000); sim.log.push({ t: sim.t, ev: msg }); }
+  }
+  sim.t += dtMin;
+  if (sim.cfg.every && sim.t - sim.since >= sim.cfg.every * 60) {
+    const seq = PATTERNS[sim.cfg.pattern].seq; if (sim.pi < 0) sim.pi = Math.max(0, seq.indexOf(sim.pose));
+    sim.pi = (sim.pi + 1) % seq.length; turnTo(seq[sim.pi], true);
+  }
+  if (sim.t >= 24 * 60) { sim.run = false; sim.ended = true; }
+}
+function turnTo(p, auto) { sim.pose = p; sim.since = sim.t; sim.log.push({ t: sim.t, pose: p, auto }); }
+const clockStr = m => { const mm = (8 * 60 + Math.round(m)) % (24 * 60); return String(Math.floor(mm / 60)).padStart(2, '0') + ':' + String(mm % 60).padStart(2, '0'); };
+const PCOL = { supine: '#6fb6ff', semi30: '#4f8fd6', fowler: '#f2c66d', lat90: '#ff6f5e', lat30: '#5ec98b', prone: '#b07ad8', chair: '#e59a52' };
+let simTimer = setInterval(() => { if (!sim.run) return; for (let i = 0; i < sim.speed; i++) { simStep(1); if (!sim.run) break; } if (tab === 'time') drawSim(); }, 100);
+function drawSim() {
+  const P = {}, st = {}; for (const id in FIG[sim.pose].pt) P[id] = effP(sim.pose, id);
+  for (const id in POINTS) { const s = stageOf(sim.D[id]); if (s) st[id] = s; }
+  const f = $('simFig'); if (!f) return;
+  f.innerHTML = figSVG(sim.pose, P, { stage: st });
+  $('simClock').textContent = clockStr(sim.t);
+  $('simDay').textContent = `${lang === 'it' ? 'ora' : 'hour'} ${Math.floor(sim.t / 60)}/24 · ${t(POSTURES[sim.pose].n)} ${lang === 'it' ? 'da' : 'for'} ${Math.floor((sim.t - sim.since) / 60)} h ${Math.round((sim.t - sim.since) % 60)} min`;
+  const over = !sim.cfg.every && sim.t - sim.since >= 120 && !sim.ended;
+  $('simAlarm').style.visibility = over ? 'visible' : 'hidden';
+  // timeline
+  let tl = ''; const L2 = sim.log.filter(x => x.pose);
+  L2.forEach((x, i) => { const end = i + 1 < L2.length ? L2[i + 1].t : sim.t; tl += `<i style="left:${x.t / 14.4}%;width:${(end - x.t) / 14.4}%;background:${PCOL[x.pose]}" title="${clockStr(x.t)} ${esc(t(POSTURES[x.pose].n))}"></i>`; });
+  $('simTL').innerHTML = tl + `<span class="now" style="left:${sim.t / 14.4}%"></span>`;
+  // punti
+  const ids = Object.keys(POINTS).filter(id => sim.peak[id] > 0.05 || FIG[sim.pose].pt[id]);
+  $('simPts').innerHTML = ids.sort((a, b) => sim.D[b] - sim.D[a]).map(id => { const d = sim.D[id], s = stageOf(d);
+    return `<div class="small" style="margin:5px 0">${t(POINTS[id].n)} <span style="float:right">${s ? `<b style="color:${STC[s]}">${stName(s)}</b>` : `<span class="muted">${lang === 'it' ? 'integra' : 'intact'}</span>`}</span><div class="bar"><i style="width:${Math.min(100, d / 14 * 100)}%;background:${s ? STC[s] : '#5ec98b'}"></i></div></div>`; }).join('');
+  drawCurve();
+  if (sim.ended && !$('simReport').innerHTML) report();
+}
+function drawCurve() {
+  const el = $('simCurve'); if (!el) return;
+  const W = 300, H = 170, x = h => 34 + h / 12 * (W - 44), y = p => H - 22 - (p / 160) * (H - 34);
+  let path = '';
+  for (let p = 36; p <= 160; p += 2) { const r = 0.5 * Math.pow((p - 32) / 32, 1.3) * frailty(sim.cfg.braden); const h = 2 / r; if (h <= 12) path += (path ? 'L' : 'M') + x(h).toFixed(1) + ' ' + y(p).toFixed(1); }
+  let dots = ''; const hrs = (sim.t - sim.since) / 60;
+  for (const id in FIG[sim.pose].pt) { const p = effP(sim.pose, id); dots += `<circle cx="${x(Math.min(12, hrs))}" cy="${y(Math.min(160, p))}" r="5" fill="${heat(p)}" stroke="#000"><title>${esc(t(POINTS[id].n))}</title></circle>`; }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><rect x="34" y="12" width="${W - 44}" height="${H - 34}" fill="#0f171c" stroke="#2a343d"/>
+    <path d="${path} L${x(12)} 12 L${x(0.1)} 12 Z" fill="#e5484d22"/><path d="${path}" stroke="#e5484d" stroke-width="2.5" fill="none"/>
+    <line x1="34" x2="${W - 10}" y1="${y(32)}" y2="${y(32)}" stroke="#5ec98b" stroke-dasharray="4 3"/><text x="${W - 12}" y="${y(32) - 4}" fill="#5ec98b" font-size="10" text-anchor="end">32 mmHg</text>
+    <text x="${x(7)}" y="30" fill="#e5484d" font-size="11" text-anchor="middle">${lang === 'it' ? 'zona del danno (stadio 1)' : 'damage zone (stage 1)'}</text>
+    ${[0, 4, 8, 12].map(h => `<text x="${x(h)}" y="${H - 8}" fill="#9aa6ae" font-size="10" text-anchor="middle">${h} h</text>`).join('')}
+    ${[0, 50, 100, 150].map(p => `<text x="30" y="${y(p) + 3}" fill="#9aa6ae" font-size="10" text-anchor="end">${p}</text>`).join('')}${dots}</svg>`;
+}
+function report() {
+  const worst = Object.entries(sim.peak).sort((a, b) => b[1] - a[1]);
+  const w = stageOf(worst[0][1]); const turns = sim.log.filter(x => x.pose).length - 1;
+  const tIn = {}; const L2 = sim.log.filter(x => x.pose); L2.forEach((x, i) => { const e = i + 1 < L2.length ? L2[i + 1].t : sim.t; tIn[x.pose] = (tIn[x.pose] || 0) + e - x.t; });
+  const pen = { eb: 0, s1: 25, s2: 55, s3: 80, s4: 95 }; let score = 100 - (w ? pen[w] : 0);
+  if ((tIn.lat90 || 0) > 240) score -= 5; if ((tIn.fowler || 0) > 240) score -= 5;
+  score = clamp(score, 0, 100); store.set('simBest', Math.max(store.get('simBest', 0), score));
+  const tips = [];
+  if (!sim.cfg.heels && sim.peak.heel >= 2) tips.push(lang === 'it' ? 'I talloni si sono lesionati: sollevali con un cuscino sotto i polpacci.' : 'The heels were injured: float them with a pillow under the calves.');
+  if ((tIn.lat90 || 0) > 0 && sim.peak.trochanter >= 2) tips.push(lang === 'it' ? 'Il fianco a 90° ha danneggiato il trocantere: usa il decubito a 30°.' : '90° side-lying damaged the trochanter: use the 30° tilt.');
+  if ((tIn.fowler || 0) > 120) tips.push(lang === 'it' ? 'Molte ore con la testiera alta: pressione e taglio sul sacro.' : 'Many hours with the head of the bed high: pressure and shear on the sacrum.');
+  if ((tIn.chair || 0) > 120) tips.push(lang === 'it' ? 'Troppo tempo in poltrona per un paziente a rischio: limita il tempo da seduto e usa un cuscino.' : 'Too long in the chair for an at-risk patient: limit sitting time and use a cushion.');
+  if (sim.cfg.surface === 'standard' && sim.cfg.braden <= 14) tips.push(lang === 'it' ? 'Con questo rischio servirebbe almeno un materasso in schiuma ad alta densità.' : 'At this risk level at least a high-specification foam mattress is needed.');
+  if (!sim.cfg.moist) tips.push(lang === 'it' ? 'L\'umidità non gestita ha reso il sacro più fragile.' : 'Unmanaged moisture made the sacrum more fragile.');
+  $('simReport').innerHTML = `<div class="card" style="border-color:${w && w !== 'eb' ? 'var(--acc)' : 'var(--ok)'}"><h3>${lang === 'it' ? 'Fine del turno · punteggio' : 'End of shift · score'} ${score}/100</h3>
+    <p>${w && w !== 'eb' ? (lang === 'it' ? `Lesione peggiore: <b>${stName(w)}</b> (${t(POINTS[worst[0][0]].n)}).` : `Worst injury: <b>${stName(w)}</b> (${t(POINTS[worst[0][0]].n)}).`) : (lang === 'it' ? '<b>Pelle integra al mattino.</b> Ottimo lavoro.' : '<b>Intact skin in the morning.</b> Well done.')}
+    ${lang === 'it' ? 'Cambi di posizione' : 'Position changes'}: ${turns}.</p>${tips.length ? '<ul>' + tips.map(x => `<li>${x}</li>`).join('') + '</ul>' : ''}</div>`;
+}
+function renderTime() {
+  const c = sim.cfg;
+  const opt = (o, v) => Object.entries(o).map(([k, x]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${esc(t(x.n))}</option>`).join('');
+  return `<div class="wrap"><h2>${lang === 'it' ? 'Tempo: un turno di 24 ore' : 'Time: a 24-hour shift'}</h2>
+  <p class="muted">${lang === 'it' ? 'Modello didattico: il danno cresce con la pressione oltre la soglia capillare, con il tempo, con il taglio, l\'umidità e la fragilità del paziente (Braden). Scaricando la zona l\'arrossamento recede; dallo stadio 2 la lesione resta.' : 'A teaching model: damage grows with pressure above capillary threshold, with time, shear, moisture and the patient\'s frailty (Braden). Offloading lets redness fade; from stage 2 on the wound stays.'}</p>
+  <div class="lay">
+    <div class="card">
+      <h3>${lang === 'it' ? 'Paziente e presidi' : 'Patient and equipment'}</h3>
+      <label class="small">Braden: <b id="bv">${c.braden}</b></label><input type="range" min="6" max="23" value="${c.braden}" id="sB" style="width:100%">
+      <label class="small">${lang === 'it' ? 'Superficie' : 'Surface'}</label><select id="sS" style="width:100%">${opt(SURFACES, c.surface)}</select>
+      <label class="chk"><input type="checkbox" id="sH" ${c.heels ? 'checked' : ''}> ${lang === 'it' ? 'Talloni sollevati (cuscino sotto i polpacci)' : 'Heels floated (pillow under calves)'}</label>
+      <label class="chk"><input type="checkbox" id="sM" ${c.moist ? 'checked' : ''}> ${lang === 'it' ? 'Incontinenza gestita, pelle protetta' : 'Incontinence managed, skin protected'}</label>
+      <h3 style="margin-top:12px">${lang === 'it' ? 'Piano di mobilizzazione' : 'Repositioning plan'}</h3>
+      <select id="sE" style="width:100%"><option value="0">${lang === 'it' ? 'a mano (tu decidi)' : 'by hand (you decide)'}</option>${[2, 3, 4].map(h => `<option value="${h}" ${c.every === h ? 'selected' : ''}>${lang === 'it' ? 'ogni' : 'every'} ${h} h</option>`).join('')}</select>
+      <select id="sP" style="width:100%;margin-top:6px">${opt(PATTERNS, c.pattern)}</select>
+      <p class="small muted">${lang === 'it' ? 'Puoi girare il paziente in qualsiasi momento con i pulsanti sotto la figura.' : 'You can reposition the patient at any time with the buttons under the figure.'}</p>
+    </div>
+    <div>
+      <div class="row" style="justify-content:space-between;margin-bottom:6px"><div><div class="clock" id="simClock"></div><div class="small muted" id="simDay"></div></div>
+        <div id="simAlarm" class="pill" style="background:var(--acc);color:#19100e;font-weight:700;visibility:hidden">⏰ ${lang === 'it' ? 'Da riposizionare!' : 'Reposition now!'}</div>
+        <div class="row"><button class="big ${sim.run ? '' : 'pri'}" id="sRun">${sim.run ? '⏸' : '▶'} ${sim.run ? (lang === 'it' ? 'Pausa' : 'Pause') : (lang === 'it' ? 'Avvia' : 'Start')}</button>
+          ${[1, 4, 8, 16].map(s => `<button class="${sim.speed === s ? 'on' : ''}" data-spd="${s}">×${s}</button>`).join('')}<button id="sReset">↺</button></div></div>
+      <div id="simFig"></div>
+      <div class="row" style="margin-top:8px">${Object.keys(POSTURES).map(k => `<button data-turn="${k}" class="${k === sim.pose ? 'on' : ''}">${t(POSTURES[k].n)}</button>`).join('')}</div>
+      <div style="margin-top:10px"><div class="small muted">${lang === 'it' ? 'Scheda di mobilizzazione (08:00 → 08:00)' : 'Turning chart (08:00 → 08:00)'}</div><div class="timeline" id="simTL"></div>
+      <div class="legend" style="margin-top:4px">${Object.keys(PCOL).map(k => `<span><b style="background:${PCOL[k]};border-radius:3px"></b>${t(POSTURES[k].n)}</span>`).join('')}</div></div>
+      <div id="simReport" style="margin-top:10px"></div>
+    </div>
+    <div>
+      <div class="card"><h3>${lang === 'it' ? 'Curva pressione–tempo' : 'Pressure–time curve'}</h3><div id="simCurve"></div><p class="small muted" style="margin:4px 0 0">${lang === 'it' ? 'I pallini sono i punti caricati ora: quando entrano nella zona rossa compare lo stadio 1.' : 'The dots are the points loaded now: when they enter the red zone, stage 1 appears.'}</p></div>
+      <div class="card" style="margin-top:12px"><h3>${lang === 'it' ? 'Pelle' : 'Skin'}</h3><div id="simPts"></div></div>
+      <div class="card" style="margin-top:12px"><button class="pri" onclick="startLesson(2)">${t(UI.play)} · ${t(LESSONS[2].t)}</button></div>
+    </div>
+  </div></div>`;
+}
+function bindTime() {
+  const c = sim.cfg;
+  $('sB').oninput = e => { c.braden = +e.target.value; $('bv').textContent = c.braden; drawCurve(); };
+  $('sS').onchange = e => { c.surface = e.target.value; drawSim(); };
+  $('sH').onchange = e => { c.heels = e.target.checked; drawSim(); };
+  $('sM').onchange = e => { c.moist = e.target.checked; };
+  $('sE').onchange = e => { c.every = +e.target.value; sim.since = sim.t; };
+  $('sP').onchange = e => { c.pattern = e.target.value; sim.pi = -1; };
+  $('sRun').onclick = () => { if (sim.ended) simReset(); sim.run = !sim.run; render(); };
+  $('sReset').onclick = () => simReset();
+  document.querySelectorAll('[data-spd]').forEach(b => b.onclick = () => { sim.speed = +b.dataset.spd; render(); });
+  document.querySelectorAll('[data-turn]').forEach(b => b.onclick = () => { if (sim.ended) return; turnTo(b.dataset.turn, false); sim.pi = -1; document.querySelectorAll('[data-turn]').forEach(x => x.classList.toggle('on', x === b)); drawSim(); });
+  drawSim();
+}
+
+/* ================= scheda Stadi ================= */
+let stageSel = 's1', tone = store.get('tone', 0), blanch = { pressing: false, game: null };
+const TONES = [{ s: '#e8c4aa', d: '#c99b7f' }, { s: '#b98563', d: '#946146' }, { s: '#6b4630', d: '#4e3121' }];
+function sectionSVG(id) {
+  const T = TONES[tone];
+  const L0 = `<rect x="0" y="60" width="600" height="14" fill="${T.s}"/><rect x="0" y="74" width="600" height="40" fill="#e8a5a0"/><rect x="0" y="114" width="600" height="70" fill="#f1d27a"/>
+    ${Array.from({ length: 14 }, (_, i) => `<ellipse cx="${22 + i * 43}" cy="${140 + (i % 2) * 18}" rx="18" ry="12" fill="#f6dd92" stroke="#d9b75c"/>`).join('')}
+    <rect x="0" y="184" width="600" height="4" fill="#ddd"/><rect x="0" y="188" width="600" height="112" fill="#b9474a"/>
+    ${Array.from({ length: 24 }, (_, i) => `<line x1="${i * 26}" y1="192" x2="${i * 26 + 14}" y2="296" stroke="#9e3a3d" stroke-width="3"/>`).join('')}
+    <ellipse cx="300" cy="340" rx="250" ry="100" fill="#efe6d2" stroke="#cbbf9f" stroke-width="3"/>`;
+  const lab = (y, it, en) => `<text x="596" y="${y}" text-anchor="end" font-size="12" fill="#10161a" font-weight="600">${lang === 'it' ? it : en}</text>`;
+  const labels = lab(71, 'epidermide', 'epidermis') + lab(98, 'derma', 'dermis') + lab(178, 'grasso sottocutaneo', 'subcutaneous fat') + lab(214, 'muscolo', 'muscle') + `<text x="300" y="290" text-anchor="middle" font-size="13" fill="#6b5f45" font-weight="700">${lang === 'it' ? 'osso (prominenza)' : 'bone (prominence)'}</text>`;
+  const AIR = '#0f171c';
+  let w = '';
+  if (id === 'eb') w = `<ellipse cx="300" cy="80" rx="120" ry="22" fill="#ff5a5a" opacity="${blanch.pressing ? .05 : .35}"/>`;
+  if (id === 's1') w = `<ellipse cx="300" cy="84" rx="120" ry="28" fill="#d6282c" opacity=".55"/><ellipse cx="300" cy="150" rx="90" ry="40" fill="#d6282c" opacity=".15"/>`;
+  if (id === 's2') w = `<path d="M220 60 Q240 98 300 100 Q360 98 380 60 Z" fill="#e2595f"/><path d="M228 66 Q300 92 372 66" stroke="#ff9aa0" stroke-width="3" fill="none"/>`;
+  if (id === 's3') w = `<path d="M190 60 Q186 64 200 76 Q215 165 300 170 Q385 165 400 76 Q414 64 410 60 Z" fill="${AIR}"/><path d="M205 90 Q220 160 300 164 Q380 160 395 90" stroke="#f6dd92" stroke-width="10" fill="none"/>
+     <path d="M214 120 Q240 158 300 160 Q360 158 386 120" stroke="#d2323a" stroke-width="7" stroke-dasharray="7 4" fill="none"/><ellipse cx="330" cy="158" rx="26" ry="6" fill="#e9d36a"/><circle cx="196" cy="66" r="9" fill="${T.d}"/><circle cx="404" cy="66" r="9" fill="${T.d}"/>`;
+  if (id === 's4') w = `<path d="M180 60 Q176 66 192 80 Q205 236 300 240 Q395 236 408 80 Q424 66 420 60 Z" fill="${AIR}"/><path d="M196 100 Q210 230 300 236 Q390 230 404 100" stroke="#b9474a" stroke-width="12" fill="none"/>
+     <ellipse cx="300" cy="241" rx="60" ry="10" fill="#f4ecd8" stroke="#cbbf9f"/><path d="M402 130 Q470 128 520 140 Q470 150 404 160 Z" fill="${AIR}"/><circle cx="186" cy="66" r="9" fill="${T.d}"/><circle cx="414" cy="66" r="9" fill="${T.d}"/>
+     <text x="470" y="125" font-size="11" fill="#fff">${lang === 'it' ? 'tunnel' : 'tunnel'}</text>`;
+  if (id === 'un') w = `<path d="M185 60 Q182 66 196 80 Q208 200 300 205 Q392 200 404 80 Q418 66 415 60 Z" fill="#3a3530"/><path d="M190 58 Q300 50 410 58 L410 82 Q300 74 190 82 Z" fill="#141010"/>
+     <text x="300" y="150" text-anchor="middle" font-size="44" fill="#9aa6ae" font-weight="800">?</text>`;
+  if (id === 'dti') w = `<defs><radialGradient id="dg" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#4b1450" stop-opacity=".95"/><stop offset=".6" stop-color="#6d2a74" stop-opacity=".55"/><stop offset="1" stop-color="#6d2a74" stop-opacity="0"/></radialGradient></defs>
+     <ellipse cx="300" cy="190" rx="150" ry="150" fill="url(#dg)"/><ellipse cx="300" cy="68" rx="90" ry="10" fill="#6d2a74" opacity=".6"/>`;
+  if (id === 'md') w = `<ellipse cx="300" cy="82" rx="70" ry="18" fill="#d6282c" opacity=".5"/><circle cx="300" cy="44" r="22" fill="#cfe3f0" stroke="#6f8fa3" stroke-width="4"/><circle cx="300" cy="44" r="9" fill="#9cc2da"/>
+     <text x="340" y="36" font-size="12" fill="#e8e3d8">${lang === 'it' ? 'sondino / tubo' : 'tube'}</text>`;
+  const finger = (id === 'eb' || id === 's1') && blanch.pressing ? `<ellipse cx="300" cy="40" rx="48" ry="26" fill="${T.s}" stroke="${T.d}" stroke-width="3"/>` : '';
+  const pressEb = (id === 'eb' || id === 's1') && blanch.pressing ? `<ellipse cx="300" cy="80" rx="46" ry="20" fill="${id === 'eb' ? T.s : '#c22'}" opacity="${id === 'eb' ? .95 : .4}"/>` : '';
+  return `<svg class="fig" viewBox="0 0 600 300">${L0}${w}${pressEb}${finger}${labels}</svg>`;
+}
+function topSVG(id, tn = tone) {
+  const T = TONES[tn], dk = tn === 2;
+  const red = dk ? '#5a2a35' : '#d84a4a';
+  let w = '';
+  if (id === 'eb') w = `<ellipse cx="100" cy="100" rx="60" ry="46" fill="${dk ? '#5b3428' : '#f08a80'}" opacity="${blanch.pressing ? .1 : .8}"/>`;
+  if (id === 's1') w = `<ellipse cx="100" cy="100" rx="58" ry="44" fill="${red}" opacity=".85"/>` + (blanch.pressing ? `<circle cx="100" cy="100" r="22" fill="${red}"/>` : '');
+  if (id === 's2') w = `<ellipse cx="100" cy="100" rx="52" ry="38" fill="${red}" opacity=".5"/><ellipse cx="100" cy="102" rx="38" ry="26" fill="#e97a82"/><ellipse cx="88" cy="94" rx="12" ry="5" fill="#fff" opacity=".6"/>`;
+  if (id === 's3') w = `<ellipse cx="100" cy="100" rx="56" ry="42" fill="${T.d}"/><ellipse cx="100" cy="102" rx="46" ry="33" fill="#c4323c"/>${[[82, 96], [104, 112], [118, 92], [92, 116]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#f2d779"/>`).join('')}<ellipse cx="114" cy="106" rx="14" ry="8" fill="#e5cf63"/>`;
+  if (id === 's4') w = `<ellipse cx="100" cy="100" rx="60" ry="46" fill="${T.d}"/><ellipse cx="100" cy="102" rx="50" ry="37" fill="#8f1f2a"/><ellipse cx="100" cy="104" rx="30" ry="20" fill="#b9474a"/><ellipse cx="102" cy="106" rx="14" ry="9" fill="#f4ecd8"/><ellipse cx="78" cy="96" rx="9" ry="6" fill="#f2d779"/>`;
+  if (id === 'un') w = `<ellipse cx="100" cy="100" rx="56" ry="42" fill="#b9474a"/><ellipse cx="100" cy="101" rx="47" ry="34" fill="#151111"/><path d="M75 92 l20 6 m10 -10 l14 16" stroke="#2c2420" stroke-width="3"/>`;
+  if (id === 'dti') w = `<ellipse cx="100" cy="100" rx="58" ry="44" fill="#4b1450" opacity=".85"/><ellipse cx="108" cy="96" rx="22" ry="16" fill="#3a0d40"/>`;
+  if (id === 'md') w = `<rect x="30" y="92" width="140" height="16" rx="8" fill="${red}" opacity=".8"/><rect x="20" y="70" width="160" height="10" rx="5" fill="#cfe3f0" opacity=".9"/>`;
+  return `<svg class="swatch" viewBox="0 0 200 200"><rect width="200" height="200" fill="${T.s}"/>${w}</svg>`;
+}
+function renderStage() {
+  const s = STAGES.find(x => x.id === stageSel);
+  const blanchable = stageSel === 'eb' || stageSel === 's1';
+  return `<div class="wrap"><h2>${t(UI.tabs.stage)}</h2>
+  <div class="lay">
+    <div class="card list">${STAGES.map(x => `<button class="${x.id === stageSel ? 'on' : ''}" data-st="${x.id}">${t(x.n)}<br><span class="small" style="opacity:.8">${t(x.short)}</span></button>`).join('')}</div>
+    <div><div id="secFig">${sectionSVG(stageSel)}</div>
+      <div class="row" style="margin-top:8px;justify-content:space-between">
+        <div class="row small">${lang === 'it' ? 'Colore della pelle' : 'Skin tone'}: ${TONES.map((x, i) => `<button data-tone="${i}" class="${i === tone ? 'on' : ''}" style="width:34px;height:26px;padding:0;background:${x.s}" aria-label="${i + 1}"></button>`).join('')}</div>
+        ${blanchable ? `<button class="pri" id="bBlanch">👆 ${lang === 'it' ? 'Tieni premuto: test di sbiancamento' : 'Press and hold: blanching test'}</button>` : ''}</div>
+      <div class="card" style="margin-top:12px"><h3>${lang === 'it' ? 'Indovina: sbianca o no?' : 'Guess: does it blanch?'}</h3><div id="bGame"></div></div>
+    </div>
+    <div><div class="card"><div class="row" style="align-items:flex-start;gap:12px"><div id="topFig" style="width:120px">${topSVG(stageSel)}</div><div style="flex:1"><h3>${t(s.n)}</h3><p class="small muted" style="margin:0">${t(s.short)}</p></div></div>
+      <h3 style="margin-top:10px">${lang === 'it' ? 'Che cosa si vede' : 'What you see'}</h3><p>${t(s.see)}</p><h3>${lang === 'it' ? 'Che cosa fare' : 'What to do'}</h3><p style="margin:0">${t(s.care)}</p></div>
+      <div class="card" style="margin-top:12px"><button class="pri" onclick="startLesson(4)">${t(UI.play)} · ${t(LESSONS[4].t)}</button></div></div>
+  </div></div>`;
+}
+function bindStage() {
+  document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { stageSel = b.dataset.st; render(); });
+  document.querySelectorAll('[data-tone]').forEach(b => b.onclick = () => { tone = +b.dataset.tone; store.set('tone', tone); render(); });
+  const bb = $('bBlanch');
+  if (bb) { const down = e => { e.preventDefault(); blanch.pressing = true; redrawStage(); }, up = () => { if (!blanch.pressing) return; blanch.pressing = false; redrawStage();
+      toast(stageSel === 'eb' ? (lang === 'it' ? 'Sbianca e poi torna rossa: iperemia reattiva.' : 'It blanches, then goes red again: reactive hyperaemia.') : (lang === 'it' ? 'Il rossore resta: stadio 1.' : 'The redness stays: stage 1.')); };
+    bb.onpointerdown = down; bb.onpointerup = up; bb.onpointerleave = up; }
+  drawGame();
+}
+function redrawStage() { $('secFig').innerHTML = sectionSVG(stageSel); $('topFig').innerHTML = topSVG(stageSel); }
+function drawGame() {
+  const el = $('bGame'); if (!el) return; const g = blanch.game;
+  if (!g) { el.innerHTML = `<p class="small muted">${lang === 'it' ? 'Ti mostro una zona arrossata sul sacro. Premi con il dito, poi decidi.' : 'I show you a red area on the sacrum. Press with your finger, then decide.'}</p><button id="gNew">${lang === 'it' ? 'Nuovo paziente' : 'New patient'}</button>`;
+    $('gNew').onclick = () => { blanch.game = { id: Math.random() < .5 ? 'eb' : 's1', tone: Math.floor(Math.random() * 3), pressed: false, ans: null }; drawGame(); }; return; }
+  const T = TONES[g.tone], showWhite = g.pressing && g.id === 'eb';
+  el.innerHTML = `<div class="row" style="align-items:center;gap:14px"><svg viewBox="0 0 200 120" style="width:220px;border-radius:10px;touch-action:none;cursor:pointer" id="gSkin"><rect width="200" height="120" fill="${T.s}"/>
+    <ellipse cx="100" cy="60" rx="64" ry="40" fill="${g.tone === 2 ? '#4a2430' : '#d8484a'}" opacity="${g.id === 'eb' ? .6 : .85}"/>${g.pressing ? `<circle cx="100" cy="60" r="20" fill="${showWhite ? T.s : (g.tone === 2 ? '#4a2430' : '#c63b3d')}" stroke="#0003"/>` : ''}
+    ${g.pressed && !g.pressing && g.id === 'eb' && g.pale ? `<circle cx="100" cy="60" r="20" fill="${T.s}" opacity=".7"/>` : ''}</svg>
+    <div><p class="small" style="margin:0 0 6px">${lang === 'it' ? 'Tieni premuto sulla pelle 3 secondi, poi rilascia.' : 'Press and hold the skin for 3 seconds, then release.'}</p>
+    <div class="row"><button data-g="eb">${t(STAGES[0].n)}</button><button data-g="s1">${t(STAGES[1].n)}</button></div></div></div><div id="gFb"></div>`;
+  const sk = $('gSkin');
+  sk.onpointerdown = e => { e.preventDefault(); g.pressing = true; g.pressed = true; drawGame(); };
+  sk.onpointerup = sk.onpointerleave = () => { if (!g.pressing) return; g.pressing = false; g.pale = true; drawGame(); setTimeout(() => { g.pale = false; if (blanch.game === g) drawGame(); }, 900); };
+  el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const ok = b.dataset.g === g.id;
+    $('gFb').innerHTML = `<div class="fb">${ok ? '✓ ' : '✗ '}${g.id === 'eb' ? (lang === 'it' ? 'Sbiancava: iperemia reattiva. Scarica e ricontrolla.' : 'It blanched: reactive hyperaemia. Offload and recheck.') : (lang === 'it' ? 'Non sbiancava: stadio 1. Scarico totale.' : 'It did not blanch: stage 1. Total offloading.')}${g.tone === 2 ? (lang === 'it' ? ' Sulla pelle scura aiutano calore e consistenza.' : ' On dark skin warmth and firmness help.') : ''} <button id="gAg">${lang === 'it' ? 'Un altro' : 'Another'}</button></div>`;
+    $('gAg').onclick = () => { blanch.game = { id: Math.random() < .5 ? 'eb' : 's1', tone: Math.floor(Math.random() * 3) }; drawGame(); }; });
+}
+
+/* ================= scheda Prevenzione ================= */
+let braden = store.get('braden', [1, 1, 0, 1, 1, 0]);
+function presetBraden(v) { // distribuisce un punteggio sulle 6 voci (per la lezione)
+  const max = [3, 3, 3, 3, 3, 2]; let need = v - 6; const r = [0, 0, 0, 0, 0, 0];
+  for (let round = 0; need > 0 && round < 4; round++) for (let i = 0; i < 6 && need > 0; i++) if (r[i] < max[i]) { r[i]++; need--; }
+  return r;
+}
+const bTotal = () => braden.reduce((a, b) => a + b + 1, 0);
+function bBand(s) { return s <= 9 ? ['molto alto', 'very high', '#e5484d'] : s <= 12 ? ['alto', 'high', '#ff6f5e'] : s <= 14 ? ['moderato', 'moderate', '#f2c66d'] : s <= 18 ? ['lieve', 'mild', '#c9d86a'] : ['nessun rischio rilevante', 'no significant risk', '#5ec98b']; }
+function bPlan() {
+  const s = bTotal(), it = lang === 'it', p = [];
+  if (s <= 18) p.push(it ? `Superficie: ${s <= 12 ? 'materasso ad aria a pressione alternata (o schiuma ad alta densità se il paziente si gira spesso)' : 'materasso in schiuma ad alta densità'}; cuscino in poltrona.` : `Surface: ${s <= 12 ? 'alternating pressure air mattress (or high-specification foam if repositioned often)' : 'high-specification foam mattress'}; a chair cushion.`);
+  if (s <= 18) p.push(it ? `Mobilizzazione scritta: ${s <= 12 ? 'ogni 2 ore' : 'ogni 2–4 ore'} secondo la pelle, decubito a 30°, talloni sollevati, testiera ≤ 30°.` : `Written repositioning: ${s <= 12 ? 'every 2 hours' : 'every 2–4 hours'} according to the skin, 30° tilt, heels floated, head of bed ≤ 30°.`);
+  if (braden[0] <= 1) p.push(it ? 'Sensibilità ridotta: ispezione della pelle a ogni cambio di posizione, il paziente non avverte il dolore.' : 'Reduced sensation: inspect the skin at every position change, the patient cannot feel pain.');
+  if (braden[1] <= 1) p.push(it ? 'Umidità: pulizia subito dopo ogni episodio, detergente a pH fisiologico, crema barriera, ausili traspiranti; cercare la causa dell\'incontinenza.' : 'Moisture: clean straight after each episode, pH-balanced cleanser, barrier cream, breathable products; look for the cause of incontinence.');
+  if (braden[2] <= 1 || braden[3] <= 1) p.push(it ? 'Attività/mobilità: fisioterapia, mobilizzazione precoce, micro-spostamenti; in poltrona solo per tempi limitati.' : 'Activity/mobility: physiotherapy, early mobilisation, small shifts; in the chair for limited periods only.');
+  if (braden[4] <= 1) p.push(it ? 'Nutrizione: screening, dietista, 30–35 kcal/kg e proteine 1,25–1,5 g/kg al giorno, supplementi orali, liquidi.' : 'Nutrition: screening, dietitian, 30–35 kcal/kg and protein 1.25–1.5 g/kg a day, oral supplements, fluids.');
+  if (braden[5] <= 1) p.push(it ? 'Frizione/taglio: teli ad alto scorrimento o sollevatore, mai trascinare; testiera bassa, alzare prima le ginocchia; medicazione profilattica in schiuma su sacro e talloni.' : 'Friction/shear: slide sheets or a hoist, never drag; low head of bed, raise knees first; prophylactic foam dressing on sacrum and heels.');
+  if (s > 18) p.push(it ? 'Rivalutare a ogni cambiamento delle condizioni; educazione del paziente.' : 'Reassess with every change in condition; patient education.');
+  else p.push(it ? 'Ispezione della pelle almeno ogni giorno, rivalutazione del rischio regolare; documentare.' : 'Skin inspection at least daily, regular risk reassessment; document.');
+  return p;
+}
+function renderPrev() {
+  const s = bTotal(), b = bBand(s), myths = store.get('myths', []);
+  return `<div class="wrap"><h2>${t(UI.tabs.prev)}</h2>
+  <div class="grid" style="grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr)">
+    <div class="card"><h3>${lang === 'it' ? 'Scala di Braden' : 'Braden scale'}</h3>
+      ${BRADEN.map((it, i) => `<div class="brow"><div class="small"><b>${t(it.n)}</b></div><div class="row">${it.o.map((o, j) => `<button class="${braden[i] === j ? 'on' : ''}" data-b="${i}" data-v="${j}"><b>${j + 1}</b> · ${t(o)}</button>`).join('')}</div></div>`).join('')}
+    </div>
+    <div><div class="card" style="border-color:${b[2]}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${lang === 'it' ? 'Totale' : 'Total'}</h3><span style="font-size:2.2rem;font-weight:800;color:${b[2]}">${s}<span class="small muted">/23</span></span></div>
+      <p style="margin:2px 0 8px">${lang === 'it' ? 'Rischio' : 'Risk'}: <b style="color:${b[2]}">${lang === 'it' ? b[0] : b[1]}</b></p>
+      <h3>${lang === 'it' ? 'Piano suggerito' : 'Suggested plan'}</h3><ul style="margin:0;padding-left:18px">${bPlan().map(x => `<li style="margin-bottom:5px">${x}</li>`).join('')}</ul>
+      <button style="margin-top:10px" id="bSim">${lang === 'it' ? 'Prova questo paziente nel simulatore →' : 'Try this patient in the simulator →'}</button></div>
+      <div class="card" style="margin-top:12px"><button class="pri" onclick="startLesson(3)">${t(UI.play)} · ${t(LESSONS[3].t)}</button> <button class="pri" style="margin-top:6px" onclick="startLesson(5)">${t(UI.play)} · SSKIN</button></div></div>
+  </div>
+  <h3 style="margin-top:18px">SSKIN</h3>
+  <div class="grid g3">${SSKIN.map(x => `<div class="card"><div class="row"><span class="tag">${x.k}</span><b>${t(x.n)}</b></div><p class="small" style="margin:6px 0 0">${t(x.t)}</p></div>`).join('')}</div>
+  <h3 style="margin-top:18px">${lang === 'it' ? 'Vero o falso? Tocca una carta' : 'True or false? Tap a card'} <span class="muted small">(${myths.length}/${MYTHS.length})</span></h3>
+  <div class="grid g3">${MYTHS.map((m, i) => `<div class="card flip ${myths.includes(i) ? 'open' : ''}" data-m="${i}"><p class="q" style="margin:0 0 8px"><b>«${t(m.q)}»</b></p>
+    <div class="ans"><span class="pill" style="background:${m.a ? 'var(--ok)' : 'var(--acc)'};color:#10161a">${m.a ? (lang === 'it' ? 'VERO' : 'TRUE') : (lang === 'it' ? 'FALSO' : 'FALSE')}</span><p class="small" style="margin:6px 0 0">${t(m.w)}</p></div></div>`).join('')}</div>
+  </div>`;
+}
+function bindPrev() {
+  document.querySelectorAll('[data-b]').forEach(x => x.onclick = () => { braden[+x.dataset.b] = +x.dataset.v; store.set('braden', braden); const y = $('main').scrollTop; render(); $('main').scrollTop = y; });
+  document.querySelectorAll('[data-m]').forEach(x => x.onclick = () => { x.classList.toggle('open'); const m = store.get('myths', []); const i = +x.dataset.m; if (!m.includes(i)) { m.push(i); store.set('myths', m); } });
+  $('bSim').onclick = () => { simReset(); sim.cfg.braden = bTotal(); go('time'); };
+}
+
+/* ================= scheda Cura ================= */
+let wi = store.get('wi', 0), wAns = null;
+function renderCare() {
+  const w = WOUNDS[wi % WOUNDS.length];
+  const TIME = [['T', ['Tessuto', 'Tissue'], ['Togliere il tessuto non vitale: slough e necrosi (sbrigliamento). Non l\'escara stabile del tallone.', 'Remove non-viable tissue: slough and necrosis (debridement). Not stable heel eschar.']],
+    ['I', ['Infezione / infiammazione', 'Infection / inflammation'], ['Cercare i segni: dolore nuovo, più essudato, odore, rossore e calore, ritardo di guarigione. Antisettici e antimicrobici a tempo; antibiotici se diffusa.', 'Look for signs: new pain, more exudate, odour, redness and warmth, delayed healing. Time-limited antiseptics and antimicrobials; antibiotics if spreading.']],
+    ['M', ['Umidità (Moisture)', 'Moisture'], ['Né secca né allagata: idrogel se secca, schiuma o alginato se essuda; proteggere la cute intorno dalla macerazione.', 'Neither dry nor flooded: hydrogel if dry, foam or alginate if draining; protect the surrounding skin from maceration.']],
+    ['E', ['Bordi (Edge)', 'Edge'], ['Bordi che non avanzano in 2 settimane: rivalutare causa, scarico, nutrizione, infezione, medicazione.', 'Edges not advancing in 2 weeks: reassess cause, offloading, nutrition, infection, dressing.']]];
+  return `<div class="wrap"><h2>${t(UI.tabs.care)}</h2>
+  <div class="card" style="margin-bottom:14px"><b>1.</b> ${lang === 'it' ? 'Scaricare la lesione e continuare tutta la prevenzione' : 'Offload the wound and continue all prevention'} · <b>2.</b> ${lang === 'it' ? 'Valutare e misurare (lunghezza × larghezza × profondità, tessuto, essudato, bordi, tunnel, dolore), con foto' : 'Assess and measure (length × width × depth, tissue, exudate, edges, tunnels, pain), with photos'} · <b>3.</b> ${lang === 'it' ? 'Detergere' : 'Cleanse'} · <b>4.</b> TIME · <b>5.</b> ${lang === 'it' ? 'Medicazione' : 'Dressing'} · <b>6.</b> ${lang === 'it' ? 'Nutrizione e dolore' : 'Nutrition and pain'} · <b>7.</b> ${lang === 'it' ? 'Rivalutare ogni settimana' : 'Reassess weekly'}
+    <div style="margin-top:8px"><button class="pri" onclick="startLesson(6)">${t(UI.play)} · ${t(LESSONS[6].t)}</button></div></div>
+  <div class="grid g3" style="margin-bottom:16px">${TIME.map(([k, n, d]) => `<div class="card"><div class="row"><span class="tag">${k}</span><b>${t(n)}</b></div><p class="small" style="margin:6px 0 0">${t(d)}</p></div>`).join('')}</div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${lang === 'it' ? 'Esercizio: scegli la medicazione' : 'Exercise: choose the dressing'} · ${wi % WOUNDS.length + 1}/${WOUNDS.length}</h3><button id="wNext">${lang === 'it' ? 'Ferita successiva →' : 'Next wound →'}</button></div>
+    <div class="row" style="align-items:flex-start;gap:16px;margin-top:10px"><div style="width:170px">${topSVG(w.heel ? 'un' : w.stage, w.skin ? 2 : 0)}</div>
+      <div style="flex:1;min-width:260px"><p><b>${t(w.d)}</b></p><div class="row">${Object.keys(DRESSINGS).map(k => `<button data-dr="${k}" class="${wAns ? (w.ok.includes(k) ? 'good' : w.half.includes(k) && wAns === k ? '' : (wAns === k ? 'bad' : '')) : ''}" style="flex:1 1 200px;text-align:left">${t(DRESSINGS[k].n)}</button>`).join('')}</div>
+      <div id="wFb">${wAns ? `<div class="fb">${w.ok.includes(wAns) ? '✓ ' + (lang === 'it' ? 'Giusto.' : 'Right.') : w.half.includes(wAns) ? '≈ ' + (lang === 'it' ? 'Accettabile.' : 'Acceptable.') : '✗ ' + (lang === 'it' ? 'Non è la scelta migliore.' : 'Not the best choice.')} ${t(w.why)}</div>` : ''}</div></div></div></div>
+  <h3 style="margin-top:18px">${lang === 'it' ? 'Le medicazioni' : 'Dressings'}</h3>
+  <table class="t"><tr><th>${lang === 'it' ? 'Medicazione' : 'Dressing'}</th><th>${lang === 'it' ? 'Che cos\'è' : 'What it is'}</th><th>${lang === 'it' ? 'Quando' : 'When'}</th></tr>
+  ${Object.values(DRESSINGS).map(d => `<tr><td><b>${t(d.n)}</b></td><td>${t(d.what)}</td><td>${t(d.when)}</td></tr>`).join('')}</table>
+  <div class="grid g2" style="margin-top:16px"><div class="card"><h3>${lang === 'it' ? 'Misurare' : 'Measuring'}</h3><p class="small" style="margin:0">${lang === 'it' ? 'Lunghezza: la misura più lunga in direzione testa-piedi. Larghezza: la più lunga perpendicolare. Profondità: specillo sterile nel punto più profondo. Sottominature e tunnel: con il metodo dell\'orologio (ore 12 = verso la testa del paziente). Stessa posizione del paziente a ogni misura.' : 'Length: the longest measurement head-to-toe. Width: the longest perpendicular one. Depth: sterile probe at the deepest point. Undermining and tunnels: with the clock method (12 o\'clock = towards the patient\'s head). Same patient position at every measurement.'}</p></div>
+  <div class="card"><h3>${lang === 'it' ? 'Lesione da pressione o dermatite da incontinenza?' : 'Pressure injury or incontinence dermatitis?'}</h3><table class="t"><tr><th></th><th>${lang === 'it' ? 'Lesione da pressione' : 'Pressure injury'}</th><th>IAD</th></tr>
+    <tr><td>${lang === 'it' ? 'Sede' : 'Site'}</td><td>${lang === 'it' ? 'sopra un osso o un dispositivo' : 'over bone or a device'}</td><td>${lang === 'it' ? 'zone umide, pieghe, perineo' : 'moist areas, folds, perineum'}</td></tr>
+    <tr><td>${lang === 'it' ? 'Forma' : 'Shape'}</td><td>${lang === 'it' ? 'localizzata, bordi netti' : 'localised, clear edges'}</td><td>${lang === 'it' ? 'diffusa, a chiazze, bordi irregolari' : 'diffuse, patchy, irregular edges'}</td></tr>
+    <tr><td>${lang === 'it' ? 'Profondità' : 'Depth'}</td><td>${lang === 'it' ? 'da superficiale a profonda' : 'superficial to deep'}</td><td>${lang === 'it' ? 'superficiale' : 'superficial'}</td></tr>
+    <tr><td>${lang === 'it' ? 'Necrosi' : 'Necrosis'}</td><td>${lang === 'it' ? 'possibile' : 'possible'}</td><td>${lang === 'it' ? 'no' : 'no'}</td></tr></table></div></div>
+  </div>`;
+}
+function bindCare() {
+  document.querySelectorAll('[data-dr]').forEach(b => b.onclick = () => { wAns = b.dataset.dr; render(); });
+  $('wNext').onclick = () => { wi++; store.set('wi', wi); wAns = null; render(); };
+}
+
+/* ================= Casi ================= */
+let cs = null;
+function renderCases() {
+  const done = store.get('cases', {});
+  if (!cs) return `<div class="wrap"><h2>${t(UI.tabs.cases)}</h2><div class="grid g2">${CASES.map((c, i) => `<div class="card"><h3>${t(c.t)} ${done[c.id] != null ? `<span class="pill done">✓ ${done[c.id]}/${c.steps.length}</span>` : ''}</h3><p class="small muted">${t(c.intro)}</p><button class="pri" data-case="${i}">${lang === 'it' ? 'Inizia' : 'Start'}</button></div>`).join('')}</div></div>`;
+  const c = CASES[cs.i], st = c.steps[cs.s];
+  if (!st) { done[c.id] = cs.score; store.set('cases', done);
+    return `<div class="wrap"><div class="card"><h2>${t(c.t)}</h2><p>${lang === 'it' ? 'Risposte giuste al primo colpo' : 'Right first time'}: <b>${cs.score}/${c.steps.length}</b></p><button class="pri" id="cBack">${lang === 'it' ? '← Tutti i casi' : '← All cases'}</button></div></div>`; }
+  return `<div class="wrap"><div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${t(c.t)}</h2><button id="cBack">✕</button></div>
+    <p class="muted">${t(c.intro)}</p><div class="prog" style="margin:8px 0 14px"><i style="width:${cs.s / c.steps.length * 100}%"></i></div>
+    <h3>${cs.s + 1}. ${t(st.q)}</h3>${st.o.map((o, j) => `<button class="opt ${cs.a != null ? (j === st.c ? 'good' : j === cs.a ? 'bad' : '') : ''}" data-co="${j}">${t(o)}</button>`).join('')}
+    ${cs.a != null ? `<div class="fb">${t(st.f)}</div><button class="pri" style="margin-top:10px" id="cNext">${lang === 'it' ? 'Avanti →' : 'Next →'}</button>` : ''}
+    <button style="margin-top:10px" id="cRead">🔊</button></div></div>`;
+}
+function bindCases() {
+  document.querySelectorAll('[data-case]').forEach(b => b.onclick = () => { cs = { i: +b.dataset.case, s: 0, a: null, score: 0 }; render(); say(t(CASES[cs.i].intro)); });
+  const back = $('cBack'); if (back) back.onclick = () => { cs = null; shutUp(); caption(''); render(); };
+  document.querySelectorAll('[data-co]').forEach(b => b.onclick = () => { if (cs.a != null) return; cs.a = +b.dataset.co; const st = CASES[cs.i].steps[cs.s]; if (cs.a === st.c) cs.score++; render(); say(t(st.f)); });
+  const n = $('cNext'); if (n) n.onclick = () => { cs.s++; cs.a = null; render(); const st = CASES[cs.i].steps[cs.s]; if (st) say(t(st.q)); };
+  const r = $('cRead'); if (r) r.onclick = () => { const st = CASES[cs.i].steps[cs.s]; say(t(st.q) + ' ' + st.o.map((o, j) => `${j + 1}: ${t(o)}.`).join(' ')); };
+}
+
+/* ================= Quiz ================= */
+let qz = null;
+function renderQuiz() {
+  const best = store.get('quizBest', null);
+  if (!qz) return `<div class="wrap"><div class="card"><h2>${t(UI.tabs.quiz)}</h2><p>${QUIZ.length} ${lang === 'it' ? 'domande in ordine casuale.' : 'questions in random order.'} ${best != null ? `${lang === 'it' ? 'Miglior risultato' : 'Best score'}: <b>${best}/${QUIZ.length}</b>` : ''}</p><button class="pri big" id="qStart">${lang === 'it' ? 'Inizia il quiz' : 'Start the quiz'}</button></div></div>`;
+  if (qz.k >= qz.order.length) { const b = Math.max(best || 0, qz.score); store.set('quizBest', b);
+    return `<div class="wrap"><div class="card"><h2>${lang === 'it' ? 'Risultato' : 'Result'}: ${qz.score}/${QUIZ.length}</h2><p>${qz.score >= QUIZ.length * .8 ? (lang === 'it' ? 'Ottimo: sei pronto per il reparto.' : 'Excellent: ready for the ward.') : (lang === 'it' ? 'Ripassa le schede Stadi e Prevenzione e riprova.' : 'Review Stages and Prevention and try again.')}</p>${qz.wrong.length ? `<h3>${lang === 'it' ? 'Da rivedere' : 'To review'}</h3><ul>${qz.wrong.map(i => `<li>${t(QUIZ[i].q)} <b>${t(QUIZ[i].o[QUIZ[i].c])}</b></li>`).join('')}</ul>` : ''}<button class="pri" id="qStart">${lang === 'it' ? 'Ricomincia' : 'Again'}</button></div></div>`; }
+  const q = QUIZ[qz.order[qz.k]];
+  return `<div class="wrap"><div class="card" style="max-width:760px"><div class="row" style="justify-content:space-between"><span class="muted">${qz.k + 1}/${QUIZ.length}</span><span class="pill">${qz.score} ✓</span></div>
+    <div class="prog" style="margin:8px 0 12px"><i style="width:${qz.k / QUIZ.length * 100}%"></i></div><h3>${t(q.q)}</h3>
+    ${q.o.map((o, j) => `<button class="opt ${qz.a != null ? (j === q.c ? 'good' : j === qz.a ? 'bad' : '') : ''}" data-qo="${j}">${t(o)}</button>`).join('')}
+    ${qz.a != null ? `<button class="pri" id="qNext" style="margin-top:8px">${lang === 'it' ? 'Avanti →' : 'Next →'}</button>` : ''}</div></div>`;
+}
+function bindQuiz() {
+  const s = $('qStart'); if (s) s.onclick = () => { const o = QUIZ.map((_, i) => i).sort(() => Math.random() - .5); qz = { order: o, k: 0, a: null, score: 0, wrong: [] }; render(); };
+  document.querySelectorAll('[data-qo]').forEach(b => b.onclick = () => { if (qz.a != null) return; qz.a = +b.dataset.qo; const i = qz.order[qz.k]; if (qz.a === QUIZ[i].c) qz.score++; else qz.wrong.push(i); render(); });
+  const n = $('qNext'); if (n) n.onclick = () => { qz.k++; qz.a = null; render(); };
+}
+
+/* ================= Manuale ================= */
+let mi = 0;
+function renderManual() {
+  const read = store.get('manual', []), ch = MANUAL[mi];
+  return `<div class="wrap"><h2>${lang === 'it' ? 'Manuale di formazione' : 'Training manual'}</h2>
+  <div class="lay" style="grid-template-columns:270px 1fr">
+    <div class="card list"><div class="small muted" style="margin-bottom:6px">${read.length}/${MANUAL.length} ${lang === 'it' ? 'capitoli letti' : 'chapters read'}</div><div class="prog" style="margin-bottom:10px"><i style="width:${read.length / MANUAL.length * 100}%"></i></div>
+      ${MANUAL.map((c, i) => `<button class="${i === mi ? 'on' : ''}" data-mi="${i}">${i + 1}. ${t(c.t)} ${read.includes(c.id) ? '<span class="done">✓</span>' : ''}</button>`).join('')}
+      <button onclick="window.print()" style="margin-top:8px">🖨 ${lang === 'it' ? 'Stampa il capitolo' : 'Print chapter'}</button></div>
+    <div class="card chap"><h2>${mi + 1}. ${t(ch.t)}</h2>${ch.p.map(p => `<p>${t(p)}</p>`).join('')}
+      <div class="row" style="margin-top:14px"><button class="pri" id="mRead">🔊 ${lang === 'it' ? 'Leggi ad alta voce' : 'Read aloud'}</button>
+      <button id="mGo">${lang === 'it' ? 'Prova nell\'app' : 'Try it in the app'}: ${t(UI.tabs[ch.go])} →</button>
+      <button id="mDone">${read.includes(ch.id) ? '✓ ' + (lang === 'it' ? 'Letto' : 'Read') : (lang === 'it' ? 'Segna come letto' : 'Mark as read')}</button>
+      ${mi + 1 < MANUAL.length ? `<button id="mNext">${lang === 'it' ? 'Capitolo successivo →' : 'Next chapter →'}</button>` : ''}</div>
+      <p class="small muted" style="margin-top:16px">${lang === 'it' ? 'Riferimenti: linee guida internazionali EPUAP/NPIAP/PPPIA 2019; classificazione NPIAP 2016; scala di Braden. Strumento didattico, non sostituisce i protocolli della tua struttura.' : 'References: EPUAP/NPIAP/PPPIA international guideline 2019; NPIAP 2016 staging; Braden scale. A teaching tool; it does not replace your facility\'s protocols.'}</p></div>
+  </div></div>`;
+}
+function bindManual() {
+  document.querySelectorAll('[data-mi]').forEach(b => b.onclick = () => { mi = +b.dataset.mi; shutUp(); caption(''); render(); $('main').scrollTop = 0; });
+  const ch = MANUAL[mi];
+  const mark = () => { const r = store.get('manual', []); if (!r.includes(ch.id)) { r.push(ch.id); store.set('manual', r); } };
+  $('mRead').onclick = () => { const ps = ch.p.map(t); let k = 0; const nx = () => { if (k >= ps.length) { mark(); caption(''); render(); return; } say(ps[k], { head: t(ch.t) + ` · ${k + 1}/${ps.length}`, cb: () => { k++; setTimeout(nx, 400); } }); }; nx(); };
+  $('mGo').onclick = () => go(ch.go);
+  $('mDone').onclick = () => { mark(); render(); };
+  const n = $('mNext'); if (n) n.onclick = () => { mark(); mi++; shutUp(); caption(''); render(); $('main').scrollTop = 0; };
+}
+
+/* ================= Inizio ================= */
+function progress() {
+  const l = store.get('lessons', []).length, c = Object.keys(store.get('cases', {})).length, m = store.get('manual', []).length, q = store.get('quizBest', 0) || 0, sb = store.get('simBest', 0);
+  return { l, c, m, q, sb, all: l >= LESSONS.length && c >= CASES.length && m >= MANUAL.length && q >= Math.ceil(QUIZ.length * .8) && sb >= 75 };
+}
+function renderHome() {
+  const done = store.get('lessons', []), p = progress();
+  const item = (lab, v, max) => `<div style="margin:6px 0"><div class="small">${lab} <b style="float:right">${v}/${max}</b></div><div class="prog"><i style="width:${Math.min(100, v / max * 100)}%"></i></div></div>`;
+  return `<div class="wrap">
+  <h2 style="font-size:1.8rem">${t(UI.title)}</h2>
+  <p class="muted" style="max-width:52em;font-size:1.05rem">${lang === 'it' ? 'Un piccolo manuale interattivo, molto infermieristico: dove preme il corpo in ogni postura, quanto tempo basta per fare un danno, come si riconoscono gli stadi da 1 a 4, come si previene e come si cura. Lezioni guidate da una voce, un simulatore del turno, esercizi, casi clinici e quiz.' : 'A small, very hands-on interactive manual for nurses: where the body presses in each position, how much time it takes to cause damage, how to recognise stages 1 to 4, how to prevent and how to treat. Voice-guided lessons, a shift simulator, exercises, clinical cases and a quiz.'}</p>
+  <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr)">
+    <div class="card"><h3>🎧 ${t(UI.lessons)}</h3><p class="small muted">${lang === 'it' ? 'Ogni lezione muove l\'app mentre la voce spiega. Sottotitoli sempre attivi.' : 'Each lesson drives the app while the voice explains. Subtitles always on.'} ${synth && langVoices().length ? '' : t(UI.noVoice)}</p>
+      ${LESSONS.map((l, i) => `<button class="opt" data-les="${i}"><b>${i + 1}.</b> ${t(l.t)} <span class="muted small">· ${l.steps.length} ${lang === 'it' ? 'passi' : 'steps'}</span> ${done.includes(l.id) ? '<span class="done" style="float:right">✓</span>' : '<span style="float:right">▶</span>'}</button>`).join('')}</div>
+    <div><div class="card"><h3>${lang === 'it' ? 'Il tuo percorso' : 'Your progress'}</h3>
+      ${item(lang === 'it' ? 'Lezioni' : 'Lessons', p.l, LESSONS.length)}${item(lang === 'it' ? 'Capitoli del manuale' : 'Manual chapters', p.m, MANUAL.length)}${item(lang === 'it' ? 'Casi clinici' : 'Clinical cases', p.c, CASES.length)}
+      ${item(lang === 'it' ? 'Quiz (miglior risultato)' : 'Quiz (best)', p.q, QUIZ.length)}${item(lang === 'it' ? 'Turno di 24 ore (punteggio)' : '24-hour shift (score)', p.sb, 100)}
+      <p class="small muted">${lang === 'it' ? 'Attestato: tutte le lezioni, i capitoli e i casi, quiz ≥ 80 %, turno ≥ 75.' : 'Certificate: all lessons, chapters and cases, quiz ≥ 80 %, shift ≥ 75.'}</p>
+      <button id="cert" ${p.all ? 'class="pri"' : 'disabled style="opacity:.5"'}>🎓 ${lang === 'it' ? 'Attestato di completamento' : 'Certificate of completion'}</button></div>
+      <div class="card" style="margin-top:12px"><h3>${lang === 'it' ? 'In tre righe' : 'In three lines'}</h3><ul class="small" style="margin:0;padding-left:18px">
+        <li>${lang === 'it' ? 'Pressione × tempo × taglio, su un paziente fragile, sopra un osso.' : 'Pressure × time × shear, on a frail patient, over a bone.'}</li>
+        <li>${lang === 'it' ? 'Braden, ispezione della pelle, SSKIN: decubito a 30°, talloni sollevati, testiera ≤ 30°.' : 'Braden, skin inspection, SSKIN: 30° tilt, floated heels, head of bed ≤ 30°.'}</li>
+        <li>${lang === 'it' ? 'Lesione presente: scarico, misura, TIME, medicazione giusta, nutrizione.' : 'Injury present: offload, measure, TIME, the right dressing, nutrition.'}</li></ul></div></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">${['pose', 'time', 'stage', 'prev', 'care', 'cases'].map(k => `<button class="card" data-go="${k}" style="text-align:left"><b>${t(UI.tabs[k])} →</b><br><span class="small muted">${t({ pose: ['Punti di carico in 7 posture', 'Load points in 7 positions'], time: ['Simulatore di un turno di 24 ore', '24-hour shift simulator'], stage: ['Sezioni della pelle e test di sbiancamento', 'Skin sections and blanching test'], prev: ['Braden, SSKIN, falsi miti', 'Braden, SSKIN, myths'], care: ['TIME e scelta della medicazione', 'TIME and dressing choice'], cases: ['4 casi clinici', '4 clinical cases'] }[k])}</span></button>`).join('')}</div>
+  <p class="small muted" style="margin-top:18px">${lang === 'it' ? 'Strumento didattico basato sulle linee guida EPUAP/NPIAP/PPPIA 2019. I valori di pressione e il modello del tempo sono indicativi. Non sostituisce il giudizio clinico né i protocolli locali.' : 'A teaching tool based on the EPUAP/NPIAP/PPPIA 2019 guideline. Pressure values and the time model are indicative. It does not replace clinical judgement or local protocols.'}</p>
+  </div>`;
+}
+function bindHome() {
+  document.querySelectorAll('[data-les]').forEach(b => b.onclick = () => startLesson(+b.dataset.les));
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  const c = $('cert'); if (c && progress().all) c.onclick = () => {
+    const name = prompt(lang === 'it' ? 'Nome e cognome per l\'attestato:' : 'Full name for the certificate:'); if (!name) return;
+    const w = window.open('', '_blank'); if (!w) return;
+    w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(t(UI.title))}</title><body style="font-family:Georgia,serif;text-align:center;padding:60px;border:12px double #b33;margin:30px"><h1>${lang === 'it' ? 'Attestato di completamento' : 'Certificate of completion'}</h1><p style="font-size:1.2rem">${lang === 'it' ? 'Si attesta che' : 'This certifies that'}</p><h2>${esc(name)}</h2><p style="font-size:1.2rem">${lang === 'it' ? 'ha completato il percorso interattivo' : 'has completed the interactive course'}<br><b>${esc(t(UI.title))}</b></p><p>${lang === 'it' ? 'Quiz' : 'Quiz'}: ${progress().q}/${QUIZ.length} · ${new Date().toLocaleDateString(lang)}</p><p style="color:#777;font-size:.9rem">Open Anatomy 3D</p><script>print()<\/script></body>`);
+  };
+}
+
+/* ================= impostazioni voce ================= */
+function drawSet() {
+  const vs = langVoices(), cur = pickVoice();
+  $('set').innerHTML = `<h3>${lang === 'it' ? 'Voce' : 'Voice'}</h3>${vs.length ? `<select id="vSel" style="width:100%">${vs.map(v => `<option ${cur && v.name === cur.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>` : `<p class="small muted">${t(UI.noVoice)}</p>`}
+    <label class="small" style="display:block;margin-top:10px">${lang === 'it' ? 'Velocità' : 'Speed'}: <b id="rv">${rate.toFixed(1)}</b></label><input type="range" id="rSel" min="0.6" max="1.6" step="0.1" value="${rate}" style="width:100%">
+    <div class="row" style="margin-top:10px"><button id="vTest">▶ ${lang === 'it' ? 'Prova' : 'Test'}</button><button id="vReset">${lang === 'it' ? 'Azzera progressi' : 'Reset progress'}</button><button id="vClose">✕</button></div>`;
+  const s = $('vSel'); if (s) s.onchange = () => store.set('voice-' + lang, s.value);
+  $('rSel').oninput = e => { rate = +e.target.value; store.set('rate', rate); $('rv').textContent = rate.toFixed(1); };
+  $('vTest').onclick = () => say(lang === 'it' ? 'Ciao, sono la tua tutor. Giriamo il paziente a trenta gradi?' : 'Hi, I am your tutor. Shall we tilt the patient to thirty degrees?');
+  $('vReset').onclick = () => { if (confirm(lang === 'it' ? 'Azzerare tutti i progressi?' : 'Reset all progress?')) { ['lessons', 'cases', 'manual', 'quizBest', 'simBest', 'myths'].forEach(k => localStorage.removeItem('pressure-' + k)); render(); } };
+  $('vClose').onclick = () => $('set').classList.remove('open');
+}
+$('bSet').onclick = () => { $('set').classList.toggle('open'); if ($('set').classList.contains('open')) drawSet(); };
+
+/* ================= navigazione ================= */
+function go(k) { if (!TABS.includes(k)) k = 'home'; if (k !== tab) $('main').scrollTop = 0; tab = k; if (history.replaceState) history.replaceState(null, '', '#' + k); render(); }
+function render() {
+  document.documentElement.lang = lang;
+  document.title = lang === 'it' ? 'Lesioni da pressione – punti di carico, tempo, stadi' : 'Pressure injuries – load points, time, stages';
+  $('ttl').textContent = '🛏 ' + t(UI.title);
+  $('tabs').innerHTML = TABS.map(k => `<button class="${k === tab ? 'on' : ''}" data-tab="${k}">${t(UI.tabs[k])}</button>`).join('');
+  $('tabs').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { if (L.on) stopLesson(); go(b.dataset.tab); });
+  $('bLang').textContent = lang === 'it' ? '🇬🇧 English' : '🇮🇹 Italiano';
+  $('bVoice').textContent = t(voiceOn ? UI.voiceOn : UI.voiceOff);
+  const m = $('main');
+  if (tab === 'home') { m.innerHTML = renderHome(); bindHome(); }
+  else if (tab === 'pose') { m.innerHTML = renderPose(); document.querySelectorAll('[data-pose]').forEach(b => b.onclick = () => { poseSel = b.dataset.pose; selPt = null; hlPts = []; render(); }); drawPose(); }
+  else if (tab === 'time') { m.innerHTML = renderTime(); bindTime(); }
+  else if (tab === 'stage') { m.innerHTML = renderStage(); bindStage(); }
+  else if (tab === 'prev') { m.innerHTML = renderPrev(); bindPrev(); }
+  else if (tab === 'care') { m.innerHTML = renderCare(); bindCare(); }
+  else if (tab === 'cases') { m.innerHTML = renderCases(); bindCases(); }
+  else if (tab === 'quiz') { m.innerHTML = renderQuiz(); bindQuiz(); }
+  else if (tab === 'manual') { m.innerHTML = renderManual(); bindManual(); }
+}
+$('bLang').onclick = () => { lang = lang === 'it' ? 'en' : 'it'; store.set('lang-x', 1); try { localStorage.setItem('pressure-lang', lang); } catch (e) {} stopLesson(); render(); };
+$('bVoice').onclick = () => { voiceOn = !voiceOn; store.set('voice', voiceOn); if (!voiceOn) { try { synth && synth.cancel(); } catch (e) {} } render(); };
+simReset();
+tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+render();
+</script>
+</body>
+</html>

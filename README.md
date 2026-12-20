@@ -21,6 +21,7 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Mystery patient | `/patient/` | `apps/patient/index.html` |
 | Virtual Catheter Trainer | `/catheter/` | `apps/catheter/` (sources, with haptic bridge; see its README) |
 | Access & procedures | `/procedures/` | `apps/procedures/` (sources, with syringe firmware; see its README) |
+| Pressure injuries | `/pressure/` | `apps/pressure/` (`index.html` + `content.js` with all bilingual texts; test: `PAGE=apps/pressure/index.html node apps/procedures/tests/run.mjs apps/pressure/tests/t1.mjs`) |
 
 ## Build e deploy
 
