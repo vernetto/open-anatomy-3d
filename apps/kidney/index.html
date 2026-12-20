@@ -2065,7 +2065,8 @@ function build3DPanel() {
   $('p3dH').onclick = () => { $('p3d').classList.toggle('min'); build3DPanel(); resize3D(); };
   $('p3d').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (b.dataset.m !== S3.mode) { setMode3D(b.dataset.m); credits3D(); } });
   $('p3d').querySelectorAll('input[data-g]').forEach(c => c.onchange = () => { S3.show[c.dataset.g] = c.checked ? 1 : 0;
-    if (c.dataset.g === 'organs' && S3.ready && S3.mode === 'all') { const f = S3.frame[c.checked ? 'wide' : 'near']; S3.dist0 = S3.dist = f.dist; S3.tgt0 = f.tgt.clone(); S3.tgt.copy(f.tgt); }
+    // la vista resta dov'è: cambia solo l'inquadratura a cui tornano «Centra» e i pulsanti delle viste
+    if (c.dataset.g === 'organs' && S3.ready && S3.mode === 'all') { const f = S3.frame[c.checked ? 'wide' : 'near']; S3.dist0 = f.dist; S3.tgt0 = f.tgt.clone(); }
     apply3D(); });
   $('p3d').querySelectorAll('input[data-s]').forEach(c => c.onchange = () => { S3.showS[c.dataset.s] = c.checked ? 1 : 0; apply3D(); });
   if ($('r3op')) $('r3op').oninput = e => { S3.op = +e.target.value; apply3D(); };
