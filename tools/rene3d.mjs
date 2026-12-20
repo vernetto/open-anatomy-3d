@@ -31,9 +31,13 @@ const PARTS = {
   // contesto: scheletro e muscoli su cui poggia il rene
   s56: ['bone', 1200], s57: ['bone', 1200], s60: ['bone', 1200], s61: ['bone', 1200], s64: ['bone', 1200], s62: ['bone', 1200], s63: ['bone', 1200],
   s73: ['bone', 600], s74: ['bone', 600], s193: ['bone', 600], s194: ['bone', 600], s156: ['bone', 1800], s153: ['bone', 3000], s268: ['bone', 3000],
-  m642: ['muscle', 1500], m644: ['muscle', 1500], m528: ['muscle', 900], m530: ['muscle', 900]
+  m642: ['muscle', 1500], m644: ['muscle', 1500], m528: ['muscle', 900], m530: ['muscle', 900],
+  // strutture adiacenti (spente all'inizio): i rapporti del rene con gli organi vicini
+  v2135: ['organs', 4000], v2136: ['organs', 600], v2119: ['organs', 2500], v2120: ['organs', 1800], v2138: ['organs', 1800], l1490: ['organs', 1500],
+  v2124: ['organs', 1800], v2125: ['organs', 1800], v2126: ['organs', 1800], m515: ['organs', 3000],
+  c856: ['organs', 300], c852: ['organs', 600], c1347: ['organs', 600], c1384: ['organs', 500]
 };
-const FILES = { visceri: 'visceri.glb', cardio: 'cardio.glb', scheletro: 'scheletro.glb', muscoli: 'muscoli.glb' };
+const FILES = { visceri: 'visceri.glb', cardio: 'cardio.glb', scheletro: 'scheletro.glb', muscoli: 'muscoli.glb', linfatico: 'linfatico.glb' };
 
 const b64 = a => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64');
 function simplify(pos, idx, maxTris) {
@@ -70,7 +74,7 @@ const parts = out.map(o => {
   return { id: o.id, grp: o.grp, it: o.it, en: o.en, la: o.la, lato: o.lato, pos: b64(q), idx: b64(big ? new Uint32Array(o.idx) : new Uint16Array(o.idx)), ...(big ? { idx32: 1 } : {}) };
 });
 const js = `/* Reni e vie urinarie 3D — mesh da Z-Anatomy (CC BY-SA 4.0), derivato da BodyParts3D © DBCLS (CC BY-SA 2.1 JP).
-   Selezionate, semplificate e quantizzate da siti/open-anatomy-3d/tools/rene3d.mjs. Opera derivata, CC BY-SA 4.0.
+   Selezionate, semplificate e quantizzate da tools/rene3d.mjs (repo open-anatomy-3d). Opera derivata, CC BY-SA 4.0.
    Coordinate in mm: X = sinistra del paziente, Y = craniale, Z = anteriore. */
 window.RENE3D = ${JSON.stringify({ min: mn.map(v => +v.toFixed(3)), max: mx.map(v => +v.toFixed(3)), parts })};
 `;

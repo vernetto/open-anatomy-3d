@@ -1478,8 +1478,13 @@ const G3 = {
   artery:  { col: '#e0352b', it: 'Arterie', en: 'Arteries' },
   vein:    { col: '#4067d8', it: 'Vene', en: 'Veins' },
   bone:    { col: '#e8e0cc', it: 'Scheletro', en: 'Skeleton' },
-  muscle:  { col: '#b9574c', it: 'Psoas e quadrato dei lombi', en: 'Psoas and quadratus lumborum' }
+  muscle:  { col: '#b9574c', it: 'Psoas e quadrato dei lombi', en: 'Psoas and quadratus lumborum' },
+  organs:  { col: '#c48a6a', it: 'Organi vicini', en: 'Neighbouring organs' }
 };
+/* colori propri delle strutture adiacenti (gruppo «organs»), semitrasparenti per non coprire il rene */
+const COL3 = { v2135: '#8a3e30', v2136: '#6f9a45', v2119: '#d89a8c', v2120: '#d6a37c', v2138: '#e6c08e', l1490: '#7f3a58',
+  v2124: '#c7a670', v2125: '#c7a670', v2126: '#c7a670', m515: '#b06a5a', c856: '#e0352b', c852: '#e0352b', c1347: '#3f7fa8', c1384: '#3f7fa8' };
+const col3 = p => COL3[p.id] || G3[p.grp].col;
 /* schede delle strutture: per id o per gruppo */
 const D3 = {
   kidney: ['Organo retroperitoneale lungo circa 11 cm, fra T12 e L3. Il destro sta 1-2 cm più in basso perché sopra c\'è il fegato. All\'ilo, sul margine mediale, entrano arteria e nervi ed escono vena e pelvi. Abbassa l\'opacità per vedere che cosa c\'è dentro.',
@@ -1515,16 +1520,40 @@ const D3 = {
   rib12: ['La dodicesima costa incrocia la faccia posteriore del rene. Nella manovra di Giordano si percuote proprio qui, sull\'angolo costo-vertebrale: il dolore fa pensare a pielonefrite o colica.',
     'The twelfth rib crosses the back of the kidney. In the renal punch test the costovertebral angle is struck right here: pain suggests pyelonephritis or renal colic.', null],
   pelvisB: ['Bacino: la vescica sta nella piccola pelvi, dietro la sinfisi pubica.', 'Pelvic bone: the bladder lies in the true pelvis, behind the pubic symphysis.', 'bladder'],
+  organs: ['Struttura vicina al rene.', 'A structure next to the kidney.', null],
+  v2135: ['Fegato: sta sopra il rene destro, che per questo è 1-2 cm più basso del sinistro. Fra i due c\'è lo spazio epatorenale (tasca di Morison), dove si raccoglie il liquido libero: è il primo punto che si guarda con l\'ecografia FAST nel trauma.',
+    'Liver: it sits above the right kidney, which is why the right kidney is 1-2 cm lower than the left. Between the two lies the hepatorenal space (Morison\'s pouch), where free fluid collects: it is the first place checked by a FAST ultrasound in trauma.', null],
+  v2136: ['Cistifellea: sotto il fegato, davanti al rene destro e al duodeno. Il dolore di una colica biliare e quello di una colica renale destra si possono confondere.',
+    'Gallbladder: under the liver, in front of the right kidney and the duodenum. Biliary colic and right renal colic can be confused.', null],
+  v2119: ['Stomaco: la sua parete posteriore poggia sul rene e sul surrene di sinistra, separata dalla borsa omentale (il «letto dello stomaco»).',
+    'Stomach: its back wall rests on the left kidney and adrenal gland, separated by the lesser sac (the "stomach bed").', null],
+  v2120: ['Duodeno: la seconda porzione (discendente) scende davanti all\'ilo del rene destro. Una lesione del duodeno o un\'operazione sul rene destro possono interessare l\'altro organo.',
+    'Duodenum: its second (descending) part runs down in front of the hilum of the right kidney. An injury to the duodenum or surgery on the right kidney can involve the other organ.', null],
+  v2138: ['Pancreas: retroperitoneale come il rene. La coda arriva all\'ilo del rene sinistro e alla milza; la testa sta nell\'ansa del duodeno, davanti alla vena cava e alla vena renale sinistra.',
+    'Pancreas: retroperitoneal like the kidney. Its tail reaches the hilum of the left kidney and the spleen; its head lies in the loop of the duodenum, in front of the vena cava and the left renal vein.', null],
+  l1490: ['Milza: in alto a sinistra, a contatto con la faccia laterale del rene sinistro. Un trauma al fianco sinistro può ferire insieme milza e rene.',
+    'Spleen: high on the left, touching the lateral side of the left kidney. A blow to the left flank can injure spleen and kidney together.', null],
+  v2124: ['Colon ascendente e flessura epatica: davanti al polo inferiore del rene destro.', 'Ascending colon and hepatic flexure: in front of the lower pole of the right kidney.', null],
+  v2125: ['Colon discendente e flessura splenica: davanti alla parte laterale del rene sinistro.', 'Descending colon and splenic flexure: in front of the lateral part of the left kidney.', null],
+  v2126: ['Colon trasverso: passa davanti ai due reni, appeso al mesocolon.', 'Transverse colon: it crosses in front of both kidneys, hanging from the mesocolon.', null],
+  m515: ['Diaframma: il polo superiore del rene vi poggia dietro, insieme alla 12ª costa. Per questo il rene scende di 2-3 cm in inspirazione, e nella biopsia renale si chiede al paziente di trattenere il respiro. Dietro il diaframma c\'è la pleura: un accesso al polo superiore può causare pneumotorace.',
+    'Diaphragm: the upper pole of the kidney rests behind it, together with the 12th rib. That is why the kidney moves down 2-3 cm on breathing in, and why the patient holds their breath during a kidney biopsy. Behind the diaphragm lies the pleura: an approach to the upper pole can cause a pneumothorax.', null],
+  c856: ['Tronco celiaco: primo ramo anteriore dell\'aorta addominale, sopra le arterie renali. Porta sangue a stomaco, fegato e milza.', 'Coeliac trunk: the first anterior branch of the abdominal aorta, above the renal arteries. It supplies the stomach, liver and spleen.', null],
+  c852: ['Arteria mesenterica superiore: nasce dall\'aorta appena sopra le renali. La vena renale sinistra passa nella pinza fra lei e l\'aorta: se è troppo stretta (sindrome dello schiaccianoci) compaiono ematuria e varicocele a sinistra.',
+    'Superior mesenteric artery: it arises from the aorta just above the renal arteries. The left renal vein runs in the angle between it and the aorta: if that is too tight (nutcracker syndrome) blood in the urine and a left varicocele appear.', null],
+  c1347: ['Vena mesenterica superiore: porta il sangue dell\'intestino verso la vena porta, davanti alla vena renale sinistra.', 'Superior mesenteric vein: it carries blood from the gut towards the portal vein, in front of the left renal vein.', null],
+  c1384: ['Vena porta: porta al fegato il sangue di stomaco, intestino, pancreas e milza. Non riceve sangue dai reni, che drenano nella vena cava.', 'Portal vein: it carries blood from the stomach, gut, pancreas and spleen to the liver. It gets no blood from the kidneys, which drain into the vena cava.', null],
   muscle: ['La faccia posteriore del rene poggia sul grande psoas, medialmente, e sul quadrato dei lombi. Un ascesso renale può irritare lo psoas: il paziente tiene l\'anca flessa.',
     'The back of the kidney rests on the psoas major, medially, and on the quadratus lumborum. A kidney abscess can irritate the psoas: the patient keeps the hip flexed.', null]
 };
 const d3For = p => D3[p.id] || D3[{ c860: 'branch', c861: 'branch', c862: 'branch', c863: 'branch', c893: 'iliacA', c894: 'iliacA', c841: 'supraA', c842: 'supraA',
   c1299: 'iliacV', c1300: 'iliacV', c1369: 'gonad', c1283: 'gonad', s74: 'rib12', s194: 'rib12', s153: 'pelvisB', s268: 'pelvisB', s156: 'pelvisB' }[p.id]] || D3[p.grp];
 /* etichette sempre visibili: le strutture principali */
-const LBL3 = ['v2170', 'v2169', 'v2174', 'v2175', 'v2171', 'v2200', 'c865', 'c1282', 'c872', 'c1304', 's57', 's64', 's194', 'm644'];
+const LBL3 = ['v2170', 'v2169', 'v2174', 'v2175', 'v2171', 'v2200', 'c865', 'c1282', 'c872', 'c1304', 's57', 's64', 's194', 'm644',
+  'v2135', 'l1490', 'v2120', 'v2138', 'v2119', 'v2124', 'v2125', 'm515', 'c852'];
 /* due modi: 'sec' = rene sinistro in sezione frontale (default), 'all' = vie urinarie con il contesto */
 const S3 = { on: false, loading: false, ready: false, labels: true, mode: 'sec', op: 1, front: 0,
-  show: { kidney: 1, pelvis: 1, ureter: 1, bladder: 1, adrenal: 1, artery: 1, vein: 1, bone: 1, muscle: 0 },
+  show: { kidney: 1, pelvis: 1, ureter: 1, bladder: 1, adrenal: 1, artery: 1, vein: 1, bone: 1, muscle: 0, organs: 0 },
   showS: { pelvis: 1, vessels: 1, ureter: 1, adrenal: 0 },
   cams: {}, th: 0, ph: Math.PI / 2, dist: 0, tgt: null, auto: false, sel: null, hover: null, dirty: true, items: [] };
 /* le parti disegnate sulla superficie di taglio, e quelle indicate sulla pelvi */
@@ -1623,14 +1652,17 @@ function init3D() {
   for (const p of M.parts) {
     const d = partData(p); data[p.id] = d;
     const g = geo(T, d);
-    const mat = new T.MeshStandardMaterial({ color: G3[p.grp].col, roughness: p.grp === 'bone' ? 0.85 : 0.55, metalness: 0, side: T.DoubleSide });
+    const mat = new T.MeshStandardMaterial({ color: col3(p), roughness: p.grp === 'bone' ? 0.85 : 0.55, metalness: 0, side: T.DoubleSide });
     const m = new T.Mesh(g, mat); m.userData = p; gAll.add(m); meshes.push(m);
     const c = new T.Vector3(); g.boundingBox.getCenter(c);
-    if (LBL3.includes(p.id)) addItem('all', p.id, nm3(p), G3[p.grp].col, nearestVert(d.pos, c), () => m.visible);
+    if (LBL3.includes(p.id)) addItem('all', p.id, nm3(p), col3(p), nearestVert(d.pos, c), () => m.visible);
   }
   sc.add(gAll);
   const box = new T.Box3(); meshes.filter(m => ['kidney', 'pelvis', 'ureter', 'bladder', 'adrenal'].includes(m.userData.grp) && m.userData.id !== 'v2172').forEach(m => box.expandByObject(m));
   S3.cams.all = { th: 0, ph: Math.PI / 2, dist: box.getSize(new T.Vector3()).y * 2.35, tgt: box.getCenter(new T.Vector3()) };
+  // inquadratura più larga quando si accendono gli organi vicini (il fegato e la milza arrivano più in alto)
+  const boxW = box.clone(); meshes.filter(m => m.userData.grp === 'organs' && m.userData.id !== 'm515').forEach(m => boxW.expandByObject(m));
+  S3.frame = { near: { dist: S3.cams.all.dist, tgt: S3.cams.all.tgt.clone() }, wide: { dist: boxW.getSize(new T.Vector3()).y * 2.1, tgt: boxW.getCenter(new T.Vector3()) } };
   Object.assign(S3, { gAll, meshes });
   // ---- modo «rene in sezione» ----
   buildSection(T, data);
@@ -1868,7 +1900,7 @@ function apply3D() {
   for (const m of S3.meshes) {
     const p = m.userData, mat = m.material;
     m.visible = !!S3.show[p.grp];
-    const tr = p.grp === 'kidney' ? S3.op : p.grp === 'muscle' ? 0.55 : 1;
+    const tr = p.grp === 'kidney' ? S3.op : p.grp === 'muscle' ? 0.55 : p.grp === 'organs' ? (p.id === 'm515' ? 0.3 : p.id[0] === 'c' ? 1 : 0.45) : 1;
     mat.transparent = tr < 1; mat.opacity = tr; mat.depthWrite = tr >= 1; m.renderOrder = tr < 1 ? 2 : 0;
     mat.emissive.set(S3.sel === p.id ? '#6b4f10' : S3.hover === p.id ? '#3a2c0c' : '#000000');
   }
@@ -1956,7 +1988,7 @@ function pick3D(ev) {
 function infoFor(key) {
   if (key.startsWith('r:')) { const s = SEC_INFO[key.slice(2)]; return { title: L(s[0], s[1]), la: '', text: L(s[2], s[3]), photo: s[4], col: s[5] }; }
   const p = RENE3D.parts.find(q => q.id === key), d = d3For(p) || ['', '', null];
-  return { title: key === 'c863' && S3.mode === 'sec' ? L('Rami dell\'arteria renale', 'Branches of the renal artery') : nm3(p), la: p.la, text: L(d[0], d[1]), photo: d[2], col: G3[p.grp].col === '#e8e0cc' ? 'var(--ink)' : G3[p.grp].col };
+  return { title: key === 'c863' && S3.mode === 'sec' ? L('Rami dell\'arteria renale', 'Branches of the renal artery') : nm3(p), la: p.la, text: L(d[0], d[1]), photo: d[2], col: col3(p) === '#e8e0cc' ? 'var(--ink)' : col3(p) };
 }
 function select3D(key) {
   S3.sel = key || null; apply3D();
@@ -2032,7 +2064,9 @@ function build3DPanel() {
        '<b>Rotate</b>: drag with the left button. <b>Move</b>: right button, Shift or the arrows; on a phone two fingers. <b>Zoom</b>: wheel or two fingers. Click a part for its card.')}</div>`;
   $('p3dH').onclick = () => { $('p3d').classList.toggle('min'); build3DPanel(); resize3D(); };
   $('p3d').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (b.dataset.m !== S3.mode) { setMode3D(b.dataset.m); credits3D(); } });
-  $('p3d').querySelectorAll('input[data-g]').forEach(c => c.onchange = () => { S3.show[c.dataset.g] = c.checked ? 1 : 0; apply3D(); });
+  $('p3d').querySelectorAll('input[data-g]').forEach(c => c.onchange = () => { S3.show[c.dataset.g] = c.checked ? 1 : 0;
+    if (c.dataset.g === 'organs' && S3.ready && S3.mode === 'all') { const f = S3.frame[c.checked ? 'wide' : 'near']; S3.dist0 = S3.dist = f.dist; S3.tgt0 = f.tgt.clone(); S3.tgt.copy(f.tgt); }
+    apply3D(); });
   $('p3d').querySelectorAll('input[data-s]').forEach(c => c.onchange = () => { S3.showS[c.dataset.s] = c.checked ? 1 : 0; apply3D(); });
   if ($('r3op')) $('r3op').oninput = e => { S3.op = +e.target.value; apply3D(); };
   if ($('r3fr')) $('r3fr').oninput = e => { S3.front = +e.target.value; apply3D(); };
