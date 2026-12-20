@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digerente – il viaggio del boccone</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.fig{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 40%,#1f2a31,#0c1216 75%);border-radius:14px;border:1px solid var(--line)}
+.tl{display:flex;gap:8px;align-items:center;margin:8px 0}
+.tl input{flex:1}
+.segs{display:flex;gap:2px;margin:2px 0 6px}
+.segs button{flex:1;font-size:.66rem;padding:4px 1px;line-height:1.1;min-width:0;overflow:hidden}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:.86rem}
+.kv b{text-align:right}
+.nb{margin:6px 0}
+.nb .lab{display:flex;justify-content:space-between;font-size:.8rem}
+.nb .bar{display:flex;height:12px}
+.nb .bar i{display:block;height:100%}
+.ph{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:800;color:#111}
+.clock{font-size:1.6rem;font-weight:800;line-height:1.1}
+.chips button{margin:0 4px 6px 0}
+.chain{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.chain .st{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:.82rem;display:flex;align-items:center}
+.chain .ar{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.chain .ar button{font-size:.74rem;padding:2px 7px}
+.steps button{display:block;width:100%;text-align:left;margin:0 0 5px;font-size:.86rem}
+.steps .ok{border-color:var(--ok);background:#173023;cursor:default}
+.ex{width:100%;max-width:360px;display:block;margin:auto}
+</style>
+</head>
+<body>
+<header id="top"><h1 id="ttl"></h1><nav id="tabs"></nav><span class="sp"></span><button id="bVoice"></button><button id="bSet">⚙</button><button id="bLang"></button></header>
+<main id="main"></main>
+<div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">✕</button></div>
+<div id="toast"></div><div id="set"></div>
+<script src="content.js"></script>
+<script>
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('digestion-lang', urlLang); } catch (e) {}
+let lang = localStorage.getItem('digestion-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+
+const S = { t: 0, play: false, speed: 1, meal: 'mixed', cond: 'none',
+  mode: 'peri', phase: 'oral', tone: 0, opioid: 0,
+  enz: 'salamy', sub: 'starch', ph: 7, temp: 37, bile: 1,
+  st: 'ileo', look: 'ok', cut: 30, sd: 28, chg: [] };
+
+const APP = {
+  key: 'digestion', icon: '🍝', title: ['Digerente: il viaggio del boccone', 'Digestion: the journey of a mouthful'],
+  tabs: { journey: ['Il viaggio', 'The journey'], motility: ['Peristalsi', 'Peristalsis'], enzymes: ['Enzimi', 'Enzymes'], stoma: ['Stomie', 'Stomas'] },
+  order: ['journey', 'motility', 'enzymes', 'stoma'],
+  intro: ['Segui un boccone dalla bocca all\'ano: quanto tempo resta in ogni tratto, che pH trova, che cosa viene digerito e assorbito, quanta acqua passa. Guarda la deglutizione e la peristalsi da vicino, metti gli enzimi in provetta cambiando pH e temperatura, e impara le stomie: dove escono, che cosa danno, come si curano. Lezioni guidate da una voce, casi clinici, quiz e un manuale.',
+    'Follow a mouthful from mouth to anus: how long it stays in each segment, what pH it meets, what is digested and absorbed, how much water passes. Watch swallowing and peristalsis close up, put enzymes in a test tube while changing pH and temperature, and learn about stomas: where they open, what they produce, how to care for them. Voice-guided lessons, clinical cases, a quiz and a manual.'],
+  cards: [['journey', ['12 tratti, tempi, pH, nutrienti e acqua', '12 segments, times, pH, nutrients and water']], ['motility', ['Le 3 fasi della deglutizione e 4 tipi di motilità', 'The 3 phases of swallowing and 4 kinds of motility']], ['enzymes', ['Provetta: 9 enzimi, pH, calore, bile', 'Test tube: 9 enzymes, pH, heat, bile']], ['stoma', ['4 stomie, aspetto, foro della placca, cambio', '4 stomas, appearance, baseplate hole, changing']], ['cases', ['4 casi clinici', '4 clinical cases']], ['manual', ['7 capitoli', '7 chapters']]],
+  foot: ['Schemi a scopo didattico con valori medi: tempi e volumi variano molto da persona a persona. Non sostituisce le indicazioni del medico, dello stomaterapista e i protocolli locali.', 'Teaching diagrams with average values: times and volumes vary widely between people. It does not replace advice from the doctor or stoma nurse, or local protocols.'],
+  action(k, v) {
+    if (k === 't') { S.t = clamp(+v, 0, 1); S.play = false; }
+    else if (['meal', 'cond', 'mode', 'phase', 'enz', 'sub', 'st', 'look'].includes(k)) S[k] = v;
+    else if (['tone', 'opioid', 'ph', 'temp', 'bile', 'cut', 'sd'].includes(k)) S[k] = +v;
+  },
+  leave() { S.play = false; },
+  views: {}
+};
+</script>
+<script src="kit.js"></script>
+<script>
+const R = (x, d = 1) => (+x).toFixed(d).replace('.', IT() ? ',' : '.').replace(/[,.]0$/, '');
+const g = (x, w) => Math.exp(-(x / w) * (x / w));
+
+/* ================= geometria del tubo digerente (vista anteriore: la destra della persona è a sinistra) ================= */
+const PATH = {
+  mouth: 'M180 72 L180 84', pharynx: 'M180 84 C181 92 183 100 182 112', eso: 'M182 112 L183 232 C183 240 186 245 192 248',
+  stomach: 'M192 248 C200 236 232 226 246 240 C258 254 258 284 244 300 C230 314 204 312 188 300',
+  duo: 'M188 300 C176 300 166 308 166 322 C166 338 180 346 198 342 C206 340 212 336 214 330',
+  jej: 'M214 330 C240 330 246 346 230 352 C210 358 190 350 172 356 C152 362 156 378 176 378 C200 378 226 372 240 382',
+  ile: 'M240 382 C252 392 236 404 214 402 C192 400 176 398 168 410 C162 420 150 424 140 418',
+  asc: 'M140 418 C128 418 124 408 124 396 L124 328 C124 318 132 312 144 312', trans: 'M144 312 C180 338 222 338 258 306',
+  desc: 'M258 306 C268 300 274 310 274 322 L274 420', sig: 'M274 420 C274 440 250 446 228 438 C206 430 196 442 194 452', rect: 'M194 452 L188 486 L186 498'
+};
+const WID = { mouth: 0, pharynx: 9, eso: 7, stomach: 30, duo: 10, jej: 8, ile: 8, asc: 15, trans: 14, desc: 14, sig: 13, rect: 13 };
+const COL = { mouth: '#d98c84', pharynx: '#d98c84', eso: '#d98c84', stomach: '#d27a72', duo: '#e39a8a', jej: '#e8a2a0', ile: '#e8a2a0', asc: '#b98a6a', trans: '#b98a6a', desc: '#b98a6a', sig: '#b98a6a', rect: '#a8785a' };
+const DRAW = ['asc', 'trans', 'desc', 'sig', 'rect', 'jej', 'ile', 'stomach', 'duo', 'eso', 'pharynx'];
+const STOMA_AT = { rif: [116, 444], lif: [246, 452], epi: [110, 298] };
+const CUTU = { ileo: 1, ileoloop: .97, trans: .22, sig: .45 };
+
+const SHORT = { mouth: ['Bocca', 'Mouth'], pharynx: ['Faringe', 'Pharynx'], eso: ['Esofago', 'Oesoph.'], stomach: ['Stomaco', 'Stomach'], duo: ['Duodeno', 'Duod.'], jej: ['Digiuno', 'Jejun.'], ile: ['Ileo', 'Ileum'], asc: ['Ascend.', 'Ascend.'], trans: ['Trasv.', 'Transv.'], desc: ['Discend.', 'Descend.'], sig: ['Sigma', 'Sigmoid'], rect: ['Retto', 'Rectum'] };
+const totW = SEGS.reduce((a, s) => a + s.w, 0);
+let acc = 0; const SPAN = SEGS.map(s => { const a = acc; acc += s.w / totW; return [a, acc]; });
+const segAt = tt => { let i = SPAN.findIndex(([a, b]) => tt < b); if (i < 0) i = SEGS.length - 1; return { i, u: (tt - SPAN[i][0]) / (SPAN[i][1] - SPAN[i][0]) }; };
+function segMin(i) { const s = SEGS[i]; return s.k === 'stomach' ? MEALS[S.meal].st : s.min; }
+function clock(tt) { const { i, u } = segAt(tt); let m = 0; for (let k = 0; k < i; k++) m += segMin(k); return m + segMin(i) * u; }
+function fmtMin(m) {
+  if (m < 1) return R(m * 60, 0) + ' s';
+  if (m < 60) return R(m, 0) + ' min';
+  const h = Math.floor(m / 60), mm = Math.round(m - h * 60); return h + ' h' + (mm ? ' ' + mm + ' min' : '');
+}
+/* stato dei nutrienti con le condizioni */
+function nut(key, tt) {
+  const { i, u } = segAt(tt), A = STATE[key], L = (arr) => arr[i] + (arr[i + 1] - arr[i]) * u;
+  let dig = L(A.dig), abs = L(A.abs);
+  const c = S.cond, k = SEGS[i].k, after = n => i >= SEGS.findIndex(s => s.k === n);
+  if (c === 'ppi' && key === 'p') { dig = Math.max(abs, dig - (after('stomach') ? 10 : 0) * (after('duo') ? .3 : 1)); }
+  if (c === 'panc') { const f = { c: .55, p: .5, f: .25 }[key]; if (after('duo')) { dig = Math.min(dig, A.dig[5] * 0 + 20 + (dig - 20) * f); abs = Math.min(abs, dig - 5 < 0 ? 0 : abs * (dig / L(A.dig))); } }
+  if (c === 'bile' && key === 'f') { if (after('duo')) { dig = 10 + (dig - 10) * .45; abs = abs * .45; } }
+  abs = Math.min(abs, dig); return { dig, abs };
+}
+function flow(tt) { const { i, u } = segAt(tt); return STATE.fl[i] + (STATE.fl[i + 1] - STATE.fl[i]) * u; }
+function phAt(i) { const s = SEGS[i]; if (s.k === 'stomach' && S.cond === 'ppi') return 4.5; return s.ph; }
+const phCol = p => p < 3 ? '#ef6f6c' : p < 5 ? '#f2a05e' : p < 6.6 ? '#f2c66d' : p < 7.4 ? '#9fd36b' : '#6fb6ff';
+
+function bodySVG(o = {}) {
+  const off = o.off || [], cutK = o.cut, keep = o.keep, act = o.act;
+  const glandOn = k => act === k;
+  const segPath = k => {
+    const W = WID[k]; if (!W) return '';
+    if (off.includes(k)) return keep ? `<path d="${PATH[k]}" stroke="#56606a" stroke-width="${W}" stroke-opacity=".55" fill="none" stroke-linecap="round" stroke-dasharray="3 5"/>`
+      : `<path d="${PATH[k]}" stroke="#56606a" stroke-width="${W * .6}" stroke-opacity=".3" fill="none" stroke-linecap="round" stroke-dasharray="1 6"/>`;
+    const on = act === k;
+    return `<path id="sg-${k}" d="${PATH[k]}" stroke="${COL[k]}" stroke-width="${W}" fill="none" stroke-linecap="round" ${on ? 'filter="url(#glow)"' : ''} />`
+      + (on ? `<path d="${PATH[k]}" stroke="#fff" stroke-opacity=".5" stroke-width="${Math.max(2, W * .25)}" fill="none" stroke-linecap="round"/>` : '');
+  };
+  let stoma = '';
+  if (cutK) {
+    const P = o.cutP, Q = STOMA_AT[o.at];
+    stoma = `<path id="cutpart" d="${PATH[cutK]}" stroke="#56606a" stroke-width="${WID[cutK] * .6}" stroke-opacity=".5" fill="none" stroke-dasharray="2 5"/>
+      ${P ? `<path d="M${P[0]} ${P[1]} Q${(P[0] + Q[0]) / 2} ${(P[1] + Q[1]) / 2 + 12} ${Q[0]} ${Q[1]}" stroke="${COL[cutK]}" stroke-width="${WID[cutK] * .8}" fill="none" stroke-linecap="round"/>` : ''}
+      <circle cx="${Q[0]}" cy="${Q[1]}" r="17" fill="#f4efe6" stroke="#bfb7a8"/><circle cx="${Q[0]}" cy="${Q[1]}" r="${keep ? 8 : 9}" fill="#d4484a"/>
+      ${keep ? `<circle cx="${Q[0] + 7}" cy="${Q[1] + 6}" r="4" fill="#b94446"/>` : ''}<circle cx="${Q[0] - 3}" cy="${Q[1] - 3}" r="2.5" fill="#fff" fill-opacity=".5"/>`;
+  }
+  return `<svg viewBox="40 0 280 520" class="fig" id="bodyFig">
+    <defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <ellipse cx="180" cy="48" rx="31" ry="38" fill="#2a353d" stroke="#3b4852"/>
+    <path d="M164 82 L164 116 L196 116 L196 82Z" fill="#2a353d"/>
+    <path d="M150 116 C110 122 92 136 88 168 L86 300 C84 360 92 420 104 466 C120 520 240 520 256 466 C268 420 276 360 274 300 L272 168 C268 136 250 122 210 116 Z" fill="#232e36" stroke="#3b4852"/>
+    <g opacity="${glandOn('mouth') ? 1 : .55}" ${glandOn('mouth') ? 'filter="url(#glow)"' : ''}><ellipse cx="153" cy="62" rx="6" ry="10" fill="#e3b26a"/><ellipse cx="207" cy="62" rx="6" ry="10" fill="#e3b26a"/><ellipse cx="164" cy="82" rx="6" ry="4" fill="#e3b26a"/><ellipse cx="196" cy="82" rx="6" ry="4" fill="#e3b26a"/></g>
+    <ellipse cx="180" cy="73" rx="9" ry="3.5" fill="#7a3a3a"/>
+    ${['asc', 'trans', 'desc', 'sig', 'rect', 'jej', 'ile'].map(segPath).join('')}
+    <path d="M178 318 C200 312 232 306 258 294" stroke="#e6c27a" stroke-width="11" stroke-linecap="round" fill="none" opacity="${glandOn('duo') ? 1 : .6}" ${glandOn('duo') ? 'filter="url(#glow)"' : ''}/>
+    <ellipse cx="270" cy="258" rx="10" ry="17" fill="#7a3550" opacity=".7"/>
+    ${['stomach', 'duo', 'eso', 'pharynx'].map(segPath).join('')}
+    <path d="M94 236 C118 204 200 206 232 224 C214 244 186 260 166 270 C140 284 106 282 96 262 Z" fill="#8a3b3b" fill-opacity="${glandOn('duo') ? .75 : .5}" stroke="#a24b4b" ${glandOn('duo') ? 'filter="url(#glow)"' : ''}/>
+    <ellipse cx="160" cy="274" rx="9" ry="6" fill="#5fa35a" opacity="${glandOn('duo') ? 1 : .7}"/>
+    ${stoma}
+    <g id="bolusG"></g>
+    <g font-size="8.5" fill="#9aa6ae">${o.labels === false ? '' : `<text x="94" y="232">${IT() ? 'fegato' : 'liver'}</text><text x="262" y="230">${IT() ? 'milza' : 'spleen'}</text><text x="262" y="292" text-anchor="start">${IT() ? 'pancreas' : 'pancreas'}</text>
+      <text x="292" y="420" text-anchor="end">${IT() ? 'sx' : 'L'}</text><text x="68" y="420">${IT() ? 'dx' : 'R'}</text>`}</g>
+  </svg>`;
+}
+
+/* ================= scheda: il viaggio ================= */
+let lenCache = null;
+function pathEl(k) { return document.getElementById('sg-' + k); }
+function bolusPos(tt) {
+  const { i, u } = segAt(tt), k = SEGS[i].k;
+  if (k === 'mouth') return [180 + 6 * Math.sin(u * 20), 76];
+  const el = pathEl(k); if (!el) return [180, 76];
+  const L = el.getTotalLength(), p = el.getPointAtLength(clamp(u, 0, 1) * L); return [p.x, p.y];
+}
+function bolusCol(i) { return i < 3 ? '#c98b4a' : i < 7 ? '#e9cf7f' : i < 9 ? '#a37a3c' : '#6d4a2a'; }
+function renderJourney() {
+  const { i } = segAt(S.t);
+  return `<div class="wrap"><h2>${t(APP.tabs.journey)}</h2>
+  <div class="lay" style="grid-template-columns:250px minmax(0,1fr) 330px">
+    <div><div class="card"><h3>${IT() ? 'Il pasto' : 'The meal'}</h3><div class="list">${Object.entries(MEALS).map(([k, m]) => `<button data-meal="${k}" class="${S.meal === k ? 'on' : ''}">${t(m.n)} <span class="pill">${fmtMin(m.st)}</span></button>`).join('')}</div>
+      <p class="small muted" style="margin:4px 0 0">${IT() ? 'Il numero è il tempo medio di svuotamento dello stomaco.' : 'The number is the average stomach emptying time.'}</p></div>
+      <div class="card" style="margin-top:12px"><h3>${IT() ? 'Condizione' : 'Condition'}</h3><div class="list">${Object.entries(CONDS).map(([k, c]) => `<button data-cond="${k}" class="${S.cond === k ? 'on' : ''}">${t(c.n)}</button>`).join('')}</div>
+      ${S.cond !== 'none' ? `<p class="small muted" style="margin:4px 0 0">${t(CONDS[S.cond].d)}</p>` : ''}</div>
+      <div class="card" style="margin-top:12px">${[0, 3].map(lessonBtn).join('<div style="height:6px"></div>')}</div></div>
+    <div><div id="figWrap" style="max-width:390px;margin:auto">${bodySVG({ act: SEGS[i].k })}</div>
+      <div class="tl"><button id="play" class="pri">${S.play ? '⏸' : '▶'}</button><input type="range" id="tt" min="0" max="1" step="0.001" value="${S.t}"><select id="spd">${[.5, 1, 2, 4].map(s => `<option value="${s}" ${S.speed === s ? 'selected' : ''}>${s}×</option>`).join('')}</select></div>
+      <div class="segs">${SEGS.map((s, j) => `<button data-seg="${j}" class="${j === i ? 'on' : ''}" title="${esc(t(s.n))}">${t(SHORT[s.k])}</button>`).join('')}</div></div>
+    <div class="card" id="hud"></div>
+  </div></div>`;
+}
+function nbar(lab, col, n) {
+  return `<div class="nb"><div class="lab"><span>${lab}</span><span class="muted">${R(n.abs, 0)} % ${IT() ? 'assorbito' : 'absorbed'}</span></div>
+    <div class="bar"><i style="width:${n.abs}%;background:var(--ok)"></i><i style="width:${n.dig - n.abs}%;background:${col}"></i><i style="width:${100 - n.dig}%;background:#39444d"></i></div></div>`;
+}
+let lastSeg = -1;
+function hud() {
+  const el = $('hud'); if (!el) return;
+  const { i } = segAt(S.t), s = SEGS[i], ph = phAt(i), m = clock(S.t), fl = flow(S.t);
+  if (i !== lastSeg) { lastSeg = i; const fw = $('figWrap'); if (fw) fw.innerHTML = bodySVG({ act: s.k }); document.querySelectorAll('.segs button').forEach((b, j) => b.classList.toggle('on', j === i)); }
+  const tt = $('tt'); if (tt && document.activeElement !== tt) tt.value = S.t;
+  const pl = $('play'); if (pl) pl.textContent = S.play ? '⏸' : '▶';
+  const p = bolusPos(S.t), bg = $('bolusG');
+  if (bg) bg.innerHTML = `<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${bolusCol(i)}" fill-opacity=".35"/><circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${bolusCol(i)}" stroke="#fff" stroke-width="1.2"/>`;
+  el.innerHTML = `<h3 style="margin-bottom:2px">${t(s.n)}</h3>
+    <div class="row" style="justify-content:space-between"><span class="clock">${fmtMin(m)}</span><span class="ph" style="background:${phCol(ph)}">pH ${R(ph)}</span></div>
+    <p class="small muted" style="margin:2px 0 8px">${IT() ? 'dal primo morso' : 'since the first bite'} · ${IT() ? 'qui' : 'here'} ${fmtMin(segMin(i))} · ${s.cm >= 100 ? R(s.cm / 100) + ' m' : s.cm + ' cm'}</p>
+    <p class="small">${t(s.d)}</p>
+    ${nbar(IT() ? 'Carboidrati' : 'Carbohydrates', '#f2c66d', nut('c', S.t))}${nbar(IT() ? 'Proteine' : 'Proteins', '#ef6f6c', nut('p', S.t))}${nbar(IT() ? 'Grassi' : 'Fats', '#b48ce0', nut('f', S.t))}
+    <div class="legend small" style="margin:4px 0 8px"><span><b style="background:var(--ok)"></b>${IT() ? 'assorbito' : 'absorbed'}</span><span><b style="background:var(--acc2)"></b>${IT() ? 'scomposto' : 'broken down'}</span><span><b style="background:#39444d"></b>${IT() ? 'intatto' : 'intact'}</span></div>
+    <div class="kv"><span>💧 ${IT() ? 'Liquidi che passano qui' : 'Fluid passing here'}</span><b>${R(fl)} L/${IT() ? 'giorno' : 'day'}</b></div>
+    <div class="bar" style="margin-top:4px"><i style="width:${fl / 9 * 100}%;background:var(--blue)"></i></div>
+    ${S.cond !== 'none' && i >= 3 ? `<div class="fb small" style="border-color:var(--acc2)">${t(CONDS[S.cond].n)}</div>` : ''}`;
+}
+let raf = 0, lastT = 0;
+function loop(ts) {
+  const dt = Math.min(.05, (ts - (lastT || ts)) / 1000); lastT = ts;
+  if (tab === 'journey' && S.play) { S.t += dt * S.speed / 40; if (S.t >= 1) { S.t = 1; S.play = false; } hud(); }
+  if (tab === 'motility') drawTube(ts / 1000);
+  raf = requestAnimationFrame(loop);
+}
+function bindJourney() {
+  lastSeg = -1; hud();
+  document.querySelectorAll('[data-meal]').forEach(b => b.onclick = () => { S.meal = b.dataset.meal; render(); });
+  document.querySelectorAll('[data-cond]').forEach(b => b.onclick = () => { S.cond = b.dataset.cond; render(); });
+  document.querySelectorAll('[data-seg]').forEach(b => b.onclick = () => { S.play = false; S.t = (SPAN[+b.dataset.seg][0] + SPAN[+b.dataset.seg][1]) / 2; hud(); say(t(SEGS[+b.dataset.seg].d), { head: t(SEGS[+b.dataset.seg].n) }); });
+  $('tt').oninput = e => { S.t = +e.target.value; S.play = false; hud(); };
+  $('play').onclick = () => { if (S.t >= 1) S.t = 0; S.play = !S.play; hud(); };
+  $('spd').onchange = e => S.speed = +e.target.value;
+}
+APP.views.journey = { html: renderJourney, bind: bindJourney };
+
+/* ================= scheda: deglutizione e peristalsi ================= */
+function swallowSVG(ph) {
+  const up = ph === 'phar', tongue = ph === 'oral' ? 'M46 150 C52 104 112 96 140 118 C152 136 152 160 142 182 L58 182 Z'
+    : up ? 'M46 150 C56 112 112 104 150 124 C160 144 158 164 148 182 L58 182 Z' : 'M46 150 C56 120 112 112 138 124 C150 140 150 162 140 182 L58 182 Z';
+  const soft = up ? 'M120 92 C134 86 150 80 168 80' : 'M120 92 C134 96 146 104 150 118';
+  const ly = up ? -12 : 0;
+  const epi = up ? `M${140} ${188 + ly} C150 ${184 + ly} 160 ${188 + ly} 166 ${196 + ly}` : 'M140 188 C142 176 146 164 152 156';
+  const bol = { oral: [96, 112], phar: [161, 168], eso: [163, 236] }[ph];
+  return `<svg viewBox="0 0 260 260" class="ex fig" style="max-width:420px">
+    <path d="M36 20 C26 50 26 70 34 92 L28 112 C20 122 26 132 40 136 L40 186 C60 200 90 204 112 200 L118 260" fill="none" stroke="#7d8a93" stroke-width="2"/>
+    <path d="M40 92 L120 92" stroke="#d8cdb7" stroke-width="6" stroke-linecap="round"/>
+    <path d="${soft}" stroke="#e39a8a" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M176 30 L176 260" stroke="#e39a8a" stroke-width="8"/>
+    <path d="${tongue}" fill="#d9666a" stroke="#b44c50"/>
+    <g transform="translate(0 ${ly})"><path d="M116 196 L116 262 M148 196 L148 262" stroke="#7fb2f0" stroke-width="4"/><path d="M116 196 L148 196" stroke="#7fb2f0" stroke-width="2" stroke-dasharray="3 3"/></g>
+    <path d="${epi}" stroke="#f2c66d" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M152 ${200 + ly} L152 262 M${ph === 'phar' ? 174 : ph === 'eso' ? 174 : 160} ${200 + ly} L174 262" stroke="#e39a8a" stroke-width="3"/>
+    <circle cx="${bol[0]}" cy="${bol[1]}" r="9" fill="#c98b4a" stroke="#fff"/>
+    <g font-size="9" fill="#cfd6db"><text x="64" y="60">${IT() ? 'naso' : 'nose'}</text><text x="66" y="88">${IT() ? 'palato duro' : 'hard palate'}</text><text x="${up ? 96 : 136}" y="${up ? 72 : 130}">${IT() ? 'palato molle' : 'soft palate'}</text>
+      <text x="72" y="166">${IT() ? 'lingua' : 'tongue'}</text><text x="186" y="${178 + ly}">${IT() ? 'epiglottide' : 'epiglottis'}</text>
+      <text x="92" y="250">${IT() ? 'trachea' : 'trachea'}</text><text x="182" y="250">${IT() ? 'esofago' : 'oesophagus'}</text></g>
+    <text x="230" y="40" text-anchor="end" font-size="11" font-weight="700" fill="${up ? '#ef6f6c' : '#5ec98b'}">${up ? (IT() ? 'apnea' : 'breath held') : (IT() ? 'respira' : 'breathing')}</text>
+    ${up ? '<path d="M150 74 L172 80" stroke="#ef6f6c" stroke-width="2"/>' : `<path d="M60 50 C90 40 140 40 160 56 L160 ${'150'}" stroke="#7fb2f0" stroke-width="1.5" fill="none" stroke-dasharray="3 3" opacity=".7"/>`}
+  </svg>`;
+}
+function renderMotility() {
+  const M = MODES[S.mode];
+  return `<div class="wrap"><h2>${t(APP.tabs.motility)}</h2>
+  <div class="grid" style="grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)">
+    <div class="card"><h3>${IT() ? 'La parete dell\'intestino' : 'The bowel wall'}</h3>
+      <div class="chips">${Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" class="${S.mode === k ? 'on' : ''}">${t(m.n)}</button>`).join('')}</div>
+      <svg viewBox="0 0 800 240" class="fig" id="tube"><g id="tubeG"></g></svg>
+      <div class="row" style="margin-top:10px"><span class="small">${IT() ? 'Simpatico (stress, dolore)' : 'Sympathetic (stress, pain)'}</span><input type="range" id="tone" min="-1" max="1" step=".1" value="${S.tone}" style="flex:1"><span class="small">${IT() ? 'Vago (riposo, pasto)' : 'Vagus (rest, meal)'}</span></div>
+      <label class="chk"><input type="checkbox" id="opi" ${S.opioid ? 'checked' : ''}> ${IT() ? 'Oppioidi (morfina, ossicodone…)' : 'Opioids (morphine, oxycodone…)'}</label>
+      <div class="kv" style="margin-top:8px" id="motKV"></div>
+      <p class="small" style="margin-top:8px">${t(M.d)}</p></div>
+    <div><div class="card"><h3>${IT() ? 'La deglutizione' : 'Swallowing'}</h3>
+      <div class="chips">${Object.entries(SWALLOW).map(([k, p]) => `<button data-phase="${k}" class="${S.phase === k ? 'on' : ''}">${t(p.n)}</button>`).join('')}</div>
+      ${swallowSVG(S.phase)}<p class="small" style="margin-top:8px">${t(SWALLOW[S.phase].d)}</p></div>
+      <div class="card" style="margin-top:12px">${lessonBtn(1)}</div></div>
+  </div></div>`;
+}
+/* animazione della parete */
+const PARTS = Array.from({ length: 46 }, (_, i) => ({ x: (i * 97) % 800, y: (i * 37) % 50 - 25, v: 0 }));
+function motK() { return (1 + .55 * S.tone) * (S.opioid ? .4 : 1); }
+function motA() { return clamp((.8 + .15 * S.tone) * (S.opioid ? .55 : 1), .15, .95); }
+let massT0 = 0;
+function drawTube(time) {
+  const G = $('tubeG'); if (!G) return;
+  const R0 = 46, cy = 120, k = motK(), A = motA(), mode = S.mode;
+  let rf, bol = null, items = '';
+  if (mode === 'peri') {
+    const xc = ((time * 130 * k) % 1100) - 150;
+    rf = x => R0 * (1 - A * g(x - xc, 30)) + R0 * .28 * g(x - xc - 100, 42);
+    bol = xc + 92;
+  } else if (mode === 'seg') {
+    const ph = Math.sin(time * 2 * Math.PI * .22 * k), ring = i => 40 + i * 80;
+    const w = i => Math.max(0, (i % 2 ? -ph : ph));
+    rf = x => { let r = 1; for (let i = 0; i < 10; i++) r -= A * .8 * w(i) * g(x - ring(i), 16); return R0 * Math.max(.15, r); };
+    PARTS.forEach(p => { let v = 4 * k; for (let i = 0; i < 10; i++) v += w(i) * Math.sign(p.x - ring(i)) * g(p.x - ring(i), 34) * 140 * A * k; p.x = (p.x + v / 60 + 800) % 800; });
+  } else if (mode === 'mass') {
+    const per = 7 / k, ph = (time % per) / per, sweep = ph > .55, xm = (ph - .55) / .45 * 1100 - 200;
+    const hf = sweep ? Math.max(0, 1 - (ph - .55) * 8) : 1;
+    rf = x => R0 * 1.05 * (1 - .4 * hf * Math.pow(Math.abs(Math.cos(Math.PI * x / 70)), 12)) * (sweep ? 1 - A * g(x - xm, 110) : 1);
+    PARTS.forEach(p => { if (sweep && p.x < xm + 140 && p.x > xm - 60) p.x = Math.min(830, xm + 140 + (p.x % 7)); if (p.x > 800) p.x -= 800; p.x += Math.sin(time * 2 + p.y) * .15; });
+  } else { rf = x => R0 * 1.32 + 3 * Math.sin(x / 50 + time * .4); }
+  let top = '', bot = '', otop = '', obot = '';
+  for (let x = 0; x <= 800; x += 8) { const r = rf(x); top += `${x ? 'L' : 'M'}${x} ${cy - r} `; bot = `L${x} ${cy + r} ` + bot; otop += `${x ? 'L' : 'M'}${x} ${cy - r - 16} `; obot = `L${x} ${cy + r + 16} ` + obot; }
+  const lumen = top + bot.replace(/^L/, 'L') + 'Z', wall = otop + obot + 'Z';
+  if (bol != null && bol > -40 && bol < 840) items += `<ellipse cx="${bol}" cy="${cy}" rx="40" ry="${rf(bol) * .88}" fill="#c98b4a" stroke="#fff" stroke-opacity=".5"/>`;
+  if (mode === 'seg') items += PARTS.map(p => `<circle cx="${p.x}" cy="${cy + p.y * Math.min(1, rf(p.x) / R0)}" r="5" fill="#e9cf7f" opacity=".9"/>`).join('');
+  if (mode === 'mass') items += PARTS.filter((_, i) => i % 3 === 0).map(p => `<ellipse cx="${p.x}" cy="${cy + p.y * .5}" rx="11" ry="8" fill="#7a5230"/>`).join('');
+  if (mode === 'ileus') items += [100, 260, 420, 580, 720].map((x, i) => `<circle cx="${x + 10 * Math.sin(time * .3 + i)}" cy="${cy - 18 + 6 * Math.sin(time * .5 + i * 2)}" r="${22 + i % 2 * 8}" fill="#9fb6c8" fill-opacity=".25" stroke="#cfe0ea" stroke-opacity=".5"/>`).join('') + `<path d="M0 ${cy + 30} L800 ${cy + 30}" stroke="#e9cf7f" stroke-opacity=".5" stroke-width="3"/>`;
+  const arrow = mode === 'peri' ? `<text x="780" y="230" text-anchor="end" font-size="13" fill="#9aa6ae">${IT() ? 'direzione →' : 'direction →'}</text>` : '';
+  G.innerHTML = `<path d="${wall}" fill="#c46b6b"/><path d="${lumen}" fill="#3a2228"/>${items}${arrow}`;
+}
+function motKV() {
+  const el = $('motKV'); if (!el) return;
+  const k = motK(), snd = S.mode === 'ileus' ? (IT() ? 'assenti' : 'absent') : S.opioid || S.tone < -.4 ? (IT() ? 'ipoattivi, radi' : 'hypoactive, sparse') : S.tone > .5 ? (IT() ? 'iperattivi' : 'hyperactive') : (IT() ? 'presenti, 5–30 al minuto' : 'present, 5–30 a minute');
+  el.innerHTML = `<span>${IT() ? 'Velocità rispetto al normale' : 'Speed compared with normal'}</span><b>${S.mode === 'ileus' ? '0' : R(k * 100, 0)} %</b>
+    <span>${IT() ? 'Rumori intestinali' : 'Bowel sounds'}</span><b>${snd}</b>
+    <span>${IT() ? 'Rischio' : 'Risk'}</span><b>${S.mode === 'ileus' ? (IT() ? 'vomito, distensione' : 'vomiting, distension') : k < .7 ? (IT() ? 'stipsi' : 'constipation') : k > 1.35 ? (IT() ? 'diarrea, crampi' : 'diarrhoea, cramps') : '—'}</b>`;
+}
+function bindMotility() {
+  motKV();
+  document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; render(); say(t(MODES[S.mode].d), { head: t(MODES[S.mode].n) }); });
+  document.querySelectorAll('[data-phase]').forEach(b => b.onclick = () => { S.phase = b.dataset.phase; render(); say(t(SWALLOW[S.phase].d), { head: t(SWALLOW[S.phase].n) }); });
+  $('tone').oninput = e => { S.tone = +e.target.value; motKV(); };
+  $('opi').onchange = e => { S.opioid = e.target.checked ? 1 : 0; motKV(); };
+}
+APP.views.motility = { html: renderMotility, bind: bindMotility };
+
+/* ================= scheda: enzimi ================= */
+const phF = (E, ph) => g(ph - E.opt, E.wd);
+const tempF = T => T <= 40 ? Math.pow(2, (T - 37) / 10) : Math.pow(2, .3) * Math.max(0, 1 - (T - 40) / 12);
+function activity() {
+  const E = ENZ[S.enz]; if (E.sub !== S.sub) return { a: 0, why: 'sub' };
+  let a = phF(E, S.ph) * tempF(S.temp); if (E.bile && !S.bile) a *= .25;
+  return { a: Math.min(1, a), why: S.temp > 50 ? 'heat' : a < .15 ? 'ph' : '' };
+}
+function tubeSVG(a, col) {
+  let s = ''; const chains = 6;
+  for (let c = 0; c < chains; c++) {
+    const y = 60 + c * 30, broken = c < Math.round(a * chains);
+    for (let b = 0; b < 5; b++) { const x = 36 + b * 18 + (broken ? (b % 2 ? 10 : -6) + b * 6 : 0), yy = y + (broken ? (b % 2 ? 8 : -6) : 0);
+      if (!broken && b < 4) s += `<line x1="${x}" y1="${yy}" x2="${x + 18}" y2="${yy}" stroke="${col}" stroke-width="3"/>`;
+      s += `<circle cx="${x}" cy="${yy}" r="6" fill="${col}"/>`; }
+  }
+  return `<svg viewBox="0 0 170 260" style="width:150px;display:block;margin:auto">
+    <path d="M20 20 L20 210 C20 250 150 250 150 210 L150 20" fill="#9fb6c8" fill-opacity=".12" stroke="#cfe0ea" stroke-width="3"/>
+    <rect x="22" y="40" width="126" height="200" rx="10" fill="${phCol(S.ph)}" fill-opacity=".14"/>${s}
+    <text x="85" y="16" text-anchor="middle" font-size="11" fill="#cfd6db">${S.temp} °C · pH ${R(S.ph)}</text></svg>`;
+}
+function curveSVG() {
+  const X = ph => 30 + (ph - 1) / 10 * 330, Y = v => 150 - v * 125;
+  let s = '';
+  for (const [k, E] of Object.entries(ENZ)) { let d = ''; for (let ph = 1; ph <= 11.01; ph += .1) d += `${d ? 'L' : 'M'}${X(ph).toFixed(1)} ${Y(phF(E, ph)).toFixed(1)} `;
+    s += `<path d="${d}" fill="none" stroke="${E.col}" stroke-width="${k === S.enz ? 3.5 : 1.2}" opacity="${k === S.enz ? 1 : .35}"/>`; }
+  const E = ENZ[S.enz];
+  return `<svg viewBox="0 0 380 185" style="width:100%">
+    <path d="M30 150 L360 150 M30 20 L30 150" stroke="#56606a"/>
+    ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(p => `<text x="${X(p)}" y="164" text-anchor="middle" font-size="9" fill="#9aa6ae">${p}</text>`).join('')}
+    <text x="${X(2)}" y="180" text-anchor="middle" font-size="9" fill="#ef6f6c">${IT() ? 'stomaco' : 'stomach'}</text><text x="${X(6.8)}" y="180" text-anchor="middle" font-size="9" fill="#9fd36b">${IT() ? 'bocca' : 'mouth'}</text><text x="${X(8)}" y="180" text-anchor="start" font-size="9" fill="#6fb6ff">${IT() ? 'duodeno' : 'duodenum'}</text>
+    ${s}<line x1="${X(S.ph)}" y1="18" x2="${X(S.ph)}" y2="150" stroke="#fff" stroke-dasharray="4 3"/>
+    <circle cx="${X(S.ph)}" cy="${Y(phF(E, S.ph))}" r="5" fill="${E.col}" stroke="#fff"/>
+    <text x="34" y="16" font-size="9" fill="#9aa6ae">${IT() ? 'attività' : 'activity'}</text><text x="360" y="144" text-anchor="end" font-size="9" fill="#9aa6ae">pH</text></svg>`;
+}
+function renderEnzymes() {
+  const E = ENZ[S.enz], r = activity();
+  const verdict = r.why === 'sub' ? (IT() ? `Niente: ${t(E.n)} non taglia ${t(SUBS[S.sub]).toLowerCase()}. Ogni enzima ha il suo substrato.` : `Nothing: ${t(E.n)} does not cut ${t(SUBS[S.sub]).toLowerCase()}. Each enzyme has its own substrate.`)
+    : r.why === 'heat' ? (IT() ? 'Il calore ha denaturato l\'enzima: è una proteina e ha perso la forma. Non torna attivo raffreddando.' : 'Heat has denatured the enzyme: it is a protein and has lost its shape. It does not recover on cooling.')
+    : r.a > .7 ? (IT() ? `Lavora a pieno ritmo: ${t(E.prod)}.` : `Working flat out: ${t(E.prod)}.`)
+    : r.a > .25 ? (IT() ? 'Lavora, ma lontano dalle condizioni ideali.' : 'It works, but far from ideal conditions.')
+    : (IT() ? `Quasi fermo: il pH ottimale è ${R(E.opt)}${S.temp < 20 ? ' e fa troppo freddo' : ''}${E.bile && !S.bile ? ' e senza bile i grassi non sono emulsionati' : ''}.` : `Almost stopped: the optimal pH is ${R(E.opt)}${S.temp < 20 ? ' and it is too cold' : ''}${E.bile && !S.bile ? ' and without bile the fat is not emulsified' : ''}.`);
+  const chip = k => `<button data-enz="${k}" class="${S.enz === k ? 'on' : ''}" style="border-left:4px solid ${ENZ[k].col}">${t(ENZ[k].n)}</button>`;
+  return `<div class="wrap"><h2>${t(APP.tabs.enzymes)}</h2>
+  <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)">
+    <div class="card"><h3>${IT() ? 'La provetta' : 'The test tube'}</h3>
+      <div class="small muted">${IT() ? 'Enzima' : 'Enzyme'}</div><div class="chips">${Object.keys(ENZ).map(chip).join('')}</div>
+      <div class="small muted">${IT() ? 'Substrato' : 'Substrate'}</div><div class="chips">${Object.entries(SUBS).map(([k, n]) => `<button data-sub="${k}" class="${S.sub === k ? 'on' : ''}">${t(n)}</button>`).join('')}</div>
+      <div class="grid" style="grid-template-columns:170px 1fr;align-items:center;margin-top:6px">
+        <div>${tubeSVG(r.a, E.col)}</div>
+        <div><label class="small">pH <b>${R(S.ph)}</b></label><input type="range" id="ph" min="1" max="11" step=".5" value="${S.ph}" style="width:100%">
+          <label class="small">${IT() ? 'Temperatura' : 'Temperature'} <b>${S.temp} °C</b></label><input type="range" id="temp" min="0" max="80" step="1" value="${S.temp}" style="width:100%">
+          <label class="chk"><input type="checkbox" id="bile" ${S.bile ? 'checked' : ''}> ${IT() ? 'Aggiungi bile' : 'Add bile'}</label>
+          <div class="kv" style="margin-top:6px"><span>${IT() ? 'Attività' : 'Activity'}</span><b>${R(r.a * 100, 0)} %</b></div>
+          <div class="bar" style="margin:4px 0"><i style="width:${r.a * 100}%;background:${E.col}"></i></div>
+          <div class="fb small" style="border-color:${r.a > .5 ? 'var(--ok)' : r.a > .2 ? 'var(--acc2)' : 'var(--acc)'}">${verdict}</div></div></div></div>
+    <div><div class="card"><h3>${t(E.n)}</h3>
+      <div class="kv"><span>${IT() ? 'Prodotto da' : 'Made by'}</span><b>${t(E.src)}</b><span>${IT() ? 'Lavora in' : 'Works in'}</span><b>${t(E.site)}</b><span>${IT() ? 'Substrato' : 'Substrate'}</span><b>${t(SUBS[E.sub])}</b><span>${IT() ? 'Prodotto' : 'Product'}</span><b>${t(E.prod)}</b><span>${IT() ? 'pH ottimale' : 'Optimal pH'}</span><b>${R(E.opt)}</b></div>
+      <p class="small" style="margin-top:8px">${t(E.note)}</p>${curveSVG()}</div>
+      <div class="card" style="margin-top:12px">${lessonBtn(2)}</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>${IT() ? 'Dal piatto al sangue' : 'From plate to blood'}</h3>
+    ${CHAINS.map(c => `<div style="font-weight:700;color:${c.col}">${t(c.n)}</div><div class="chain">${c.steps.map((s, j) => j % 2 ? `<div class="ar">${s.length ? s.map(k => `<button data-enz2="${k}" style="border-left:4px solid ${ENZ[k].col}">${t(ENZ[k].n)} →</button>`).join('') : `<span class="small muted">${IT() ? 'enterocita →' : 'enterocyte →'}</span>`}</div>` : `<div class="st">${t(s)}</div>`).join('')}</div>`).join('')}
+  </div></div>`;
+}
+function bindEnzymes() {
+  document.querySelectorAll('[data-enz]').forEach(b => b.onclick = () => { S.enz = b.dataset.enz; render(); });
+  document.querySelectorAll('[data-enz2]').forEach(b => b.onclick = () => { S.enz = b.dataset.enz2; S.sub = ENZ[S.enz].sub; S.ph = ENZ[S.enz].opt; S.temp = 37; S.bile = 1; render(); $('main').scrollTop = 0; });
+  document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { S.sub = b.dataset.sub; render(); });
+  $('ph').onchange = e => { S.ph = +e.target.value; render(); };
+  $('temp').onchange = e => { S.temp = +e.target.value; render(); };
+  $('ph').oninput = e => { S.ph = +e.target.value; e.target.previousElementSibling.querySelector('b').textContent = R(S.ph); };
+  $('temp').oninput = e => { S.temp = +e.target.value; e.target.previousElementSibling.querySelector('b').textContent = S.temp + ' °C'; };
+  $('bile').onchange = e => { S.bile = e.target.checked ? 1 : 0; render(); };
+}
+APP.views.enzymes = { html: renderEnzymes, bind: bindEnzymes };
+
+/* ================= scheda: stomie ================= */
+function pouchSVG(T) {
+  const f = clamp(T.vol[1] / 1300, .12, .95), top = 230 - 170 * f;
+  const fill = T.form === 'liquid' ? `<path d="M40 ${top} Q90 ${top - 6} 140 ${top} L140 216 C140 236 40 236 40 216Z" fill="#d9b25a" fill-opacity=".85"/>`
+    : T.form === 'paste' ? `<path d="M40 ${top + 8} Q70 ${top - 8} 100 ${top + 4} Q125 ${top + 12} 140 ${top} L140 216 C140 236 40 236 40 216Z" fill="#a8783e"/>`
+    : `<ellipse cx="78" cy="214" rx="24" ry="13" fill="#6d4a2a"/><ellipse cx="108" cy="208" rx="20" ry="12" fill="#7a5230"/>`;
+  return `<svg viewBox="0 0 180 280" style="width:130px;display:block;margin:auto">
+    <path d="M40 30 C40 18 140 18 140 30 L140 216 C140 240 40 240 40 216Z" fill="#e9e4da" fill-opacity=".18" stroke="#cfc8ba" stroke-width="2"/>
+    ${fill}<circle cx="90" cy="54" r="22" fill="#f4efe6" stroke="#bfb7a8"/><circle cx="90" cy="54" r="10" fill="#d4484a"/>
+    ${T.form !== 'solid' ? '<path d="M70 236 L70 262 L110 262 L110 236" fill="#cfc8ba" stroke="#bfb7a8"/>' : ''}
+    <text x="90" y="276" text-anchor="middle" font-size="10" fill="#9aa6ae">${T.form !== 'solid' ? (IT() ? 'drenabile' : 'drainable') : (IT() ? 'chiusa' : 'closed')}</text></svg>`;
+}
+function lookSVG(k) {
+  const skin = '#d9b394';
+  let s = `<rect width="200" height="200" fill="${skin}"/>`;
+  const st = (r, c, hi = 1) => `<circle cx="100" cy="100" r="${r}" fill="${c}"/>${hi ? `<ellipse cx="${100 - r * .35}" cy="${100 - r * .4}" rx="${r * .35}" ry="${r * .2}" fill="#fff" fill-opacity=".35"/>` : ''}<circle cx="100" cy="100" r="${r * .22}" fill="#5a1d22"/>`;
+  if (k === 'ok') s += st(32, '#d4484a');
+  if (k === 'pale') s += st(32, '#eaa9a6');
+  if (k === 'dark') s += st(32, '#3a1b28', 0) + '<path d="M80 86 Q100 74 118 90" stroke="#5a2236" stroke-width="7" fill="none"/>';
+  if (k === 'retr') s += '<circle cx="100" cy="100" r="44" fill="#b98f72"/><circle cx="100" cy="100" r="34" fill="#9b7259"/>' + st(20, '#a83a3c', 0);
+  if (k === 'prol') s += '<ellipse cx="100" cy="122" rx="34" ry="62" fill="#c94446"/><ellipse cx="88" cy="90" rx="10" ry="22" fill="#fff" fill-opacity=".25"/><circle cx="100" cy="170" r="7" fill="#5a1d22"/>';
+  if (k === 'hern') s += '<circle cx="100" cy="100" r="88" fill="#e4c3a6"/><circle cx="100" cy="100" r="88" fill="none" stroke="#b9937a" stroke-width="3"/><ellipse cx="70" cy="64" rx="40" ry="22" fill="#fff" fill-opacity=".18"/>' + st(26, '#d4484a');
+  if (k === 'derm') s += '<circle cx="100" cy="100" r="62" fill="#e0605a" fill-opacity=".75"/><circle cx="72" cy="140" r="10" fill="#c9443e" fill-opacity=".8"/><circle cx="140" cy="122" r="8" fill="#c9443e" fill-opacity=".8"/>' + st(30, '#d4484a');
+  if (k === 'sep') s += st(28, '#d4484a') + '<path d="M128 100 A28 28 0 0 1 100 128" stroke="#f0e2c0" stroke-width="6" fill="none"/><path d="M134 100 A34 34 0 0 1 100 134" stroke="#5e3a24" stroke-width="5" fill="none"/>';
+  return `<svg viewBox="0 0 200 200" style="width:100%;max-width:220px;border-radius:12px;display:block;margin:auto">${s}</svg>`;
+}
+function cutSVG() {
+  const sc = 3.2, rs = S.sd / 2 * sc, rh = S.cut / 2 * sc, gap = S.cut - S.sd;
+  return `<svg viewBox="0 0 220 220" style="width:100%;max-width:240px;display:block;margin:auto">
+    <rect width="220" height="220" fill="#d9b394" rx="12"/>
+    <rect x="20" y="20" width="180" height="180" rx="30" fill="#f4efe6" fill-opacity=".92" stroke="#bfb7a8"/>
+    <circle cx="110" cy="110" r="${rh}" fill="${gap > 3 ? '#e0605a' : '#d9b394'}"/>
+    <circle cx="110" cy="110" r="${rs}" fill="#d4484a" ${gap < 0 ? 'stroke="#fff" stroke-width="3" stroke-dasharray="4 3"' : ''}/>
+    <circle cx="110" cy="110" r="${rh}" fill="none" stroke="#8a8172" stroke-width="2" stroke-dasharray="${gap < 0 ? '0' : '5 3'}"/>
+    <circle cx="110" cy="110" r="${rs * .2}" fill="#5a1d22"/></svg>`;
+}
+function cutText() {
+  const gap = S.cut - S.sd; return gap < 0 ? (IT() ? 'Troppo stretto: la placca preme e taglia lo stoma, che sanguina e si ulcera.' : 'Too tight: the baseplate presses on and cuts the stoma, which bleeds and ulcerates.')
+    : gap <= 3 ? (IT() ? 'Giusto: 2–3 mm di margine, la cute è tutta protetta.' : 'Right: 2–3 mm of margin, all the skin is protected.')
+    : (IT() ? `Troppo largo: ${gap} mm di cute scoperta a contatto con l'effluente → dermatite.` : `Too wide: ${gap} mm of exposed skin in contact with the output → dermatitis.`);
+}
+let chgOrder = null;
+function renderStoma() {
+  const T = STOMAS[S.st], Lk = LOOKS[S.look];
+  if (!chgOrder) { let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; chgOrder = CHANGE.map((_, i) => i); for (let i = chgOrder.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [chgOrder[i], chgOrder[j]] = [chgOrder[j], chgOrder[i]]; } }
+  const gap = S.cut - S.sd, cutMsg = cutText();
+  return `<div class="wrap"><h2>${t(APP.tabs.stoma)}</h2>
+  <div class="lay" style="grid-template-columns:250px minmax(0,1fr) 340px">
+    <div><div class="card"><h3>${IT() ? 'Tipo di stomia' : 'Type of stoma'}</h3><div class="list">${Object.entries(STOMAS).map(([k, s]) => `<button data-st="${k}" class="${S.st === k ? 'on' : ''}">${t(s.n)}</button>`).join('')}</div></div>
+      <div class="card" style="margin-top:12px">${[4, 5].map(lessonBtn).join('<div style="height:6px"></div>')}</div></div>
+    <div><div id="stFig" style="max-width:390px;margin:auto">${bodySVG({ off: T.off, keep: T.keep, cut: T.cut, at: T.at })}</div>
+      <div class="legend small" style="text-align:center;margin-top:6px"><span><b style="background:#56606a;opacity:.6"></b>${T.keep ? (IT() ? 'tratto escluso (resta, a riposo)' : 'bypassed segment (left in place)') : (IT() ? 'tratto asportato o chiuso' : 'segment removed or closed off')}</span><span><b style="background:#d4484a"></b>${IT() ? 'stoma' : 'stoma'}</span></div></div>
+    <div class="card"><h3>${t(T.n)}</h3>
+      <div class="grid" style="grid-template-columns:130px 1fr;align-items:center">${pouchSVG(T)}
+        <div class="kv"><span>${IT() ? 'Effluente' : 'Output'}</span><b>${T.vol[0]}–${T.vol[1]} mL</b><span>${IT() ? 'Sede' : 'Site'}</span><b>${t({ rif: ['fossa iliaca dx', 'right iliac fossa'], lif: ['fossa iliaca sx', 'left iliac fossa'], epi: ['addome superiore', 'upper abdomen'] }[T.at])}</b><span>${IT() ? 'Sporgenza' : 'Protrusion'}</span><b>${R(T.size[1])} cm</b></div></div>
+      <p class="small"><b>${IT() ? 'Perché' : 'Why'}:</b> ${t(T.why)}</p><p class="small"><b>${IT() ? 'Che cosa esce' : 'What comes out'}:</b> ${t(T.out)}</p>
+      <p class="small"><b>${IT() ? 'Presidio' : 'Appliance'}:</b> ${t(T.bag)}</p><p class="small"><b>${IT() ? 'Rischi' : 'Risks'}:</b> ${t(T.risk)}</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>${IT() ? 'Guarda lo stoma' : 'Look at the stoma'}</h3><div class="chips">${Object.entries(LOOKS).map(([k, l]) => `<button data-look="${k}" class="${S.look === k ? 'on' : ''}">${t(l.n)}</button>`).join('')}</div>
+      ${lookSVG(S.look)}<div class="fb small" style="border-color:${['var(--ok)', 'var(--acc2)', 'var(--acc)'][Lk.lvl]}"><b>${t(Lk.n)}.</b> ${t(Lk.d)}</div></div>
+    <div class="card"><h3>${IT() ? 'Ritaglia la placca' : 'Cut the baseplate'}</h3>
+      <p class="small muted">${IT() ? 'Stoma misurato con il calibro' : 'Stoma measured with the guide'}: <b>${S.sd} mm</b> <button id="newSt" style="padding:2px 8px">${IT() ? 'altro stoma' : 'another stoma'}</button></p>
+      <div id="cutFig">${cutSVG()}</div><label class="small">${IT() ? 'Diametro del foro' : 'Hole diameter'}: <b id="cutV">${S.cut} mm</b></label><input type="range" id="cut" min="16" max="50" step="1" value="${S.cut}" style="width:100%">
+      <div class="fb small" id="cutMsg" style="border-color:${gap < 0 || gap > 3 ? 'var(--acc)' : 'var(--ok)'}">${cutMsg}</div></div>
+    <div class="card"><h3>${IT() ? 'Cambia il presidio: in che ordine?' : 'Change the appliance: in what order?'}</h3>
+      <p class="small muted">${S.chg.length}/${CHANGE.length} · ${IT() ? 'tocca il passo che viene adesso' : 'tap the step that comes next'}</p>
+      <div class="steps">${S.chg.map((i, n) => `<button class="ok">${n + 1}. ${t(CHANGE[i])}</button>`).join('')}
+        ${chgOrder.filter(i => !S.chg.includes(i)).map(i => `<button data-chg="${i}">${t(CHANGE[i])}</button>`).join('')}</div>
+      ${S.chg.length === CHANGE.length ? `<div class="fb small" style="border-color:var(--ok)">${IT() ? 'Perfetto. Lo stoma va rimisurato a ogni cambio nelle prime 6–8 settimane.' : 'Perfect. Remeasure the stoma at every change for the first 6–8 weeks.'}</div><button id="chgR">${IT() ? 'Ricomincia' : 'Again'}</button>` : ''}</div>
+  </div></div>`;
+}
+function placeStoma() {
+  const T = STOMAS[S.st], el = document.querySelector('#stFig path#cutpart'); if (!el) return;
+  const L = el.getTotalLength(), u = CUTU[S.st], P = el.getPointAtLength(L * u);
+  // si ridisegna con il collegamento allo stoma; la parte prima del taglio resta colorata
+  const fig = $('stFig'); const html = bodySVG({ off: T.off, keep: T.keep, cut: T.cut, at: T.at, cutP: [P.x, P.y] });
+  fig.innerHTML = html;
+  const el2 = fig.querySelector('path#cutpart'); el2.insertAdjacentHTML('afterend', `<path d="${PATH[T.cut]}" stroke="${COL[T.cut]}" stroke-width="${WID[T.cut]}" fill="none" stroke-linecap="round" stroke-dasharray="${L * u} ${L * 2}"/>`);
+}
+function bindStoma() {
+  placeStoma();
+  document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { S.st = b.dataset.st; render(); });
+  document.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { S.look = b.dataset.look; render(); say(t(LOOKS[S.look].d), { head: t(LOOKS[S.look].n) }); });
+  $('cut').oninput = e => { S.cut = +e.target.value; const gap = S.cut - S.sd; $('cutFig').innerHTML = cutSVG(); $('cutV').textContent = S.cut + ' mm'; const m = $('cutMsg'); m.textContent = cutText(); m.style.borderColor = gap < 0 || gap > 3 ? 'var(--acc)' : 'var(--ok)'; };
+  $('newSt').onclick = () => { S.sd = [22, 25, 28, 32, 35, 38][Math.floor(Math.random() * 6)]; S.cut = 40; render(); };
+  document.querySelectorAll('[data-chg]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.chg; if (i === S.chg.length) { S.chg.push(i); render(); }
+    else { b.classList.add('bad'); toast(IT() ? 'Non ancora: che cosa viene prima?' : 'Not yet: what comes first?'); }
+  });
+  const r = $('chgR'); if (r) r.onclick = () => { S.chg = []; render(); };
+}
+APP.views.stoma = { html: renderStoma, bind: bindStoma };
+
+startApp();
+raf = requestAnimationFrame(loop);
+</script>
+</body>
+</html>

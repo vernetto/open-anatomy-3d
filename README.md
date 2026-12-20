@@ -25,6 +25,7 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Nerves and spinal cord | `/nerves/` | `apps/nerves/` (`index.html` + `content.js`; shared shell `kit.js`/`kit.css`, same copy in `apps/handling/`; test: `apps/nerves/tests/t1.mjs`) |
 | Spine and patient handling | `/handling/` | `apps/handling/` (`index.html` + `content.js` + `kit.js`/`kit.css`; loads `../skeleton/skeleton.glb` and `rig.json` from the Skeleton app; test: `apps/handling/tests/t1.mjs`) |
 | Childbirth | `/birth/` | `apps/birth/` (`index.html` + `content.js` + `kit.js`/`kit.css`; `pelvis.glb` from TotalSegmentator CT, CC BY 4.0, rebuilt by `model/build_pelvis.py`, see `ATTRIBUTION-modello.md`; test: `apps/birth/tests/t1.mjs`) |
+| Digestion | `/digestion/` | `apps/digestion/` (`index.html` + `content.js` + `kit.js`/`kit.css`, SVG only; test: `apps/digestion/tests/t1.mjs`) |
 
 ## Build e deploy
 
