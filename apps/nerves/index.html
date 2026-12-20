@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nervi e midollo – lesioni, riflessi, ernia, ictus</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.body svg{width:100%;height:auto;display:block;background:#0f171c;border-radius:12px;border:1px solid var(--line)}
+.patch{cursor:pointer;stroke:#0b1115;stroke-width:.7}
+.patch:hover{stroke:#fff;stroke-width:1.5}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.lv button{padding:4px 0;font-size:.8rem}
+.lv button.c{border-left:3px solid #6fb6ff}.lv button.t{border-left:3px solid #5ec98b}.lv button.l{border-left:3px solid #f2c66d}.lv button.s{border-left:3px solid #b07ad8}
+.rf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.res{font-weight:800;font-size:1.1rem}
+.terr{cursor:pointer;stroke:#0b1115;stroke-width:2;transition:opacity .2s}
+.terr:hover{opacity:.85;stroke:#fff}
+.key span{display:inline-flex;align-items:center;gap:5px;margin:0 10px 4px 0;font-size:.8rem;color:var(--mute)}
+.key b{width:13px;height:13px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<header id="top"><h1 id="ttl"></h1><nav id="tabs"></nav><span class="sp"></span><button id="bVoice"></button><button id="bSet">⚙</button><button id="bLang"></button></header>
+<main id="main"></main>
+<div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">✕</button></div>
+<div id="toast"></div><div id="set"></div>
+<script src="content.js"></script>
+<script>
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('nerves-lang', urlLang); } catch (e) {}
+let lang = localStorage.getItem('nerves-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+
+/* ================= stato della lesione ================= */
+const DEF = () => ({ mode: 'none', view: 'sens', cord: 'T10', type: 'complete', side: 'R', nerve: 'radial', disc: 'L4-L5', central: 0, stroke: 'mca', shock: 0 });
+let les = DEF(), selPatch = null;
+
+const APP = {
+  key: 'nerves', icon: '⚡', title: ['Nervi e midollo', 'Nerves and spinal cord'],
+  tabs: { body: ['Lesioni', 'Lesions'], reflex: ['Riflessi', 'Reflexes'], disc: ['Ernia del disco', 'Disc herniation'], stroke: ['Ictus', 'Stroke'] },
+  order: ['body', 'reflex', 'disc', 'stroke'],
+  intro: ['Tagli il midollo o un nervo a un certo livello e vedi che cosa non si muove e non si sente più. Dermatomi e miotomi, sindromi del midollo, nervi periferici, riflessi con il martelletto, ernia del disco e ictus per territorio arterioso. Lezioni guidate da una voce, casi clinici, quiz e un manuale.',
+    'Cut the spinal cord or a nerve at a chosen level and see what no longer moves or feels. Dermatomes and myotomes, cord syndromes, peripheral nerves, reflexes with the hammer, disc herniation and stroke by arterial territory. Voice-guided lessons, clinical cases, a quiz and a manual.'],
+  cards: [['body', ['Midollo e nervi: taglia e guarda', 'Cord and nerves: cut and look']], ['reflex', ['Il martelletto: 6 riflessi', 'The hammer: 6 reflexes']], ['disc', ['Radice compressa: dolore, forza, riflessi', 'Compressed root: pain, strength, reflexes']], ['stroke', ['6 territori arteriosi', '6 arterial territories']], ['cases', ['4 casi clinici', '4 clinical cases']], ['manual', ['7 capitoli', '7 chapters']]],
+  foot: ['Mappe schematiche a scopo didattico (dermatomi secondo gli schemi ASIA più comuni; i territori reali variano da persona a persona). Non sostituisce l\'esame neurologico né i protocolli locali.', 'Schematic maps for teaching (dermatomes after the common ASIA charts; real territories vary between people). It does not replace the neurological examination or local protocols.'],
+  action(k, v) {
+    if (k === 'reset') { les = DEF(); selPatch = null; }
+    else if (k === 'view') les.view = v;
+    else if (k === 'mode') les.mode = v;
+    else if (k === 'cord') { les.cord = v; if (les.mode !== 'cord') les.mode = 'cord'; }
+    else if (k === 'type') { les.type = v; les.mode = 'cord'; }
+    else if (k === 'side') les.side = v;
+    else if (k === 'nerve') { les.nerve = v; les.mode = 'nerve'; }
+    else if (k === 'disc') { les.disc = v; les.central = 0; les.mode = 'root'; }
+    else if (k === 'stroke') { les.stroke = v; les.mode = 'stroke'; }
+    else if (k === 'shock') les.shock = +v;
+  },
+  views: {}
+};
+</script>
+<script src="kit.js"></script>
+<script>
+/* ================= geometria del corpo (schematica) ================= */
+// coordinate (dx, y): dx = distanza dalla linea mediana verso l'esterno; vista anteriore a sinistra, posteriore a destra
+const CX = { f: 205, b: 615 };
+const PATCHES = [];
+const X = (v, side, dx) => CX[v] + dx * ((v === 'f') === (side === 'R') ? -1 : 1);
+function addPatch(v, side, pts, o) { PATCHES.push(Object.assign({ v, side, pts: pts.map(([dx, y]) => [X(v, side, dx), y]), id: PATCHES.length }, o)); }
+function band(v, side, wfn, y0, y1, o, dx0 = 0) { const pts = [[dx0, y0]]; for (let k = 0; k <= 6; k++) { const y = y0 + (y1 - y0) * k / 6; pts.push([wfn(y), y]); } pts.push([dx0, y1]); addPatch(v, side, pts, o); }
+const lerpW = P => y => { for (let i = 1; i < P.length; i++) if (y <= P[i][0]) { const [a, wa] = P[i - 1], [b, wb] = P[i]; return wa + (wb - wa) * (y - a) / (b - a); } return P[P.length - 1][1]; };
+const headW = y => 32 * Math.sqrt(Math.max(0, 1 - ((y - 60) / 42) ** 2));
+const trunkW = lerpW([[132, 18], [140, 54], [150, 62], [175, 58], [230, 54], [300, 46], [340, 50], [390, 60], [432, 62]]);
+// segmento di arto: A→B (dx,y), larghezze, parti {t0,t1,f0,f1} (t lungo l'asse, f di traverso: 0 laterale → 1 mediale)
+function limb(v, side, A, B, wA, wB, parts) {
+  const d = [B[0] - A[0], B[1] - A[1]], L = Math.hypot(...d), u = [d[0] / L, d[1] / L], p = [u[1], -u[0]];
+  const P = (s, f) => { const w = wA + (wB - wA) * s, c = [A[0] + d[0] * s, A[1] + d[1] * s], k = w * (1 - 2 * f); return [c[0] + p[0] * k, c[1] + p[1] * k]; };
+  for (const q of parts) addPatch(v, side, [P(q.t0, q.f0), P(q.t0, q.f1), P(q.t1, q.f1), P(q.t1, q.f0)], q.o);
+}
+const o = (derm, mot, sn, mn, reg) => ({ derm, mot, sn: sn || '', mn: mn || '', reg });
+for (const side of ['R', 'L']) for (const v of ['f', 'b']) {
+  const F = v === 'f';
+  // testa e collo
+  band(v, side, headW, 18, 102, F ? o('V', 'face', '', '', 'face') : o('C2', 'C4', '', '', 'face'));
+  band(v, side, () => 16, 98, 134, o('C3', 'C4', '', '', 'trunk'));
+  // tronco
+  const B = F ? [[132, 150, 'C4'], [150, 178, 'T2'], [178, 200, 'T3'], [200, 226, 'T4'], [226, 246, 'T5'], [246, 266, 'T6'], [266, 284, 'T7'], [284, 300, 'T8'], [300, 316, 'T9'], [316, 336, 'T10'], [336, 352, 'T11'], [352, 370, 'T12'], [370, 432, 'L1']]
+    : [[132, 150, 'C4'], [150, 166, 'T1'], [166, 182, 'T2'], [182, 198, 'T3'], [198, 216, 'T4'], [216, 234, 'T5'], [234, 252, 'T6'], [252, 270, 'T7'], [270, 288, 'T8'], [288, 306, 'T9'], [306, 324, 'T10'], [324, 342, 'T11'], [342, 360, 'T12'], [360, 375, 'L1'], [375, 390, 'L2'], [390, 405, 'L3']];
+  for (const [y0, y1, d] of B) band(v, side, trunkW, y0, y1, o(d, d === 'C4' ? 'C4' : LV(d) <= LV('T12') ? (LV(d) < LV('T6') ? 'T1' : 'T6') : 'L2', '', '', 'trunk'));
+  if (!F) { band(v, side, trunkW, 405, 432, o('S1', 'S1', '', 'sciatic', 'leg'), 22); band(v, side, () => 22, 405, 432, o('S3', 'S1', '', '', 'leg')); }
+  // braccio
+  const S = [62, 146], E = [84, 288], W = [96, 398], K = [100, 430];
+  limb(v, side, S, E, 17, 14, F ? [
+    { t0: 0, t1: .45, f0: 0, f1: .5, o: o('C5', 'C5', 'axillary', 'axillary', 'arm') }, { t0: .45, t1: 1, f0: 0, f1: .5, o: o('C5', 'C5', '', 'musculocutaneous', 'arm') },
+    { t0: 0, t1: .4, f0: .5, f1: 1, o: o('T2', 'C5', '', 'musculocutaneous', 'arm') }, { t0: .4, t1: 1, f0: .5, f1: 1, o: o('T1', 'C5', '', 'musculocutaneous', 'arm') }] : [
+    { t0: 0, t1: .45, f0: 0, f1: .5, o: o('C5', 'C5', 'axillary', 'axillary', 'arm') }, { t0: .45, t1: 1, f0: 0, f1: .5, o: o('C5', 'C7', 'radial', 'radial', 'arm') },
+    { t0: 0, t1: .4, f0: .5, f1: 1, o: o('T2', 'C7', '', 'radial', 'arm') }, { t0: .4, t1: 1, f0: .5, f1: 1, o: o('T1', 'C7', '', 'radial', 'arm') }]);
+  limb(v, side, E, W, 14, 10, F ? [
+    { t0: 0, t1: 1, f0: 0, f1: .5, o: o('C6', 'C8', 'musculocutaneous', 'median', 'arm') }, { t0: 0, t1: 1, f0: .5, f1: 1, o: o('C8', 'C8', '', 'ulnar', 'arm') }] : [
+    { t0: 0, t1: 1, f0: 0, f1: .34, o: o('C6', 'C6', 'musculocutaneous', 'radial', 'arm') }, { t0: 0, t1: 1, f0: .34, f1: .67, o: o('C7', 'C7', 'radial', 'radial', 'arm') },
+    { t0: 0, t1: 1, f0: .67, f1: 1, o: o('C8', 'C7', '', 'radial', 'arm') }]);
+  limb(v, side, W, K, 12, 15, F ? [
+    { t0: 0, t1: 1, f0: 0, f1: .5, o: o('C6', 'T1', 'median', 'median', 'arm') }, { t0: 0, t1: 1, f0: .5, f1: 1, o: o('C8', 'T1', 'ulnar', 'ulnar', 'arm') }] : [
+    { t0: 0, t1: 1, f0: 0, f1: .5, o: o('C6', 'T1', 'radial', 'ulnar', 'arm') }, { t0: 0, t1: 1, f0: .5, f1: 1, o: o('C8', 'T1', 'ulnar', 'ulnar', 'arm') }]);
+  // dita: indice, medio, anulare (due metà), mignolo; pollice a parte
+  const fing = F ? [['C6', 'median', 'median', 36], ['C7', 'median', 'median', 40], ['C7', 'median', 'ulnar', 37, .5], ['C8', 'ulnar', 'ulnar', 37, .5], ['C8', 'ulnar', 'ulnar', 30]]
+    : [['C6', 'radial', 'radial', 36], ['C7', 'radial', 'radial', 40], ['C7', 'radial', 'radial', 37, .5], ['C8', 'ulnar', 'radial', 37, .5], ['C8', 'ulnar', 'radial', 30]];
+  { const d = [K[0] - W[0], K[1] - W[1]], Ln = Math.hypot(...d), u = [d[0] / Ln, d[1] / Ln], p = [u[1], -u[0]]; let f = 0;
+    for (const [dm, sn, mn, len, wpart] of fing) { const wf = (wpart || 1) * 30 / 4, a = 15 - f, b = a - wf; f += wf;
+      const q = (k, s) => [K[0] + p[0] * k + u[0] * s, K[1] + p[1] * k + u[1] * s];
+      addPatch(v, side, [q(a, 0), q(b, 0), q(b + .8, len), q(a - .8, len)], o(dm, 'C8', sn, mn, 'arm')); }
+    const T0 = [W[0] + p[0] * 12 + u[0] * 10, W[1] + p[1] * 12 + u[1] * 10], tu = [u[0] * .8 + p[0] * .6, u[1] * .8 + p[1] * .6];
+    const tq = (k, s) => [T0[0] + tu[1] * k + tu[0] * s, T0[1] - tu[0] * k + tu[1] * s];
+    addPatch(v, side, [tq(5, 0), tq(-5, 0), tq(-4, 30), tq(4, 30)], o('C6', 'C8', F ? 'median' : 'radial', F ? 'median' : 'radial', 'arm')); }
+  // gamba
+  const H = [34, 405], Kn = [31, 548], A = [28, 660];
+  limb(v, side, H, Kn, 28, 19, F ? [
+    { t0: 0, t1: .12, f0: 0, f1: .3, o: o('L1', 'L2', '', 'femoral', 'leg') }, { t0: .12, t1: .55, f0: 0, f1: .3, o: o('L2', 'L2', '', 'femoral', 'leg') }, { t0: .55, t1: 1, f0: 0, f1: .3, o: o('L3', 'L3', '', 'femoral', 'leg') },
+    { t0: 0, t1: .12, f0: .3, f1: .72, o: o('L1', 'L2', 'femoral', 'femoral', 'leg') }, { t0: .12, t1: .55, f0: .3, f1: .72, o: o('L2', 'L2', 'femoral', 'femoral', 'leg') }, { t0: .55, t1: 1, f0: .3, f1: .72, o: o('L3', 'L3', 'femoral', 'femoral', 'leg') },
+    { t0: 0, t1: .12, f0: .72, f1: 1, o: o('L1', 'L2', 'obturator', 'obturator', 'leg') }, { t0: .12, t1: .55, f0: .72, f1: 1, o: o('L2', 'L2', 'obturator', 'obturator', 'leg') }, { t0: .55, t1: 1, f0: .72, f1: 1, o: o('L3', 'L3', 'femoral', 'femoral', 'leg') }] : [
+    { t0: 0, t1: .5, f0: 0, f1: .3, o: o('L2', 'S1', '', 'sciatic', 'leg') }, { t0: .5, t1: 1, f0: 0, f1: .3, o: o('L3', 'S1', '', 'sciatic', 'leg') },
+    { t0: 0, t1: 1, f0: .3, f1: 1, o: o('S2', 'S1', '', 'sciatic', 'leg') }]);
+  limb(v, side, Kn, A, 19, 11, F ? [
+    { t0: 0, t1: 1, f0: 0, f1: .5, o: o('L5', 'L4', 'peroneal', 'peroneal', 'leg') }, { t0: 0, t1: 1, f0: .5, f1: 1, o: o('L4', 'L4', 'femoral', 'peroneal', 'leg') }] : [
+    { t0: 0, t1: .5, f0: 0, f1: .5, o: o('L5', 'S1', 'peroneal', 'tibial', 'leg') }, { t0: .5, t1: 1, f0: 0, f1: .5, o: o('S1', 'S1', 'tibial', 'tibial', 'leg') },
+    { t0: 0, t1: .5, f0: .5, f1: 1, o: o('S2', 'S1', '', 'tibial', 'leg') }, { t0: .5, t1: 1, f0: .5, f1: 1, o: o('L4', 'S1', 'femoral', 'tibial', 'leg') }]);
+  if (F) limb(v, side, A, [30, 702], 12, 21, [
+    { t0: 0, t1: .55, f0: 0, f1: .33, o: o('S1', 'L5', 'tibial', 'peroneal', 'leg') }, { t0: 0, t1: .55, f0: .33, f1: .67, o: o('L5', 'L5', 'peroneal', 'peroneal', 'leg') }, { t0: 0, t1: .55, f0: .67, f1: 1, o: o('L4', 'L5', 'femoral', 'peroneal', 'leg') },
+    { t0: .55, t1: 1, f0: 0, f1: .3, o: o('S1', 'L5', 'tibial', 'peroneal', 'leg') }, { t0: .55, t1: 1, f0: .3, f1: 1, o: o('L5', 'L5', 'peroneal', 'peroneal', 'leg') }]);
+  else limb(v, side, A, [28, 694], 12, 14, [{ t0: 0, t1: 1, f0: 0, f1: 1, o: o('S1', 'S1', 'tibial', 'tibial', 'leg') }]);
+}
+// zona perianale S4–S5
+for (const side of ['R', 'L']) addPatch('b', side, [[0, 422], [10, 425], [12, 434], [8, 442], [0, 444]], o('S5', 'S3', '', '', 'leg'));
+
+/* ================= effetti della lesione ================= */
+const affSide = s => les.side === s;
+const nerveHit = (n, l) => n && (n === l || (l === 'sciatic' && (n === 'peroneal' || n === 'tibial' || n === 'sciatic')));
+function stateOf(p) { // s: ok|lost|pt (dolore/temperatura)|touch (tatto fine/posizione)|red (ridotta); m: 0..1; pain (radicolare)
+  const r = { s: 'ok', m: 0, pain: 0 }, d = LV(p.derm), mt = LV(p.mot);
+  if (les.mode === 'cord') {
+    const Lc = LV(les.cord), below = x => x > Lc && x >= 0;
+    if (les.type === 'complete' || les.type === 'cauda') { if (below(d)) r.s = 'lost'; if (below(mt)) r.m = 1; }
+    else if (les.type === 'hemi') { if (p.side === les.side) { if (below(d)) r.s = 'touch'; if (below(mt)) r.m = 1; } else if (d > Lc + 1) r.s = 'pt'; }
+    else if (les.type === 'anterior') { if (below(d)) r.s = 'pt'; if (below(mt)) r.m = 1; }
+    else if (les.type === 'central') { if (below(mt)) r.m = mt <= LV('T1') ? 1 : .4; if (below(d) && d <= LV('T2')) r.s = 'pt'; }
+  } else if (les.mode === 'nerve') {
+    if (affSide(p.side)) { if (nerveHit(p.sn, les.nerve)) r.s = 'lost'; if (nerveHit(p.mn, les.nerve)) r.m = 1; }
+  } else if (les.mode === 'root') {
+    const rt = DISCS[les.disc].root;
+    if (affSide(p.side)) { if (p.derm === rt) { r.s = 'red'; r.pain = 1; } if (p.mot === rt) r.m = .5; }
+  } else if (les.mode === 'stroke') {
+    const S = STROKES[les.stroke], contra = p.side !== les.side, hit = S.both || contra;
+    const w = p.reg === 'trunk' ? (S.both ? .5 : 0) : (S.w[p.reg] || 0);
+    if (hit && p.v === 'f' || hit && p.reg !== 'face') r.m = S.both ? Math.max(w, .9) * (p.reg === 'trunk' ? .4 : 1) : w;
+    if (S.crossed) { if ((p.reg === 'face' && !contra) || (p.reg !== 'face' && contra)) r.s = 'pt'; }
+    else if (S.sens >= 1 && hit && w > .3) r.s = 'red';
+  }
+  return r;
+}
+const SCOL = { lost: '#2f6fdb', pt: '#9b59d0', touch: '#2bb3a3', red: '#7fb2f0' };
+const SKIN = '#cfae97';
+function dermCol(d) {
+  if (d === 'V') return '#8b949b'; const i = LV(d); if (i < 0) return '#555';
+  const g = d[0], k = i % 2; const h = { C: 205, T: 140, L: 38, S: 280 }[g];
+  return `hsl(${h + (i * 7) % 30},${55 + k * 10}%,${42 + k * 14}%)`;
+}
+function bodySVG(opt = {}) {
+  const view = opt.view || les.view; let s = '';
+  for (const p of PATCHES) {
+    const st = stateOf(p); let fill = SKIN, op = 1;
+    if (view === 'derm') fill = dermCol(p.derm);
+    else if (view === 'myo') fill = p.mot === 'face' ? '#8b949b' : dermCol(p.mot);
+    else if (view === 'mot') { if (st.m > 0) { fill = st.m >= .99 ? '#e5484d' : '#f39c4a'; op = .45 + .55 * st.m; } }
+    else { if (st.pain && opt.pain) fill = '#ff9b3d'; else if (st.s !== 'ok') fill = SCOL[st.s]; }
+    s += `<polygon class="patch" data-p="${p.id}" points="${p.pts.map(q => q.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${fill}" fill-opacity="${op}"${selPatch === p.id ? ' stroke="#fff" stroke-width="2"' : ''}><title>${p.derm}${p.sn ? ' · ' + t(NERVES[p.sn].n) : ''}</title></polygon>`;
+  }
+  if (view === 'derm' || view === 'myo') { // etichette dei punti di repere
+    const lab = view === 'derm' ? [['f', 'R', 30, 213, 'T4'], ['f', 'R', 30, 326, 'T10'], ['f', 'R', 30, 400, 'L1'], ['f', 'R', 104, 455, 'C7'], ['f', 'L', 30, 213, 'T4'], ['f', 'L', 30, 326, 'T10'], ['f', 'R', 30, 690, 'L5'], ['b', 'R', 28, 685, 'S1'], ['b', 'R', 20, 470, 'S2'], ['f', 'R', 75, 210, 'C5'], ['f', 'R', 90, 340, 'C6'], ['f', 'L', 102, 340, 'C8'], ['f', 'R', 0, 60, 'V'], ['b', 'R', 0, 60, 'C2'], ['f', 'R', 0, 141, 'C4'], ['f', 'R', 30, 600, 'L4']]
+      : [['f', 'R', 75, 250, 'C5'], ['b', 'R', 90, 350, 'C6'], ['b', 'R', 75, 250, 'C7'], ['f', 'R', 92, 350, 'C8'], ['f', 'R', 100, 425, 'T1'], ['f', 'R', 34, 450, 'L2'], ['f', 'R', 32, 520, 'L3'], ['f', 'R', 30, 610, 'L4'], ['f', 'R', 30, 690, 'L5'], ['b', 'R', 28, 610, 'S1']];
+    for (const [v, sd, dx, y, tx] of lab) s += `<text x="${X(v, sd, dx)}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" stroke="#0008" stroke-width="3" paint-order="stroke" pointer-events="none">${tx}</text>`;
+  }
+  const lbl = (x, tx) => `<text x="${x}" y="732" text-anchor="middle" font-size="14" fill="#9aa6ae">${tx}</text>`;
+  const sideL = (x, tx) => `<text x="${x}" y="14" text-anchor="middle" font-size="12" fill="#9aa6ae" font-weight="700">${tx}</text>`;
+  const D = IT() ? 'D' : 'R', Sx = IT() ? 'S' : 'L';
+  s += lbl(205, IT() ? 'davanti' : 'front') + lbl(615, IT() ? 'dietro' : 'back') + sideL(110, D) + sideL(300, Sx) + sideL(520, Sx) + sideL(710, D);
+  return `<svg viewBox="0 0 820 740" role="img">${s}</svg>`;
+}
+function bindBody(el, cb) { el.querySelectorAll('.patch').forEach(g => g.onclick = () => { selPatch = +g.dataset.p; cb && cb(); }); }
+function keyHTML(view, pain) {
+  const k = (c, tx) => `<span><b style="background:${c}"></b>${tx}</span>`;
+  if (view === 'mot') return `<div class="key">${k('#e5484d', IT() ? 'paralisi' : 'paralysis')}${k('#f39c4a', IT() ? 'debolezza' : 'weakness')}</div>`;
+  if (view === 'derm' || view === 'myo') return `<div class="key small muted">${IT() ? 'Colori: cervicali blu, toracici verdi, lombari gialli, sacrali viola.' : 'Colours: cervical blue, thoracic green, lumbar yellow, sacral purple.'}</div>`;
+  return `<div class="key">${pain ? k('#ff9b3d', IT() ? 'dolore e formicolio irradiati' : 'radiating pain and tingling') : ''}${k(SCOL.lost, IT() ? 'nessuna sensibilità' : 'no sensation')}${k(SCOL.pt, IT() ? 'manca dolore e temperatura' : 'pain and temperature lost')}${k(SCOL.touch, IT() ? 'manca tatto fine e posizione' : 'fine touch and position lost')}${k(SCOL.red, IT() ? 'sensibilità ridotta' : 'reduced sensation')}</div>`;
+}
+function patchInfo() {
+  if (selPatch == null) return `<p class="small muted">${IT() ? 'Tocca il corpo per leggere dermatomo, nervo e muscoli di quella zona.' : 'Tap the body to read the dermatome, nerve and muscles of that area.'}</p>`;
+  const p = PATCHES[selPatch];
+  return `<p class="small"><b>${IT() ? 'Dermatomo' : 'Dermatome'}:</b> ${p.derm === 'V' ? (IT() ? 'nervo trigemino (V nervo cranico)' : 'trigeminal nerve (cranial nerve V)') : p.derm}
+    ${p.sn ? `<br><b>${IT() ? 'Nervo cutaneo' : 'Cutaneous nerve'}:</b> ${t(NERVES[p.sn].n)}` : ''}
+    <br><b>${IT() ? 'Muscoli sotto' : 'Muscles beneath'}:</b> ${p.mot === 'face' ? (IT() ? 'muscoli del viso (VII nervo cranico)' : 'facial muscles (cranial nerve VII)') : p.mot + (MYO[p.mot] ? ' – ' + t(MYO[p.mot]) : '')}${p.mn ? ` (${t(NERVES[p.mn].n)})` : ''}
+    <br><b>${IT() ? 'Lato' : 'Side'}:</b> ${p.side === 'R' ? (IT() ? 'destro' : 'right') : (IT() ? 'sinistro' : 'left')}</p>`;
+}
+
+/* ================= sezione del midollo ================= */
+function cordSVG() {
+  const ty = les.type, R = IT() ? 'D' : 'R', Lf = IT() ? 'S' : 'L';
+  let ov = '';
+  if (les.mode === 'cord') {
+    if (ty === 'complete') ov = `<ellipse cx="100" cy="80" rx="80" ry="60" fill="#000" opacity=".62"/>`;
+    if (ty === 'hemi') ov = `<path d="M100 20 A80 60 0 0 ${les.side === 'R' ? 0 : 1} 100 140 Z" fill="#000" opacity=".62"/>`;
+    if (ty === 'central') ov = `<ellipse cx="100" cy="80" rx="42" ry="34" fill="#000" opacity=".62"/>`;
+    if (ty === 'anterior') ov = `<path d="M22 92 A80 60 0 0 1 178 92 Z" fill="#000" opacity=".62"/>`;
+  }
+  const cauda = les.mode === 'cord' && ty === 'cauda';
+  if (cauda) return `<svg viewBox="0 0 200 160" style="width:100%;max-width:260px"><circle cx="100" cy="80" r="70" fill="#1b242b" stroke="#2a343d"/>${Array.from({ length: 18 }, (_, i) => { const a = i / 18 * 6.283; return `<circle cx="${100 + Math.cos(a) * 38 * (1 + (i % 3) * .18)}" cy="${80 + Math.sin(a) * 30 * (1 + (i % 2) * .3)}" r="6" fill="#f2c66d" stroke="#000"/>`; }).join('')}<circle cx="100" cy="80" r="26" fill="#ff6f5e" opacity=".7"/><text x="100" y="155" text-anchor="middle" font-size="11" fill="#9aa6ae">${IT() ? 'cauda equina: radici, non midollo' : 'cauda equina: roots, not cord'}</text></svg>`;
+  return `<svg viewBox="0 0 200 195" style="width:100%;max-width:260px"><ellipse cx="100" cy="80" rx="80" ry="60" fill="#e9e1cf"/>
+    <path d="M100 52 C82 40 62 36 58 52 C56 64 74 70 84 78 C74 88 60 100 64 116 C68 126 86 114 100 104 C114 114 132 126 136 116 C140 100 126 88 116 78 C126 70 144 64 142 52 C138 36 118 40 100 52 Z" fill="#b8aa95"/>
+    <ellipse cx="90" cy="124" rx="8" ry="11" fill="#2bb3a3"/><ellipse cx="110" cy="124" rx="8" ry="11" fill="#2bb3a3"/>
+    <ellipse cx="44" cy="96" rx="13" ry="11" fill="#e5484d"/><ellipse cx="156" cy="96" rx="13" ry="11" fill="#e5484d"/>
+    <ellipse cx="46" cy="62" rx="12" ry="10" fill="#9b59d0"/><ellipse cx="154" cy="62" rx="12" ry="10" fill="#9b59d0"/>
+    <ellipse cx="70" cy="48" rx="9" ry="7" fill="#f39c4a"/><ellipse cx="130" cy="48" rx="9" ry="7" fill="#f39c4a"/>${ov}
+    <text x="100" y="14" text-anchor="middle" font-size="10" fill="#9aa6ae">${IT() ? 'anteriore' : 'anterior'}</text><text x="100" y="152" text-anchor="middle" font-size="10" fill="#9aa6ae">${IT() ? 'posteriore' : 'posterior'}</text>
+    <text x="8" y="84" font-size="12" fill="#9aa6ae" font-weight="700">${R}</text><text x="186" y="84" font-size="12" fill="#9aa6ae" font-weight="700">${Lf}</text>
+    <g font-size="9" fill="#cfd6db"><text x="10" y="166"><tspan fill="#e5484d">■</tspan> ${IT() ? 'corticospinale (movimento)' : 'corticospinal (movement)'}</text><text x="10" y="178"><tspan fill="#9b59d0">■</tspan> ${IT() ? 'spinotalamico (dolore, temperatura)' : 'spinothalamic (pain, temperature)'}</text><text x="10" y="190"><tspan fill="#2bb3a3">■</tspan> ${IT() ? 'colonne dorsali (tatto fine, posizione)' : 'dorsal columns (fine touch, position)'}</text></g></svg>`;
+}
+
+/* ================= scheda Lesioni ================= */
+function lostList() {
+  const Lc = LV(les.cord), ks = Object.keys(MYO);
+  if (les.mode !== 'cord' || !['complete', 'cauda', 'anterior'].includes(les.type)) return '';
+  const lost = ks.filter(k => LV(k) > Lc), kept = ks.filter(k => LV(k) <= Lc);
+  const note = LEVEL_NOTES.find(n => Lc <= LV(n.to));
+  return `<h3>${IT() ? 'Non si muove più' : 'No longer moves'}</h3><ul class="small" style="margin:0 0 8px;padding-left:18px">${lost.map(k => `<li><b>${k}</b> ${t(MYO[k])}</li>`).join('') || '<li>—</li>'}</ul>
+    ${kept.length ? `<h3>${IT() ? 'Si muove ancora' : 'Still moves'}</h3><ul class="small" style="margin:0 0 8px;padding-left:18px">${kept.map(k => `<li><b>${k}</b> ${t(MYO[k])}</li>`).join('')}</ul>` : ''}
+    ${note ? `<div class="fb">${t(note.t)}</div>` : ''}`;
+}
+function renderBodyTab() {
+  if (!['none', 'cord', 'nerve'].includes(les.mode)) les.mode = les._body || 'cord';
+  const m = les.mode, sideBtns = `<div class="row" style="margin:6px 0">${['R', 'L'].map(s => `<button data-side="${s}" class="${les.side === s ? 'on' : ''}">${s === 'R' ? (IT() ? 'Destra' : 'Right') : (IT() ? 'Sinistra' : 'Left')}</button>`).join('')}</div>`;
+  const ctl = `<div class="card"><h3>${IT() ? 'Che cosa tagli?' : 'What do you cut?'}</h3>
+    <div class="row">${[['none', ['Niente', 'Nothing']], ['cord', ['Midollo', 'Cord']], ['nerve', ['Un nervo', 'A nerve']]].map(([k, n]) => `<button data-mode="${k}" class="${m === k ? 'on' : ''}">${t(n)}</button>`).join('')}</div>
+    ${m === 'cord' ? `<p class="small muted" style="margin:8px 0 4px">${IT() ? 'Livello (resta l\'ultimo segmento sano)' : 'Level (the last normal segment)'}</p><div class="lv">${LEVELS.map(l => `<button data-lv="${l}" class="${l[0].toLowerCase()} ${les.cord === l ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <p class="small muted" style="margin:8px 0 4px">${IT() ? 'Tipo di lesione' : 'Type of lesion'}</p><div class="list">${Object.entries(CORD).map(([k, c]) => `<button data-type="${k}" class="${les.type === k ? 'on' : ''}">${t(c.n)}</button>`).join('')}</div>${les.type === 'hemi' ? sideBtns : ''}` : ''}
+    ${m === 'nerve' ? `<div class="list" style="margin-top:8px">${Object.entries(NERVES).map(([k, n]) => `<button data-nerve="${k}" class="${les.nerve === k ? 'on' : ''}">${t(n.n)} <span class="small" style="opacity:.7">${n.root}</span></button>`).join('')}</div>${sideBtns}` : ''}
+  </div>`;
+  let info = '';
+  if (m === 'cord') info = `<div class="card"><h3>${t(CORD[les.type].n)} · ${les.cord}</h3><p class="small">${t(CORD[les.type].d)}</p><div style="text-align:center">${cordSVG()}</div>${lostList()}</div>`;
+  if (m === 'nerve') { const n = NERVES[les.nerve]; info = `<div class="card"><h3>${IT() ? 'Nervo' : 'Nerve'} ${t(n.n)} (${n.root})</h3><p class="small"><b>${IT() ? 'Movimento' : 'Movement'}:</b> ${t(n.mot)}</p><p class="small"><b>${IT() ? 'Sensibilità' : 'Sensation'}:</b> ${t(n.sens)}</p><p class="small" style="margin:0"><b>${IT() ? 'Come succede' : 'How it happens'}:</b> ${t(n.why)}</p></div>`; }
+  if (m === 'none') info = `<div class="card"><h3>${IT() ? 'Corpo intatto' : 'Intact body'}</h3><p class="small">${IT() ? 'Scegli il midollo o un nervo a sinistra. Guarda i dermatomi (sensibilità per radice) e i miotomi (muscoli chiave per radice) con i pulsanti sopra la figura.' : 'Choose the cord or a nerve on the left. Look at dermatomes (sensation by root) and myotomes (key muscles by root) with the buttons above the figure.'}</p></div>`;
+  const views = [['sens', ['Sensibilità', 'Sensation']], ['mot', ['Movimento', 'Movement']], ['derm', ['Dermatomi', 'Dermatomes']], ['myo', ['Miotomi', 'Myotomes']]];
+  return `<div class="wrap"><h2>${IT() ? 'Taglia e guarda' : 'Cut and look'}</h2>
+  <div class="lay" style="grid-template-columns:250px 1fr 320px">
+    <div>${ctl}<div class="card" style="margin-top:12px">${lessonBtn(1)}<div style="height:6px"></div>${lessonBtn(2)}</div></div>
+    <div><div class="row" style="margin-bottom:8px">${views.map(([k, n]) => `<button data-view="${k}" class="${les.view === k ? 'on' : ''}">${t(n)}</button>`).join('')}</div>
+      <div class="body" id="bodyFig">${bodySVG()}</div>${keyHTML(les.view)}</div>
+    <div>${info}<div class="card" style="margin-top:12px" id="pInfo">${patchInfo()}</div><div class="card" style="margin-top:12px">${lessonBtn(0)}</div></div>
+  </div></div>`;
+}
+function bindBodyTab() {
+  const q = (s, f) => document.querySelectorAll(s).forEach(b => b.onclick = () => { f(b); render(); });
+  q('[data-mode]', b => { les.mode = b.dataset.mode; les._body = les.mode; });
+  q('[data-lv]', b => { les.cord = b.dataset.lv; if (les.type === 'cauda' && LV(les.cord) < LV('L1')) les.type = 'complete'; });
+  q('[data-type]', b => { les.type = b.dataset.type; if (les.type === 'cauda' && LV(les.cord) < LV('L1')) les.cord = 'L2'; });
+  q('[data-nerve]', b => les.nerve = b.dataset.nerve);
+  q('[data-side]', b => les.side = b.dataset.side);
+  q('[data-view]', b => les.view = b.dataset.view);
+  bindBody($('bodyFig'), () => { $('pInfo').innerHTML = patchInfo(); $('bodyFig').innerHTML = bodySVG(); bindBodyTab(); });
+}
+APP.views.body = { html: renderBodyTab, bind: bindBodyTab };
+
+/* ================= scheda Riflessi ================= */
+function reflexRes(rf, side) {
+  const ext = rf.ext, seg = rf.seg.map(LV);
+  if (les.mode === 'nerve' && les.side === side && nerveHit(rf.nerve, les.nerve)) return ext ? 'mute' : 'absent';
+  if (les.mode === 'root' && les.side === side && rf.seg.includes(DISCS[les.disc].root)) return ext ? 'flexor' : 'reduced';
+  if (les.mode === 'cord') {
+    const Lc = LV(les.cord), mn = Math.min(...seg);
+    if (les.type === 'cauda') return mn > Lc ? (ext ? 'mute' : 'absent') : (ext ? 'flexor' : 'normal');
+    if (les.type === 'hemi' && side !== les.side) return ext ? 'flexor' : 'normal';
+    if (seg.includes(Lc + 1)) return ext ? 'mute' : 'absent';
+    if (mn > Lc + 1) return les.shock ? (ext ? 'mute' : 'absent') : (ext ? 'babinski' : (rf.limb === 'arm' ? 'brisk' : 'clonus'));
+  }
+  if (les.mode === 'stroke') {
+    const S = STROKES[les.stroke], hit = S.both || side !== les.side;
+    if (hit && ((rf.limb === 'arm' && S.w.arm > .3) || (rf.limb !== 'arm' && S.w.leg > .3))) return ext ? 'babinski' : 'brisk';
+  }
+  return ext ? 'flexor' : 'normal';
+}
+const RES = { absent: ['0 assente', '0 absent', 0, '#e5484d'], reduced: ['1+ ridotto', '1+ reduced', .4, '#f39c4a'], normal: ['2+ normale', '2+ normal', 1, '#5ec98b'], brisk: ['3+ vivace', '3+ brisk', 1.8, '#f2c66d'], clonus: ['4+ vivace con clono', '4+ brisk with clonus', 2, '#ff6f5e'],
+  flexor: ['flessorio: normale', 'flexor: normal', 1, '#5ec98b'], babinski: ['Babinski positivo', 'Babinski positive', 1, '#ff6f5e'], mute: ['nessuna risposta', 'no response', 0, '#e5484d'] };
+function limbSVG(rf, id) { // piccolo arto da animare
+  const g = { arm: rf.id === 'triceps' ? ['M30 15 L30 55', 'M30 55 L30 95', 30, 55] : ['M30 15 L30 60', 'M30 60 L80 60', 30, 60], leg: ['M10 30 L60 30', 'M60 30 L60 85', 60, 30], foot: ['M40 5 L40 60', 'M40 60 L85 66', 40, 60], toe: ['M10 60 L70 60', 'M70 60 L92 60', 70, 60] }[rf.limb];
+  return `<svg viewBox="0 0 100 100" style="width:110px;height:110px;background:#0f171c;border-radius:10px"><path d="${g[0]}" stroke="#cfae97" stroke-width="12" stroke-linecap="round"/><g id="${id}" style="transform-origin:${g[2]}px ${g[3]}px"><path d="${g[1]}" stroke="#e6c7b0" stroke-width="${rf.limb === 'toe' ? 8 : 10}" stroke-linecap="round"/></g><circle cx="${g[2]}" cy="${g[3]}" r="4" fill="#7d5c4b"/></svg>`;
+}
+function hammer(rf, side) {
+  const r = reflexRes(rf, side), R = RES[r], el = document.getElementById(`lb-${rf.id}-${side}`);
+  const dir = { biceps: -1, brachiorad: -1, triceps: -1, patellar: -1, achilles: 1, plantar: r === 'babinski' ? -1 : 1 }[rf.id];
+  let amp = (rf.limb === 'toe' ? 28 : 22) * R[2] * dir, t0 = performance.now(), dur = r === 'clonus' ? 2200 : 700;
+  const step = now => { const k = (now - t0) / dur; if (k >= 1) { el.style.transform = ''; return; }
+    const a = r === 'clonus' ? amp * Math.abs(Math.sin(k * 6 * Math.PI)) * (1 - k * .5) : amp * Math.sin(Math.min(1, k * 2) * Math.PI);
+    el.style.transform = `rotate(${a}deg)`; requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  $(`rr-${rf.id}-${side}`).innerHTML = `<span class="res" style="color:${R[3]}">${t(R)}</span>`;
+}
+function lesionSummary() {
+  if (les.mode === 'cord') return `${t(CORD[les.type].n)} ${les.cord}${les.type === 'hemi' ? ' ' + (les.side === 'R' ? (IT() ? 'destra' : 'right') : (IT() ? 'sinistra' : 'left')) : ''}${les.type !== 'cauda' ? (les.shock ? (IT() ? ' · fase acuta (shock spinale)' : ' · acute (spinal shock)') : (IT() ? ' · dopo settimane' : ' · after weeks')) : ''}`;
+  if (les.mode === 'nerve') return `${IT() ? 'Nervo' : 'Nerve'} ${t(NERVES[les.nerve].n)} ${les.side === 'R' ? (IT() ? 'destro' : 'right') : (IT() ? 'sinistro' : 'left')}`;
+  if (les.mode === 'root') return `${IT() ? 'Ernia' : 'Disc'} ${les.disc} → ${DISCS[les.disc].root} ${les.side === 'R' ? (IT() ? 'destra' : 'right') : (IT() ? 'sinistra' : 'left')}`;
+  if (les.mode === 'stroke') return `${IT() ? 'Ictus' : 'Stroke'}: ${t(STROKES[les.stroke].n)}, ${IT() ? 'emisfero' : 'hemisphere'} ${les.side === 'R' ? (IT() ? 'destro' : 'right') : (IT() ? 'sinistro' : 'left')}`;
+  return IT() ? 'Nessuna lesione' : 'No lesion';
+}
+const PRESETS = [['none', ['Normale', 'Normal'], () => { les.mode = 'none'; }], ['acute', ['Midollo T10, primi giorni', 'Cord T10, first days'], () => Object.assign(les, { mode: 'cord', cord: 'T10', type: 'complete', shock: 1 })],
+  ['chronic', ['Midollo T10, dopo settimane', 'Cord T10, after weeks'], () => Object.assign(les, { mode: 'cord', cord: 'T10', type: 'complete', shock: 0 })], ['c6', ['Midollo C6, dopo settimane', 'Cord C6, after weeks'], () => Object.assign(les, { mode: 'cord', cord: 'C6', type: 'complete', shock: 0 })],
+  ['fem', ['Nervo femorale destro', 'Right femoral nerve'], () => Object.assign(les, { mode: 'nerve', nerve: 'femoral', side: 'R' })], ['s1', ['Ernia L5–S1 destra', 'Right L5–S1 disc'], () => Object.assign(les, { mode: 'root', disc: 'L5-S1', side: 'R' })],
+  ['stroke', ['Ictus cerebrale media sinistra', 'Left middle cerebral stroke'], () => Object.assign(les, { mode: 'stroke', stroke: 'mca', side: 'L' })], ['cauda', ['Cauda equina', 'Cauda equina'], () => Object.assign(les, { mode: 'cord', cord: 'L3', type: 'cauda' })]];
+function renderReflex() {
+  return `<div class="wrap"><h2>${IT() ? 'Il martelletto' : 'The reflex hammer'}</h2>
+  <div class="card" style="margin-bottom:12px"><div class="small muted">${IT() ? 'Paziente' : 'Patient'}: <b style="color:var(--ink)">${lesionSummary()}</b></div>
+    <div class="row" style="margin-top:8px">${PRESETS.map(([k, n]) => `<button data-pre="${k}">${t(n)}</button>`).join('')}</div>
+    ${les.mode === 'cord' && les.type !== 'cauda' ? `<label class="chk"><input type="checkbox" id="shk" ${les.shock ? 'checked' : ''}> ${IT() ? 'Fase acuta: shock spinale' : 'Acute phase: spinal shock'}</label>` : ''}
+    <div style="margin-top:8px">${lessonBtn(3)}</div></div>
+  <div class="rf">${REFLEXES.map(rf => `<div class="card"><h3>${t(rf.n)} <span class="pill">${rf.seg.join('–')}</span></h3><p class="small muted" style="min-height:60px">${t(rf.how)}</p>
+    <div class="row" style="justify-content:space-around">${['R', 'L'].map(s => `<div style="text-align:center">${limbSVG(rf, `lb-${rf.id}-${s}`)}<br><button data-ham="${rf.id}" data-s="${s}">🔨 ${s === 'R' ? (IT() ? 'destra' : 'right') : (IT() ? 'sinistra' : 'left')}</button><div id="rr-${rf.id}-${s}" style="min-height:26px;margin-top:4px"></div></div>`).join('')}</div></div>`).join('')}</div>
+  <div class="card" style="margin-top:12px"><table class="t"><tr><th></th><th>${IT() ? 'Primo motoneurone (encefalo, midollo)' : 'Upper motor neuron (brain, cord)'}</th><th>${IT() ? 'Secondo motoneurone (radice, nervo)' : 'Lower motor neuron (root, nerve)'}</th></tr>
+    <tr><td>${IT() ? 'Tono' : 'Tone'}</td><td>${IT() ? 'spastico (dopo la fase acuta)' : 'spastic (after the acute phase)'}</td><td>${IT() ? 'flaccido' : 'flaccid'}</td></tr>
+    <tr><td>${IT() ? 'Riflessi' : 'Reflexes'}</td><td>${IT() ? 'vivaci, clono' : 'brisk, clonus'}</td><td>${IT() ? 'ridotti o assenti' : 'reduced or absent'}</td></tr>
+    <tr><td>Babinski</td><td>${IT() ? 'positivo' : 'positive'}</td><td>${IT() ? 'assente' : 'absent'}</td></tr>
+    <tr><td>${IT() ? 'Atrofia' : 'Wasting'}</td><td>${IT() ? 'scarsa, tardiva' : 'little, late'}</td><td>${IT() ? 'marcata, fascicolazioni' : 'marked, fasciculations'}</td></tr></table></div></div>`;
+}
+function bindReflex() {
+  document.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { PRESETS.find(p => p[0] === b.dataset.pre)[2](); render(); });
+  const s = $('shk'); if (s) s.onchange = () => { les.shock = s.checked ? 1 : 0; render(); };
+  document.querySelectorAll('[data-ham]').forEach(b => b.onclick = () => hammer(REFLEXES.find(r => r.id === b.dataset.ham), b.dataset.s));
+}
+APP.views.reflex = { html: renderReflex, bind: bindReflex };
+
+/* ================= scheda Ernia ================= */
+function discSVG() {
+  const D = DISCS[les.disc], cerv = D.cerv, R = les.side === 'R', sx = R ? -1 : 1, cen = les.central;
+  const her = cen ? `<path d="M100 92 C88 100 86 118 100 124 C114 118 112 100 100 92 Z" fill="#7fc6e0" stroke="#3b7d96" stroke-width="2"/>` : `<path d="M${100 + sx * 18} 90 C${100 + sx * 22} 104 ${100 + sx * 38} 118 ${100 + sx * 48} 116 C${100 + sx * 50} 104 ${100 + sx * 40} 92 ${100 + sx * 30} 88 Z" fill="#7fc6e0" stroke="#3b7d96" stroke-width="2"/>`;
+  const L = IT() ? ['D', 'S'] : ['R', 'L'];
+  return `<svg viewBox="0 0 200 190" style="width:100%;max-width:340px;background:#0f171c;border-radius:12px;border:1px solid var(--line)">
+    <ellipse cx="100" cy="62" rx="62" ry="40" fill="#d8cdb7" stroke="#a99b80" stroke-width="3"/><ellipse cx="100" cy="64" rx="34" ry="20" fill="#9fd3e6"/>
+    <text x="100" y="68" text-anchor="middle" font-size="9" fill="#1d2a33">${IT() ? 'nucleo polposo' : 'nucleus pulposus'}</text><text x="100" y="32" text-anchor="middle" font-size="9" fill="#5b4f3a">${IT() ? 'anello fibroso' : 'annulus fibrosus'}</text>
+    <path d="M62 102 C60 140 140 140 138 102 L130 98 C128 128 72 128 70 98 Z" fill="#c9bea6"/><path d="M70 98 C72 128 128 128 130 98 Z" fill="#1d2a33"/>
+    ${cerv ? `<ellipse cx="100" cy="112" rx="22" ry="12" fill="#e9e1cf"/>` : Array.from({ length: 9 }, (_, i) => `<circle cx="${80 + (i % 5) * 10}" cy="${106 + Math.floor(i / 5) * 9}" r="3.5" fill="#f2c66d"/>`).join('')}
+    <circle cx="66" cy="104" r="6" fill="#f2c66d" stroke="${!cen && R ? '#ff6f5e' : '#000'}" stroke-width="${!cen && R ? 3 : 1}"/><circle cx="134" cy="104" r="6" fill="#f2c66d" stroke="${!cen && !R ? '#ff6f5e' : '#000'}" stroke-width="${!cen && !R ? 3 : 1}"/>
+    ${her}<path d="M76 150 L60 175 M124 150 L140 175" stroke="#c9bea6" stroke-width="10" stroke-linecap="round"/><path d="M92 140 L100 178 L108 140" fill="#c9bea6"/>
+    <text x="8" y="100" font-size="12" font-weight="700" fill="#9aa6ae">${L[0]}</text><text x="186" y="100" font-size="12" font-weight="700" fill="#9aa6ae">${L[1]}</text>
+    <text x="100" y="12" text-anchor="middle" font-size="10" fill="#9aa6ae">${IT() ? 'sezione assiale, vista dai piedi' : 'axial section, seen from the feet'}</text></svg>`;
+}
+function renderDisc() {
+  if (les.mode !== 'root' && !(les.mode === 'cord' && les._fromDisc)) { les.mode = 'root'; }
+  const D = DISCS[les.disc];
+  return `<div class="wrap"><h2>${t(APP.tabs.disc)}</h2>
+  <div class="lay" style="grid-template-columns:300px 1fr 320px">
+    <div><div class="card"><h3>${IT() ? 'Livello' : 'Level'}</h3><div class="row">${Object.keys(DISCS).map(k => `<button data-dl="${k}" class="${les.disc === k ? 'on' : ''}">${k.replace('-', '–')}</button>`).join('')}</div>
+      <h3 style="margin-top:10px">${IT() ? 'Direzione' : 'Direction'}</h3><div class="row"><button data-cen="0" class="${!les.central ? 'on' : ''}">${IT() ? 'Posterolaterale' : 'Posterolateral'}</button><button data-cen="1" class="${les.central ? 'on' : ''}">${IT() ? 'Mediana voluminosa' : 'Large central'}</button></div>
+      ${!les.central ? `<div class="row" style="margin-top:6px">${['R', 'L'].map(s => `<button data-side="${s}" class="${les.side === s ? 'on' : ''}">${s === 'R' ? (IT() ? 'Destra' : 'Right') : (IT() ? 'Sinistra' : 'Left')}</button>`).join('')}</div>` : ''}
+      <div style="margin-top:12px;text-align:center">${discSVG()}</div></div>
+      <div class="card" style="margin-top:12px">${lessonBtn(4)}</div></div>
+    <div><div class="body" id="bodyFig">${bodySVG({ view: 'sens', pain: 1 })}</div>${keyHTML('sens', 1)}</div>
+    <div class="card">${les.central ? `<h3>${D.cerv ? (IT() ? 'Mielopatia cervicale' : 'Cervical myelopathy') : t(CORD.cauda.n)}</h3><p class="small">${D.cerv ? (IT() ? 'Un\'ernia mediana grande nel collo comprime il midollo: mani goffe, andatura instabile, riflessi vivaci e Babinski alle gambe, a volte disturbi della vescica. Valutazione urgente.' : 'A large central disc in the neck compresses the cord: clumsy hands, unsteady gait, brisk reflexes and Babinski in the legs, sometimes bladder problems. Urgent assessment.') : t(CORD.cauda.d)}</p>`
+      : `<h3>${IT() ? 'Radice colpita' : 'Root affected'}: ${D.root}</h3><p class="small"><b>${IT() ? 'Dolore e formicolio' : 'Pain and tingling'}:</b> ${t(D.pain)}</p><p class="small"><b>${IT() ? 'Debolezza' : 'Weakness'}:</b> ${t(D.weak)}</p><p class="small"><b>${IT() ? 'Riflessi' : 'Reflexes'}:</b> ${t(D.refl)}</p><p class="small"><b>Test:</b> ${t(D.test)}</p>`}
+      <div class="fb small"><b>${IT() ? 'Segni d\'allarme' : 'Red flags'}:</b> ${IT() ? 'anestesia a sella, ritenzione o incontinenza, debolezza progressiva o bilaterale, febbre, storia di tumore → valutazione urgente.' : 'saddle anaesthesia, retention or incontinence, progressive or bilateral weakness, fever, history of cancer → urgent assessment.'}</div>
+      <p class="small muted" style="margin-top:10px">${IT() ? 'Nella zona lombare l\'ernia posterolaterale colpisce la radice che scende al livello sotto; nel collo la radice porta il numero della vertebra sotto.' : 'In the lumbar spine a posterolateral disc hits the root descending to the level below; in the neck the root carries the number of the vertebra below.'}</p>
+      <button id="dRef">${IT() ? 'Prova i riflessi di questo paziente →' : 'Test this patient\'s reflexes →'}</button></div>
+  </div></div>`;
+}
+function setDiscLesion() {
+  if (!les.central) { les.mode = 'root'; les._fromDisc = 0; return; }
+  const D = DISCS[les.disc]; les._fromDisc = 1; les.mode = 'cord';
+  if (D.cerv) Object.assign(les, { type: 'central', cord: les.disc.split('-')[0] }); else Object.assign(les, { type: 'cauda', cord: les.disc.split('-')[0] });
+}
+function bindDisc() {
+  const q = (s, f) => document.querySelectorAll(s).forEach(b => b.onclick = () => { f(b); setDiscLesion(); render(); });
+  q('[data-dl]', b => les.disc = b.dataset.dl); q('[data-cen]', b => les.central = +b.dataset.cen); q('[data-side]', b => les.side = b.dataset.side);
+  $('dRef').onclick = () => go('reflex');
+}
+APP.views.disc = { html: () => { setDiscLesion(); return renderDisc(); }, bind: bindDisc };
+
+/* ================= scheda Ictus ================= */
+function brainSVG() {
+  const sel = les.stroke, R = les.side === 'R';
+  const tr = (id, d, col, extra = '') => `<path class="terr" data-tr="${id}" d="${d}" fill="${col}" opacity="${sel === id ? 1 : .45}" ${extra}><title>${esc(t(STROKES[id].n))}</title></path>`;
+  const g = tr('mca', 'M90 128 C110 75 170 56 230 56 C280 58 310 72 330 100 C335 130 330 160 315 175 C300 190 280 200 250 200 C215 210 150 212 115 200 C80 185 75 160 90 128 Z', '#ff6f5e') +
+    tr('aca', 'M66 128 C80 62 160 30 230 34 C292 37 335 60 352 88 L330 100 C310 72 280 58 230 56 C170 56 110 75 90 128 Z', '#f2c66d') +
+    tr('pca', 'M330 100 L352 88 C372 110 384 138 382 160 C380 196 352 216 322 216 C296 226 266 228 240 222 L250 200 C280 200 300 190 315 175 C330 160 335 130 330 100 Z', '#6fb6ff') +
+    tr('basilar', 'M252 214 L276 214 L280 292 L256 292 Z', '#5ec98b') +
+    `<ellipse class="terr" data-tr="pica" cx="322" cy="250" rx="46" ry="24" fill="#b07ad8" opacity="${sel === 'pica' ? 1 : .45}"><title>${esc(t(STROKES.pica.n))}</title></ellipse>` +
+    `<circle class="terr" data-tr="lacunar" cx="212" cy="138" r="14" fill="#e5484d" stroke-dasharray="4 3" opacity="${sel === 'lacunar' ? 1 : .5}"><title>${esc(t(STROKES.lacunar.n))}</title></circle>`;
+  const labels = [['ACA', 200, 48], ['MCA', 190, 168], ['PCA', 350, 170], ['PICA', 322, 255], [IT() ? 'basilare' : 'basilar', 266, 300], [IT() ? 'capsula' : 'capsule', 212, 117]].map(([s, x, y]) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b1115" pointer-events="none" ${R ? `transform="translate(${2 * x},0) scale(-1,1)"` : ''}>${s}</text>`).join('');
+  return `<svg viewBox="0 0 440 310" style="width:100%;background:#0f171c;border-radius:12px;border:1px solid var(--line)"><g ${R ? 'transform="translate(440,0) scale(-1,1)"' : ''}>
+    <path d="M60 150 C60 70 150 30 230 35 C320 40 384 90 384 150 C384 200 352 218 320 218 C300 232 260 236 230 226 C200 240 140 236 110 216 C70 206 60 180 60 150 Z" fill="#2a343d"/>${g}${labels}</g>
+    <text x="${R ? 410 : 30}" y="22" text-anchor="middle" font-size="11" fill="#9aa6ae">${IT() ? 'fronte' : 'front'}</text></svg>`;
+}
+function fieldSVG() {
+  const S = les.stroke, hemi = S === 'pca' || S === 'mca', darkRight = les.side === 'L';
+  const eye = cx => `<circle cx="${cx}" cy="40" r="30" fill="#f2f0ea"/>${hemi ? `<path d="M${cx} 10 A30 30 0 0 ${darkRight ? 1 : 0} ${cx} 70 Z" fill="#111"/>` : ''}<circle cx="${cx}" cy="40" r="3" fill="#e5484d"/>`;
+  return `<svg viewBox="0 0 180 80" style="width:180px">${eye(45)}${eye(135)}</svg><div class="small muted">${IT() ? 'Campo visivo: occhio sinistro e destro' : 'Visual field: left and right eye'}${hemi ? (IT() ? ' — emianopsia omonima' : ' — homonymous hemianopia') : ''}</div>`;
+}
+function renderStroke() {
+  les.mode = 'stroke'; const S = STROKES[les.stroke];
+  return `<div class="wrap"><h2>${IT() ? 'Ictus per territorio arterioso' : 'Stroke by arterial territory'}</h2>
+  <div class="lay" style="grid-template-columns:minmax(300px,1fr) minmax(260px,.9fr) 320px">
+    <div><div class="card"><div class="row" style="margin-bottom:8px">${IT() ? 'Emisfero' : 'Hemisphere'}: ${['L', 'R'].map(s => `<button data-side="${s}" class="${les.side === s ? 'on' : ''}">${s === 'R' ? (IT() ? 'destro' : 'right') : (IT() ? 'sinistro' : 'left')}</button>`).join('')}</div>${brainSVG()}
+      <div class="list" style="margin-top:8px">${Object.entries(STROKES).map(([k, s]) => `<button data-tr="${k}" class="${les.stroke === k ? 'on' : ''}">${t(s.n)}</button>`).join('')}</div></div>
+      <div class="card" style="margin-top:12px">${lessonBtn(5)}</div></div>
+    <div><div class="row" style="margin-bottom:8px">${[['mot', ['Movimento', 'Movement']], ['sens', ['Sensibilità', 'Sensation']]].map(([k, n]) => `<button data-view="${k}" class="${les.view === k ? 'on' : ''}">${t(n)}</button>`).join('')}</div>
+      <div class="body" id="bodyFig">${bodySVG({ view: les.view === 'sens' ? 'sens' : 'mot' })}</div>${keyHTML(les.view === 'sens' ? 'sens' : 'mot')}</div>
+    <div class="card"><h3>${t(S.n)}</h3><p class="small">${t(S.signs)}</p><div style="text-align:center;margin:6px 0">${fieldSVG()}</div><p class="small"><b>${IT() ? 'Assistenza' : 'Nursing care'}:</b> ${t(S.care)}</p>
+      <div class="fb small"><b>BE-FAST</b>: ${IT() ? 'equilibrio, occhi, faccia, braccio, parola, tempo. Ora d\'esordio, glicemia, nulla per bocca fino allo screening della deglutizione.' : 'balance, eyes, face, arm, speech, time. Time of onset, blood glucose, nothing by mouth until a swallow screen.'}</div>
+      <button id="sRef" style="margin-top:8px">${IT() ? 'Riflessi di questo paziente →' : 'This patient\'s reflexes →'}</button></div>
+  </div></div>`;
+}
+function bindStroke() {
+  document.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { les.stroke = b.dataset.tr; if (les.stroke === 'pica') les.view = 'sens'; else if (les.view === 'sens' && b.dataset.tr !== 'pica') les.view = 'mot'; render(); });
+  document.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { les.side = b.dataset.side; render(); });
+  document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { les.view = b.dataset.view; render(); });
+  $('sRef').onclick = () => go('reflex');
+}
+APP.views.stroke = { html: renderStroke, bind: bindStroke };
+startApp();
+</script>
+</body>
+</html>

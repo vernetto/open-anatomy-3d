@@ -6,7 +6,8 @@ Poi:  npx wrangler pages deploy dist --project-name open-anatomy-3d --branch mai
 
 - site/: home, immagini, favicon, _headers → copiati in dist/.
 - apps/<app>/index.html: una pagina per app (Piede, Ginocchio, Cuore, Polmone, Paziente misterioso, Krebs, Cranio...).
-  Le app con copia=True portano con sé gli altri file della cartella (modelli, foto).
+  Le app con copia=True portano con sé gli altri file della cartella (modelli, foto);
+  extra=[...] aggiunge file di altre app (handling usa skeleton.glb e rig.json dello Scheletro).
 - apps/skeleton e apps/body: sorgenti veri (index.html, modelli .glb, lezioni, i18n): build-sito.py li
   incorpora in una pagina unica.
 - apps/catheter e apps/procedures: sorgenti veri (index.html, css/, js/, img/, tools/, tests/; erano i repository
@@ -107,6 +108,19 @@ APPS = {
                      subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
                            ('<html lang="it">', '<html lang="en">'),
                            ('<title>Lesioni da pressione – punti di carico, tempo, stadi</title>', '<title>Pressure injuries – load points, time, stages</title>')]),
+    'nerves': dict(lang_ls="('nerves-lang', l)", copia=True, img='nerves.jpg',
+                   title='Nerves and spinal cord – lesions, reflexes, disc herniation, stroke',
+                   desc='Cut the spinal cord or a peripheral nerve at a chosen level and see what no longer moves or feels on a dermatome and myotome body map. Cord syndromes (complete, Brown-Séquard, central, anterior, cauda equina), ten nerves, six reflexes with the hammer and spinal shock, disc herniation by root, stroke by arterial territory. Voice-guided lessons, clinical cases, a quiz and a manual. English and Italian.',
+                   subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
+                         ('<html lang="it">', '<html lang="en">'),
+                         ('<title>Nervi e midollo – lesioni, riflessi, ernia, ictus</title>', '<title>Nerves and spinal cord – lesions, reflexes, disc, stroke</title>')]),
+    'handling': dict(lang_ls="('handling-lang', l)", copia=True, img='handling.jpg',
+                     extra=['apps/skeleton/skeleton.glb', 'apps/skeleton/rig.json'],
+                     title='Spine and patient handling – load on the discs',
+                     desc='The 3D skeleton of a carer moving a patient up the bed, transferring to a wheelchair, getting a patient up from the floor or lifting a load: a live biomechanical model shows L5–S1 disc compression against the NIOSH limits, the right way and the wrong way. Sliders for height, distance, load, knees, back and twist, handling aids, voice-guided lessons, cases, a quiz and a manual. English and Italian.',
+                     subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
+                           ('<html lang="it">', '<html lang="en">'),
+                           ('<title>Colonna e movimentazione – il carico sui dischi</title>', '<title>Spine and patient handling – load on the discs</title>')]),
     'catheter': dict(single='tools/build-single.py', img='catheter.jpg',
                      title='Virtual Catheter Trainer – urinary catheterisation simulator',
                      desc='Practise urinary catheter insertion in men and women: equipment, catheter choice, patient preparation and asepsis, anatomy, then advance the catheter with a live resistance gauge (penoscrotal and bulbar curves, sphincter, prostate). Four clinical scenarios, scored assessment. English and Italian.',
@@ -226,6 +240,8 @@ def build(key):
             for f in os.listdir(src):
                 if f != 'index.html' and os.path.isfile(os.path.join(src, f)):
                     shutil.copyfile(os.path.join(src, f), os.path.join(DIST, key, f))
+        for f in a.get('extra', []):  # file presi da un'altra app (es. lo scheletro 3D), non duplicati nel repo
+            shutil.copyfile(os.path.join(ROOT, f), os.path.join(DIST, key, os.path.basename(f)))
         s = open(os.path.join(src, 'index.html'), encoding='utf8').read()
     for old, new in a['subs']:
         n = s.count(old)

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colonna e movimentazione – il carico sui dischi</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+#stage3d{height:620px;border-radius:14px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#1d2a33,#0c1216 75%);position:relative;overflow:hidden}
+#stage3d canvas{display:block;width:100%;height:100%;cursor:grab}
+#stage3d .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);text-align:center;padding:20px}
+.sl{display:grid;grid-template-columns:1fr 54px;gap:2px 8px;align-items:center;font-size:.85rem;margin:6px 0}
+.sl input{grid-column:1/3;width:100%}
+.sl b{text-align:right;font-weight:700}
+.gauge{position:relative;height:22px;border-radius:8px;background:linear-gradient(90deg,#2e7d5b 0%,#2e7d5b 42%,#c9a23c 42%,#c9a23c 80%,#b33a3a 80%);border:1px solid var(--line)}
+.gauge i{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 6px #000;transition:left .25s}
+.gauge span{position:absolute;top:24px;font-size:.7rem;color:var(--mute);transform:translateX(-50%)}
+.big{font-size:2rem;font-weight:800;line-height:1.1}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:.85rem}
+.kv b{text-align:right}
+.tb{display:flex;gap:6px;margin:8px 0}.tb button{flex:1}
+.tb button.bad.on{background:#b33a3a!important;border-color:#b33a3a!important;color:#fff}
+.tb button.good.on{background:#2e7d5b!important;border-color:#2e7d5b!important;color:#fff}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0}
+.rules li{counter-increment:r;padding:8px 0 8px 40px;position:relative;border-bottom:1px solid var(--line)}
+.rules li::before{content:counter(r);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#111;font-weight:800;display:flex;align-items:center;justify-content:center}
+.aids{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+</style>
+</head>
+<body>
+<header id="top"><h1 id="ttl"></h1><nav id="tabs"></nav><span class="sp"></span><button id="bVoice"></button><button id="bSet">⚙</button><button id="bLang"></button></header>
+<main id="main"></main>
+<div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">✕</button></div>
+<div id="toast"></div><div id="set"></div>
+<script src="content.js"></script>
+<script>
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('handling-lang', urlLang); } catch (e) {}
+let lang = localStorage.getItem('handling-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+
+/* stato: compito, tecnica (bad|good|custom), parametri della postura */
+const STAND = { bed: 0, reach: .12, grip: .8, load: 0, knee: 0, neutral: 1, twist: 0, aid: 'none' };
+const H = { task: 'box', tech: 'bad', p: Object.assign({}, TASKS.box.bad) };
+function setTask(k, tech) {
+  H.task = k; H.tech = tech || H.tech || 'bad';
+  if (k === 'stand') { H.p = Object.assign({}, STAND); H.tech = 'custom'; return; }
+  if (H.tech === 'custom') H.tech = 'bad';
+  H.p = Object.assign({}, TASKS[k][H.tech]);
+}
+const APP = {
+  key: 'handling', icon: '🦴', title: ['Colonna e movimentazione', 'Spine and patient handling'],
+  tabs: { lab: ['Laboratorio 3D', '3D lab'], rules: ['Regole e ausili', 'Rules and aids'] },
+  order: ['lab', 'rules'],
+  intro: ['Lo scheletro dell\'operatore mentre sposta un paziente, lo trasferisce in carrozzina, lo rialza da terra o solleva un carico: il modello calcola in tempo reale quanto viene schiacciato il disco L5–S1, confrontato con i limiti NIOSH. Prova il modo sbagliato e quello giusto, muovi i cursori, ascolta le lezioni guidate.',
+    'The carer\'s skeleton while moving a patient up the bed, transferring them to a wheelchair, getting them up from the floor or lifting a load: the model computes in real time how hard the L5–S1 disc is squeezed, against the NIOSH limits. Try the wrong way and the right way, move the sliders, listen to the guided lessons.'],
+  cards: [['lab', ['5 compiti, modo giusto e sbagliato', '5 tasks, right and wrong way']], ['rules', ['10 regole, 7 ausili', '10 rules, 7 aids']], ['cases', ['3 casi in reparto', '3 ward cases']], ['quiz', ['16 domande', '16 questions']], ['manual', ['6 capitoli', '6 chapters']]],
+  foot: ['Modello biomeccanico statico e semplificato (operatore di 70 kg, piano sagittale) a scopo didattico: i valori sono indicativi. Scheletro 3D: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan.',
+    'A static, simplified biomechanical model (70 kg carer, sagittal plane) for teaching: values are indicative. 3D skeleton: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan.'],
+  action(k, v) {
+    if (k === 'task') setTask(v, H.tech === 'custom' ? 'bad' : H.tech);
+    else if (k === 'tech') { H.tech = v; if (H.task !== 'stand') H.p = Object.assign({}, TASKS[H.task][v]); }
+    else if (k === 'stand') setTask('stand');
+    else if (k === 'free') H.tech = 'custom';
+    else if (k in H.p) { H.p[k] = +v; H.tech = 'custom'; }
+  },
+  views: {}
+};
+</script>
+<script src="kit.js"></script>
+<script>
+const SL = [['grip', ['Altezza delle mani dal piano', 'Hand height above surface'], 0, 1.2, .01, 'm'], ['reach', ['Distanza delle mani dalle caviglie', 'Hand distance from the ankles'], .1, .75, .01, 'm'],
+  ['load', ['Forza alle mani', 'Force at the hands'], 0, 40, 1, 'kg'], ['knee', ['Ginocchia piegate', 'Knees bent'], 0, 1, .05, '%'], ['twist', ['Torsione del busto', 'Trunk twist'], 0, 45, 1, '°'], ['bed', ['Altezza del piano', 'Surface height'], 0, 1, .01, 'm']];
+const fmtSl = (k, v) => k === 'knee' ? Math.round(v * 100) + '%' : k === 'load' ? v + ' kg' : k === 'twist' ? v + '°' : v.toFixed(2) + ' m';
+function renderLab() {
+  const T = TASKS[H.task];
+  return `<div class="wrap"><h2>${t(APP.tabs.lab)}</h2>
+  <div class="lay" style="grid-template-columns:280px 1fr 330px">
+    <div><div class="card"><h3>${IT() ? 'Compito' : 'Task'}</h3><div class="list">${Object.entries(TASKS).map(([k, x]) => `<button data-task="${k}" class="${H.task === k ? 'on' : ''}">${t(x.n)}</button>`).join('')}<button data-task="stand" class="${H.task === 'stand' ? 'on' : ''}">${IT() ? 'In piedi, a riposo' : 'Standing at rest'}</button></div>
+      ${T ? `<div class="tb"><button class="bad ${H.tech === 'bad' ? 'on' : ''}" data-tech="bad">✗ ${t(T.bt)}</button><button class="good ${H.tech === 'good' ? 'on' : ''}" data-tech="good">✓ ${t(T.gt)}</button></div><p class="small muted" style="margin:0">${t(T.d)}</p>` : ''}</div>
+      <div class="card" style="margin-top:12px"><h3>${IT() ? 'Prova tu' : 'Try it'}</h3>
+      ${SL.map(([k, n, a, b, s]) => `<label class="sl"><span>${t(n)}</span><b id="v-${k}">${fmtSl(k, H.p[k])}</b><input type="range" data-sl="${k}" min="${a}" max="${b}" step="${s}" value="${H.p[k]}"></label>`).join('')}
+      <div class="row" style="margin-top:6px"><button data-nt="1" class="${H.p.neutral ? 'on' : ''}">${IT() ? 'Schiena neutra' : 'Neutral back'}</button><button data-nt="0" class="${!H.p.neutral ? 'on' : ''}">${IT() ? 'Schiena curva' : 'Rounded back'}</button></div></div>
+      <div class="card" style="margin-top:12px">${LESSONS.map((_, i) => lessonBtn(i)).join('<div style="height:6px"></div>')}</div></div>
+    <div><div id="stage3d"><div class="ld" id="ld">${IT() ? 'Carico lo scheletro…' : 'Loading the skeleton…'}</div></div>
+      <p class="small muted" style="margin:6px 2px">${IT() ? 'Trascina per ruotare, rotellina per lo zoom. Il disco L5–S1 cambia colore con il carico; la freccia gialla è la forza alle mani, la linea rossa a terra la distanza orizzontale tra mani e disco.' : 'Drag to rotate, wheel to zoom. The L5–S1 disc changes colour with load; the yellow arrow is the force at the hands, the red line on the floor the horizontal distance between hands and disc.'}</p></div>
+    <div class="card" id="hud"><p class="muted">${IT() ? 'In attesa del modello…' : 'Waiting for the model…'}</p></div>
+  </div></div>`;
+}
+function bindLab() {
+  const q = (s, f) => document.querySelectorAll(s).forEach(b => b.onclick = () => { f(b); render(); });
+  q('[data-task]', b => setTask(b.dataset.task, H.tech === 'custom' ? 'bad' : H.tech));
+  q('[data-tech]', b => APP.action('tech', b.dataset.tech));
+  q('[data-nt]', b => { H.p.neutral = +b.dataset.nt; H.tech = 'custom'; });
+  document.querySelectorAll('[data-sl]').forEach(r => r.oninput = () => { const k = r.dataset.sl; H.p[k] = +r.value; H.tech = 'custom'; $('v-' + k).textContent = fmtSl(k, H.p[k]);
+    document.querySelectorAll('.tb button').forEach(b => b.classList.remove('on')); window.H3D && H3D.update(); });
+  if (window.H3D) H3D.attach($('stage3d'));
+}
+APP.views.lab = { html: renderLab, bind: bindLab };
+function renderRules() {
+  return `<div class="wrap"><h2>${t(APP.tabs.rules)}</h2><div class="lay" style="grid-template-columns:1fr 1fr">
+    <div class="card"><h3>${IT() ? 'Dieci regole' : 'Ten rules'}</h3><ol class="rules">${RULES.map(r => `<li>${t(r)}</li>`).join('')}</ol></div>
+    <div><div class="aids">${AIDS.map(a => `<div class="card"><h3>${t(a.n)}</h3><p class="small" style="margin:0">${t(a.d)}</p></div>`).join('')}</div>
+      <div class="card" style="margin-top:12px"><h3>${IT() ? 'Quale ausilio?' : 'Which aid?'}</h3><table class="t">
+        <tr><th>${IT() ? 'Il paziente…' : 'The patient…'}</th><th>${IT() ? 'Ausilio' : 'Aid'}</th></tr>
+        <tr><td>${IT() ? 'collabora e sta in piedi' : 'helps and stands'}</td><td>${IT() ? 'supervisione, cintura, disco girevole' : 'supervision, belt, turntable'}</td></tr>
+        <tr><td>${IT() ? 'carica in parte, tronco stabile' : 'bears some weight, stable trunk'}</td><td>${IT() ? 'tavoletta, sollevatore attivo' : 'transfer board, stand aid'}</td></tr>
+        <tr><td>${IT() ? 'non collabora o non carica' : 'cannot help or bear weight'}</td><td>${IT() ? 'sollevatore passivo; a letto telo ad alto scorrimento' : 'passive hoist; in bed a slide sheet'}</td></tr>
+        <tr><td>${IT() ? 'è caduto' : 'has fallen'}</td><td>${IT() ? 'valutazione, poi sollevatore o cuscino di sollevamento' : 'assessment, then hoist or lifting cushion'}</td></tr></table>
+        <div class="fb small">${IT() ? 'Limiti per il disco L5–S1 (NIOSH): 3400 N limite d\'azione, 6400 N limite massimo. Pesi limite di riferimento ISO 11228-1: 25 kg uomini, 20 kg donne, in condizioni ideali.' : 'L5–S1 disc limits (NIOSH): 3400 N action limit, 6400 N maximum. ISO 11228-1 reference mass: 25 kg men, 20 kg women, in ideal conditions.'}</div></div></div>
+  </div></div>`;
+}
+APP.views.rules = { html: renderRules, bind() {} };
+startApp();
+</script>
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const D = Math.PI / 180, V = (a) => new THREE.Vector3(...a);
+const get = (u, type) => new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('GET', u); x.responseType = type; x.onload = () => (x.status === 200 || x.status === 0) && x.response ? res(x.response) : rej(new Error(u + ' ' + x.status)); x.onerror = () => rej(new Error(u)); x.send(); });
+
+/* ---------- scena ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = .6;
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x332a22, 1.1)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2, 3, 2); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(34, 1, .01, 30); camera.position.set(2.45, 1.2, -.55);
+const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(-.1, .7, .3); controls.enableDamping = true; controls.minDistance = .6; controls.maxDistance = 6;
+const floor = new THREE.Mesh(new THREE.CircleGeometry(2.6, 64), new THREE.MeshStandardMaterial({ color: 0x24303a, roughness: .95 })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const grid = new THREE.GridHelper(5, 25, 0x3a4853, 0x2c3740); grid.position.y = .001; scene.add(grid);
+
+/* ---------- modello e rig (dallo Scheletro) ---------- */
+let rig, gltf;
+try {
+  // nel sito i due file sono copiati accanto alla pagina da build.py; in sviluppo si leggono dall'app Scheletro
+  const two = (f, ty) => get(f, ty).catch(() => get('../skeleton/' + f, ty));
+  const [buf, txt] = await Promise.all([two('skeleton.glb', 'arraybuffer'), two('rig.json', 'text')]);
+  rig = JSON.parse(txt); gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(buf, './');
+} catch (e) { const l = document.getElementById('ld'); if (l) l.textContent = (IT() ? 'Il modello non si è caricato: ' : 'The model did not load: ') + e.message; throw e; }
+const N = rig.names, J = rig.J, K = rig.K, F = {}; for (const f in N) F[N[f].en] = f;
+const discC = l => V(K.disc[F['intervertebral disk of ' + l]]);
+const ORD = ['first', 'second', 'third', 'fourth', 'fifth'];
+const avg = (...a) => a.reduce((s, v) => s.add(v), new THREE.Vector3()).multiplyScalar(1 / a.length);
+const P = {
+  hip: avg(V(J.hip_right.p), V(J.hip_left.p)), s1: discC('fifth lumbar vertebra'), t12: discC('twelfth thoracic vertebra'), c7: discC('seventh cervical vertebra'),
+  L: ORD.map(o => discC(o + ' lumbar vertebra')) // pivot di L1..L5 = disco sotto
+};
+const G = {}, PIV = {};
+function mk(name, parent, pw) { const g = new THREE.Group(); g.name = name; PIV[name] = pw.clone(); if (parent) { g.position.copy(pw).sub(PIV[parent.name]); parent.add(g); } else { g.position.copy(pw); scene.add(g); } G[name] = g; return g; }
+mk('root', null, P.hip);
+let par = G.root; for (let i = 4; i >= 0; i--) par = mk('L' + (i + 1), par, P.L[i]);
+mk('thx', G.L1, P.t12); mk('head', G.thx, P.c7);
+const SIDES = { R: 'right', L: 'left' }, ARM0 = {};
+for (const [s, w] of Object.entries(SIDES)) {
+  mk('sh' + s, G.thx, V(J['shoulder_' + w].p)); mk('el' + s, G['sh' + s], V(J['elbow_' + w].p)); mk('wr' + s, G['el' + s], V(J['wrist_' + w].c));
+  mk('th' + s, G.root, V(J['hip_' + w].p)); mk('sk' + s, G['th' + s], V(J['knee_' + w].p)); mk('ft' + s, G['sk' + s], avg(V(J['ankle_' + w].med), V(J['ankle_' + w].lat)));
+  const tip = V(K['hand_' + w]['middle finger'].ends.slice(-1)[0].dist), grip = PIV['wr' + s].clone().lerp(tip, .45);
+  ARM0[s] = { grip, lu: PIV['sh' + s].distanceTo(PIV['el' + s]), lf: PIV['el' + s].distanceTo(grip),
+    a0u: Math.atan2(PIV['el' + s].z - PIV['sh' + s].z, PIV['sh' + s].y - PIV['el' + s].y), a0f: Math.atan2(grip.z - PIV['el' + s].z, PIV['el' + s].y - grip.y) };
+}
+const ANK0 = PIV.ftR.clone();
+function groupOf(en, reg) {
+  const s = /\bright\b/.test(en) ? 'R' : /\bleft\b/.test(en) ? 'L' : '';
+  if (/hip bone|sacrum|coccyx/.test(en) || en === 'intervertebral disk of fifth lumbar vertebra') return 'root';
+  let m = en.match(/^(first|second|third|fourth|fifth) lumbar vertebra$/); if (m) return 'L' + (ORD.indexOf(m[1]) + 1);
+  m = en.match(/^intervertebral disk of (first|second|third|fourth) lumbar vertebra$/); if (m) return 'L' + (ORD.indexOf(m[1]) + 2);
+  if (en === 'intervertebral disk of twelfth thoracic vertebra') return 'L1';
+  if (reg === 'Skull' || /cervical|atlas|axis/.test(en)) return en === 'intervertebral disk of seventh cervical vertebra' ? 'thx' : 'head';
+  if (/humerus/.test(en)) return 'sh' + s; if (/radius|ulna/.test(en)) return 'el' + s;
+  if (/scapula|clavicle/.test(en)) return 'thx';
+  if (reg.includes('upper limb')) return 'wr' + s;
+  if (/femur/.test(en)) return 'th' + s; if (/patella|tibia|fibula/.test(en)) return 'sk' + s;
+  if (reg.includes('lower limb')) return 'ft' + s;
+  return 'thx';
+}
+const boneMat = new THREE.MeshStandardMaterial({ color: 0xe8dcc2, roughness: .6, metalness: 0 });
+const DISCMAT = {}, CENT = {}; const cAcc = {};
+gltf.scene.updateMatrixWorld(true);
+gltf.scene.traverse(o => {
+  if (!o.isMesh) return; let p = o; while (p && !/^(FMA\d+|BP\d+|ZA_[A-Z0-9_]+)/.test(p.name)) p = p.parent; if (!p) return;
+  const id = p.name.match(/^(FMA\d+|BP\d+|ZA_[A-Z0-9_]+)/)[0], n = N[id]; if (!n) return;
+  const og = o.geometry, pos = og.attributes.position, nor = og.attributes.normal, A = new Float32Array(pos.count * 3), B = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) { A[3 * i] = pos.getX(i); A[3 * i + 1] = pos.getY(i); A[3 * i + 2] = pos.getZ(i); B[3 * i] = nor.getX(i); B[3 * i + 1] = nor.getY(i); B[3 * i + 2] = nor.getZ(i); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(A, 3)); g.setAttribute('normal', new THREE.BufferAttribute(B, 3)); g.setIndex(og.index);
+  g.applyMatrix4(o.matrixWorld); g.computeBoundingSphere();
+  const grp = groupOf(n.en, n.reg); let mat = boneMat;
+  const dm = n.en.match(/^intervertebral disk of (first|second|third|fourth|fifth) lumbar|^intervertebral disk of twelfth thoracic/);
+  if (dm) { mat = new THREE.MeshStandardMaterial({ color: 0x9fd3e6, roughness: .4, emissive: 0x000000 }); DISCMAT[dm[1] ? 'L' + (ORD.indexOf(dm[1]) + 1) : 'T12'] = mat; }
+  else if (n.g === 'disco' || n.g === 'cartilagine') mat = new THREE.MeshStandardMaterial({ color: 0xa9c2cc, roughness: .45 });
+  const m = new THREE.Mesh(g, mat); m.position.copy(PIV[grp]).negate(); G[grp].add(m);
+  const c = g.boundingSphere.center, a = cAcc[grp] || (cAcc[grp] = [new THREE.Vector3(), 0]); const w = g.boundingSphere.radius ** 3; a[0].addScaledVector(c, w); a[1] += w;
+});
+for (const k in cAcc) CENT[k] = cAcc[k][0].multiplyScalar(1 / cAcc[k][1]);
+const wp = (grp, Pt) => G[grp].localToWorld(Pt.clone().sub(PIV[grp]));
+
+/* ---------- oggetti di scena ---------- */
+const props = new THREE.Group(); scene.add(props);
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .7 }, o));
+const box = (w, h, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.position.set(x, y, z); props.add(m); return m; };
+function person(x, y, z, lying, c = 0x6fa8dc) {
+  const g = new THREE.Group(), M = mat(c, { roughness: .55 });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.16, 1.05, 6, 16), M), head = new THREE.Mesh(new THREE.SphereGeometry(.11, 20, 16), mat(0xd9b49a));
+  if (lying) { body.rotation.z = Math.PI / 2; head.position.set(-.8, 0, 0); } else { head.position.set(0, .7, 0); body.scale.set(1, .55, 1); body.position.y = .15; }
+  g.add(body, head); g.position.set(x, y, z); props.add(g); return g;
+}
+function bed(z0, top) { box(2.0, .12, .9, 0xd7dde2, -.55, top - .06, z0 + .45); box(2.0, Math.max(.02, top - .2), .8, 0x55636e, -.55, (top - .12) / 2, z0 + .45); }
+let arrow = null, lever = null;
+function buildProps(p) {
+  props.traverse(o => { if (o.geometry) o.geometry.dispose(); }); props.clear();
+  const z0 = ANK0.z, hy = p.bed + p.grip, hz = z0 + p.reach, task = H.task;
+  if (task === 'boost' || task === 'care') { bed(z0 + .2, p.bed); person(-.45, p.bed + .17, Math.max(z0 + .55, hz + .08), 1); if (task === 'boost' && p.aid === 'sheet') box(1.4, .01, .7, 0x7a5bd6, -.45, p.bed + .005, z0 + .62); }
+  if (task === 'transfer') { bed(z0 + .2, p.bed); person(.05, p.bed + .38, hz + .14, 0);
+    box(.5, .04, .5, 0x333a40, -.75, .48, z0 + .45); box(.5, .5, .04, 0x333a40, -.75, .75, z0 + .7); const wh = new THREE.Mesh(new THREE.TorusGeometry(.28, .025, 8, 32), mat(0x222)); wh.position.set(-.48, .3, z0 + .5); wh.rotation.y = Math.PI / 2; props.add(wh);
+    if (p.aid === 'board') box(.7, .02, .25, 0xc9a26b, -.4, p.bed + .02, z0 + .5); }
+  if (task === 'floor') { const lifted = p.aid === 'hoist'; const py = lifted ? .55 : .14; person(-.45, py, hz + .1, 1);
+    if (lifted) { box(.06, 1.75, .06, 0x9aa6ae, -1.25, .875, hz + .1); box(1.0, .06, .06, 0x9aa6ae, -.75, 1.75, hz + .1); box(.9, .05, .8, 0x9aa6ae, -1.0, .03, hz + .1);
+      for (const x of [-.75, -.3]) box(.015, 1.75 - py - .05, .015, 0xf2c66d, x, (1.75 + py) / 2, hz + .1); box(1.2, .02, .5, 0x7a5bd6, -.45, py - .17, hz + .1); } }
+  if (task === 'box' && p.load > 0) box(.34, .26, .3, 0xb08350, 0, Math.max(.13, hy - .02), hz + .1);
+  if (task === 'stand') {}
+  if (!['box', 'stand', 'floor', 'boost', 'care', 'transfer'].includes(task) && p.load > 0) box(.3, .2, .25, 0xb08350, 0, hy - .1, hz);
+}
+
+/* ---------- posa ---------- */
+const setX = (g, x, y = 0) => G[g].rotation.set(x, y, 0, 'XYZ');
+const LSHARE = [.15, .2, .22, .23, .2]; // L1..L5 (quota della flessione lombare)
+function pose(p, phi, ik) {
+  const kap = p.knee * 125 * D, al = kap * .4, gt = kap - al;
+  const fl = p.neutral ? Math.min(phi * .12, 8 * D) : Math.min(phi * .55, 50 * D), fp = phi - fl;
+  setX('root', fp); for (let i = 0; i < 5; i++) setX('L' + (i + 1), fl * LSHARE[i]); setX('thx', 0);
+  setX('head', -Math.min(phi * .45, 45 * D));
+  for (const s of ['R', 'L']) { setX('th' + s, -gt - fp); setX('sk' + s, kap); setX('ft' + s, -al); setX('sh' + s, 0); setX('el' + s, 0); setX('wr' + s, 0); }
+  G.root.position.copy(P.hip); G.root.updateMatrixWorld(true);
+  const a = G.ftR.getWorldPosition(new THREE.Vector3()); G.root.position.add(ANK0.clone().sub(a)); G.root.updateMatrixWorld(true);
+  return { fp, fl };
+}
+function armIK(s, T, thetaPar) {
+  const A = ARM0[s], S = G['sh' + s].getWorldPosition(new THREE.Vector3());
+  const dz = T.z - S.z, dy = S.y - T.y, d = clamp(Math.hypot(dz, dy), Math.abs(A.lu - A.lf) + .02, A.lu + A.lf - .001), a = Math.atan2(dz, dy);
+  const b = Math.acos(clamp((A.lu ** 2 + d * d - A.lf ** 2) / (2 * A.lu * d), -1, 1)), c = Math.acos(clamp((A.lf ** 2 + d * d - A.lu ** 2) / (2 * A.lf * d), -1, 1));
+  const ua = a - b, fa = a + c;
+  setX('sh' + s, -(ua - A.a0u) - thetaPar); setX('el' + s, -(fa - A.a0f) + (ua - A.a0u)); setX('wr' + s, 0);
+}
+function armReach(T) { const S = G.shR.getWorldPosition(new THREE.Vector3()); return Math.hypot(T.z - S.z, S.y - T.y) / (ARM0.R.lu + ARM0.R.lf); }
+let last = null;
+function solve() {
+  const p = H.p, stand = H.task === 'stand', T = new THREE.Vector3(0, p.bed + p.grip, ANK0.z + p.reach);
+  let phi = 0, r = { fp: 0, fl: 0 };
+  if (!stand) for (phi = 0; phi <= 125 * D; phi += D) { r = pose(p, phi); if (armReach(T) <= .985) break; }
+  else r = pose(p, 0);
+  phi = Math.min(phi, 125 * D);
+  if (!stand) for (const s of ['R', 'L']) { const Ts = T.clone(); Ts.x = G['sh' + s].getWorldPosition(new THREE.Vector3()).x * .8; armIK(s, Ts, phi); }
+  // torsione distribuita sulle vertebre lombari e sul torace
+  const tw = (p.twist || 0) * D; for (let i = 0; i < 5; i++) G['L' + (i + 1)].rotation.y = tw * .08; G.thx.rotation.y = tw * .6;
+  scene.updateMatrixWorld(true);
+  return Object.assign(r, { phi });
+}
+
+/* ---------- biomeccanica di L5–S1 ---------- */
+const BW = 70, g0 = 9.81;
+function loads(r) {
+  const p = H.p, Dk = wp('root', P.s1), fwd = g => new THREE.Vector3(0, 0, 1).applyQuaternion(G[g].getWorldQuaternion(new THREE.Quaternion()));
+  const pts = [[.081, wp('head', CENT.head)], [.216, wp('thx', CENT.thx).addScaledVector(fwd('thx'), .04)], [.139, wp('L3', CENT.L3).addScaledVector(fwd('L3'), .09)]];
+  for (const s of ['R', 'L']) pts.push([.028, wp('sh' + s, CENT['sh' + s])], [.016, wp('el' + s, CENT['el' + s])], [.006, wp('wr' + s, CENT['wr' + s])]);
+  const hands = avg(wp('wrR', ARM0.R.grip), wp('wrL', ARM0.L.grip));
+  let Wup = 0, M = 0; for (const [m, q] of pts) { Wup += m * BW * g0; M += m * BW * g0 * (q.z - Dk.z); }
+  const Fl = p.load * g0, dH = Math.max(0, hands.z - Dk.z); M += Fl * (hands.z - Dk.z);
+  const th = r.fp + r.fl * LSHARE[4], e = .055 - .012 * clamp(r.fl / (40 * D), 0, 1);
+  const Fm = Math.max(0, M) / e + 150, C = (Fm + (Wup + Fl) * Math.cos(th)) * (1 + .005 * (p.twist || 0)), Sh = (Wup + Fl) * Math.sin(th);
+  return { C, Fm, M, Sh, dH, th, hands, Dk, Wup };
+}
+const colOf = c => { const k = clamp(c / 6400, 0, 1.15); return new THREE.Color().setHSL(.36 * (1 - clamp(k, 0, 1)), .75, .5); };
+function discSVG(fl, C) {
+  const w = clamp(fl / (45 * D), 0, 1), sh = 14 * w, col = '#' + colOf(C).getHexString();
+  return `<svg viewBox="0 0 220 150" style="width:100%"><text x="10" y="14" font-size="10" fill="#9aa6ae">${IT() ? 'davanti' : 'front'}</text><text x="210" y="126" font-size="10" fill="#9aa6ae" text-anchor="end">${IT() ? 'dietro · radici' : 'back · roots'}</text>
+    <g transform="rotate(${-w * 10} 30 40)"><rect x="30" y="22" width="130" height="30" rx="6" fill="#d8cdb7"/><path d="M160 28 h40 v16 h-40z" fill="#c9bea6"/></g>
+    <path d="M30 ${56 - w * 2} L160 ${56 + w * 8} L160 ${84 - w * 4} L30 ${84 - w * 10} Z" fill="${col}" opacity=".85"/>
+    <ellipse cx="${92 + sh * 2.4}" cy="${70}" rx="${26 - w * 4}" ry="${9 - w * 3}" fill="#9fd3e6" stroke="#3b7d96"/>
+    <rect x="30" y="88" width="130" height="30" rx="6" fill="#d8cdb7"/><path d="M160 94 h40 v16 h-40z" fill="#c9bea6"/>
+    <circle cx="180" cy="72" r="6" fill="#f2c66d" stroke="${w > .5 ? '#ff6f5e' : '#000'}" stroke-width="${w > .5 ? 3 : 1}"/>
+    <text x="10" y="144" font-size="10" fill="#9aa6ae">${IT() ? 'L5–S1 di lato: nucleo' : 'L5–S1 side view: nucleus'} ${w > .3 ? (IT() ? 'spinto indietro' : 'pushed back') : (IT() ? 'centrato' : 'centred')}</text></svg>`;
+}
+function hud(r, L) {
+  const el = document.getElementById('hud'); if (!el) return;
+  const C = Math.round(L.C), lvl = C < 3400 ? 0 : C < 6400 ? 1 : 2, col = ['#5ec98b', '#f2c66d', '#ff6f5e'][lvl];
+  const verd = [[IT() ? 'Sotto il limite d\'azione' : 'Below the action limit'], [IT() ? 'Oltre il limite d\'azione (3400 N)' : 'Above the action limit (3400 N)'], [IT() ? 'Oltre il limite massimo (6400 N)' : 'Above the maximum limit (6400 N)']][lvl];
+  const tips = []; const p = H.p;
+  if (L.dH > .35) tips.push(IT() ? 'Mani lontane dal corpo: avvicina il carico o avvicinati.' : 'Hands far from the body: bring the load closer or step in.');
+  if (!p.neutral && r.fl > 15 * D) tips.push(IT() ? 'Schiena curva: il disco lavora in flessione, il nucleo va indietro.' : 'Rounded back: the disc works in flexion, the nucleus moves back.');
+  if (p.knee < .2 && p.bed + p.grip < .6) tips.push(IT() ? 'Piano basso a gambe tese: piega le ginocchia o alza il piano.' : 'Low surface with straight legs: bend the knees or raise the surface.');
+  if (p.twist > 10) tips.push(IT() ? 'Torsione sotto carico: gira con i piedi.' : 'Twisting under load: turn with your feet.');
+  if (p.load > 20) tips.push(IT() ? 'Carico elevato: usa un ausilio o lavora in due.' : 'Heavy load: use an aid or work in pairs.');
+  el.innerHTML = `<h3>${IT() ? 'Compressione sul disco L5–S1' : 'L5–S1 disc compression'}</h3>
+    <div class="big" style="color:${col}">${C.toLocaleString(IT() ? 'it' : 'en')} N</div><div class="small muted">≈ ${Math.round(C / g0)} kg · ${t(verd)}</div>
+    <div class="gauge" style="margin:12px 0 26px"><i style="left:${clamp(C / 8000, 0, 1) * 100}%"></i><span style="left:42.5%">3400</span><span style="left:80%">6400</span></div>
+    <div class="kv"><span>${IT() ? 'Flessione del tronco' : 'Trunk flexion'}</span><b>${Math.round(r.phi / D)}°</b><span>${IT() ? '…di cui nella schiena lombare' : '…of which in the lumbar spine'}</span><b>${Math.round(r.fl / D)}°</b>
+      <span>${IT() ? 'Distanza mani–disco' : 'Hands–disc distance'}</span><b>${Math.round(L.dH * 100)} cm</b><span>${IT() ? 'Forza alle mani' : 'Force at the hands'}</span><b>${p.load} kg</b>
+      <span>${IT() ? 'Momento su L5–S1' : 'Moment at L5–S1'}</span><b>${Math.round(Math.max(0, L.M))} N·m</b><span>${IT() ? 'Forza dei muscoli della schiena' : 'Back muscle force'}</span><b>${Math.round(L.Fm)} N</b>
+      <span>${IT() ? 'Taglio (scivolamento) sul disco' : 'Shear on the disc'}</span><b>${Math.round(L.Sh)} N</b></div>
+    <div style="margin-top:10px">${discSVG(r.fl, C)}</div>
+    ${tips.length ? `<div class="fb small">${tips.map(x => '• ' + x).join('<br>')}</div>` : `<div class="fb small" style="border-color:var(--ok)">${IT() ? 'Postura corretta: tronco vicino alla verticale, carico vicino.' : 'Good posture: trunk near upright, load close.'}</div>`}`;
+}
+function update() {
+  buildProps(H.p); const r = solve(), L = loads(r); last = { r, L };
+  for (const k in DISCMAT) { const f = k === 'L5' ? 1 : k === 'L4' ? .95 : .85, c = colOf(L.C * f); DISCMAT[k].color.copy(c); DISCMAT[k].emissive.copy(c).multiplyScalar(.35); }
+  if (arrow) scene.remove(arrow); if (lever) { scene.remove(lever); lever.geometry.dispose(); }
+  if (H.p.load > 0) { const len = .08 + H.p.load / 100; arrow = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), L.hands.clone().add(new THREE.Vector3(.26, 0, 0)), len, 0xf2c66d, .06, .04); scene.add(arrow); } else arrow = null;
+  lever = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(.26, .01, L.Dk.z), new THREE.Vector3(.26, .01, L.hands.z), new THREE.Vector3(.26, L.hands.y, L.hands.z), new THREE.Vector3(.26, .01, L.hands.z), new THREE.Vector3(.26, .01, L.Dk.z), new THREE.Vector3(.26, L.Dk.y, L.Dk.z)]), new THREE.LineBasicMaterial({ color: 0xff6f5e }));
+  scene.add(lever); hud(r, L);
+}
+let host = null;
+function attach(el) { host = el; const ld = el.querySelector('.ld'); if (ld) ld.remove(); el.appendChild(renderer.domElement); resize(); update(); }
+function resize() { if (!host) return; const w = host.clientWidth, h = host.clientHeight; if (!w) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(document.body);
+renderer.setAnimationLoop(() => { if (!renderer.domElement.isConnected) return; controls.update(); renderer.render(scene, camera); });
+window.H3D = { attach, update, get last() { return last; }, solve, loads, G, PIV, CENT, ARM0 };
+const st = document.getElementById('stage3d'); if (st) attach(st);
+</script>
+</body>
+</html>
