@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parto – il passaggio del feto nel bacino</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+#stage3d{height:600px;border-radius:14px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#2a2430,#0c1216 75%);position:relative;overflow:hidden}
+#stage3d canvas{display:block;width:100%;height:100%;cursor:grab}
+#stage3d .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);text-align:center;padding:20px}
+#stage3d .lab{position:absolute;left:12px;top:10px;font-size:.85rem;color:#e8e3d8;background:#0b1115cc;border-radius:8px;padding:5px 9px;pointer-events:none}
+.tl{display:flex;gap:8px;align-items:center;margin:8px 0}
+.tl input{flex:1}
+.moves{display:flex;gap:3px;margin:4px 0 0}
+.moves button{flex:1;font-size:.72rem;padding:4px 2px;line-height:1.15}
+.big{font-size:1.7rem;font-weight:800;line-height:1.1}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:.86rem}
+.kv b{text-align:right}
+table.t td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pt{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ex{width:100%;max-width:340px;display:block;margin:auto}
+.chips button{margin:0 4px 6px 0}
+</style>
+</head>
+<body>
+<header id="top"><h1 id="ttl"></h1><nav id="tabs"></nav><span class="sp"></span><button id="bVoice"></button><button id="bSet">⚙</button><button id="bLang"></button></header>
+<main id="main"></main>
+<div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">✕</button></div>
+<div id="toast"></div><div id="set"></div>
+<script src="content.js"></script>
+<script>
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('birth-lang', urlLang); } catch (e) {}
+let lang = localStorage.getItem('birth-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+
+/* stato condiviso con la scena 3D */
+const B = { t: 0, pres: 'oa', stance: 'supine', view: 'front', plane: 'all', play: false, speed: 1, ghost: 1, bladder: 0, hd: 'sob' };
+const APP = {
+  key: 'birth', icon: '👶', title: ['Parto', 'Childbirth'],
+  tabs: { passage: ['Il passaggio', 'The passage'], pelvis: ['Il bacino', 'The pelvis'], head: ['La testa fetale', 'The fetal head'], labour: ['Travaglio e assistenza', 'Labour and care'] },
+  order: ['passage', 'pelvis', 'head', 'labour'],
+  intro: ['La testa del feto attraversa un bacino femminile vero, ricostruito da una TAC: impegno, discesa, rotazione interna, estensione, restituzione e uscita delle spalle, con la stazione e i diametri che cambiano a ogni istante. Presentazioni favorevoli e sfavorevoli, posizioni per partorire, la testa fetale con suture e fontanelle, le fasi del travaglio e l\'assistenza. Lezioni guidate dalla voce, casi, quiz e manuale.',
+    'The baby\'s head passes through a real female pelvis rebuilt from a CT scan: engagement, descent, internal rotation, extension, restitution and delivery of the shoulders, with station and diameters changing moment by moment. Favourable and unfavourable presentations, birth positions, the fetal skull with sutures and fontanelles, the stages of labour and care. Voice-guided lessons, cases, quiz and manual.'],
+  cards: [['passage', ['Gli 8 tempi del parto in 3D', 'The 8 cardinal movements in 3D']], ['pelvis', ['Stretti e diametri misurati', 'Planes and measured diameters']], ['head', ['Suture, fontanelle, esplorazione', 'Sutures, fontanelles, examination']], ['labour', ['5 fasi, posizioni, emergenze', '5 stages, positions, emergencies']], ['cases', ['4 casi', '4 cases']], ['quiz', ['30 domande', '30 questions']]],
+  foot: ['Bacino 3D da una TAC del dataset TotalSegmentator (Wasserthal et al., 2023), CC BY 4.0; testa e corpo del feto schematici. Strumento didattico: non sostituisce la formazione ostetrica né i protocolli del punto nascita.',
+    '3D pelvis from a CT in the TotalSegmentator dataset (Wasserthal et al., 2023), CC BY 4.0; fetal head and body are schematic. A teaching tool: it does not replace midwifery training or local maternity protocols.'],
+  action(k, v) {
+    if (k === 't') { B.t = +v; B.play = false; }
+    else if (k === 'play') B.play = !!+v;
+    else if (k in B) B[k] = isNaN(+v) || v === '' ? v : (k === 'pres' || k === 'stance' || k === 'view' || k === 'plane' || k === 'hd' ? v : +v);
+    window.B3D && B3D.update();
+  },
+  leave() { B.play = false; },
+  views: {}
+};
+</script>
+<script src="kit.js"></script>
+<script>
+const R = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString(IT() ? 'it' : 'en');
+const stage = () => `<div id="stage3d"><div class="ld" id="ld">${IT() ? 'Carico il bacino…' : 'Loading the pelvis…'}</div><div class="lab" id="lab3"></div></div>`;
+const viewBtns = () => `<div class="row" style="margin:8px 0">${[['lat', ['Di lato', 'Side']], ['front', ['Di fronte', 'Front']], ['top', ['Dall\'alto', 'From above']], ['below', ['Dal basso', 'From below']]].map(([k, n]) => `<button data-view="${k}" class="${B.view === k ? 'on' : ''}">${t(n)}</button>`).join('')}</div>`;
+function moveAt(tt) { return MOVES.find(m => tt >= m.t0 && tt <= m.t1) || MOVES[MOVES.length - 1]; }
+
+/* ---------- scheda: il passaggio ---------- */
+function renderPassage() {
+  const m = moveAt(B.t);
+  return `<div class="wrap"><h2>${t(APP.tabs.passage)}</h2>
+  <div class="lay" style="grid-template-columns:270px 1fr 320px">
+    <div><div class="card"><h3>${IT() ? 'Presentazione' : 'Presentation'}</h3><div class="list">${Object.entries(PRES).map(([k, p]) => `<button data-pres="${k}" class="${B.pres === k ? 'on' : ''}">${t(p.n)}</button>`).join('')}</div>
+      <p class="small muted" style="margin:6px 0 0">${t(PRES[B.pres].d)}</p></div>
+      <div class="card" style="margin-top:12px"><h3>${IT() ? 'Posizione della donna' : 'Woman\'s position'}</h3><div class="list">${Object.entries(STANCES).map(([k, s]) => `<button data-stance="${k}" class="${B.stance === k ? 'on' : ''}">${t(s.n)}</button>`).join('')}</div>
+      <p class="small muted" style="margin:6px 0 0">${t(STANCES[B.stance].d)}</p>
+      <label class="chk"><input type="checkbox" id="ghost" ${B.ghost ? 'checked' : ''}> ${IT() ? 'Ossa trasparenti' : 'See-through bones'}</label>
+      <label class="chk"><input type="checkbox" id="blad" ${B.bladder ? 'checked' : ''}> ${IT() ? 'Mostra la vescica' : 'Show the bladder'}</label></div>
+      <div class="card" style="margin-top:12px">${[2, 3, 4].map(i => lessonBtn(i)).join('<div style="height:6px"></div>')}</div></div>
+    <div>${stage()}
+      <div class="tl"><button id="play" class="pri">${B.play ? '⏸' : '▶'}</button><input type="range" id="tt" min="0" max="1" step="0.002" value="${B.t}"><select id="spd">${[.5, 1, 2].map(s => `<option value="${s}" ${B.speed === s ? 'selected' : ''}>${s}×</option>`).join('')}</select></div>
+      <div class="moves">${MOVES.map(x => `<button data-mv="${x.t0 + (x.t1 - x.t0) * .9}" class="${x === m ? 'on' : ''}">${t(x.n)}</button>`).join('')}</div>
+      ${viewBtns()}</div>
+    <div class="card" id="hudP"></div>
+  </div></div>`;
+}
+function hudPassage(s) {
+  const el = $('hudP'); if (!el) return;
+  const m = moveAt(B.t), P = PRES[B.pres];
+  document.querySelectorAll('.moves button').forEach((b, i) => b.classList.toggle('on', MOVES[i] === m));
+  const tt = $('tt'); if (tt && document.activeElement !== tt) tt.value = B.t;
+  const D = HEAD_D[s.diam], fit = s.room - D.cm;
+  el.innerHTML = `<h3>${t(m.n)}</h3><p class="small">${t(m.d)}</p>
+    <div class="kv" style="margin-top:8px"><span>${IT() ? 'Stazione' : 'Station'}</span><b>${s.born ? (IT() ? 'nato' : 'born') : (s.station > 0 ? '+' : '') + R(s.station, 0)}</b>
+      <span>${IT() ? 'Posizione' : 'Position'}</span><b>${s.pos}</b>
+      ${s.born ? '' : `<span>${IT() ? 'Diametro della testa' : 'Head diameter'}</span><b>${R(D.cm)} cm</b><span style="grid-column:1/3" class="small muted">${t(D.n)}</span>
+      <span>${IT() ? 'Spazio nel bacino' : 'Room in the pelvis'}</span><b>${R(s.room)} cm</b><span style="grid-column:1/3" class="small muted">${t(s.roomName)}</span>`}</div>
+    ${s.born ? `<div class="fb small" style="border-color:var(--ok)">${IT() ? 'La testa è nata. Ora contano le spalle: il diametro biacromiale (circa 12 cm) deve ruotare nell\'antero-posteriore dello stretto inferiore.' : 'The head is born. Now the shoulders matter: the bisacromial diameter (about 12 cm) has to rotate into the anteroposterior diameter of the outlet.'}</div>` : `<div class="fb small" style="border-color:${fit >= 0 ? 'var(--ok)' : fit > -1.5 ? 'var(--acc2)' : 'var(--acc)'}">${s.arrest ? (IT() ? '⛔ La testa non si impegna: il diametro che si presenta è più grande dello stretto superiore. Sproporzione → taglio cesareo.' : '⛔ The head does not engage: the presenting diameter is larger than the inlet. Disproportion → caesarean section.')
+      : fit >= 0 ? (IT() ? 'La testa passa: il diametro che si presenta è più piccolo dello spazio disponibile (i tessuti molli e il modellamento aiutano).' : 'The head passes: the presenting diameter is smaller than the room available (soft tissues and moulding help).')
+      : (IT() ? 'Passaggio stretto: servono più flessione, modellamento e la mobilità del bacino; il travaglio rallenta.' : 'Tight passage: it needs more flexion, moulding and pelvic mobility; labour slows down.')}</div>`}
+    ${B.stance !== 'supine' ? `<p class="small muted">${IT() ? 'Diametro antero-posteriore dello stretto inferiore in questa posizione' : 'Anteroposterior outlet diameter in this position'}: <b>${R(s.outAP)} cm</b> (${IT() ? 'supina' : 'supine'} ${R(s.outAP0)} cm)</p>` : ''}`;
+}
+function bindPassage() {
+  const q = (s, f) => document.querySelectorAll(s).forEach(b => b.onclick = () => { f(b); render(); });
+  q('[data-pres]', b => { B.pres = b.dataset.pres; B.t = 0; });
+  q('[data-stance]', b => B.stance = b.dataset.stance);
+  q('[data-view]', b => B.view = b.dataset.view);
+  q('[data-mv]', b => { B.t = +b.dataset.mv; B.play = false; });
+  $('ghost').onchange = e => { B.ghost = e.target.checked ? 1 : 0; B3D && B3D.update(); };
+  $('blad').onchange = e => { B.bladder = e.target.checked ? 1 : 0; B3D && B3D.update(); };
+  $('play').onclick = () => { if (B.t >= 1) B.t = 0; B.play = !B.play; $('play').textContent = B.play ? '⏸' : '▶'; };
+  $('tt').oninput = e => { B.t = +e.target.value; B.play = false; $('play').textContent = '▶'; B3D && B3D.update(); };
+  $('spd').onchange = e => B.speed = +e.target.value;
+  if (window.B3D) B3D.attach($('stage3d'), 'passage');
+}
+APP.views.passage = { html: renderPassage, bind: bindPassage };
+
+/* ---------- scheda: il bacino ---------- */
+function typeSVG(T) {
+  const rx = 60 * T.rx, ry = 50 * T.ry;
+  const path = T.heart ? `M100 ${60 - ry} C${100 + rx * 1.1} ${60 - ry} ${100 + rx} ${60 + ry * .6} 100 ${60 + ry} C${100 - rx} ${60 + ry * .6} ${100 - rx * 1.1} ${60 - ry} 100 ${60 - ry}Z`
+    : `M${100 - rx} 60 A${rx} ${ry} 0 1 0 ${100 + rx} 60 A${rx} ${ry} 0 1 0 ${100 - rx} 60Z`;
+  return `<svg viewBox="0 0 200 130" class="ex"><path d="${path}" fill="#d8cdb7" fill-opacity=".25" stroke="#d8cdb7" stroke-width="5"/>
+    <circle cx="100" cy="64" r="${47.5 * .8}" fill="#e8b9a0" fill-opacity=".35" stroke="#e8b9a0" stroke-dasharray="4 3"/>
+    <text x="100" y="${60 + ry + 16 > 128 ? 126 : 60 + ry + 16}" text-anchor="middle" font-size="10" fill="#9aa6ae">${IT() ? 'pube' : 'pubis'}</text><text x="100" y="${Math.max(10, 60 - ry - 6)}" text-anchor="middle" font-size="10" fill="#9aa6ae">${IT() ? 'sacro' : 'sacrum'}</text></svg>`;
+}
+function renderPelvis() {
+  const M = window.B3D && B3D.meas;
+  return `<div class="wrap"><h2>${t(APP.tabs.pelvis)}</h2>
+  <div class="lay" style="grid-template-columns:1fr 380px">
+    <div>${stage()}<div class="row" style="margin:8px 0">${[['inlet', ['Stretto superiore', 'Inlet']], ['mid', ['Stretto medio', 'Mid-pelvis']], ['outlet', ['Stretto inferiore', 'Outlet']], ['all', ['Tutti', 'All']], ['none', ['Nessuno', 'None']]].map(([k, n]) => `<button data-plane="${k}" class="${B.plane === k ? 'on' : ''}">${t(n)}</button>`).join('')}</div>${viewBtns()}</div>
+    <div><div class="card"><h3>${IT() ? 'Diametri misurati su questo bacino' : 'Diameters measured on this pelvis'}</h3>
+      <table class="t"><tr><th></th><th>${IT() ? 'modello' : 'model'}</th><th>${IT() ? 'tipico' : 'typical'}</th></tr>
+      ${PELVIS_D.map(d => `<tr data-pd="${d.plane}" style="cursor:pointer"><td>${t(d.n)}<div class="small muted">${t(d.d)}</div></td><td class="num"><b>${M ? R(M[d.k]) : '…'}</b></td><td class="num">${R(d.typ)}</td></tr>`).join('')}</table>
+      <p class="small muted">${IT() ? 'In cm. Misure calcolate automaticamente sui punti di repere del modello (promontorio, sinfisi, spine e tuberosità ischiatiche, apice sacrale).' : 'In cm. Computed automatically from the model\'s landmarks (promontory, symphysis, ischial spines and tuberosities, sacral apex).'}</p></div>
+      <div class="card" style="margin-top:12px">${lessonBtn(0)}</div></div>
+  </div>
+  <h3 style="margin-top:18px">${IT() ? 'Le forme dello stretto superiore (Caldwell-Moloy)' : 'Inlet shapes (Caldwell-Moloy)'}</h3>
+  <div class="pt">${PELVIS_TYPES.map(T => `<div class="card"><h3>${t(T.n)} <span class="pill">${T.f}</span></h3>${typeSVG(T)}<p class="small" style="margin:0">${t(T.d)}</p></div>`).join('')}</div>
+  <p class="small muted">${IT() ? 'Il cerchio tratteggiato è la testa fetale (diametro biparietale) alla stessa scala. La maggior parte dei bacini è una forma mista.' : 'The dashed circle is the fetal head (biparietal diameter) at the same scale. Most pelves are mixed forms.'}</p></div>`;
+}
+function bindPelvis() {
+  const q = (s, f) => document.querySelectorAll(s).forEach(b => b.onclick = () => { f(b); render(); });
+  q('[data-plane]', b => B.plane = b.dataset.plane); q('[data-view]', b => B.view = b.dataset.view);
+  q('[data-pd]', b => { B.plane = b.dataset.pd; B.view = b.dataset.pd === 'inlet' || b.dataset.pd === 'mid' ? 'top' : 'below'; });
+  if (window.B3D) B3D.attach($('stage3d'), 'pelvis');
+}
+APP.views.pelvis = { html: renderPelvis, bind: bindPelvis };
+
+/* ---------- scheda: la testa fetale ---------- */
+function skullTop() { // vista dall'alto: fronte in alto
+  return `<svg viewBox="0 0 220 260" class="ex"><ellipse cx="110" cy="130" rx="86" ry="112" fill="#e8b9a0" stroke="#b98a73" stroke-width="2"/>
+    <path d="M110 70 L110 205" stroke="#7d5c4b" stroke-width="3"/><path d="M30 92 Q110 52 190 92" fill="none" stroke="#7d5c4b" stroke-width="3"/>
+    <path d="M40 215 L110 205 L180 215" fill="none" stroke="#7d5c4b" stroke-width="3"/><path d="M110 70 L110 22" stroke="#7d5c4b" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M110 52 L126 72 L110 92 L94 72 Z" fill="#f6dccd" stroke="#7d5c4b" stroke-width="2"/><path d="M100 212 L110 198 L120 212 Z" fill="#f6dccd" stroke="#7d5c4b" stroke-width="2"/>
+    <g font-size="10" fill="#1d2a33"><text x="134" y="68">bregma</text><text x="134" y="80" font-size="8">${IT() ? '(f. anteriore)' : '(anterior f.)'}</text><text x="124" y="206">lambda</text><text x="124" y="218" font-size="8">${IT() ? '(f. posteriore)' : '(posterior f.)'}</text><text x="116" y="150">${IT() ? 'sagittale' : 'sagittal'}</text><text x="34" y="86">${IT() ? 'coronale' : 'coronal'}</text><text x="40" y="208">${IT() ? 'lambdoidea' : 'lambdoid'}</text><text x="116" y="36">${IT() ? 'frontale' : 'frontal'}</text></g>
+    <text x="110" y="14" text-anchor="middle" font-size="10" fill="#9aa6ae">${IT() ? 'fronte' : 'forehead'}</text><text x="110" y="255" text-anchor="middle" font-size="10" fill="#9aa6ae">${IT() ? 'occipite' : 'occiput'}</text></svg>`;
+}
+const HEADPTS = { // profilo laterale: occipite a destra, viso a sinistra
+  sob: [[186, 150], [83, 70]], sof: [[186, 150], [60, 92]], of: [[204, 118], [52, 108]], mv: [[95, 222], [158, 46]], smb: [[96, 196], [83, 70]] };
+function skullSide() {
+  const d = HEADPTS[B.hd] || HEADPTS.sob, D = HEAD_D[B.hd];
+  return `<svg viewBox="0 0 250 250" class="ex"><path d="M60 150 C40 120 40 60 100 40 C160 25 215 60 212 120 C210 160 190 175 170 180 L150 182 C140 205 120 222 96 222 C80 222 72 210 74 196 C60 190 56 172 60 150Z" fill="#e8b9a0" stroke="#b98a73" stroke-width="2"/>
+    <circle cx="86" cy="118" r="5" fill="#7d5c4b"/><path d="M60 140 q-8 6 0 12" fill="none" stroke="#7d5c4b" stroke-width="2"/>
+    <path d="M83 62 L92 72 L83 80 L74 72Z" fill="#f6dccd" stroke="#7d5c4b"/><path d="M186 92 L194 100 L184 104Z" fill="#f6dccd" stroke="#7d5c4b"/>
+    <line x1="${d[0][0]}" y1="${d[0][1]}" x2="${d[1][0]}" y2="${d[1][1]}" stroke="#ff6f5e" stroke-width="4" stroke-linecap="round"/><circle cx="${d[0][0]}" cy="${d[0][1]}" r="5" fill="#ff6f5e"/><circle cx="${d[1][0]}" cy="${d[1][1]}" r="5" fill="#ff6f5e"/>
+    <text x="125" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#ff6f5e">${t(D.n)} · ${R(D.cm)} cm</text></svg>`;
+}
+/* esplorazione: posizione dalla piccola fontanella */
+const POS8 = [['OP', 'OS', 0], ['LOA', 'OISA', 45], ['LOT', 'OIST', 90], ['LOP', 'OISP', 135], ['OP*', 'OS*', 180], ['ROP', 'OIDP', -135], ['ROT', 'OIDT', -90], ['ROA', 'OIDA', -45]];
+const posName = a => { a = ((a % 360) + 540) % 360 - 180; const k = POS8.reduce((b, p) => Math.abs(((p[2] - a + 540) % 360) - 180) < Math.abs(((b[2] - a + 540) % 360) - 180) ? p : b);
+  return k[2] === 0 ? (IT() ? 'OP (occipito-pubica)' : 'OA') : k[2] === 180 ? (IT() ? 'OS (occipito-sacrale)' : 'OP') : IT() ? k[1] : k[0]; };
+let ex = null;
+function exSVG(a) { // cerchio del collo dilatato visto dal basso (pube in alto); a: direzione dell'occipite, 0 = anteriore, + verso la sinistra materna
+  const r = a * Math.PI / 180, ux = -Math.sin(r), uy = -Math.cos(r); // sinistra materna = a destra del disegno? visto dal basso con la donna supina: la sua sinistra è a destra di chi guarda
+  const L = [110 + ux * 62, 110 + uy * 62], A = [110 - ux * 62, 110 - uy * 62];
+  const tri = [[L[0] + ux * 9, L[1] + uy * 9], [L[0] - uy * 9 - ux * 5, L[1] + ux * 9 - uy * 5], [L[0] + uy * 9 - ux * 5, L[1] - ux * 9 - uy * 5]];
+  const dia = [[A[0] - ux * 12, A[1] - uy * 12], [A[0] - uy * 8, A[1] + ux * 8], [A[0] + ux * 12, A[1] + uy * 12], [A[0] + uy * 8, A[1] - ux * 8]];
+  return `<svg viewBox="0 0 220 240" class="ex"><circle cx="110" cy="110" r="100" fill="#3a2a30" stroke="#b98a73" stroke-width="6"/><circle cx="110" cy="110" r="88" fill="#e8b9a0"/>
+    <line x1="${L[0]}" y1="${L[1]}" x2="${A[0]}" y2="${A[1]}" stroke="#7d5c4b" stroke-width="3"/>
+    <polygon points="${tri.map(p => p.join(',')).join(' ')}" fill="#f6dccd" stroke="#7d5c4b" stroke-width="2"/><polygon points="${dia.map(p => p.join(',')).join(' ')}" fill="#f6dccd" stroke="#7d5c4b" stroke-width="2" opacity=".85"/>
+    <text x="110" y="8" text-anchor="middle" font-size="10" fill="#9aa6ae">${IT() ? 'pube (anteriore)' : 'pubis (anterior)'}</text><text x="110" y="234" text-anchor="middle" font-size="10" fill="#9aa6ae">${IT() ? 'sacro' : 'sacrum'}</text>
+    <text x="214" y="114" text-anchor="end" font-size="10" fill="#9aa6ae">${IT() ? 'sx' : 'L'}</text><text x="6" y="114" font-size="10" fill="#9aa6ae">${IT() ? 'dx' : 'R'}</text></svg>`;
+}
+function newEx() { const p = POS8[Math.floor(Math.random() * 8)]; ex = Object.assign(ex || { ok: 0, n: 0 }, { a: p[2], ans: null }); }
+function renderHead() {
+  if (!ex) newEx();
+  return `<div class="wrap"><h2>${t(APP.tabs.head)}</h2>
+  <div class="lay" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="card"><h3>${IT() ? 'Suture e fontanelle' : 'Sutures and fontanelles'}</h3>${skullTop()}<p class="small">${IT() ? 'Fontanella anteriore: rombo, 4 suture, si chiude verso i 12–18 mesi. Posteriore: triangolo, 3 suture, si chiude verso le 6–8 settimane.' : 'Anterior fontanelle: diamond, 4 sutures, closes at about 12–18 months. Posterior: triangle, 3 sutures, closes at about 6–8 weeks.'}</p>${lessonBtn(1)}</div>
+    <div class="card"><h3>${IT() ? 'Diametri' : 'Diameters'}</h3>${skullSide()}<div class="chips">${['sob', 'sof', 'of', 'mv', 'smb'].map(k => `<button data-hd="${k}" class="${B.hd === k ? 'on' : ''}">${t(HEAD_D[k].n)}</button>`).join('')}</div>
+      <p class="small"><b>${R(HEAD_D[B.hd].cm)} cm</b> — ${t(HEAD_D[B.hd].w)}. ${IT() ? 'Trasversi: biparietale 9,5, bitemporale 8.' : 'Transverse: biparietal 9.5, bitemporal 8.'}</p></div>
+    <div class="card"><h3>${IT() ? 'Esplorazione: che posizione è?' : 'Examination: which position?'}</h3>${exSVG(ex.a)}
+      <p class="small muted">${IT() ? 'Vista dal basso, donna supina: il pube in alto, la sinistra della donna a destra. La piccola fontanella (triangolo) indica l\'occipite.' : 'Seen from below, woman on her back: pubis at the top, the woman\'s left on the right. The small fontanelle (triangle) marks the occiput.'}</p>
+      <div class="chips">${POS8.filter(p => p[0] !== 'OP*').concat([POS8[4]]).map(p => `<button data-ex="${p[2]}" class="${ex.ans == null ? '' : p[2] === ex.a ? 'good' : p[2] === ex.ans ? 'bad' : ''}">${posName(p[2])}</button>`).join('')}</div>
+      ${ex.ans != null ? `<div class="fb small">${ex.ans === ex.a ? '✓' : '✗'} ${posName(ex.a)}. ${IT() ? 'Punteggio' : 'Score'} ${ex.ok}/${ex.n}</div><button class="pri" id="exN" style="margin-top:8px">${IT() ? 'Un\'altra →' : 'Another →'}</button>` : ''}</div>
+  </div></div>`;
+}
+function bindHead() {
+  document.querySelectorAll('[data-hd]').forEach(b => b.onclick = () => { B.hd = b.dataset.hd; render(); });
+  document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { if (ex.ans != null) return; ex.ans = +b.dataset.ex; ex.n++; if (ex.ans === ex.a) ex.ok++; render(); });
+  const n = $('exN'); if (n) n.onclick = () => { newEx(); render(); };
+}
+APP.views.head = { html: renderHead, bind: bindHead };
+
+/* ---------- scheda: travaglio e assistenza ---------- */
+function renderLabour() {
+  return `<div class="wrap"><h2>${t(APP.tabs.labour)}</h2>
+  <div class="stg">${STAGES.map((s, i) => `<div class="card"><h3><span class="pill">${i + 1}</span> ${t(s.n)}</h3><p class="small">${t(s.d)}</p><div class="fb small"><b>${IT() ? 'Assistenza' : 'Care'}:</b> ${t(s.nurse)}</div></div>`).join('')}</div>
+  <h3 style="margin-top:18px">${IT() ? 'Posizioni nel periodo espulsivo' : 'Positions in the second stage'}</h3>
+  <div class="stg">${Object.entries(STANCES).map(([k, s]) => `<div class="card"><h3>${t(s.n)}</h3><p class="small">${t(s.d)}</p><button data-st="${k}">${IT() ? 'Guarda nel bacino 3D →' : 'See it in the 3D pelvis →'}</button></div>`).join('')}</div>
+  <div class="lay" style="grid-template-columns:1fr 1fr;margin-top:14px">
+    <div class="card"><h3>${IT() ? 'Battito fetale (cardiotocografia)' : 'Fetal heart (CTG)'}</h3><table class="t">
+      <tr><td>${IT() ? 'Frequenza di base' : 'Baseline'}</td><td>110–160 bpm</td></tr><tr><td>${IT() ? 'Variabilità' : 'Variability'}</td><td>5–25 bpm</td></tr>
+      <tr><td>${IT() ? 'Accelerazioni' : 'Accelerations'}</td><td>${IT() ? 'rassicuranti' : 'reassuring'}</td></tr>
+      <tr><td>${IT() ? 'Decelerazioni precoci' : 'Early decelerations'}</td><td>${IT() ? 'compressione della testa, di solito benigne' : 'head compression, usually benign'}</td></tr>
+      <tr><td>${IT() ? 'Variabili' : 'Variable'}</td><td>${IT() ? 'compressione del cordone' : 'cord compression'}</td></tr>
+      <tr><td>${IT() ? 'Tardive' : 'Late'}</td><td>${IT() ? 'insufficienza placentare: allarme' : 'placental insufficiency: alarm'}</td></tr></table>
+      <p class="small muted">${IT() ? 'Interpretazione e decisioni spettano all\'ostetrica e al medico; l\'infermiere riconosce e segnala.' : 'Interpretation and decisions belong to the midwife and doctor; the nurse recognises and reports.'}</p></div>
+    <div class="card"><h3>${IT() ? 'Emergenze' : 'Emergencies'}</h3><table class="t">
+      <tr><td><b>${IT() ? 'Distocia di spalla' : 'Shoulder dystocia'}</b></td><td>${IT() ? 'aiuto, McRoberts, pressione sovrapubica; mai sul fondo' : 'help, McRoberts, suprapubic pressure; never fundal'}</td></tr>
+      <tr><td><b>${IT() ? 'Prolasso del cordone' : 'Cord prolapse'}</b></td><td>${IT() ? 'sollevare la parte presentata, genupettorale, cesareo urgente' : 'lift the presenting part, knee-chest, emergency caesarean'}</td></tr>
+      <tr><td><b>${IT() ? 'Emorragia post-partum' : 'Postpartum haemorrhage'}</b></td><td>${IT() ? '≥ 500 ml; 4 T; massaggio dell\'utero, vescica vuota, accessi, uterotonici' : '≥ 500 ml; 4 Ts; uterine massage, empty bladder, IV access, uterotonics'}</td></tr></table>
+      <div style="margin-top:10px">${lessonBtn(5)}</div></div>
+  </div></div>`;
+}
+function bindLabour() { document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { B.stance = b.dataset.st; B.t = .72; go('passage'); }); }
+APP.views.labour = { html: renderLabour, bind: bindLabour };
+startApp();
+</script>
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const D = Math.PI / 180, V3 = THREE.Vector3;
+const get = (u, type) => new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('GET', u); x.responseType = type; x.onload = () => (x.status === 200 || x.status === 0) && x.response ? res(x.response) : rej(new Error(u + ' ' + x.status)); x.onerror = () => rej(new Error(u)); x.send(); });
+const lerp = (a, b, k) => a + (b - a) * k, sm = k => k * k * (3 - 2 * k);
+function key(tt, K) { if (tt <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (tt <= K[i][0]) { const k = (tt - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); return lerp(K[i - 1][1], K[i][1], sm(k)); } return K[K.length - 1][1]; }
+
+/* ---------- scena ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = .7;
+scene.add(new THREE.HemisphereLight(0xfff4ea, 0x2a2026, 1.0)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(1, 2, 2); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(32, 1, .005, 20);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.minDistance = .15; controls.maxDistance = 3;
+
+let gltf;
+try { const buf = await get('pelvis.glb', 'arraybuffer'); gltf = await new GLTFLoader().parseAsync(buf, './'); }
+catch (e) { const l = document.getElementById('ld'); if (l) l.textContent = (IT() ? 'Il modello non si è caricato: ' : 'The model did not load: ') + e.message; throw e; }
+
+/* ---------- bacino ---------- */
+const pelvis = new THREE.Group(); scene.add(pelvis);
+const boneMat = new THREE.MeshStandardMaterial({ color: 0xe8dcc2, roughness: .62, transparent: true, opacity: 1, side: THREE.DoubleSide });
+const bladMat = new THREE.MeshStandardMaterial({ color: 0xf2d16b, roughness: .4, transparent: true, opacity: .45, depthWrite: false });
+const femMat = new THREE.MeshStandardMaterial({ color: 0xe8dcc2, roughness: .62, transparent: true, opacity: .16, depthWrite: false });
+const PART = {}; gltf.scene.updateMatrixWorld(true);
+gltf.scene.traverse(o => { if (!o.isMesh) return; const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); g.computeVertexNormals(); const nm = o.name || o.parent.name; const m = new THREE.Mesh(g, nm === 'bladder' ? bladMat : nm.startsWith('femur') ? femMat : boneMat); m.name = nm; PART[nm] = m; });
+const sacral = new THREE.Group(); pelvis.add(sacral); // sacro e vertebre: ruotano un poco nelle posizioni verticali
+for (const [k, m] of Object.entries(PART)) (k === 'sacrum' || k === 'L5' || k === 'L4' ? sacral : pelvis).add(m);
+const verts = k => { const p = PART[k]?.geometry.attributes.position; if (!p) return []; const a = []; for (let i = 0; i < p.count; i++) a.push(new V3(p.getX(i), p.getY(i), p.getZ(i))); return a; };
+const HL = verts('hip_left'), HR = verts('hip_right'), HIP = HL.concat(HR), SAC = verts('sacrum');
+const best = (arr, f) => arr.reduce((b, v) => (f(v) > f(b) ? v : b), arr[0]);
+
+/* punti di repere (sul modello: x = sinistra della donna, y = cranio, z = avanti) */
+const xm = HIP.reduce((s, v) => s + v.x, 0) / HIP.length; // linea mediana
+const sym = HIP.filter(v => Math.abs(v.x - xm) < .012);
+const zFront = best(sym, v => v.z).z; const symA = sym.filter(v => v.z > zFront - .06);
+const S_top = best(symA, v => v.y).clone(), S_bot = best(symA, v => -v.y).clone();
+const symMid = symA.filter(v => v.y < S_top.y - .008 && v.y > S_bot.y + .008);
+const sacM = SAC.filter(v => Math.abs(v.x - xm) < .012), sTop = best(sacM, v => v.y).y;
+const P = best(sacM.filter(v => v.y > sTop - .045), v => v.z).clone();          // promontorio
+const S_post = best(symA, v => -v.distanceTo(P)).clone(); // punto della sinfisi più vicino al promontorio
+const C = best(sacM, v => -v.y).clone();                                         // apice sacrale / coccige
+const zMidAP = (S_bot.z + C.z) / 2;
+// spina ischiatica: la sporgenza mediale della parete posteriore, sopra i rami ischio-pubici
+function spine(H, sgn) { const c = H.filter(v => v.y < S_top.y + .045 && v.y > S_bot.y + .025 && v.z < zMidAP && v.z > C.z + .01 && Math.sign(v.x - xm) === sgn); return best(c, v => -Math.abs(v.x - xm)).clone(); }
+const SpL = spine(HL, 1), SpR = spine(HR, -1);
+function tuber(H, sgn) { const post = H.filter(v => v.z < zMidAP + .005 && v.z > C.z - .01 && Math.sign(v.x - xm) === sgn), lo = best(post, v => -v.y).y; const c = post.filter(v => v.y < lo + .01); return best(c, v => -Math.abs(v.x - xm)).clone(); }
+const TbL = tuber(HL, 1), TbR = tuber(HR, -1);
+// trasverso dello stretto superiore: larghezza interna massima nel piano promontorio–sinfisi
+const ax = S_top.clone().sub(P), apLen = ax.length(); ax.normalize();
+const nIn = new V3(1, 0, 0).cross(ax).normalize(); if (nIn.y < 0) nIn.negate(); // normale del piano, verso l'alto
+let TR = 0, TRpts = null;
+for (let f = .35; f <= .75; f += .025) { const c = P.clone().addScaledVector(ax, apLen * f);
+  const sl = HIP.filter(v => { const h = v.clone().sub(c).dot(nIn); return h < .002 && h > -.014 && Math.abs(v.clone().sub(c).dot(ax)) < .006; });
+  const l = sl.filter(v => v.x > xm + .02), r = sl.filter(v => v.x < xm - .02); if (!l.length || !r.length) continue;
+  const a = best(l, v => -v.x), b = best(r, v => v.x), w = a.x - b.x; if (w > TR) { TR = w; TRpts = [a.clone(), b.clone()]; } }
+const meas0 = { tc: P.distanceTo(S_top) * 100, oc: P.distanceTo(S_post) * 100, tr: TR * 100, is: SpL.distanceTo(SpR) * 100, it: TbL.distanceTo(TbR) * 100, ap: S_bot.distanceTo(C) * 100 };
+
+/* piani e asse del canale */
+const inC = P.clone().lerp(S_top, .5), spC = SpL.clone().lerp(SpR, .5);
+const midC = spC.clone().lerp(S_bot.clone().lerp(C, .5), .25), outC = S_bot.clone().lerp(C, .5);
+const outAx = S_bot.clone().sub(C).normalize(); const nOut = new V3(1, 0, 0).cross(outAx).normalize(); if (nOut.y > 0) nOut.negate(); // verso l'esterno (in basso)
+const nMid = new V3(1, 0, 0).cross(S_bot.clone().sub(spC).normalize()).normalize(); if (nMid.y < 0) nMid.negate();
+const ant = S_top.clone().sub(P).setY(0).normalize(); // direzione anteriore (verso il pube)
+const pts = [inC.clone().addScaledVector(nIn, .09), inC.clone().addScaledVector(nIn, .03), inC, midC, outC,
+  outC.clone().addScaledVector(nOut, .05).addScaledVector(ant, .015), outC.clone().addScaledVector(nOut, .085).addScaledVector(ant, .07), outC.clone().addScaledVector(nOut, .1).addScaledVector(ant, .14)];
+const path = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+const arcN = path.getLength();
+const U = pts.map(p => { let bu = 0, bd = 1e9; for (let i = 0; i <= 400; i++) { const d = path.getPointAt(i / 400).distanceTo(p); if (d < bd) { bd = d; bu = i / 400; } } return bu; }); // u di ogni punto di controllo
+
+/* disegno dei piani e dei diametri */
+const planes = new THREE.Group(); pelvis.add(planes);
+function disc(center, normal, a, b, axisA, col) {
+  const g = new THREE.CircleGeometry(1, 64); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .22, side: THREE.DoubleSide, depthWrite: false }));
+  const e1 = axisA.clone().normalize(), e3 = normal.clone().normalize(), e2 = e3.clone().cross(e1).normalize();
+  m.matrixAutoUpdate = false; m.matrix.makeBasis(e1.multiplyScalar(a), e2.multiplyScalar(b), e3).setPosition(center); return m;
+}
+const line = (a, b, col) => new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), new THREE.LineBasicMaterial({ color: col, depthTest: false, transparent: true }));
+const dot = (p, col) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.0035, 12, 8), new THREE.MeshBasicMaterial({ color: col, depthTest: false, transparent: true })); m.position.copy(p); m.renderOrder = 5; return m; };
+const PL = {
+  inlet: [disc(inC, nIn, apLen / 2 * 1.02, TR / 2, ax, 0x6fb6ff), line(P, S_top, 0x6fb6ff), line(P, S_post, 0xffffff), TRpts && line(TRpts[0], TRpts[1], 0x6fb6ff), dot(P, 0xffffff), dot(S_top, 0xffffff)],
+  mid: [disc(spC.clone().lerp(midC, .5), nMid, SpL.distanceTo(SpR) / 2, .055, new V3(1, 0, 0), 0x5ec98b), line(SpL, SpR, 0x5ec98b), dot(SpL, 0x5ec98b), dot(SpR, 0x5ec98b)],
+  outlet: [disc(outC, nOut, S_bot.distanceTo(C) / 2, TbL.distanceTo(TbR) / 2, outAx, 0xf2c66d), line(S_bot, C, 0xf2c66d), line(TbL, TbR, 0xf2c66d), dot(C, 0xf2c66d), dot(S_bot, 0xffffff)]
+};
+for (const k in PL) { const g = new THREE.Group(); g.name = k; PL[k].filter(Boolean).forEach(o => { o.renderOrder = o.renderOrder || 3; g.add(o); }); planes.add(g); PL[k].g = g; }
+const axisLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(path.getPoints(80)), new THREE.LineDashedMaterial({ color: 0xff6f5e, dashSize: .006, gapSize: .004, depthTest: false, transparent: true }));
+axisLine.computeLineDistances(); axisLine.renderOrder = 4; planes.add(axisLine);
+// asse di rotazione del sacro (articolazioni sacro-iliache)
+const SI = new V3(xm, P.y - .02, P.z - .045); sacral.position.copy(SI); sacral.children.forEach(m => m.position.sub(SI));
+
+/* ---------- feto ---------- */
+const RX = .0475, RY = .05, RZ = .0575; // biparietale 9,5 · altezza · occipito-frontale 11,5
+const skin = new THREE.MeshStandardMaterial({ color: 0xe9b49c, roughness: .55 }), sut = new THREE.LineBasicMaterial({ color: 0x7d4a3a });
+const head = new THREE.Group(); scene.add(head);
+const skull = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), skin); skull.scale.set(RX, RY, RZ); head.add(skull);
+const face = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), skin); face.scale.set(.036, .034, .03); face.position.set(0, -.026, .032); head.add(face);
+const chin = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), skin); chin.scale.set(.018, .014, .016); chin.position.set(0, -.054, .03); head.add(chin);
+const surf = d => { d = d.clone().normalize(); return d.multiplyScalar(1.006 / Math.sqrt((d.x / RX) ** 2 + (d.y / RY) ** 2 + (d.z / RZ) ** 2)); };
+const curve = f => { const a = []; for (let i = 0; i <= 40; i++) a.push(surf(f(i / 40))); return new THREE.Line(new THREE.BufferGeometry().setFromPoints(a), sut); };
+const BREG = new V3(0, .8, .6), LAMB = new V3(0, .62, -.78);
+head.add(curve(k => BREG.clone().lerp(LAMB, k)));                                            // sagittale
+head.add(curve(k => new V3(lerp(-1, 1, k), .8 - Math.abs(lerp(-1, 1, k)) * .75, .6)));          // coronale
+head.add(curve(k => new V3(lerp(-1, 1, k), .62 - Math.abs(lerp(-1, 1, k)) * .7, -.78)));        // lambdoidea
+head.add(curve(k => new V3(0, lerp(.8, .1, k), lerp(.6, 1, k))));                               // frontale (metopica)
+const fontMat = new THREE.MeshBasicMaterial({ color: 0xf8e2d4, side: THREE.DoubleSide });
+function patch(dir, sides, r) { const g = new THREE.CircleGeometry(r, sides); const m = new THREE.Mesh(g, fontMat); const p = surf(dir).multiplyScalar(1.002); m.position.copy(p); m.lookAt(p.clone().multiplyScalar(2)); if (sides === 4) m.rotateZ(Math.PI / 4); head.add(m); }
+patch(BREG, 4, .011); patch(LAMB, 3, .006);
+const body = new THREE.Group(); scene.add(body);
+const bodyMat = new THREE.MeshStandardMaterial({ color: 0xe9b49c, roughness: .6, transparent: true, opacity: .35, depthWrite: false });
+const trunk = new THREE.Mesh(new THREE.CapsuleGeometry(.045, .13, 8, 20), bodyMat); trunk.position.y = -.1; trunk.scale.set(1.15, 1, .85); body.add(trunk);
+const shoulders = new THREE.Mesh(new THREE.CapsuleGeometry(.03, .07, 6, 16), bodyMat); shoulders.rotation.z = Math.PI / 2; shoulders.position.y = -.028; body.add(shoulders);
+const neckPt = new V3(0, -RY * .8, -.01);
+
+/* ---------- cinematica del parto ---------- */
+const PK = { // stazione lungo il percorso (0–1), flessione (°), rotazione dell'occipite ψ (° verso la sinistra materna), spalle ψb
+  oa: { s: 'std', f: [[0, 12], [.1, 12], [.25, 38], [.62, 38], [.78, -28], [.9, -10], [1, -8]],
+    psi: [[0, 90], [.25, 70], [.45, 45], [.62, 0], [.78, 0], [.83, 45], [.88, 90], [1, 90]], psb: [[0, 45], [.78, 45], [.88, 90], [1, 90]] },
+  op: { s: 'std', f: [[0, 5], [.25, 16], [.62, 16], [.7, 30], [.8, -20], [1, -8]],
+    psi: [[0, -135], [.45, -150], [.62, -180], [.78, -180], [.83, -135], [.88, -90], [1, -90]], psb: [[0, -135], [.78, -135], [.88, -90], [1, -90]] },
+  brow: { s: 'brow', f: [[0, -28], [1, -28]], psi: [[0, 90], [1, 90]], psb: [[0, 90], [1, 90]], arrest: .2 },
+  face: { s: 'std', f: [[0, -70], [.62, -70], [.78, -5], [1, -5]],
+    psi: [[0, -90], [.45, -135], [.62, -180], [.78, -180], [.83, -135], [.88, -90], [1, -90]], psb: [[0, -90], [.78, -90], [.88, -45], [1, -45]] }
+};
+// stazione approssimata del punto più basso della testa (centro + 5 cm lungo il percorso) per ogni u: i tempi sono tarati sulla stazione
+const stAt = u => -path.getPointAt(u).addScaledVector(path.getTangentAt(u), RY).sub(spC).dot(nMid) * 100;
+const uSt = st => { for (let i = 0; i <= 600; i++) if (stAt(i / 600 * U[5]) >= st) return i / 600 * U[5]; return U[4]; };
+const SK = { std: [[0, 0], [.1, uSt(-4)], [.25, uSt(-.5)], [.45, uSt(2)], [.62, uSt(4)], [.78, U[5]], [.88, U[6]], [1, U[7]]],
+  brow: [[0, 0], [.1, uSt(-4)], [.25, uSt(-3)], [1, uSt(-3)]] };
+const along = (u) => path.getPointAt(Math.max(0, Math.min(1, u))), tangent = (u) => path.getTangentAt(Math.max(0, Math.min(1, u)));
+function frame(T, psi) { // base del canale: T = direzione di avanzamento; O = occipite ruotato di ψ attorno a T a partire dall'anteriore
+  const a0 = ant.clone().addScaledVector(T, -ant.dot(T)).normalize(), l0 = T.clone().cross(a0).normalize();
+  const O = a0.clone().multiplyScalar(Math.cos(psi * D)).addScaledVector(l0, Math.sin(psi * D) * (l0.x > 0 ? 1 : -1));
+  const Y = T.clone(), Z = O.clone().negate(), X = Y.clone().cross(Z).normalize(); return new THREE.Matrix4().makeBasis(X, Y, Z);
+}
+function presDiam(f) { return f >= 30 ? 'sob' : f >= 15 ? 'sof' : f >= -12 ? 'of' : f >= -45 ? 'mv' : 'smb'; }
+const midN = nMid, spinePt = spC;
+let state = null;
+function pose() {
+  const K = PK[B.pres], tt = B.t, s = key(tt, SK[K.s]), f = key(tt, K.f), psi = key(tt, K.psi), psb = key(tt, K.psb);
+  const c = along(s), T = tangent(s);
+  head.matrixAutoUpdate = false; head.matrix.copy(frame(T, psi)).multiply(new THREE.Matrix4().makeRotationX(f * D)).setPosition(c);
+  head.matrixWorldNeedsUpdate = true; head.updateMatrixWorld(true);
+  // corpo: dietro la testa lungo il percorso, spalle orientate da ψb
+  const sb = s - .13 / arcN * 1.1, cb = sb >= 0 ? along(sb) : along(0).addScaledVector(tangent(0), sb * arcN), Tb = sb >= 0 ? tangent(sb) : tangent(0);
+  const neck = neckPt.clone().applyMatrix4(head.matrixWorld);
+  body.matrixAutoUpdate = false; const Mb = frame(Tb, psb); body.matrix.copy(Mb).setPosition(neck); body.matrixWorldNeedsUpdate = true;
+  // stazione: punto più basso del cranio lungo il percorso rispetto al piano delle spine
+  const Tl = T.clone().applyMatrix4(new THREE.Matrix4().extractRotation(head.matrixWorld).invert());
+  const reach = Math.sqrt((RX * Tl.x) ** 2 + (RY * Tl.y) ** 2 + (RZ * Tl.z) ** 2), lead = c.clone().addScaledVector(T, reach);
+  const station = -lead.clone().sub(spinePt).dot(midN) * 100;
+  const diam = presDiam(tt < .62 ? f : key(.62, K.f)), born = s > U[5] + .01;
+  const outAP = S_bot.distanceTo(C.clone().sub(SI).applyAxisAngle(new V3(1, 0, 0), sacral.rotation.x).add(SI)) * 100;
+  let room, roomName;
+  if (station < -2) { room = meas0.oc; roomName = IT() ? 'coniugata ostetrica (stretto superiore)' : 'obstetric conjugate (inlet)'; }
+  else if (station < 2) { room = meas0.is; roomName = IT() ? 'bispinoso (stretto medio)' : 'interspinous (mid-pelvis)'; }
+  else { room = outAP; roomName = IT() ? 'antero-posteriore dello stretto inferiore' : 'anteroposterior outlet'; }
+  const pos = B.pres === 'face' ? (IT() ? 'faccia, mento ' : 'face, chin ') + (Math.abs(((psi + 540) % 360) - 180) < 60 ? (IT() ? 'anteriore' : 'anterior') : (IT() ? 'trasverso/posteriore' : 'transverse/posterior')) : posName(psi);
+  state = { station: Math.max(-5, Math.min(5, station)), born, diam, room, roomName, pos, outAP, outAP0: meas0.ap, arrest: !!K.arrest && tt >= K.arrest };
+}
+
+/* ---------- viste e aggiornamento ---------- */
+let host = null, mode = 'passage', camGoal = null;
+const target0 = new THREE.Box3().setFromObject(PART.hip_left).union(new THREE.Box3().setFromObject(PART.hip_right)).getCenter(new V3()).lerp(inC.clone().lerp(outC, .5), .5);
+function viewDir(v) { return v === 'lat' ? new V3(1, .05, 0) : v === 'front' ? ant.clone().add(new V3(0, .15, 0)) : v === 'top' ? nIn.clone() : nOut.clone().addScaledVector(ant, .2); }
+function setView() { const d = viewDir(B.view).normalize(); camGoal = { pos: target0.clone().addScaledVector(d, mode === 'pelvis' ? .78 : .85), tgt: target0.clone().addScaledVector(nOut, mode === 'passage' ? .03 : 0) }; }
+let lastView = '';
+function update() {
+  const st = STANCES[B.stance]; sacral.rotation.x = -st.sac * 5 * D; // nutazione: promontorio avanti, apice indietro
+  const fetus = mode === 'passage'; head.visible = body.visible = fetus;
+  boneMat.opacity = fetus && B.ghost ? .42 : mode === 'pelvis' ? .9 : 1; boneMat.depthWrite = !(fetus && B.ghost);
+  if (PART.bladder) PART.bladder.visible = !!B.bladder;
+  for (const k of ['inlet', 'mid', 'outlet']) PL[k].g.visible = mode === 'pelvis' ? (B.plane === 'all' || B.plane === k) : false;
+  axisLine.visible = mode === 'pelvis' ? B.plane !== 'none' : true;
+  if (fetus) { pose(); hudPassage(state); const lab = document.getElementById('lab3'); if (lab) lab.textContent = t(moveAt(B.t).n); }
+  else { const lab = document.getElementById('lab3'); if (lab) lab.textContent = IT() ? 'Bacino femminile, TAC (TotalSegmentator)' : 'Female pelvis, CT (TotalSegmentator)'; }
+  const vk = mode + B.view; if (vk !== lastView) { lastView = vk; setView(); }
+}
+function attach(el, m) { host = el; mode = m; const ld = el.querySelector('.ld'); if (ld) ld.remove(); el.appendChild(renderer.domElement); resize(); lastView = ''; update();
+  if (camGoal && !attach.done) { camera.position.copy(camGoal.pos); controls.target.copy(camGoal.tgt); attach.done = 1; } }
+function resize() { if (!host) return; const w = host.clientWidth, h = host.clientHeight; if (!w) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(document.body);
+let prev = performance.now();
+renderer.setAnimationLoop(now => {
+  const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+  if (!renderer.domElement.isConnected) return;
+  if (B.play && mode === 'passage') { B.t = Math.min(1, B.t + dt * B.speed / 24); if (B.t >= 1) { B.play = false; const b = document.getElementById('play'); if (b) b.textContent = '▶'; } update(); }
+  if (camGoal) { camera.position.lerp(camGoal.pos, .08); controls.target.lerp(camGoal.tgt, .08); if (camera.position.distanceTo(camGoal.pos) < .002) camGoal = null; }
+  controls.update(); renderer.render(scene, camera);
+});
+window.B3D = { attach, update, get meas() { return meas0; }, get state() { return state; }, LM: { P, S_top, S_bot, S_post, C, SpL, SpR, TbL, TbR } };
+const st = document.getElementById('stage3d'); if (st) attach(st, tab === 'pelvis' ? 'pelvis' : 'passage');
+if (tab === 'pelvis') render();
+</script>
+</body>
+</html>
