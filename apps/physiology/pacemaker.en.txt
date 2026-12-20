@@ -1,0 +1,425 @@
+# Chi accende il cuore? → Who sparks the heart?
+@@
+<title>Chi accende il cuore?</title>
+==
+<title>Who sparks the heart?</title>
+@@
+<h1>Chi accende il cuore?</h1>
+==
+<h1>Who sparks the heart?</h1>
+@@
+<p class="lead">Le cellule pacemaker del nodo seno-atriale: canali funny e ioni Na⁺, K⁺, Ca²⁺, passo per passo.</p>
+==
+<p class="lead">The pacemaker cells of the sinoatrial node: funny channels and Na⁺, K⁺, Ca²⁺ ions, step by step.</p>
+@@
+aria-label="Membrana di una cellula pacemaker con quattro canali ionici e ioni che la attraversano"
+==
+aria-label="Membrane of a pacemaker cell with four ion channels and ions crossing it"
+@@
+<p>Una lezione animata e narrata, in 8 capitoli + un gioco finale.</p>
+==
+<p>An animated, narrated lesson in 8 chapters + a final game.</p>
+@@
+aria-label="Grafico del potenziale di membrana nel tempo"
+==
+aria-label="Graph of the membrane potential over time"
+@@
+normale:{name:'Normale',
+==
+normale:{name:'Normal',
+@@
+simpatico:{name:'Simpatico',
+==
+simpatico:{name:'Sympathetic',
+@@
+parasimpatico:{name:'Parasimpatico',
+==
+parasimpatico:{name:'Parasympathetic',
+@@
+sub:'canale HCN · corrente I f',
+==
+sub:'HCN channel · I f current',
+@@
+intro:'Sono Funny (HCN): mi apro quando la cellula è molto negativa e faccio entrare Na⁺.'
+==
+intro:'I’m Funny (HCN): I open when the cell is very negative and let Na⁺ in.'
+@@
+sub:'Ca²⁺ tipo T (transitorio)',
+==
+sub:'T-type Ca²⁺ (transient)',
+@@
+intro:'Sono Tic, Ca²⁺ di tipo T: verso −55 mV do la spinta finale verso la soglia.'
+==
+intro:'I’m Tic, T-type Ca²⁺: around −55 mV I give the final push to threshold.'
+@@
+name:'Lello',sub:'Ca²⁺ tipo L (long-lasting)',
+==
+name:'Larry',sub:'L-type Ca²⁺ (long-lasting)',
+@@
+intro:'Sono Lello, Ca²⁺ di tipo L: alla soglia faccio entrare il calcio e la curva schizza in su.'
+==
+intro:'I’m Larry, L-type Ca²⁺: at threshold I let calcium in and the curve shoots up.'
+@@
+sub:'K⁺ ritardato',
+==
+sub:'delayed K⁺',
+@@
+intro:'Sono Kappa, canale K⁺: faccio uscire potassio e riporto la cellula al negativo.'
+==
+intro:'I’m Kappa, a K⁺ channel: I let potassium out and bring the cell back to negative.'
+@@
+t.textContent='Soglia';
+==
+t.textContent='Threshold';
+@@
+const PHT={1:'1) Potenziale pacemaker · depolarizzazione lenta (fase 4 nei libri)',2:'2) Depolarizzazione rapida (fase 0 nei libri)',3:'3) Ripolarizzazione (fase 3 nei libri)'};
+==
+const PHT={1:'1) Pacemaker potential · slow depolarization (phase 4 in textbooks)',2:'2) Rapid depolarization (phase 0 in textbooks)',3:'3) Repolarization (phase 3 in textbooks)'};
+@@
+${t.toFixed(1).replace('.',',')}
+==
+${t.toFixed(1)}
+@@
+{title:"Il direttore d'orchestra",
+==
+{title:"The conductor",
+@@
+Benvenuto nel nodo seno-atriale, il pacemaker naturale del cuore! Qui vivono cellule che non stanno mai ferme.
+==
+Welcome to the sinoatrial node, the heart’s natural pacemaker! The cells that live here never sit still.
+@@
+Una cellula muscolare del ventricolo aspetta tranquilla a riposo, finché qualcuno non la eccita. La cellula pacemaker no: non ha un potenziale di riposo stabile.
+==
+A ventricular muscle cell waits quietly at rest until something excites it. Not the pacemaker cell: it has no stable resting potential.
+@@
+Si depolarizza da sola, battito dopo battito. Il grafico qui sotto è quello della tua figura: la curva non resta mai piatta.
+==
+It depolarizes on its own, beat after beat. The graph below is the one in your textbook figure: the curve is never flat.
+@@
+A fare il lavoro sono quattro canali ionici nella membrana. Presentiamoli!
+==
+The work is done by four ion channels in the membrane. Let’s meet them!
+@@
+Ecco Funny: il canale funny, chiamato anche HCN. Porta la corrente I f.
+==
+Here’s Funny: the funny channel, also called HCN. It carries the I f current.
+@@
+'Ciao! Sono Funny, il canale HCN. Faccio passare Na⁺… e sono un tipo strano!'
+==
+'Hi! I’m Funny, the HCN channel. I let Na⁺ through… and I’m a bit odd!'
+@@
+Ecco Tic, il canale del calcio di tipo T, dove T sta per transitorio.
+==
+Here’s Tic, the T-type calcium channel, where T stands for transient.
+@@
+'Io sono Tic! Ca²⁺ di tipo T: Transitorio, apro e chiudo in un lampo.'
+==
+'I’m Tic! T-type Ca²⁺: Transient, I open and close in a flash.'
+@@
+Ecco Lello, il canale del calcio di tipo L, dove L sta per long-lasting: di lunga durata.
+==
+Here’s Larry, the L-type calcium channel, where L stands for long-lasting.
+@@
+'Lello, Ca²⁺ di tipo L: Long-lasting. Quando apro io, si fa sul serio!'
+==
+'Larry, L-type Ca²⁺: Long-lasting. When I open, things get serious!'
+@@
+E infine Kappa, il canale del potassio di tipo ritardato. Pronti? Si parte!
+==
+And finally Kappa, the delayed potassium channel. Ready? Let’s go!
+@@
+'E io sono Kappa, canale K⁺. Alla fine rimetto tutto in ordine!'
+==
+'And I’m Kappa, a K⁺ channel. At the end I tidy everything up!'
+@@
+{title:'Chi sta dove: gli ioni',
+==
+{title:'Who is where: the ions',
+@@
+Prima regola: gli ioni non sono distribuiti a caso. Il sodio, Na⁺, è molto più concentrato fuori: circa 145 millimolare fuori, contro 15 dentro.
+==
+First rule: ions are not spread at random. Sodium, Na⁺, is much more concentrated outside: about 145 millimolar outside versus 15 inside.
+@@
+Il potassio, K⁺, fa il contrario: circa 140 millimolare dentro, e solo 5 fuori.
+==
+Potassium, K⁺, is the opposite: about 140 millimolar inside and only 5 outside.
+@@
+Il calcio, Ca²⁺, è un catione con due cariche positive. Sta quasi tutto fuori: dentro la cellula ce n'è circa diecimila volte meno.
+==
+Calcium, Ca²⁺, is a cation with two positive charges. Almost all of it is outside: inside the cell there is about ten thousand times less.
+@@
+Questi gradienti li mantengono le pompe, come la pompa sodio-potassio che consuma ATP. Quando un canale si apre, ogni ione scende lungo il suo gradiente.
+==
+These gradients are kept up by pumps, such as the sodium-potassium pump, which uses ATP. When a channel opens, each ion moves down its gradient.
+@@
+Quindi: Na⁺ e Ca²⁺ tendono a entrare, K⁺ tende a uscire.
+==
+So: Na⁺ and Ca²⁺ tend to come in, K⁺ tends to go out.
+@@
+Il potenziale di membrana è la carica dell'interno rispetto all'esterno. Adesso l'interno è negativo: circa −70 mV. Guarda i segni meno lungo la membrana.
+==
+The membrane potential is the charge of the inside relative to the outside. Right now the inside is negative: about −70 mV. Look at the minus signs along the membrane.
+@@
+Regola d'oro: se entrano cariche positive, l'interno diventa meno negativo, cioè si depolarizza. Se escono cariche positive, torna negativo: si ripolarizza.
+==
+Golden rule: if positive charges come in, the inside becomes less negative, it depolarizes. If positive charges leave, it goes back to negative: it repolarizes.
+@@
+{title:'1) Funny, il canale strano',
+==
+{title:'1) Funny, the odd channel',
+@@
+Uso la numerazione del tuo grafico: 1, 2 e 3. Nei libri le stesse fasi si chiamano fase 4, fase 0 e fase 3.
+==
+I’ll use the numbering of your graph: 1, 2 and 3. In textbooks the same phases are called phase 4, phase 0 and phase 3.
+@@
+Siamo nel punto più basso della curva, circa −70 mV. Ed è proprio qui che succede la cosa strana.
+==
+We are at the lowest point of the curve, about −70 mV. And this is exactly where the odd thing happens.
+@@
+Quasi tutti i canali voltaggio-dipendenti si aprono con la depolarizzazione. Funny invece si apre con l'iperpolarizzazione: per questo lo hanno chiamato funny, buffo.
+==
+Almost all voltage-gated channels open with depolarization. Funny instead opens with hyperpolarization: that’s why it was called funny.
+@@
+'Io mi apro quando la cellula è MOLTO negativa. Gli altri fanno il contrario!'
+==
+'I open when the cell is VERY negative. The others do the opposite!'
+@@
+Intanto Kappa, rimasto aperto dal battito precedente, si sta chiudendo: esce sempre meno K⁺, e il freno alla depolarizzazione si allenta.
+==
+Meanwhile Kappa, still open from the previous beat, is closing: less and less K⁺ leaves, and the brake on depolarization eases off.
+@@
+'Io intanto mi chiudo… piano piano.'
+==
+'Meanwhile I’m closing… slowly.'
+@@
+Funny è poco selettivo: fa passare cationi. Entra molto Na⁺ ed esce un po' di K⁺. Il risultato netto è una corrente positiva entrante: la corrente I f.
+==
+Funny is not very selective: it lets cations through. A lot of Na⁺ comes in and a little K⁺ goes out. The net result is an inward positive current: the I f current.
+@@
+Risultato: l'interno diventa lentamente meno negativo. Questo è il potenziale pacemaker, la depolarizzazione lenta: la fase 1 della tua figura.
+==
+Result: the inside slowly becomes less negative. This is the pacemaker potential, the slow depolarization: phase 1 in your figure.
+@@
+{title:'1) Tic dà la spinta',
+==
+{title:'1) Tic gives the push',
+@@
+Verso −55 mV si sveglia Tic, il canale del calcio di tipo T.
+==
+Around −55 mV Tic wakes up, the T-type calcium channel.
+@@
+'Tocca a me! Breve ma intenso!'
+==
+'My turn! Short but intense!'
+@@
+Il Ca²⁺ entra, si somma alla corrente di Funny e la curva diventa più ripida. È la spinta finale verso la soglia.
+==
+Ca²⁺ comes in, adds to Funny’s current and the curve gets steeper. It’s the final push towards threshold.
+@@
+Intanto Funny si chiude: lui ama il negativo, e il negativo sta finendo.
+==
+Meanwhile Funny closes: it loves negative, and negative is running out.
+@@
+'Qui non è più abbastanza negativo… io chiudo.'
+==
+'Not negative enough here any more… I’m closing.'
+@@
+Eccoci alla soglia: −50 mV! Ding!
+==
+Here we are at threshold: −50 mV! Ding!
+@@
+{title:'2) Depolarizzazione rapida',tau:.42,
+==
+{title:'2) Rapid depolarization',tau:.42,
+@@
+Alla soglia si aprono in massa i canali Lello: i canali del calcio di tipo L.
+==
+At threshold the Larry channels open en masse: the L-type calcium channels.
+@@
+'Soglia raggiunta? Porte spalancate! Calcio, avanti tutti!'
+==
+'Threshold reached? Doors wide open! Calcium, everybody in!'
+@@
+Il Ca²⁺ entra a fiotti e il potenziale sale velocemente, fino a circa +20 mV. È la fase 2 del tuo grafico: la depolarizzazione rapida.
+==
+Ca²⁺ pours in and the potential rises fast, up to about +20 mV. It’s phase 2 of your graph: rapid depolarization.
+@@
+Sorpresa: qui il protagonista è il calcio, non il sodio! I canali rapidi del Na⁺, quelli che fanno scattare neuroni e ventricoli, a questi potenziali sono inattivati.
+==
+Surprise: here the star is calcium, not sodium! The fast Na⁺ channels, the ones that fire neurons and ventricles, are inactivated at these potentials.
+@@
+Per questo la salita del pacemaker è meno ripida di quella di una cellula ventricolare. E non c'è plateau: dopo il picco si scende subito.
+==
+That’s why the pacemaker upstroke is less steep than a ventricular cell’s. And there is no plateau: after the peak it comes straight down.
+@@
+{title:'3) Ripolarizzazione',tau:.59,
+==
+{title:'3) Repolarization',tau:.59,
+@@
+Lello non resta aperto per sempre: dopo un po' si inattiva, e il calcio smette di entrare.
+==
+Larry doesn’t stay open forever: after a while it inactivates, and calcium stops coming in.
+@@
+'Uff… sono stanco. Mi inattivo.'
+==
+'Phew… I’m tired. Inactivating.'
+@@
+Intanto si aprono i canali del potassio ritardati: tocca a Kappa!
+==
+Meanwhile the delayed potassium channels open: Kappa’s turn!
+@@
+'Fuori il potassio! Rimettiamo ordine.'
+==
+'Potassium out! Let’s tidy up.'
+@@
+Il K⁺ esce, porta fuori cariche positive, e l'interno torna negativo. È la ripolarizzazione: la fase 3.
+==
+K⁺ leaves, carrying positive charges out, and the inside goes back to negative. This is repolarization: phase 3.
+@@
+E quando il potenziale scende sotto i −60 mV, chi si risveglia? Funny! Il ciclo ricomincia da solo.
+==
+And when the potential drops below −60 mV, who wakes up? Funny! The cycle starts again on its own.
+@@
+'Sotto i −60 mV? Mi sveglio io!'
+==
+'Below −60 mV? Time for me to wake up!'
+@@
+Questa è l'automaticità: nessun nervo deve dare il via. Un cuore trapiantato, senza collegamenti nervosi, continua a battere.
+==
+This is automaticity: no nerve has to give the start signal. A transplanted heart, with no nerve connections, keeps beating.
+@@
+{title:'Il ciclo completo',tau:0,loop:.35,
+==
+{title:'The whole cycle',tau:0,loop:.35,
+@@
+Ora guardiamo il ciclo completo, al rallentatore. Segui i canali e la curva insieme.
+==
+Now let’s watch the whole cycle in slow motion. Follow the channels and the curve together.
+@@
+Fase 1: Funny fa entrare Na⁺, poi Tic aggiunge Ca²⁺. Depolarizzazione lenta fino alla soglia.
+==
+Phase 1: Funny lets Na⁺ in, then Tic adds Ca²⁺. Slow depolarization up to threshold.
+@@
+Fase 2: Lello spalanca le porte al Ca²⁺. Depolarizzazione rapida.
+==
+Phase 2: Larry throws the doors open to Ca²⁺. Rapid depolarization.
+@@
+Fase 3: Lello si inattiva e Kappa fa uscire K⁺. Ripolarizzazione. E poi da capo.
+==
+Phase 3: Larry inactivates and Kappa lets K⁺ out. Repolarization. And then all over again.
+@@
+Ogni potenziale d'azione passa alle cellule vicine attraverso le giunzioni comunicanti, le gap junction, e da lì si diffonde agli atri.
+==
+Each action potential passes to neighbouring cells through gap junctions, and from there spreads to the atria.
+@@
+A riposo il ritmo è di circa 60–80 battiti al minuto. Senza il freno del nervo vago, il nodo seno-atriale andrebbe intorno ai 100.
+==
+At rest the rate is about 60–80 beats per minute. Without the brake of the vagus nerve, the sinoatrial node would run at around 100.
+@@
+{title:'Acceleratore e freno',
+==
+{title:'Accelerator and brake',
+@@
+Il sistema nervoso autonomo non accende il pacemaker: ne regola la velocità, cambiando soprattutto la pendenza della fase 1.
+==
+The autonomic nervous system doesn’t switch the pacemaker on: it sets its speed, mainly by changing the slope of phase 1.
+@@
+Acceleratore: il simpatico libera noradrenalina, che si lega ai recettori β1. Dentro la cellula aumenta il cAMP.
+==
+Accelerator: sympathetic nerves release noradrenaline, which binds to β1 receptors. Inside the cell, cAMP rises.
+@@
+Il cAMP si lega direttamente ai canali funny e li fa aprire più facilmente. In più aumenta la corrente dei canali del calcio.
+==
+cAMP binds directly to the funny channels and makes them open more easily. It also increases the current through the calcium channels.
+@@
+'Il cAMP si lega a me: mi apro prima e di più!'
+==
+'cAMP binds to me: I open earlier and wider!'
+@@
+La fase 1 diventa più ripida, la soglia arriva prima: la frequenza sale. Guarda il contatore dei battiti.
+==
+Phase 1 gets steeper, threshold comes sooner: the heart rate goes up. Watch the beat counter.
+@@
+Freno: il nervo vago libera acetilcolina sui recettori muscarinici M2. Il cAMP cala e si aprono canali K⁺ in più.
+==
+Brake: the vagus nerve releases acetylcholine onto M2 muscarinic receptors. cAMP falls and extra K⁺ channels open.
+@@
+Il potenziale parte più in basso, più negativo, e risale più lentamente. La soglia arriva dopo: la frequenza scende.
+==
+The potential starts lower, more negative, and climbs more slowly. Threshold comes later: the heart rate goes down.
+@@
+"Con l'acetilcolina faccio uscire ancora più potassio!"
+==
+"With acetylcholine I let even more potassium out!"
+@@
+Curiosità clinica: il farmaco ivabradina blocca proprio i canali funny. Rallenta il cuore senza ridurre la forza di contrazione.
+==
+Clinical note: the drug ivabradine blocks precisely the funny channels. It slows the heart without reducing the force of contraction.
+@@
+'Ivabradina? Mi blocca il passaggio…'
+==
+'Ivabradine? It blocks my pore…'
+@@
+Ora mettiti alla prova: nel gioco finale devi trovare il colpevole di ogni fase!
+==
+Now test yourself: in the final game you have to find the culprit for each phase!
+@@
+Siamo all'inizio della fase 1, la depolarizzazione lenta. Chi sta facendo entrare cariche positive?
+==
+We are at the start of phase 1, slow depolarization. Who is letting positive charges in?
+@@
+Funny, il canale HCN: si apre con l'iperpolarizzazione e fa entrare soprattutto Na⁺. È la corrente I f.
+==
+Funny, the HCN channel: it opens with hyperpolarization and lets mainly Na⁺ in. It’s the I f current.
+@@
+Fine della fase 1: la curva si fa più ripida verso la soglia. Chi dà la spinta finale?
+==
+End of phase 1: the curve gets steeper towards threshold. Who gives the final push?
+@@
+Tic, il canale Ca²⁺ di tipo T: si apre verso −55 mV e il calcio che entra porta il potenziale alla soglia.
+==
+Tic, the T-type Ca²⁺ channel: it opens around −55 mV and the calcium coming in brings the potential to threshold.
+@@
+Fase 2: depolarizzazione rapida. Chi è il protagonista?
+==
+Phase 2: rapid depolarization. Who is the star?
+@@
+Lello, il canale Ca²⁺ di tipo L. Nel pacemaker la salita la fa il calcio: i canali rapidi del Na⁺ sono inattivati.
+==
+Larry, the L-type Ca²⁺ channel. In the pacemaker the upstroke is made by calcium: the fast Na⁺ channels are inactivated.
+@@
+Fase 3: ripolarizzazione. Chi riporta il potenziale verso −70 mV?
+==
+Phase 3: repolarization. Who brings the potential back towards −70 mV?
+@@
+Kappa: i canali K⁺ ritardati fanno uscire potassio, cioè cariche positive, e l'interno torna negativo.
+==
+Kappa: the delayed K⁺ channels let potassium, that is positive charges, out, and the inside goes back to negative.
+@@
+Il nervo vago rallenta il cuore. Oltre a far calare il cAMP, quali canali apre l'acetilcolina?
+==
+The vagus nerve slows the heart. Besides lowering cAMP, which channels does acetylcholine open?
+@@
+Canali del potassio (I K,ACh): la cellula parte più negativa e la fase 1 è meno ripida.
+==
+Potassium channels (I K,ACh): the cell starts more negative and phase 1 is less steep.
+@@
+L'ivabradina rallenta la frequenza cardiaca. Quale canale blocca?
+==
+Ivabradine slows the heart rate. Which channel does it block?
+@@
+I canali funny (HCN): meno corrente I f, fase 1 più lenta, frequenza più bassa.
+==
+The funny channels (HCN): less I f current, slower phase 1, lower heart rate.
+@@
+const msg=s===n?'Perfetto! Sei il direttore d\'orchestra del nodo seno-atriale.':
+==
+const msg=s===n?'Perfect! You are the conductor of the sinoatrial node.':
+@@
+function speechText(s){return s.replace(/I K,ACh/g,'i kappa acetilcolina').replace(/Na⁺/g,'sodio').replace(/K⁺/g,'potassio').replace(/Ca²⁺/g,'calcio')
+  .replace(/I f\b/g,'i effe').replace(/HCN/g,'acca ci enne').replace(/cAMP/g,'AMP ciclico').replace(/β1/g,'beta uno').replace(/M2/g,'emme due')
+  .replace(/(\d)–(\d)/g,'$1 a $2').replace(/−\s?(\d)/g,'meno $1').replace(/\+(\d)/g,'più $1').replace(/mV/g,'millivolt').replace(/bpm/g,'battiti al minuto');}
+==
+function speechText(s){return s.replace(/I K,ACh/g,'I K A C H').replace(/Na⁺/g,'sodium').replace(/K⁺/g,'potassium').replace(/Ca²⁺/g,'calcium')
+  .replace(/I f\b/g,'I F').replace(/HCN/g,'H C N').replace(/cAMP/g,'cyclic AMP').replace(/β1/g,'beta one').replace(/M2/g,'M two')
+  .replace(/(\d)–(\d)/g,'$1 to $2').replace(/−\s?(\d)/g,'minus $1').replace(/\+(\d)/g,'plus $1').replace(/mV/g,'millivolts').replace(/bpm/g,'beats per minute');}

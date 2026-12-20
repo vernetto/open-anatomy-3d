@@ -1,0 +1,13 @@
+# Mostra la flessione del ginocchio tre volte
+ripristina tutto
+inquadra il ginocchio destro
+di: Guardiamo come si flette il ginocchio.
+ritmo 1.5
+ripeti 3
+  fletti il ginocchio destro di 120 gradi
+  estendi il ginocchio destro
+fine
+di: Ora la posizione accovacciata.
+posa accovacciato
+attendi 2
+ripristina tutto

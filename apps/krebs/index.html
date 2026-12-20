@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ciclo di Krebs animato</title>
+<meta name="claude:search" content="Animated, narrated lesson on the Krebs (citric acid) cycle for nursing students, in Italian and English. Cartoon molecules with eyes travel around a wheel inside the mitochondrion, enzymes chomp, electron taxis carry NADH and FADH2, with voice narration, subtitles, chapters and a clinical section on lactate and thiamine. Ends with an ordering mini-game and a quiz. Terms in the subtitles and characters on stage show glossary definitions on hover, and a full bilingual glossary sits below the player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, playful cartoon with exact biochemistry
+   IDEA a cartoon short filmed inside the mitochondrial matrix: a wheel of molecule characters
+   PICTURE the Krebs wheel, enzymes that chomp, electron taxis driving to a loot board
+   COLOUR wine-dark matrix, coral membrane, warm molecule hues, taxi yellow accent
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT title row, full-width stage, subtitles, controls; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#fbefe7,#170b11);--ink:light-dark(#2a1520,#f7e8ee);--mut:light-dark(#7a5866,#bf9fac);--pan:light-dark(#fff,#241219);--line:light-dark(#ecd3c7,#3d222c);--acc:#e8553a;--yel:#ffcf3f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:14px max(16px,3vw) 32px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:800 clamp(30px,4.4vw,46px)/1.05 'Baloo 2',Nunito,sans-serif;margin:0;letter-spacing:-.02em}
+.lead{color:var(--mut);margin:2px 0 0;font-weight:700}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink);font:800 16px Nunito;min-width:56px;height:42px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chap{display:flex;gap:10px;align-items:baseline;margin:14px 0 8px;flex-wrap:wrap}
+.chap b{font:800 21px/1.1 'Baloo 2',Nunito,sans-serif}
+.chap span{color:var(--mut);font-weight:700;font-size:14px}
+.stagebox{position:relative;border-radius:18px;overflow:hidden;border:3px solid #f28b6b;background:#2a1220}
+#stage{display:block;width:100%;height:auto}
+.ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(24,8,16,.6);padding:16px;text-align:center}
+.ov p{color:#ffe3d8;font-weight:700;margin:12px 0 0}
+.big{font:800 24px 'Baloo 2',Nunito,sans-serif;background:var(--yel);color:#2a1520;border:0;border-radius:999px;padding:12px 34px;cursor:pointer;box-shadow:0 5px 0 #b8860b}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b8860b}
+.subt{min-height:86px;background:var(--pan);border:2px solid var(--line);border-radius:14px;margin-top:10px;padding:12px 16px;font-size:clamp(16px,2vw,20px);font-weight:700;line-height:1.4}
+</style>
+<div class="wrap">
+<header>
+ <div><h1 id="h1">Il ciclo di Krebs</h1><p class="lead" id="lead">Passo passo, per il corso di Infermieristica</p></div>
+ <div class="lang" role="group" aria-label="Lingua / Language"><button id="bIt" aria-pressed="true">IT</button><button id="bEn" aria-pressed="false">EN</button></div>
+</header>
+<div class="chap"><b id="chapT"></b><span id="chapN"></span></div>
+<div class="stagebox">
+<svg id="stage" viewBox="0 0 1000 600" role="img" aria-label="Krebs">
+ <defs>
+  <linearGradient id="mx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d1729"/><stop offset="1" stop-color="#25101a"/></linearGradient>
+  <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f6b9a3"/></marker>
+ </defs>
+ <g id="bgL"></g><g id="ringL"></g><g id="panL"></g><g id="nodeL"></g><g id="actL"></g><g id="fxL"></g><g id="hudL"></g><g id="bubL"></g>
+</svg>
+<div class="ov" id="startOv"><div><button class="big" id="startB">▶ Inizia</button><p id="startP">Accendi l'audio: c'è una voce narrante.</p></div></div>
+</div>
+<div class="subt" id="sub" aria-live="polite"></div>
+
+<style>
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.btn{min-width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--pan);color:var(--ink);font:800 16px Nunito;cursor:pointer;padding:0 14px}
+.btn:focus-visible,.dot:focus-visible,select:focus-visible,.lang button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;min-width:120px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:transparent;cursor:pointer;font:800 13px Nunito;color:var(--ink);padding:0}
+.dot.done{background:var(--line)}
+.dot.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.set{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;align-items:center}
+.set label{display:flex;gap:8px;align-items:center;font-weight:800;font-size:14px;color:var(--mut)}
+select{font:16px Nunito;height:42px;border-radius:10px;border:2px solid var(--line);background:var(--pan);color:var(--ink);max-width:240px;padding:0 8px}
+.note{color:var(--mut);font-size:14px;margin:8px 0 0;font-weight:700}
+@media(max-width:600px){.btn.main{min-width:96px}.dots{order:5;width:100%}}
+</style>
+<div class="ctrl">
+ <button class="btn" id="prevB" aria-label="prev">◀</button>
+ <button class="btn main" id="playB">▶ Play</button>
+ <button class="btn" id="nextB" aria-label="next">▶▶</button>
+ <div class="dots" id="dots"></div>
+</div>
+<div class="set">
+ <label><span id="lVoice">Voce</span> <select id="voice"></select></label>
+ <label><span id="lTone">Tono</span> <select id="tone"></select></label>
+ <label><span id="lSpeed">Velocità</span> <select id="speed"><option value="0.75">0,75×</option><option value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
+ <button class="btn" id="sndB">Effetti: sì</button>
+</div>
+<p class="note" id="vnote"></p>
+<details class="glos" id="glos"><summary id="glosS">Glossario</summary><dl id="glosL"></dl></details>
+</div>
+
+<style>
+#quiz{position:fixed;z-index:9;background:rgba(24,8,16,.72)}
+.qcard{background:var(--pan);color:var(--ink);width:min(640px,100%);border-radius:18px;padding:18px 20px;max-height:92vh;overflow:auto;text-align:left;border:3px solid #f28b6b}
+.qtop{display:flex;justify-content:space-between;color:var(--mut);font-weight:800;font-size:14px}
+.qcard h3{font:800 22px/1.2 'Baloo 2',Nunito,sans-serif;margin:8px 0 12px}
+.qa{display:grid;gap:8px}
+.qa button{text-align:left;min-height:46px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 16px Nunito;padding:8px 12px;cursor:pointer}
+.qa button:hover:not(:disabled){border-color:var(--acc)}
+.qa button.ok{background:#22a862;color:#fff;border-color:#22a862}
+.qa button.no{background:#e8553a;color:#fff;border-color:#e8553a}
+.qx{min-height:1.5em;font-weight:700;margin:12px 0}
+.qrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+svg text{font-family:Nunito,sans-serif;font-weight:800;paint-order:stroke;stroke:#24101a;stroke-width:4px;stroke-linejoin:round}
+svg text.p{stroke:none}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.chip{cursor:pointer}
+.chip:focus{outline:none}
+.chip:focus-visible rect{stroke:#fff;stroke-width:4}
+.hidden{display:none!important}
+</style>
+<style>
+.gl{border-bottom:2px dotted var(--acc);cursor:help}
+.gl:hover,.gl:focus{background:color-mix(in srgb,var(--acc) 18%,transparent);outline:none}
+#tip{position:fixed;z-index:20;max-width:min(320px,90vw);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.4;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#tip b{display:block;font:800 16px 'Baloo 2',Nunito,sans-serif;margin-bottom:2px}
+#stage [data-g]:not([data-g=""]){cursor:help}
+.glos{margin-top:18px;background:var(--pan);border:2px solid var(--line);border-radius:14px;padding:4px 16px}
+.glos summary{font:800 20px 'Baloo 2',Nunito,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.glos dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 28px;margin:6px 0 14px}
+.glos dl div{padding:7px 0;border-top:1px solid var(--line)}
+.glos dt{font-weight:800}.glos dd{margin:0;color:var(--mut);font-size:15px}
+</style>
+<div id="tip" class="hidden" role="tooltip"></div>
+<div class="ov hidden" id="quiz"><div class="qcard" id="qcard"></div></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
+const STALE={stale:1};
+const S={scene:0,line:0,ran:-1,seq:0,token:0,playing:false,speed:1,lang:'it',tone:'brillante',voice:{it:null,en:null},muted:false,A:{},cnt:{nadh:0,fadh:0,gtp:0,co2:0},hc:{},arcs:[]};
+try{const v=JSON.parse(localStorage.getItem('krebs-set')||'{}');if(v.lang)S.lang=v.lang;if(v.tone)S.tone=v.tone;if(v.speed)S.speed=v.speed;S.muted=!!v.muted;if(v.voice)S.voice=v.voice}catch(e){}
+const save=()=>{try{localStorage.setItem('krebs-set',JSON.stringify({lang:S.lang,tone:S.tone,speed:S.speed,muted:S.muted,voice:S.voice}))}catch(e){}};
+
+const TT={
+ it:{h1:'Il ciclo di Krebs',lead:'Passo passo, per il corso di Infermieristica',start:'▶ Inizia',startP:"Accendi l'audio: c'è una voce narrante.",play:'▶ Play',pause:'❚❚ Pausa',voice:'Voce',tone:'Tono',speed:'Velocità',snd:'Effetti',yes:'sì',no:'no',onlySubs:'Solo sottotitoli',noVoice:'Nessuna voce italiana trovata su questo dispositivo: i sottotitoli scorrono a tempo. Chrome, Edge e Safari di solito ne hanno una.',hud:'Bottino del giro',hud2:'Per glucosio (2 giri)',enz:'Enzima al lavoro',chap:'Capitolo',of:'di',skip:'Vai al quiz ▶',q:'Domanda',score:'Punti',next:'Avanti',again:'Rifai il quiz',game:'Rigioca il ciclo',restart:"Dall'inizio",done:'Ciclo ricostruito! Errori: ',final:'Risultato: ',dec:','},
+ en:{h1:'The Krebs cycle',lead:'Step by step, for nursing students',start:'▶ Start',startP:'Turn your sound on: there is a narrator.',play:'▶ Play',pause:'❚❚ Pause',voice:'Voice',tone:'Tone',speed:'Speed',snd:'Sounds',yes:'on',no:'off',onlySubs:'Subtitles only',noVoice:'No English voice found on this device: subtitles run on a timer.',hud:'Loot per turn',hud2:'Per glucose (2 turns)',enz:'Enzyme at work',chap:'Chapter',of:'of',skip:'Go to quiz ▶',q:'Question',score:'Score',next:'Next',again:'Retake quiz',game:'Replay the cycle',restart:'From the start',done:'Cycle rebuilt! Mistakes: ',final:'Result: ',dec:'.'}};
+const T=()=>TT[S.lang];
+const TONES={brillante:{it:'Brillante',en:'Bright',p:1.25,r:1.05},naturale:{it:'Naturale',en:'Natural',p:1,r:1},calmo:{it:'Calmo',en:'Calm',p:.9,r:.9},cartone:{it:'Cartone animato',en:'Cartoon',p:1.65,r:1.1},profondo:{it:'Profondo',en:'Deep',p:.7,r:.95}};
+
+/* ---------- sound ---------- */
+let AC=null;
+const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC};
+function beep(f1,f2,d,type,g){const a=ac();if(!a||S.muted)return;const o=a.createOscillator(),v=a.createGain(),t=a.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(g||.12,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function noise(d,g){const a=ac();if(!a||S.muted)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(300,a.currentTime);f.frequency.exponentialRampToValueAtTime(3200,a.currentTime+d);const v=a.createGain();v.gain.value=g;s.connect(f).connect(v).connect(a.destination);s.start()}
+const sfx={
+ pop:()=>beep(320,950,.12,'sine',.14),
+ bubble:()=>{beep(220,760,.22,'sine',.1);setTimeout(()=>beep(400,1100,.12,'sine',.06),90)},
+ chomp:()=>beep(1200,1700,.04,'sine',.04),
+ ding:()=>{beep(880,880,.2,'triangle',.1);setTimeout(()=>beep(1320,1320,.28,'triangle',.08),80)},
+ coin:()=>{beep(988,988,.08,'square',.05);setTimeout(()=>beep(1319,1319,.25,'square',.05),80)},
+ honk:()=>{beep(440,420,.12,'square',.05);setTimeout(()=>beep(440,420,.12,'square',.05),160)},
+ buzz:()=>beep(150,110,.3,'sawtooth',.07),
+ whoosh:()=>noise(.6,.25),
+ fanfare:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f,.28,'triangle',.1),i*130))};
+
+/* ---------- svg helpers ---------- */
+function E(tag,at,par){const e=document.createElementNS(NS,tag);if(at)for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
+function tx(par,x,y,str,size,fill,ex){const t=E('text',Object.assign({x,y,'font-size':size,fill,'text-anchor':'middle'},ex||{}),par);t.textContent=str;return t}
+function wrap(str,n){const w=String(str).split(' '),out=[];let l='';for(const x of w){if((l+' '+x).trim().length>n&&l){out.push(l);l=x}else l=(l+' '+x).trim()}if(l)out.push(l);return out}
+const L={};['bgL','ringL','panL','nodeL','actL','fxL','hudL','bubL'].forEach(k=>L[k]=document.getElementById(k));
+const eio=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
+const back=u=>{const c1=1.70158,c3=c1+1;return 1+c3*((u-1)**3)+c1*((u-1)**2)};
+function tw(ms,fn){const Tk=S.token,d=Math.max(1,ms/S.speed);return new Promise((res,rej)=>{const t0=performance.now();const f=n=>{if(Tk!==S.token)return rej(STALE);const u=Math.min(1,(n-t0)/d);fn(u);if(u<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)})}
+function wait(ms){const Tk=S.token;return new Promise((res,rej)=>setTimeout(()=>Tk===S.token?res():rej(STALE),ms/S.speed))}
+class A{constructor(g,x,y,s,o){this.g=g;this.x=x;this.y=y;this.s=s==null?1:s;this.o=o==null?1:o;this.r=0;this.ap()}
+ ap(){this.g.setAttribute('transform',`translate(${this.x.toFixed(1)} ${this.y.toFixed(1)}) rotate(${this.r.toFixed(1)}) scale(${Math.max(0,this.s).toFixed(3)})`);this.g.style.opacity=Math.max(0,Math.min(1,this.o))}
+ to(p,ms,ez){ms=ms||600;ez=ez||eio;const k=Object.keys(p),st={};k.forEach(q=>st[q]=this[q]);return tw(ms,u=>{const e=ez(u);k.forEach(q=>this[q]=st[q]+(p[q]-st[q])*e);this.ap()})}}
+function add(key,g,layer,x,y,s,o){layer.appendChild(g);const a=new A(g,x,y,s,o);if(key)S.A[key]=a;return a}
+const run=fn=>{if(fn)Promise.resolve().then(fn).catch(e=>{if(e!==STALE)console.error(e)})};
+
+/* ---------- geometry & data ---------- */
+const CX=400,CY=310,R=205,HX=772,ROW={nadh:122,fadh:190,gtp:258,co2:326};
+const ang=i=>(-67.5+45*i)*Math.PI/180;
+const pos=(i,r)=>{r=r==null?R:r;return{x:CX+r*Math.cos(ang(i)),y:CY+r*Math.sin(ang(i))}};
+const mid=(i,r)=>{const a=ang(i)+Math.PI/8;return{x:CX+r*Math.cos(a),y:CY+r*Math.sin(a)}};
+const sp=i=>pos(i,R-118);
+const M=[
+ {g:'cit',it:'Citrato',en:'Citrate',C:6,col:'#ffc94d'},
+ {g:'iso',it:'Isocitrato',en:'Isocitrate',C:6,col:'#ffa64d'},
+ {g:'akg',it:'α-chetoglutarato',en:'α-ketoglutarate',C:5,col:'#ff7a66'},
+ {g:'scoa',it:'Succinil-CoA',en:'Succinyl-CoA',C:4,col:'#f26fa8',coa:1},
+ {g:'suc',it:'Succinato',en:'Succinate',C:4,col:'#c18cf2'},
+ {g:'fum',it:'Fumarato',en:'Fumarate',C:4,col:'#8fa6ff'},
+ {g:'mal',it:'Malato',en:'Malate',C:4,col:'#5cc8f0'},
+ {g:'oaa',it:'Ossalacetato',en:'Oxaloacetate',C:4,col:'#5fe0a8'}];
+const ACE={g:'acetil',it:'Acetil-CoA',en:'Acetyl-CoA',C:2,col:'#fff07a',coa:1,r:28};
+const GLU={g:'glucosio',it:'Glucosio',en:'Glucose',C:6,col:'#fff4c2'};
+const PYR={g:'piruvato',it:'Piruvato',en:'Pyruvate',C:3,col:'#ffd9a0',r:30};
+const STEP=[null,
+ {g:'cs',enz:{it:'Citrato sintasi',en:'Citrate synthase'},n:{it:'Condensazione: 2C + 4C = 6C. Irreversibile.',en:'Condensation: 2C + 4C = 6C. Irreversible.'},p:[]},
+ {g:'acon',enz:{it:'Aconitasi',en:'Aconitase'},n:{it:'Isomerizzazione: stessi atomi, forma diversa.',en:'Isomerization: same atoms, new shape.'},p:[]},
+ {g:'idh',enz:{it:'Isocitrato deidrogenasi',en:'Isocitrate dehydrogenase'},n:{it:'Tappa regolata. Frenata da ATP e NADH, spinta da ADP e Ca²⁺.',en:'Regulated step. Braked by ATP and NADH, pushed by ADP and Ca²⁺.'},p:['co2','nadh']},
+ {g:'akgdh',enz:{it:'α-chetoglutarato deidrogenasi',en:'α-ketoglutarate dehydrogenase'},n:{it:'Gemella della PDH. Serve tiamina (B1).',en:'Twin of PDH. Needs thiamine (B1).'},p:['co2','nadh']},
+ {g:'scs',enz:{it:'Succinil-CoA sintetasi',en:'Succinyl-CoA synthetase'},n:{it:'Fosforilazione a livello del substrato.',en:'Substrate-level phosphorylation.'},p:['gtp']},
+ {g:'sdh',enz:{it:'Succinato deidrogenasi',en:'Succinate dehydrogenase'},n:{it:'Nella membrana interna: è il complesso II.',en:'In the inner membrane: it is complex II.'},p:['fadh']},
+ {g:'fumarasi',enz:{it:'Fumarasi',en:'Fumarase'},n:{it:'Idratazione: aggiunge H₂O.',en:'Hydration: adds H₂O.'},p:[]},
+ {g:'mdh',enz:{it:'Malato deidrogenasi',en:'Malate dehydrogenase'},n:{it:"Rigenera l'ossalacetato.",en:'Regenerates oxaloacetate.'},p:['nadh']}];
+const Z={nadh:0,fadh:0,gtp:0,co2:0},cum=[Object.assign({},Z)];
+for(let k=1;k<=8;k++){const c=Object.assign({},cum[k-1]);STEP[k].p.forEach(p=>c[p]++);cum.push(c)}
+const nm=d=>d[S.lang];
+const fmt=n=>String(n).replace('.',T().dec);
+
+/* ---------- characters ---------- */
+function mol(d){const r=d.r||36,g=E('g',{'data-g':d.g||''});E('ellipse',{cx:0,cy:r+6,rx:r*.8,ry:6,fill:'#000',opacity:.28},g);
+ const b=E('g',{class:'bob',style:`animation-delay:${(-Math.random()*2.6).toFixed(2)}s`},g);
+ if(d.coa){E('rect',{x:r-12,y:-11,width:46,height:22,rx:8,fill:'#37b779',stroke:'#2a1018','stroke-width':2.5},b);tx(b,r+12,5,'CoA',12,'#fff',{class:'p'})}
+ E('circle',{r,fill:d.col,stroke:'#2a1018','stroke-width':3},b);
+ E('ellipse',{cx:-r*.36,cy:-r*.46,rx:r*.3,ry:r*.17,fill:'#fff',opacity:.42},b);
+ const ey=E('g',{class:'blink',style:`animation-delay:${(-Math.random()*4.6).toFixed(2)}s`},b);
+ for(const s of[-1,1]){E('circle',{cx:s*r*.32,cy:-r*.14,r:r*.22,fill:'#fff',stroke:'#2a1018','stroke-width':2},ey);E('circle',{cx:s*r*.32+r*.06,cy:-r*.11,r:r*.1,fill:'#1a0d12'},ey)}
+ E('path',{d:`M${-r*.28} ${r*.18} Q0 ${r*.5} ${r*.28} ${r*.18}`,fill:'none',stroke:'#2a1018','stroke-width':3,'stroke-linecap':'round'},b);
+ const n=d.C,sx=r*.22;for(let i=0;i<n;i++)E('circle',{cx:(i-(n-1)/2)*sx,cy:r*.68,r:r*.085,fill:'#2a1018'},b);
+ E('circle',{cx:-r*.8,cy:-r*.78,r:13,fill:'#2a1018',stroke:'#fff','stroke-width':1.5},b);tx(b,-r*.8,-r*.78+4.5,n+'C',12,'#fff',{class:'p'});
+ tx(g,0,r+28,nm(d),15,'#fff');return g}
+function enzyme(key,name){const g=E('g',{'data-g':key||'enzima'}),b=E('g',{class:'bob'},g);if(name)wrap(name,16).forEach((l,i)=>tx(g,0,48+i*16,l,13,'#e6dcff'));
+ E('circle',{r:30,fill:'#b9a7ff',stroke:'#2a1018','stroke-width':3},b);
+ const m=E('path',{d:'M2 0 L33 -15 L33 15 Z',fill:'#2a1018'},b);
+ E('path',{d:'M-24 -18 Q0 -48 24 -18 Z',fill:'#ffcf3f',stroke:'#2a1018','stroke-width':3},b);
+ E('rect',{x:-30,y:-22,width:60,height:7,rx:3,fill:'#ffcf3f',stroke:'#2a1018','stroke-width':2},b);
+ E('circle',{cx:-7,cy:-5,r:7,fill:'#fff',stroke:'#2a1018','stroke-width':2},b);E('circle',{cx:-5,cy:-4,r:3.5,fill:'#1a0d12'},b);
+ g._m=m;return g}
+async function chomp(a,n){const m=a.g._m;for(let i=0;i<(n||2);i++){m.setAttribute('d','M2 0 L33 -2 L33 2 Z');sfx.chomp();await wait(120);m.setAttribute('d','M2 0 L33 -15 L33 15 Z');await wait(120)}}
+function taxi(kind,full){const fad=kind==='fadh',col=fad?'#4fd1c5':'#ffcf3f',g=E('g',{'data-g':fad?'fad':'nad'});
+ E('rect',{x:-20,y:-30,width:38,height:20,rx:7,fill:col,stroke:'#2a1018','stroke-width':2.5},g);
+ E('rect',{x:-16,y:-27,width:30,height:13,rx:4,fill:'#cdeeff'},g);
+ const ps=E('g',{opacity:full?1:0},g);for(const x of[-8,6]){E('circle',{cx:x,cy:-20,r:5,fill:'#ffe14d',stroke:'#2a1018','stroke-width':1.5},ps)}
+ E('rect',{x:-38,y:-14,width:76,height:26,rx:9,fill:col,stroke:'#2a1018','stroke-width':2.5},g);
+ for(const x of[-22,22])E('circle',{cx:x,cy:13,r:8,fill:'#222',stroke:'#aaa','stroke-width':2.5},g);
+ const lb=tx(g,0,5,full?(fad?'FADH₂':'NADH'):(fad?'FAD':'NAD⁺'),14,'#2a1018',{class:'p'});
+ g._fill=()=>{ps.setAttribute('opacity',1);lb.textContent=fad?'FADH₂':'NADH'};return g}
+function coinG(){const g=E('g',{'data-g':'gtp'});E('circle',{r:21,fill:'#ffd23f',stroke:'#b88a00','stroke-width':3},g);E('circle',{r:15,fill:'none',stroke:'#fff3b0','stroke-width':2},g);tx(g,0,5,'GTP',12,'#5a3d00',{class:'p'});return g}
+function co2G(){const g=E('g',{'data-g':'co2'});E('circle',{r:22,fill:'#cfe8ff','fill-opacity':.16,stroke:'#cfe8ff','stroke-width':2},g);E('circle',{cx:-8,cy:-9,r:4,fill:'#fff',opacity:.6},g);tx(g,0,5,'CO₂',13,'#eaf5ff',{class:'p'});return g}
+function dropG(){const g=E('g');E('path',{d:'M0 -24 C12 -8 17 0 17 8 A17 17 0 0 1 -17 8 C-17 0 -12 -8 0 -24Z',fill:'#59b8ff',stroke:'#123a5c','stroke-width':2},g);tx(g,0,12,'H₂O',11,'#fff',{class:'p'});return g}
+function pill(str,col,ink){const w=str.length*8.4+28,g=E('g');E('rect',{x:-w/2,y:-16,width:w,height:32,rx:16,fill:col,stroke:'#2a1018','stroke-width':2.5},g);tx(g,0,5,str,15,ink||'#2a1018',{class:'p'});return g}
+function mito(){const g=E('g',{'data-g':'mito'}),b=E('g',{class:'bob'},g);
+ E('ellipse',{rx:190,ry:100,fill:'#f28b6b',stroke:'#2a1018','stroke-width':4},b);
+ E('ellipse',{rx:168,ry:80,fill:'#5a2238'},b);
+ let d='M-150 0';for(let i=0;i<7;i++){const x=-150+i*44;d+=` Q${x+11} -62 ${x+22} 0 Q${x+33} 62 ${x+44} 0`}
+ E('path',{d,fill:'none',stroke:'#f28b6b','stroke-width':12,'stroke-linecap':'round'},b);
+ const ey=E('g',{class:'blink'},b);for(const s of[-1,1]){E('circle',{cx:s*52,cy:-34,r:22,fill:'#fff',stroke:'#2a1018','stroke-width':3},ey);E('circle',{cx:s*52+5,cy:-30,r:10,fill:'#1a0d12'},ey)}
+ E('path',{d:'M-30 30 Q0 58 30 30',fill:'#2a1018',stroke:'#2a1018','stroke-width':3},b);return g}
+function o2G(){const g=E('g',{'data-g':'o2'}),b=E('g',{class:'bob'},g);for(const x of[-18,18])E('circle',{cx:x,r:26,fill:'#7fc8ff',stroke:'#123a5c','stroke-width':3},b);
+ const ey=E('g',{class:'blink'},b);for(const x of[-18,18]){E('circle',{cx:x,cy:-6,r:8,fill:'#fff'},ey);E('circle',{cx:x+2,cy:-5,r:4,fill:'#1a0d12'},ey)}
+ E('path',{d:'M-10 14 Q0 22 10 14',fill:'none',stroke:'#123a5c','stroke-width':3,'stroke-linecap':'round'},b);tx(g,0,52,'O₂',16,'#fff');return g}
+
+/* ---------- stage building ---------- */
+(function bg(){const g=L.bgL;E('rect',{width:1000,height:600,fill:'url(#mx)'},g);
+ let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<46;i++)E('circle',{cx:rnd()*1000,cy:rnd()*600,r:1.5+rnd()*4,fill:'#ffb59c',opacity:.1},g);
+ let d='M0 600 L0 584';for(let x=0;x<1000;x+=80)d+=` Q${x+20} 548 ${x+40} 584 Q${x+60} 600 ${x+80} 584`;E('path',{d:d+' L1000 600Z',fill:'#f28b6b',opacity:.45},g);
+ d='M0 0 L0 14';for(let x=0;x<1000;x+=80)d+=` Q${x+20} 46 ${x+40} 14 Q${x+60} 0 ${x+80} 14`;E('path',{d:d+' L1000 0Z',fill:'#f28b6b',opacity:.3},g)})();
+function drawRing(op){const g=L.ringL;g.innerHTML='';g.style.opacity=op==null?1:op;S.arcs=[];
+ E('circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'#f28b6b','stroke-width':22,opacity:.1},g);
+ for(let i=0;i<8;i++){const a1=ang(i)+.21,a2=ang(i+1)-.21;S.arcs.push(E('path',{d:`M${CX+R*Math.cos(a1)} ${CY+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${CX+R*Math.cos(a2)} ${CY+R*Math.sin(a2)}`,fill:'none',stroke:'#f6b9a3','stroke-width':4,'stroke-dasharray':'2 9','stroke-linecap':'round','marker-end':'url(#ar)'},g))}}
+function drawSlots(){for(let i=0;i<8;i++){const p=pos(i);E('circle',{cx:p.x,cy:p.y,r:30,fill:'#2a1220',stroke:'#f6b9a3','stroke-width':2,'stroke-dasharray':'5 6',opacity:.7},L.ringL);tx(L.ringL,p.x,p.y+8,'?',24,'#f6b9a3',{class:'p',opacity:.7})}}
+function hiArc(i){const a=S.arcs[i];if(!a)return;a.setAttribute('stroke','#ffcf3f');a.setAttribute('stroke-width',7);a.setAttribute('stroke-dasharray','none')}
+function addMol(d,i,key,s){const p=pos(i);return add(key,mol(d),L.nodeL,p.x,p.y,s==null?1:s,1)}
+function hud(show,cnt,title){const g=L.hudL;g.innerHTML='';S.hc={};S.cnt=Object.assign({},Z,cnt||{});if(!show)return;
+ E('rect',{x:730,y:22,width:252,height:556,rx:18,fill:'#fff','fill-opacity':.07,stroke:'#f28b6b','stroke-opacity':.4,'stroke-width':2},g);
+ S.hudT=tx(g,856,62,title||T().hud,19,'#ffd9c9');
+ const lab={nadh:'NADH',fadh:'FADH₂',gtp:'GTP',co2:'CO₂'};
+ for(const k of['nadh','fadh','gtp','co2']){const y=ROW[k];const ic=k==='gtp'?coinG():k==='co2'?co2G():taxi(k,true);add(null,ic,g,HX,y,k==='gtp'||k==='co2'?.85:.6);
+  tx(g,812,y+6,lab[k],17,'#fff',{'text-anchor':'start'});const cg=E('g',{},g);const t=tx(cg,0,0,S.cnt[k],32,'#ffcf3f');S.hc[k]={t,a:new A(cg,948,y+11)}}
+ E('rect',{x:744,y:372,width:224,height:192,rx:14,fill:'#000','fill-opacity':.25},g);
+ tx(g,856,398,T().enz,14,'#c9a9b6',{class:'p'});
+ S.card={n1:tx(g,856,432,'…',18,'#fff'),n2:tx(g,856,456,'',18,'#fff'),nt:[0,1,2].map(i=>tx(g,856,492+i*21,'',14,'#ffd9c9',{class:'p'}))}}
+function setCard(name,note){if(!S.card)return;const nl=wrap(name,17);S.card.n1.textContent=nl[0]||'';S.card.n2.textContent=nl[1]||'';const tl=wrap(note||'',27);S.card.nt.forEach((t,i)=>t.textContent=tl[i]||'')}
+function bump(k,n){if(!S.hc[k])return;S.cnt[k]+=n==null?1:n;S.hc[k].t.textContent=S.cnt[k];const a=S.hc[k].a;a.s=1.7;a.ap();a.to({s:1},420).catch(()=>{});sfx.ding()}
+function bubble(a,str,ms){if(!a||!str)return;const ls=wrap(str,24),w=Math.max(...ls.map(l=>l.length))*8.3+28,h=ls.length*20+16;
+ let x=Math.min(Math.max(a.x,w/2+8),992-w/2),y=a.y-48*a.s-h-14,up=true;if(y<8){y=a.y+48*a.s+30;up=false}
+ const g=E('g',{},L.bubL),tX=Math.min(Math.max(a.x,x-w/2+16),x+w/2-16);
+ E('path',{d:up?`M${tX-9} ${y+h-2} L${tX} ${y+h+13} L${tX+9} ${y+h-2}Z`:`M${tX-9} ${y+2} L${tX} ${y-13} L${tX+9} ${y+2}Z`,fill:'#fff',stroke:'#2a1018','stroke-width':2.5},g);
+ E('rect',{x:x-w/2,y,width:w,height:h,rx:12,fill:'#fff',stroke:'#2a1018','stroke-width':2.5},g);
+ E('rect',{x:tX-8,y:up?y+h-5:y+1,width:16,height:5,fill:'#fff'},g);
+ ls.forEach((l,i)=>tx(g,x,y+24+i*20,l,15,'#2a1018',{class:'p'}));
+ setTimeout(()=>g.remove(),(ms||3000)/S.speed)}
+function base(o){o=o||{};for(const k of['ringL','panL','nodeL','actL','fxL','bubL'])L[k].innerHTML='';S.A={};
+ if(o.ring!==false){drawRing(o.ringOp);if(!o.noSlots)drawSlots()}else{L.ringL.style.opacity=1}
+ (o.minis||[]).forEach(i=>addMol(M[i],i,'m'+i,.62).o=1);
+ if(o.active!=null)addMol(M[o.active],o.active,'m'+o.active);
+ hud(o.hud!==false,o.counts,o.hudT)}
+
+/* ---------- reusable actions ---------- */
+const prevIdx=k=>k===1?7:k-2;
+function stepBase(k){const m=[];for(let i=0;i<=k-3;i++)m.push(i);base({minis:m,active:prevIdx(k),counts:cum[k-1]});if(k===1)add('ace',mol(ACE),L.nodeL,400,40,.85)}
+async function enzIn(k){const pv=prevIdx(k),m=mid(pv,R-72);setCard(STEP[k].enz[S.lang],STEP[k].n[S.lang]);hiArc(pv);const a=add('enz',enzyme(STEP[k].g,STEP[k].enz[S.lang]),L.actL,m.x,m.y,0);sfx.pop();await a.to({s:1},500,back)}
+async function react(k){const nx=k-1;await chomp(S.A.enz,3);let from=pos(nx),s0=0;
+ if(k===1){const ac=S.A.ace,oa=S.A.m7,c=mid(7,R);sfx.whoosh();await Promise.all([ac.to({x:c.x,y:c.y,s:.35,o:0},600),oa.to({x:c.x,y:c.y,s:.35,o:0},600)]);ac.g.remove();oa.g.remove();delete S.A.m7;from=c;s0=.35}
+ else{await S.A['m'+prevIdx(k)].to({s:.62},400)}
+ const p=pos(nx),a=add('m'+nx,mol(M[nx]),L.nodeL,from.x,from.y,s0);sfx.pop();await a.to({x:p.x,y:p.y,s:1},700,back)}
+async function co2(i){const s=sp(i),a=add(null,co2G(),L.fxL,s.x,s.y,0);sfx.bubble();await a.to({s:1},350,back);bump('co2');await a.to({y:s.y-150,s:1.3,o:0},1500);a.g.remove()}
+async function taxiTo(i,kind){const s=sp(i),t=taxi(kind),a=add('taxi',t,L.fxL,s.x+(i>4?40:-10),s.y+34,0);await a.to({s:1},350,back);await wait(300);t._fill();sfx.honk();await wait(600);await a.to({x:HX,y:ROW[kind],s:.6,o:.3},1100);a.g.remove();bump(kind)}
+async function coinTo(i){const s=sp(i),a=add('coin',coinG(),L.fxL,s.x,s.y,0);sfx.coin();await a.to({s:1.3},400,back);for(let j=0;j<2;j++){await a.to({r:360},400);a.r=0}await a.to({x:HX,y:ROW.gtp,s:.85,o:.4},1000);a.g.remove();bump('gtp')}
+async function coaOut(i){const p=pos(i),a=add(null,pill('CoA','#37b779','#fff'),L.fxL,p.x,p.y,.4);sfx.pop();await a.to({s:1,y:p.y-50},400,back);await a.to({y:-40,x:p.x+60,o:0},1300);a.g.remove()}
+async function waterIn(){const e=S.A.enz;if(!e)return;const a=add(null,dropG(),L.fxL,e.x>CX?e.x+130:e.x-130,e.y-60,1,0);await a.to({o:1},300);sfx.bubble();await a.to({x:e.x,y:e.y,s:.3,o:0},900);a.g.remove()}
+async function pillAt(key,str,col,x,y,ink){const a=add(key,pill(str,col,ink),L.fxL,x,y,0);sfx.pop();await a.to({s:1},450,back);return a}
+async function card(x,y,w,h,lines,col){const g=E('g');E('rect',{x:0,y:0,width:w,height:h,rx:14,fill:col,stroke:'#2a1018','stroke-width':3},g);lines.forEach((l,i)=>tx(g,w/2,h/2+6-(lines.length-1)*10+i*20,l,16,'#2a1018',{class:'p'}));const a=add(null,g,L.panL,x,y+24,1,0);sfx.pop();await a.to({y,o:1},450);return a}
+function arrow(x,y){const t=tx(L.panL,x,y,'→',30,'#ffcf3f');t.style.opacity=0;tw(300,u=>t.style.opacity=u).catch(()=>{})}
+const ln=(it,en,d,q)=>({it,en,do:d,q});
+
+/* ---------- scenes ---------- */
+const SC=[
+{t:{it:'Benvenuti nel mitocondrio',en:'Welcome to the mitochondrion'},setup(){base({ring:false,hud:false})},lines:[
+ ln("Ciao! Oggi entriamo nella centrale elettrica della cellula: il mitocondrio.","Hi! Today we step inside the cell's power plant: the mitochondrion.",async()=>{const a=add('mito',mito(),L.actL,400,300,0);sfx.pop();await a.to({s:1},800,back)},{a:'mito',it:'Benvenuti a bordo!',en:'Welcome aboard!'}),
+ ln("Qui dentro, nella matrice mitocondriale, gira una ruota chimica instancabile: il ciclo di Krebs.","In here, in the mitochondrial matrix, a tireless chemical wheel keeps turning: the Krebs cycle.",async()=>{const a=S.A.mito;sfx.whoosh();await a.to({s:5,o:0},1200);a.g.remove();drawRing(0);drawSlots();await tw(900,u=>L.ringL.style.opacity=u)}),
+ ln("Ha tre nomi: ciclo di Krebs, ciclo dell'acido citrico, ciclo degli acidi tricarbossilici. Tre nomi, una sola ruota.","It has three names: Krebs cycle, citric acid cycle, tricarboxylic acid cycle. Three names, one wheel.",async()=>{const n=S.lang==='it'?['Ciclo di Krebs',"Ciclo dell'acido citrico",'Ciclo degli acidi tricarbossilici (TCA)']:['Krebs cycle','Citric acid cycle','Tricarboxylic acid (TCA) cycle'];const cs=['#ffcf3f','#ffc94d','#ff9f8a'];const ps=[];for(let i=0;i<3;i++){ps.push(await pillAt(null,n[i],cs[i],CX,CY-56+i*56));await wait(700)}await wait(2600);for(const p of ps)p.to({o:0},400).catch(()=>{})}),
+ ln("Il suo lavoro? Smontare, pezzo per pezzo, i carboni che arrivano dal cibo, liberandoli come anidride carbonica.","Its job? To take apart, piece by piece, the carbons that come from food, releasing them as carbon dioxide.",async()=>{for(const i of[2,3,0,5]){const p=pos(i),a=add(null,co2G(),L.fxL,p.x,p.y,0);sfx.bubble();a.to({s:1},300,back).then(()=>a.to({y:p.y-160,o:0},1800)).catch(()=>{});await wait(450)}}),
+ ln("E intanto caricare dei piccoli taxi di elettroni: il NADH e il FADH₂.","And meanwhile, to load little electron taxis: NADH and FADH₂.",async()=>{const t1=taxi('nadh'),t2=taxi('fadh'),a=add('t1',t1,L.actL,CX-60,CY,0),b=add('t2',t2,L.actL,CX+60,CY,0);await Promise.all([a.to({s:1.2},400,back),b.to({s:1.2},400,back)]);await wait(500);t1._fill();sfx.honk();await wait(400);t2._fill();sfx.honk()},{a:'t1',it:'Taxi libero! Chi sale?',en:'Free taxi! Who gets in?'}),
+ ln("Quei taxi porteranno gli elettroni alla catena respiratoria, dove l'ossigeno ci farà guadagnare tanto ATP. Pronti? Si parte!","Those taxis will carry the electrons to the respiratory chain, where oxygen helps us earn lots of ATP. Ready? Let's go!",async()=>{sfx.whoosh();await Promise.all([S.A.t1.to({x:1100,y:CY+40},1500),S.A.t2.to({x:1100,y:CY-40},1700)])})]},
+
+{t:{it:"Prima del ciclo: l'acetil-CoA",en:'Before the cycle: acetyl-CoA'},setup(){base({ringOp:.22,noSlots:true});setCard(S.lang==='it'?'Piruvato deidrogenasi (PDH)':'Pyruvate dehydrogenase (PDH)',S.lang==='it'?'Il ponte tra glicolisi e ciclo. Non fa parte del ciclo.':'The bridge from glycolysis to the cycle. Not part of it.')},lines:[
+ ln("Partiamo dal glucosio, sei carboni. Nel citoplasma, la glicolisi lo spezza in due molecole di piruvato, da tre carboni ciascuna.","Let's start from glucose, six carbons. In the cytoplasm, glycolysis splits it into two pyruvate molecules, three carbons each.",async()=>{const g=add('glu',mol(GLU),L.actL,110,300,0);sfx.pop();await g.to({s:1},500,back);await wait(1400);sfx.chomp();await g.to({s:0,o:0},300);g.g.remove();const a=add('pyr',mol(PYR),L.actL,110,300,0),b=add('pyr2',mol(PYR),L.actL,110,300,0);sfx.pop();await Promise.all([a.to({y:200,s:1},600,back),b.to({y:420,s:1},600,back)]);await wait(1200);b.to({o:0,x:40},700).catch(()=>{});await a.to({y:300},600)}),
+ ln("Il piruvato entra nel mitocondrio e incontra un complesso enzimatico gigante: la piruvato deidrogenasi.","Pyruvate enters the mitochondrion and meets a giant enzyme complex: pyruvate dehydrogenase.",async()=>{const e=add('pdh',enzyme('pdh',S.lang==='it'?'Piruvato deidrogenasi':'Pyruvate dehydrogenase'),L.actL,300,300,0);sfx.pop();await e.to({s:1.5},600,back);await S.A.pyr.to({x:210},600)},{a:'pdh',it:'Sono un enzima: faccio avvenire le reazioni!',en:"I'm an enzyme: I make reactions happen!"}),
+ ln("Stacca un carbonio, che se ne va come CO₂, e carica un NADH. Questo NADH nasce dal ponte, non dal ciclo.","It cuts off one carbon, which leaves as CO₂, and loads one NADH. This NADH comes from the bridge, not from the cycle.",async()=>{await S.A.pyr.to({x:280,s:.3,o:0},500);await chomp(S.A.pdh,4);const c=add(null,co2G(),L.fxL,300,220,0);sfx.bubble();await c.to({s:1},300,back);c.to({y:80,o:0},1600).catch(()=>{});const t=taxi('nadh'),a=add('tx',t,L.fxL,300,410,0);await a.to({s:1},350,back);await wait(300);t._fill();sfx.honk();await wait(700);await a.to({x:640,y:470,o:0},1300)}),
+ ln("Restano due carboni, che si attaccano al coenzima A: ecco l'acetil-CoA, il biglietto d'ingresso del ciclo!","Two carbons are left, and they attach to coenzyme A: here's acetyl-CoA, the cycle's entry ticket!",async()=>{const a=add('ace',mol(ACE),L.nodeL,300,300,0);sfx.pop();await a.to({s:1},500,back);await wait(1200);await a.to({x:400,y:40,s:.85},1200);await tw(800,u=>L.ringL.style.opacity=.22+.78*u)},{a:'ace',it:"Sono il biglietto d'ingresso!",en:"I'm the entry ticket!"}),
+ ln("Attenzione, futuri infermieri: questo enzima ha bisogno della vitamina B1, la tiamina. Ce ne ricorderemo in corsia.","Heads up, future nurses: this enzyme needs vitamin B1, thiamine. We'll come back to this on the ward.",async()=>{await pillAt('b1',S.lang==='it'?'B1 · tiamina':'B1 · thiamine','#ffcf3f',300,400);await S.A.pdh.to({s:1.65},200);await S.A.pdh.to({s:1.5},200)}),
+ ln("E non solo zuccheri: anche gli acidi grassi e alcuni amminoacidi diventano acetil-CoA. Tutte le strade portano a Krebs.","And not only sugars: fatty acids and some amino acids also become acetyl-CoA. All roads lead to Krebs.",async()=>{const n=S.lang==='it'?['Acidi grassi','Amminoacidi']:['Fatty acids','Amino acids'];const a=await pillAt(null,n[0],'#ffd9a0',140,90),b=await pillAt(null,n[1],'#ff9f8a',140,150);await wait(1200);await Promise.all([a.to({x:380,y:40,s:.4,o:0},1200),b.to({x:380,y:40,s:.4,o:0},1400)]);sfx.pop()})]},
+
+{t:{it:'Passo 1 · Citrato',en:'Step 1 · Citrate'},setup(){stepBase(1)},lines:[
+ ln("Passo uno. L'acetil-CoA, due carboni, raggiunge l'ossalacetato, quattro carboni, che lo aspetta nel ciclo.","Step one. Acetyl-CoA, two carbons, reaches oxaloacetate, four carbons, which is waiting in the cycle.",async()=>{await S.A.ace.to({x:385,y:70},900)},{a:'m7',it:'Ti aspettavo!',en:'Been waiting for you!'}),
+ ln("Arriva la citrato sintasi, con una molecola d'acqua. Il pupazzo viola con l'elmetto è un enzima: un operaio che fa avvenire la reazione senza consumarsi.","Citrate synthase arrives, with a water molecule. The purple character in the hard hat is an enzyme: a worker that makes the reaction happen without being used up.",async()=>{await enzIn(1);await waterIn()},{a:'enz',it:'Operaio enzima, al vostro servizio!',en:'Enzyme worker, at your service!'}),
+ ln("Li unisce: due più quattro fa sei. Nasce il citrato, sei carboni!","It joins them: two plus four makes six. Citrate is born, six carbons!",async()=>{await react(1)},{a:'m0',it:'Sei carboni di stile!',en:'Six carbons of pure style!'}),
+ ln("Il coenzima A viene liberato e torna a prendere un altro acetile: è un riciclatore nato.","Coenzyme A is released and goes back for another acetyl: a born recycler.",async()=>{await coaOut(0)}),
+ ln("Questa reazione è irreversibile, ed è proprio il citrato a dare il nome al ciclo dell'acido citrico.","This reaction is irreversible, and citrate is what gives the citric acid cycle its name.")]},
+
+{t:{it:'Passo 2 · Isocitrato',en:'Step 2 · Isocitrate'},setup(){stepBase(2)},lines:[
+ ln("Passo due. Entra in scena l'aconitasi.","Step two. Enter aconitase.",async()=>{await enzIn(2)}),
+ ln("Riordina il citrato e lo trasforma nel suo isomero: l'isocitrato.","It rearranges citrate into its isomer: isocitrate.",async()=>{await react(2)},{a:'m1',it:'Ho solo cambiato pettinatura!',en:'I just changed my hairstyle!'}),
+ ln("Stessi sei carboni, stessa formula: solo un gruppo ossidrile spostato. Un cambio d'abito, non di persona.","Same six carbons, same formula: just a hydroxyl group moved. A change of outfit, not of person."),
+ ln("Serve a preparare la molecola per l'ossidazione del passo successivo.","This gets the molecule ready to be oxidized in the next step.")]},
+
+{t:{it:'Passo 3 · α-chetoglutarato',en:'Step 3 · α-ketoglutarate'},setup(){stepBase(3)},lines:[
+ ln("Passo tre, e qui si fa sul serio: l'isocitrato deidrogenasi.","Step three, and now it gets serious: isocitrate dehydrogenase.",async()=>{await enzIn(3)}),
+ ln("Ossida l'isocitrato e stacca un carbonio, che esce come CO₂. È la prima CO₂ del ciclo.","It oxidizes isocitrate and cuts off a carbon, which leaves as CO₂. The cycle's first CO₂.",async()=>{await react(3);await co2(2)}),
+ ln("Gli elettroni tolti salgono sul primo taxi: il NAD⁺ diventa NADH.","The electrons removed hop onto the first taxi: NAD⁺ becomes NADH.",async()=>{await taxiTo(2,'nadh')}),
+ ln("Resta l'α-chetoglutarato, cinque carboni.","What's left is α-ketoglutarate, five carbons.",null,{a:'m2',it:'Cinque carboni e un nome impossibile.',en:'Five carbons and an impossible name.'}),
+ ln("Trucco: quando senti la parola deidrogenasi, qualcuno sta togliendo idrogeni ed elettroni per caricarli su un taxi.","Tip: whenever you hear the word dehydrogenase, something is pulling off hydrogens and electrons to load them onto a taxi."),
+ ln("Questo enzima è il principale punto di controllo del ciclo: ATP e NADH lo frenano, ADP e calcio lo accelerano.","This enzyme is the cycle's main control point: ATP and NADH slow it down, ADP and calcium speed it up.",async()=>{await pillAt(null,S.lang==='it'?'Freno: ATP, NADH':'Brake: ATP, NADH','#ff6f61',CX,CY-30);await wait(500);await pillAt(null,S.lang==='it'?'Gas: ADP, Ca²⁺':'Gas: ADP, Ca²⁺','#5fe0a8',CX,CY+30)}),
+ ln("Se la cellula è già piena di energia, la ruota rallenta. Se ne ha bisogno, accelera.","If the cell is already full of energy, the wheel slows down. If it needs energy, it speeds up.")]},
+
+{t:{it:'Passo 4 · Succinil-CoA',en:'Step 4 · Succinyl-CoA'},setup(){stepBase(4)},lines:[
+ ln("Passo quattro: il complesso dell'α-chetoglutarato deidrogenasi, gemello della piruvato deidrogenasi.","Step four: the α-ketoglutarate dehydrogenase complex, twin of pyruvate dehydrogenase.",async()=>{await enzIn(4)}),
+ ln("Stacca un altro carbonio: esce la seconda CO₂.","It cuts off another carbon: out goes the second CO₂.",async()=>{await react(4);await co2(3)}),
+ ln("Si carica il secondo NADH, e al resto si attacca un coenzima A: ecco il succinil-CoA, quattro carboni.","The second NADH is loaded, and coenzyme A attaches to what's left: succinyl-CoA, four carbons.",async()=>{await taxiTo(3,'nadh')}),
+ ln("Come il gemello, anche questo enzima ha bisogno della tiamina, la vitamina B1.","Like its twin, this enzyme also needs thiamine, vitamin B1.",async()=>{await pillAt(null,S.lang==='it'?'B1 · tiamina':'B1 · thiamine','#ffcf3f',CX,CY)}),
+ ln("Conti dei carboni: due sono entrati con l'acetile, due sono usciti come CO₂. Il bilancio torna!","Carbon count: two came in with acetyl, two left as CO₂. The books balance!",null,{a:'m3',it:'Pignoli: non sono proprio gli stessi carboni!',en:"Nitpick: they're not the very same carbons!"})]},
+
+{t:{it:'Passo 5 · Succinato',en:'Step 5 · Succinate'},setup(){stepBase(5)},lines:[
+ ln("Passo cinque. La succinil-CoA sintetasi stacca il coenzima A dal succinil-CoA.","Step five. Succinyl-CoA synthetase removes coenzyme A from succinyl-CoA.",async()=>{await enzIn(5)}),
+ ln("Resta il succinato, quattro carboni, e il coenzima A torna libero.","Succinate is left, four carbons, and coenzyme A is free again.",async()=>{await react(5);await coaOut(4)}),
+ ln("Quel legame era ricco di energia e non va sprecato: serve a produrre un GTP, che si converte facilmente in ATP.","That bond was rich in energy and isn't wasted: it makes a GTP, which is easily converted into ATP.",async()=>{await coinTo(4)}),
+ ln("È una fosforilazione a livello del substrato: l'unica moneta energetica prodotta direttamente dal ciclo.","This is substrate-level phosphorylation: the only energy coin the cycle makes directly.")]},
+
+{t:{it:'Passo 6 · Fumarato',en:'Step 6 · Fumarate'},setup(){stepBase(6)},lines:[
+ ln("Passo sei. Tocca alla succinato deidrogenasi.","Step six. Succinate dehydrogenase's turn.",async()=>{await enzIn(6)}),
+ ln("Toglie due idrogeni al succinato e lo trasforma in fumarato.","It removes two hydrogens from succinate, turning it into fumarate.",async()=>{await react(6)}),
+ ln("Stavolta il taxi è diverso: il FAD diventa FADH₂.","This time it's a different taxi: FAD becomes FADH₂.",async()=>{await taxiTo(5,'fadh')}),
+ ln("Curiosità: è l'unico enzima del ciclo incastrato nella membrana interna. È anche il complesso II della catena respiratoria!","Fun fact: it's the only cycle enzyme embedded in the inner membrane. It's also complex II of the respiratory chain!",async()=>{await pillAt(null,S.lang==='it'?'= Complesso II':'= Complex II','#4fd1c5',CX,CY)},{a:'enz',it:'Faccio due lavori!',en:'I work two jobs!'})]},
+
+{t:{it:'Passo 7 · Malato',en:'Step 7 · Malate'},setup(){stepBase(7)},lines:[
+ ln("Passo sette. La fumarasi aggiunge una molecola d'acqua al fumarato.","Step seven. Fumarase adds a water molecule to fumarate.",async()=>{await enzIn(7);await waterIn()}),
+ ln("Ecco il malato. Niente CO₂, niente taxi: solo un'idratazione.","Here's malate. No CO₂, no taxi: just a hydration.",async()=>{await react(7)},{a:'m6',it:'Malato? Sto benissimo, grazie!',en:'Malate. Sounds fancy, feels great!'})]},
+
+{t:{it:'Passo 8 · Ossalacetato',en:'Step 8 · Oxaloacetate'},setup(){stepBase(8)},lines:[
+ ln("Passo otto, l'ultimo. La malato deidrogenasi ossida il malato.","Step eight, the last one. Malate dehydrogenase oxidizes malate.",async()=>{await enzIn(8)}),
+ ln("Si carica il terzo NADH del giro...","The third NADH of the turn gets loaded...",async()=>{await react(8);await taxiTo(7,'nadh')}),
+ ln("...e indovina chi torna? L'ossalacetato! Il cerchio si chiude, pronto per un nuovo acetil-CoA.","...and guess who's back? Oxaloacetate! The circle closes, ready for a new acetyl-CoA.",async()=>{sfx.fanfare();S.arcs.forEach(hiArc)},{a:'m7',it:'Eccomi di nuovo!',en:"I'm back!"}),
+ ln("Per ricordare l'ordine: Come Insegnare Che Senza Sonno Facciamo Molti Orrori.","To remember the order: Citrate Is Krebs' Starting Substrate For Making Oxaloacetate.",async()=>{if(S.A.enz)S.A.enz.to({o:0},300).catch(()=>{});const it=S.lang==='it';const g=E('g');tx(g,0,0,it?'C·I·C·S·S·F·M·O':'C·I·K·S·S·F·M·O',30,'#ffcf3f');wrap(it?'Come Insegnare Che Senza Sonno Facciamo Molti Orrori':"Citrate Is Krebs' Starting Substrate For Making Oxaloacetate",26).forEach((l,i)=>tx(g,0,34+i*22,l,16,'#fff'));const a=add(null,g,L.panL,CX,CY-20,0);sfx.ding();await a.to({s:1},500,back)}),
+ ln("Citrato, isocitrato, α-chetoglutarato, succinil-CoA, succinato, fumarato, malato, ossalacetato.","Citrate, isocitrate, α-ketoglutarate, succinyl-CoA, succinate, fumarate, malate, oxaloacetate.",async()=>{for(let i=0;i<8;i++){const a=S.A['m'+i];if(!a)continue;const s0=a.s;sfx.pop();await a.to({s:s0*1.35},220);await a.to({s:s0},220);await wait(300)}})]},
+
+{t:{it:'Il bilancio',en:'The balance sheet'},setup(){base({ringOp:.12,noSlots:true,counts:cum[8]});setCard(S.lang==='it'?'Un giro completo':'One full turn','')},lines:[
+ ln("Facciamo i conti di un giro: tre NADH, un FADH₂, un GTP e due CO₂.","Let's add up one turn: three NADH, one FADH₂, one GTP and two CO₂.",async()=>{const it=S.lang==='it';E('rect',{x:40,y:40,width:650,height:520,rx:20,fill:'#fff','fill-opacity':.06},L.panL);tx(L.panL,365,90,it?'Un giro del ciclo':'One turn of the cycle',24,'#ffd9c9');
+  const items=[['nadh','3 NADH',140,160],['fadh','1 FADH₂',400,160],['gtp','1 GTP',140,240],['co2','2 CO₂',400,240]];
+  for(const[k,str,x,y]of items){const ic=k==='gtp'?coinG():k==='co2'?co2G():taxi(k,true);const a=add(null,ic,L.panL,x,y,0);sfx.pop();await a.to({s:k==='gtp'||k==='co2'?1:.75},400,back);tx(L.panL,x+50,y+9,str,26,'#fff',{'text-anchor':'start'});await wait(500)}}),
+ ln("Ma ogni glucosio dà due acetil-CoA, quindi la ruota gira due volte: sei NADH, due FADH₂, due GTP, quattro CO₂.","But each glucose gives two acetyl-CoA, so the wheel turns twice: six NADH, two FADH₂, two GTP, four CO₂.",async()=>{const g=E('g');tx(g,0,16,'×2',56,'#ffcf3f');const a=add(null,g,L.panL,620,200,0);sfx.ding();await a.to({s:1},500,back);if(S.hudT)S.hudT.textContent=T().hud2;for(const k of['nadh','fadh','gtp','co2']){bump(k,S.cnt[k]);await wait(350)}}),
+ ln("Il ciclo da solo produce pochissimo ATP. Il vero tesoro sono i taxi carichi di elettroni.","On its own the cycle makes very little ATP. The real treasure is the taxis full of electrons."),
+ ln("Nella catena respiratoria ogni NADH vale circa due ATP e mezzo, ogni FADH₂ circa uno e mezzo. Un giro vale quindi circa dieci ATP.","In the respiratory chain each NADH is worth about two and a half ATP, each FADH₂ about one and a half. So one turn is worth about ten ATP.",async()=>{const r=[`3 NADH × ${fmt(2.5)} ≈ ${fmt(7.5)} ATP`,`1 FADH₂ × ${fmt(1.5)} ≈ ${fmt(1.5)} ATP`,'1 GTP = 1 ATP'];for(let i=0;i<3;i++){tx(L.panL,90,320+i*36,r[i],21,'#fff',{'text-anchor':'start'});sfx.pop();await wait(700)}tx(L.panL,90,438,S.lang==='it'?'≈ 10 ATP per giro':'≈ 10 ATP per turn',26,'#ffcf3f',{'text-anchor':'start'});sfx.ding()}),
+ ln("E dal glucosio intero, sommando glicolisi, ponte e ciclo, si arriva a circa trenta, trentadue ATP.","And from a whole glucose, adding glycolysis, the bridge and the cycle, we get about thirty to thirty-two ATP.",async()=>{tx(L.panL,90,510,S.lang==='it'?'Glucosio intero ≈ 30–32 ATP':'Whole glucose ≈ 30–32 ATP',30,'#ffcf3f',{'text-anchor':'start'});sfx.fanfare()}),
+ ln("E l'ossigeno? Il ciclo non lo usa direttamente, ma senza ossigeno la catena si blocca, i taxi restano pieni e la ruota si ferma.","And oxygen? The cycle doesn't use it directly, but without oxygen the chain stops, the taxis stay full and the wheel grinds to a halt.",async()=>{const a=add('o2',o2G(),L.actL,590,370,0);sfx.pop();await a.to({s:1.1},500,back)},{a:'o2',it:'Senza di me, tutto fermo!',en:'Without me, everything stops!'})]},
+
+{t:{it:'In corsia: perché conta',en:'On the ward: why it matters'},setup(){base({ring:false,hud:false});const it=S.lang==='it';tx(L.panL,30,44,it?'Caso 1 · shock, ipossia':'Case 1 · shock, hypoxia',18,'#ffd9c9',{'text-anchor':'start'});tx(L.panL,30,234,it?'Caso 2 · alcol, malnutrizione':'Case 2 · alcohol, malnutrition',18,'#ffd9c9',{'text-anchor':'start'});tx(L.panL,30,414,it?'Vitamine B: pezzi della macchina':'B vitamins: parts of the machine',18,'#ffd9c9',{'text-anchor':'start'})},lines:(()=>{
+ const X=i=>30+i*192,c1=['#9fd3ff','#c9b8ff','#ffcf3f','#ff9f8a','#ff6f61'],c2=['#ffd9a0','#ffe680','#c9b8ff','#ff9f8a','#5fe0a8'];
+ const r1={it:[['O₂ ↓','ipossia, shock'],['Catena','respiratoria ferma'],['NAD⁺ esaurito','NADH accumulato'],['Krebs','rallenta'],['Piruvato → lattato','lattato ↑']],en:[['O₂ ↓','hypoxia, shock'],['Respiratory','chain stops'],['NAD⁺ runs out','NADH piles up'],['Krebs','slows down'],['Pyruvate → lactate','lactate ↑']]};
+ const r2={it:[['Alcol,','malnutrizione'],['Carenza di','tiamina (B1)'],['PDH e α-KGDH','lavorano male'],['Rischio','Wernicke'],['Tiamina prima','del glucosio']],en:[['Alcohol,','malnutrition'],['Thiamine (B1)','deficiency'],['PDH & α-KGDH','falter'],['Wernicke','risk'],['Thiamine before','glucose']]};
+ const c=(row,i)=>card(X(i),row?250:60,162,84,(row?r2:r1)[S.lang][i],(row?c2:c1)[i]);
+ const ar=(row,i)=>arrow(X(i)-15,(row?250:60)+52);
+ return[
+ ln("Ora pensiamo da infermieri. Paziente in shock o gravemente ipossico: l'ossigeno non arriva ai tessuti.","Now let's think like nurses. A patient in shock or severely hypoxic: oxygen isn't reaching the tissues.",async()=>{await c(0,0)}),
+ ln("Senza ossigeno la catena respiratoria si ferma: il NADH non si scarica e il NAD⁺ libero finisce.","Without oxygen the respiratory chain stops: NADH can't unload, and free NAD⁺ runs out.",async()=>{ar(0,1);await c(0,1);ar(0,2);await c(0,2)}),
+ ln("Senza NAD⁺ le deidrogenasi del ciclo non possono lavorare: Krebs rallenta fino a fermarsi.","Without NAD⁺ the cycle's dehydrogenases can't work: Krebs slows down until it stops.",async()=>{ar(0,3);await c(0,3)}),
+ ln("La cellula ripiega sulla glicolisi anaerobia: il piruvato diventa lattato, per rigenerare un po' di NAD⁺. Ecco perché il lattato sale.","The cell falls back on anaerobic glycolysis: pyruvate becomes lactate, to regenerate some NAD⁺. That's why lactate rises.",async()=>{ar(0,4);await c(0,4)}),
+ ln("Un lattato elevato è un segnale d'allarme di ipoperfusione: va segnalato subito e ricontrollato nel tempo.","A high lactate is a warning sign of hypoperfusion: report it promptly and recheck it over time.",async()=>{await pillAt(null,S.lang==='it'?'Lattato > 2 mmol/L: segnala e ricontrolla':'Lactate > 2 mmol/L: report and recheck','#ff6f61',700,178,'#fff')}),
+ ln("Secondo caso: paziente con abuso di alcol e malnutrito. Rischia una carenza di tiamina.","Second case: a malnourished patient with alcohol misuse. They're at risk of thiamine deficiency.",async()=>{await c(1,0);ar(1,1);await c(1,1)}),
+ ln("Senza tiamina, due enzimi chiave si inceppano e il cervello, affamato di energia, soffre: è l'encefalopatia di Wernicke.","Without thiamine, two key enzymes jam, and the energy-hungry brain suffers: that's Wernicke's encephalopathy.",async()=>{ar(1,2);await c(1,2);ar(1,3);await c(1,3)}),
+ ln("Per questo, nel paziente a rischio, la tiamina si dà prima o insieme al glucosio, secondo prescrizione.","That's why, in an at-risk patient, thiamine is given before or together with glucose, as prescribed.",async()=>{ar(1,4);await c(1,4)}),
+ ln("E le altre vitamine B? Niacina per il NAD, riboflavina per il FAD, acido pantotenico per il coenzima A.","And the other B vitamins? Niacin for NAD, riboflavin for FAD, pantothenic acid for coenzyme A.",async()=>{const t=S.lang==='it'?[['B3 · niacina','→ NAD⁺'],['B2 · riboflavina','→ FAD'],['B5 · ac. pantotenico','→ CoA']]:[['B3 · niacin','→ NAD⁺'],['B2 · riboflavin','→ FAD'],['B5 · pantothenic acid','→ CoA']];const cs=['#ffcf3f','#4fd1c5','#5fe0a8'];for(let i=0;i<3;i++)await card(30+i*322,430,296,74,t[i],cs[i])}),
+ ln("Ora tocca a te. Pronto a rimettere in ordine la ruota?","Now it's your turn. Ready to put the wheel back in order?")]})()},
+
+{t:{it:'Gioco e quiz',en:'Game & quiz'},game:true,setup(){base({hud:false});startGame()},lines:[
+ ln("Ultima sfida! Clicca le molecole nell'ordine del ciclo, partendo dal citrato. Poi arriva il quiz.","Final challenge! Click the molecules in cycle order, starting with citrate. Then comes the quiz.")]}
+];
+
+/* ---------- game ---------- */
+function startGame(){const G=S.game={next:0,err:0};const order=[0,1,2,3,4,5,6,7];for(let i=7;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ order.forEach((m,row)=>{const g=E('g',{class:'chip',tabindex:0,role:'button'});E('rect',{x:-118,y:-24,width:236,height:48,rx:12,fill:M[m].col,stroke:'#2a1018','stroke-width':3},g);tx(g,0,6,nm(M[m]),17,'#2a1018',{class:'p'});
+  const a=add(null,g,L.hudL,860,78+row*60,1);const hit=()=>pick(m,a);g.addEventListener('click',hit);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit()}})});
+ const sk=E('g',{class:'chip',tabindex:0,role:'button'});E('rect',{x:-118,y:-20,width:236,height:40,rx:20,fill:'#ffcf3f',stroke:'#2a1018','stroke-width':3},sk);tx(sk,0,6,T().skip,16,'#2a1018',{class:'p'});add(null,sk,L.hudL,860,562);
+ sk.addEventListener('click',()=>openQuiz(null));sk.addEventListener('keydown',e=>{if(e.key==='Enter')openQuiz(null)})}
+async function pick(m,a){ac();const G=S.game;if(!G||a.done)return;
+ if(m!==G.next){G.err++;sfx.buzz();const x0=a.x;for(const dx of[-10,10,-6,6,0]){await a.to({x:x0+dx},60).catch(()=>{})}return}
+ a.done=true;a.g.style.pointerEvents='none';a.to({o:.3},300).catch(()=>{});G.next++;
+ const p=pos(m),c=add('m'+m,mol(M[m]),L.nodeL,a.x-120,a.y,.4);sfx.pop();if(m>0)hiArc(m-1);
+ await c.to({x:p.x,y:p.y,s:.85},700,back).catch(()=>{});
+ if(G.next===8){hiArc(7);sfx.fanfare();bubble(S.A.m7,T().done+G.err,2600);const Tk=S.token;setTimeout(()=>{if(Tk===S.token)openQuiz(G.err)},2200)}}
+
+/* ---------- quiz ---------- */
+const Q=[
+ {it:'Dove avviene il ciclo di Krebs?',en:'Where does the Krebs cycle take place?',o:[['Nella matrice mitocondriale','In the mitochondrial matrix'],['Nel citoplasma','In the cytoplasm'],['Nel nucleo','In the nucleus'],['Nel reticolo endoplasmatico','In the endoplasmic reticulum']],x:['La glicolisi avviene nel citoplasma; il ciclo di Krebs nella matrice del mitocondrio.','Glycolysis happens in the cytoplasm; the Krebs cycle in the mitochondrial matrix.']},
+ {it:"Con chi si unisce l'acetil-CoA nel primo passo?",en:'What does acetyl-CoA combine with in the first step?',o:[['Ossalacetato, per formare citrato','Oxaloacetate, to form citrate'],['Piruvato, per formare lattato','Pyruvate, to form lactate'],['Glucosio, per formare glicogeno','Glucose, to form glycogen'],['Malato, per formare fumarato','Malate, to form fumarate']],x:['La citrato sintasi unisce acetil-CoA (2C) e ossalacetato (4C): citrato (6C).','Citrate synthase joins acetyl-CoA (2C) and oxaloacetate (4C): citrate (6C).']},
+ {it:'Quanti NADH produce un giro del ciclo?',en:'How many NADH does one turn of the cycle make?',o:[['3','3'],['1','1'],['2','2'],['4','4']],x:['Isocitrato DH, α-chetoglutarato DH e malato DH: tre NADH. Più un FADH₂ e un GTP.','Isocitrate DH, α-ketoglutarate DH and malate DH: three NADH. Plus one FADH₂ and one GTP.']},
+ {it:'Quale enzima del ciclo è anche il complesso II della catena respiratoria?',en:'Which cycle enzyme is also complex II of the respiratory chain?',o:[['Succinato deidrogenasi','Succinate dehydrogenase'],['Citrato sintasi','Citrate synthase'],['Fumarasi','Fumarase'],['Aconitasi','Aconitase']],x:['La succinato deidrogenasi sta nella membrana interna e produce FADH₂.','Succinate dehydrogenase sits in the inner membrane and makes FADH₂.']},
+ {it:'Quale vitamina serve a PDH e α-chetoglutarato deidrogenasi, spesso carente nell\'abuso di alcol?',en:'Which vitamin do PDH and α-ketoglutarate dehydrogenase need, often low with alcohol misuse?',o:[['B1, tiamina','B1, thiamine'],['C, acido ascorbico','C, ascorbic acid'],['B12, cobalamina','B12, cobalamin'],['K','K']],x:['Carenza di tiamina: rischio di encefalopatia di Wernicke. Nei pazienti a rischio si dà prima o insieme al glucosio.','Thiamine deficiency: risk of Wernicke encephalopathy. In at-risk patients it is given before or with glucose.']},
+ {it:'Perché il lattato sale in un paziente in shock?',en:'Why does lactate rise in a patient in shock?',o:[['Senza O₂ la catena si ferma, manca NAD⁺ e il piruvato diventa lattato','Without O₂ the chain stops, NAD⁺ runs out and pyruvate becomes lactate'],['Il ciclo di Krebs produce lattato','The Krebs cycle makes lactate'],['Il fegato produce troppo glucosio','The liver makes too much glucose'],['Troppo ossigeno nei tessuti','Too much oxygen in the tissues']],x:['Il lattato rigenera NAD⁺ per la glicolisi anaerobia: è un segnale di ipoperfusione.','Lactate regenerates NAD⁺ for anaerobic glycolysis: it signals hypoperfusion.']},
+ {it:'Quante CO₂ escono dal ciclo per ogni glucosio?',en:'How many CO₂ leave the cycle per glucose?',o:[['4','4'],['2','2'],['6','6'],['1','1']],x:['2 per giro × 2 giri. Altre 2 escono prima, dalla PDH.','2 per turn × 2 turns. Another 2 leave earlier, from PDH.']},
+ {it:'Circa quanti ATP vale un giro, contando la catena respiratoria?',en:'Roughly how many ATP is one turn worth, counting the respiratory chain?',o:[['Circa 10','About 10'],['Circa 2','About 2'],['Circa 38','About 38'],['Zero','Zero']],x:['3 NADH × 2,5 + 1 FADH₂ × 1,5 + 1 GTP ≈ 10 ATP.','3 NADH × 2.5 + 1 FADH₂ × 1.5 + 1 GTP ≈ 10 ATP.']}];
+const QZ={i:0,score:0,err:null};
+function openQuiz(err){if(err!=null)QZ.err=err;QZ.i=0;QZ.score=0;pause();$('#quiz').classList.remove('hidden');showQ()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showQ(){const t=T(),li=S.lang==='it'?0:1,c=$('#qcard');
+ if(QZ.i>=Q.length){c.innerHTML=`<div class="qtop"><span>${t.final}</span><span></span></div><h3>${QZ.score} / ${Q.length}</h3><p class="qx">${QZ.err!=null?esc(t.done+QZ.err):''}</p><div class="qrow"><button class="btn" id="qG">${t.game}</button><button class="btn" id="qR">${t.restart}</button><button class="btn main" id="qA">${t.again}</button></div>`;
+  $('#qA').onclick=()=>openQuiz(null);$('#qG').onclick=()=>{$('#quiz').classList.add('hidden');goScene(SC.length-1)};$('#qR').onclick=()=>{$('#quiz').classList.add('hidden');goScene(0);play()};sfx.fanfare();return}
+ const q=Q[QZ.i],ord=[0,1,2,3].sort(()=>Math.random()-.5);
+ c.innerHTML=`<div class="qtop"><span>${t.q} ${QZ.i+1} ${t.of} ${Q.length}</span><span>${t.score}: ${QZ.score}</span></div><h3>${esc(q[S.lang])}</h3><div class="qa">${ord.map(k=>`<button data-k="${k}">${esc(q.o[k][li])}</button>`).join('')}</div><p class="qx" id="qx"></p><div class="qrow"><button class="btn main hidden" id="qN">${t.next} ▶</button></div>`;
+ c.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;c.querySelectorAll('.qa button').forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.classList.add('ok')});if(k===0){QZ.score++;sfx.ding()}else{b.classList.add('no');sfx.buzz()}$('#qx').textContent=q.x[li];$('#qN').classList.remove('hidden');$('#qN').focus()});
+ $('#qN').onclick=()=>{QZ.i++;showQ()}}
+
+
+/* ---------- glossary ---------- */
+const GD=[
+['mito','Mitocondrio','mitocondrio|mitocondri|mitocondriale',"Organulo con due membrane che produce la maggior parte dell'ATP della cellula con la respirazione aerobica.",'Mitochondrion','mitochondrion|mitochondria|mitochondrial',"Double-membrane organelle that makes most of the cell's ATP through aerobic respiration."],
+['matrice','Matrice mitocondriale','matrice mitocondriale|matrice del mitocondrio|matrice',"Lo spazio interno del mitocondrio, racchiuso dalla membrana interna. Qui gira il ciclo di Krebs.",'Mitochondrial matrix','mitochondrial matrix|matrix',"The inner space of the mitochondrion, enclosed by the inner membrane. The Krebs cycle runs here."],
+['membrana','Membrana mitocondriale interna','membrana mitocondriale interna|membrana interna',"Membrana ripiegata in creste che contiene la catena respiratoria e la succinato deidrogenasi.",'Inner mitochondrial membrane','inner mitochondrial membrane|inner membrane',"Membrane folded into cristae that holds the respiratory chain and succinate dehydrogenase."],
+['krebs','Ciclo di Krebs',"ciclo di Krebs|ciclo dell'acido citrico|ciclo degli acidi tricarbossilici|Krebs","Otto reazioni che ossidano l'acetil-CoA a 2 CO₂ e caricano 3 NADH, 1 FADH₂ e 1 GTP per giro. Detto anche ciclo dell'acido citrico o TCA.",'Krebs cycle','Krebs cycle|citric acid cycle|tricarboxylic acid cycle|TCA|Krebs',"Eight reactions that oxidize acetyl-CoA to 2 CO₂ and load 3 NADH, 1 FADH₂ and 1 GTP per turn. Also called the citric acid or TCA cycle."],
+['glicolisi','Glicolisi','glicolisi anaerobia|glicolisi',"Demolizione del glucosio in due piruvati nel citoplasma (2 ATP netti). Senza ossigeno (anaerobia) il piruvato diventa lattato per rigenerare NAD⁺.",'Glycolysis','anaerobic glycolysis|glycolysis',"Breakdown of glucose into two pyruvates in the cytoplasm (net 2 ATP). Without oxygen (anaerobic) pyruvate becomes lactate to regenerate NAD⁺."],
+['glucosio','Glucosio','glucosio',"Zucchero a 6 carboni: il principale carburante delle cellule.",'Glucose','glucose',"Six-carbon sugar: the cells' main fuel."],
+['piruvato','Piruvato','piruvato|piruvati',"Molecola a 3 carboni prodotta dalla glicolisi. Con ossigeno diventa acetil-CoA nel mitocondrio; senza, diventa lattato.",'Pyruvate','pyruvate|pyruvates',"Three-carbon product of glycolysis. With oxygen it becomes acetyl-CoA in the mitochondrion; without it, lactate."],
+['pdh','Piruvato deidrogenasi (PDH)','piruvato deidrogenasi|PDH',"Complesso enzimatico che trasforma il piruvato in acetil-CoA, liberando CO₂ e un NADH. Serve tiamina (B1). È il ponte verso il ciclo, non ne fa parte.",'Pyruvate dehydrogenase (PDH)','pyruvate dehydrogenase|PDH',"Enzyme complex that turns pyruvate into acetyl-CoA, releasing CO₂ and one NADH. Needs thiamine (B1). It is the bridge to the cycle, not part of it."],
+['acetil','Acetil-CoA','acetil-CoA|acetile',"Gruppo acetile (2 carboni) legato al coenzima A. Viene da zuccheri, grassi e alcuni amminoacidi: è il carburante che entra nel ciclo.",'Acetyl-CoA','acetyl-CoA|acetyl',"Two-carbon acetyl group bound to coenzyme A. Comes from sugars, fats and some amino acids: the fuel that enters the cycle."],
+['coa','Coenzima A (CoA)','coenzima A|CoA',"Molecola che trasporta gruppi acilici, come l'acetile. Deriva dalla vitamina B5 (acido pantotenico).",'Coenzyme A (CoA)','coenzyme A|CoA',"Carrier of acyl groups such as acetyl. Made from vitamin B5 (pantothenic acid)."],
+['oaa','Ossalacetato','ossalacetato',"4 carboni. Accoglie l'acetil-CoA all'inizio e viene rigenerato alla fine: per questo è un ciclo.",'Oxaloacetate','oxaloacetate',"Four carbons. Takes in acetyl-CoA at the start and is regenerated at the end: that's why it is a cycle."],
+['cit','Citrato','citrato',"6 carboni. Primo prodotto del ciclo; dà il nome al ciclo dell'acido citrico.",'Citrate','citrate',"Six carbons. First product of the cycle; gives the citric acid cycle its name."],
+['iso','Isocitrato','isocitrato',"Isomero del citrato (6C) con il gruppo ossidrile spostato: più facile da ossidare.",'Isocitrate','isocitrate',"Isomer of citrate (6C) with the hydroxyl group moved: easier to oxidize."],
+['akg','α-chetoglutarato','α-chetoglutarato|alfa-chetoglutarato',"5 carboni. Nasce dalla prima decarbossilazione; è anche un crocevia con gli amminoacidi (glutammato).",'α-ketoglutarate','α-ketoglutarate|alpha-ketoglutarate',"Five carbons. Formed by the first decarboxylation; also a crossroads with amino acids (glutamate)."],
+['scoa','Succinil-CoA','succinil-CoA',"4 carboni legati al CoA con un legame ricco di energia, poi usato per produrre GTP.",'Succinyl-CoA','succinyl-CoA',"Four carbons bound to CoA by an energy-rich bond, later used to make GTP."],
+['suc','Succinato','succinato',"4 carboni. Viene ossidato a fumarato, caricando un FADH₂.",'Succinate','succinate',"Four carbons. Oxidized to fumarate, loading one FADH₂."],
+['fum','Fumarato','fumarato',"4 carboni con un doppio legame. Con l'aggiunta di acqua diventa malato.",'Fumarate','fumarate',"Four carbons with a double bond. Adding water turns it into malate."],
+['mal','Malato','malato',"4 carboni. Ossidandosi rigenera l'ossalacetato e produce l'ultimo NADH del giro.",'Malate','malate',"Four carbons. Its oxidation regenerates oxaloacetate and makes the turn's last NADH."],
+['cs','Citrato sintasi','citrato sintasi',"Unisce acetil-CoA e ossalacetato in citrato. Reazione irreversibile.",'Citrate synthase','citrate synthase',"Joins acetyl-CoA and oxaloacetate into citrate. Irreversible."],
+['acon','Aconitasi','aconitasi',"Trasforma il citrato nel suo isomero, l'isocitrato.",'Aconitase','aconitase',"Turns citrate into its isomer, isocitrate."],
+['idh','Isocitrato deidrogenasi','isocitrato deidrogenasi',"Ossida l'isocitrato ad α-chetoglutarato liberando CO₂ e NADH. Principale tappa regolata: frenata da ATP e NADH, attivata da ADP e Ca²⁺.",'Isocitrate dehydrogenase','isocitrate dehydrogenase',"Oxidizes isocitrate to α-ketoglutarate, releasing CO₂ and NADH. Main regulated step: inhibited by ATP and NADH, activated by ADP and Ca²⁺."],
+['akgdh','α-chetoglutarato deidrogenasi','α-chetoglutarato deidrogenasi|α-KGDH',"Complesso simile alla PDH: libera CO₂ e NADH e forma succinil-CoA. Serve tiamina (B1).",'α-ketoglutarate dehydrogenase','α-ketoglutarate dehydrogenase|α-KGDH',"Complex similar to PDH: releases CO₂ and NADH and forms succinyl-CoA. Needs thiamine (B1)."],
+['scs','Succinil-CoA sintetasi','succinil-CoA sintetasi',"Stacca il CoA dal succinil-CoA e usa l'energia del legame per produrre GTP (in alcuni tessuti ATP).",'Succinyl-CoA synthetase','succinyl-CoA synthetase',"Removes CoA from succinyl-CoA and uses the bond's energy to make GTP (ATP in some tissues)."],
+['sdh','Succinato deidrogenasi','succinato deidrogenasi',"Ossida il succinato a fumarato caricando FADH₂. Sta nella membrana interna: è anche il complesso II.",'Succinate dehydrogenase','succinate dehydrogenase',"Oxidizes succinate to fumarate, loading FADH₂. Sits in the inner membrane: it is also complex II."],
+['fumarasi','Fumarasi','fumarasi',"Aggiunge acqua al fumarato e forma malato.",'Fumarase','fumarase',"Adds water to fumarate, forming malate."],
+['mdh','Malato deidrogenasi','malato deidrogenasi',"Ossida il malato a ossalacetato, producendo NADH.",'Malate dehydrogenase','malate dehydrogenase',"Oxidizes malate to oxaloacetate, making NADH."],
+['enzima','Enzima','enzima|enzimi|enzimatico',"Proteina che accelera una reazione senza consumarsi. Nell'animazione è il pupazzo viola con l'elmetto, con il suo nome scritto sotto.",'Enzyme','enzyme|enzymes',"Protein that speeds up a reaction without being used up. In the animation: the purple character in the hard hat, with its name underneath."],
+['deidro','Deidrogenasi','deidrogenasi',"Enzima che toglie idrogeni ed elettroni a una molecola (la ossida) e li cede a un trasportatore come NAD⁺ o FAD.",'Dehydrogenase','dehydrogenase|dehydrogenases',"Enzyme that strips hydrogens and electrons from a molecule (oxidizes it) and hands them to a carrier like NAD⁺ or FAD."],
+['isomero','Isomero','isomero|isomeri',"Molecola con gli stessi atomi di un'altra, disposti in modo diverso.",'Isomer','isomer|isomers',"Molecule with the same atoms as another, arranged differently."],
+['ossida','Ossidazione','ossidazione|ossida|ossidano|ossidato|ossidarlo|ossidarla',"Perdita di elettroni, spesso insieme a idrogeni. Chi li riceve si riduce.",'Oxidation','oxidation|oxidizes|oxidize|oxidized',"Loss of electrons, often together with hydrogens. Whatever receives them is reduced."],
+['nad','NAD⁺ / NADH','NADH|NAD⁺|NAD',"Trasportatore di elettroni derivato dalla niacina (B3). NAD⁺ è il taxi vuoto, NADH quello carico che va alla catena respiratoria (≈ 2,5 ATP).",'NAD⁺ / NADH','NADH|NAD⁺|NAD',"Electron carrier made from niacin (B3). NAD⁺ is the empty taxi, NADH the loaded one heading to the respiratory chain (≈ 2.5 ATP)."],
+['fad','FAD / FADH₂','FADH₂|FAD',"Trasportatore di elettroni derivato dalla riboflavina (B2). Nel ciclo si carica al passo 6 (≈ 1,5 ATP).",'FAD / FADH₂','FADH₂|FAD',"Electron carrier made from riboflavin (B2). Loaded at step 6 of the cycle (≈ 1.5 ATP)."],
+['gtp','GTP','GTP',"Guanosina trifosfato: molecola energetica gemella dell'ATP, in cui si converte facilmente.",'GTP','GTP',"Guanosine triphosphate: an energy molecule twin of ATP, easily converted into it."],
+['atp','ATP','ATP',"Adenosina trifosfato: la moneta energetica della cellula.",'ATP','ATP',"Adenosine triphosphate: the cell's energy currency."],
+['adp','ADP','ADP',"Adenosina difosfato, l'ATP scarico. Se abbonda, la cellula ha bisogno di energia e il ciclo accelera.",'ADP','ADP',"Adenosine diphosphate, spent ATP. When it builds up, the cell needs energy and the cycle speeds up."],
+['co2','CO₂ (anidride carbonica)','CO₂|anidride carbonica',"Scarto dell'ossidazione dei carboni: passa nel sangue e si elimina con il respiro.",'CO₂ (carbon dioxide)','CO₂|carbon dioxide',"Waste from oxidizing carbons: it goes into the blood and is breathed out."],
+['catena','Catena respiratoria','catena respiratoria|catena',"Complessi I–IV della membrana interna: ricevono gli elettroni da NADH e FADH₂ e li cedono all'ossigeno, producendo gran parte dell'ATP.",'Respiratory chain','respiratory chain|electron transport chain|chain',"Complexes I–IV of the inner membrane: they take electrons from NADH and FADH₂ and pass them to oxygen, making most of the ATP."],
+['cII','Complesso II','complesso II',"Secondo complesso della catena respiratoria; coincide con la succinato deidrogenasi.",'Complex II','complex II',"Second complex of the respiratory chain; it is succinate dehydrogenase."],
+['fosfo','Fosforilazione a livello del substrato','fosforilazione a livello del substrato',"Sintesi di ATP o GTP con trasferimento diretto di un fosfato, senza catena respiratoria.",'Substrate-level phosphorylation','substrate-level phosphorylation',"Making ATP or GTP by direct phosphate transfer, without the respiratory chain."],
+['idrat','Idratazione',"idratazione",'Aggiunta di una molecola d\'acqua.','Hydration','hydration',"Adding a water molecule."],
+['oh','Gruppo ossidrile','gruppo ossidrile',"Gruppo –OH (ossigeno e idrogeno) legato a un carbonio.",'Hydroxyl group','hydroxyl group',"An –OH group (oxygen plus hydrogen) bound to a carbon."],
+['irrev','Irreversibile','irreversibile',"Reazione che nella cellula procede in un solo verso.",'Irreversible','irreversible',"A reaction that runs in one direction only in the cell."],
+['o2','Ossigeno (O₂)','ossigeno|O₂',"Accettore finale degli elettroni nella catena respiratoria. Senza ossigeno si fermano la catena e poi il ciclo.",'Oxygen (O₂)','oxygen|O₂',"Final electron acceptor of the respiratory chain. Without it the chain stops, then the cycle."],
+['carbonio','Carbonio (C)','carboni|carbonio',"Atomo che forma lo scheletro delle molecole organiche. Nei personaggi, i pallini neri e il numero «nC» contano i carboni.",'Carbon (C)','carbons|carbon',"Atom forming the backbone of organic molecules. On the characters, the black dots and the 'nC' badge count the carbons."],
+['tiamina','Tiamina (vitamina B1)','tiamina|vitamina B1|B1',"Cofattore (come tiamina pirofosfato) di PDH e α-chetoglutarato deidrogenasi. Carente in alcolismo e malnutrizione.",'Thiamine (vitamin B1)','thiamine|vitamin B1|B1',"Cofactor (as thiamine pyrophosphate) of PDH and α-ketoglutarate dehydrogenase. Often low in alcohol misuse and malnutrition."],
+['lattato','Lattato','lattato',"Prodotto della glicolisi anaerobia. Nel sangue, oltre 2 mmol/L suggerisce ipoperfusione o ipossia dei tessuti.",'Lactate','lactate',"Product of anaerobic glycolysis. In blood, above 2 mmol/L suggests hypoperfusion or tissue hypoxia."],
+['ipossia','Ipossia','ipossia|ipossico',"Apporto di ossigeno ai tessuti insufficiente.",'Hypoxia','hypoxia|hypoxic',"Not enough oxygen reaching the tissues."],
+['ipoperf','Ipoperfusione','ipoperfusione',"Flusso di sangue insufficiente agli organi, per esempio nello shock.",'Hypoperfusion','hypoperfusion',"Too little blood flow to the organs, as in shock."],
+['shock','Shock','shock',"Insufficienza circolatoria acuta: i tessuti non ricevono abbastanza ossigeno.",'Shock','shock',"Acute circulatory failure: tissues don't get enough oxygen."],
+['wern','Encefalopatia di Wernicke','encefalopatia di Wernicke|Wernicke',"Danno cerebrale acuto da carenza di tiamina: confusione, disturbi dei movimenti oculari, atassia. È un'emergenza.",'Wernicke encephalopathy',"Wernicke's encephalopathy|Wernicke encephalopathy|Wernicke","Acute brain injury from thiamine deficiency: confusion, eye-movement problems, ataxia. An emergency."],
+['niacina','Niacina (vitamina B3)','niacina',"Precursore del NAD⁺.",'Niacin (vitamin B3)','niacin',"Precursor of NAD⁺."],
+['ribo','Riboflavina (vitamina B2)','riboflavina',"Precursore del FAD.",'Riboflavin (vitamin B2)','riboflavin',"Precursor of FAD."],
+['panto','Acido pantotenico (vitamina B5)','acido pantotenico',"Precursore del coenzima A.",'Pantothenic acid (vitamin B5)','pantothenic acid',"Precursor of coenzyme A."],
+['taxi','Taxi di elettroni','taxi',"Immagine per i trasportatori NAD⁺ e FAD: vuoti prendono elettroni, carichi (NADH, FADH₂) li portano alla catena respiratoria.",'Electron taxi','taxi|taxis',"Picture for the carriers NAD⁺ and FAD: empty they pick up electrons, loaded (NADH, FADH₂) they take them to the respiratory chain."]];
+const GL={},GRX={};
+GD.forEach(r=>{GL[r[0]]={it:{t:r[1],p:r[2].split('|'),d:r[3]},en:{t:r[4],p:r[5].split('|'),d:r[6]}}});
+for(const lg of['it','en']){const all=[];for(const k in GL)GL[k][lg].p.forEach(p=>all.push([p,k]));all.sort((a,b)=>b[0].length-a[0].length);
+ GRX[lg]={re:new RegExp('(?<![\\p{L}\\p{N}])('+all.map(a=>a[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','giu'),map:new Map(all.map(([p,k])=>[p.toLowerCase(),k]))}}
+function gloss(el,text){el.textContent='';const {re,map}=GRX[S.lang];re.lastIndex=0;let last=0,m;
+ while((m=re.exec(text))){if(m.index>last)el.append(text.slice(last,m.index));const sp=document.createElement('span');sp.className='gl';sp.tabIndex=0;sp.dataset.g=map.get(m[0].toLowerCase());sp.textContent=m[0];el.append(sp);last=m.index+m[0].length}
+ if(last<text.length)el.append(text.slice(last))}
+const tip=$('#tip');let tipOn=null;
+function showTip(key,x,y){const g=GL[key];if(!g)return hideTip();const e=g[S.lang];tip.innerHTML=`<b>${esc(e.t)}</b>${esc(e.d)}`;tip.classList.remove('hidden');tipOn=key;
+ const r=tip.getBoundingClientRect();let l=x+14,t=y+18;if(l+r.width>innerWidth-8)l=innerWidth-r.width-8;if(t+r.height>innerHeight-8)t=y-r.height-14;tip.style.left=Math.max(8,l)+'px';tip.style.top=Math.max(8,t)+'px'}
+function hideTip(){tip.classList.add('hidden');tipOn=null}
+const gEl=t=>{const e=t&&t.closest?t.closest('[data-g]'):null;return e&&GL[e.dataset.g]?e:null};
+document.addEventListener('mouseover',e=>{const g=gEl(e.target);if(g)showTip(g.dataset.g,e.clientX,e.clientY);else if(tipOn)hideTip()});
+document.addEventListener('mousemove',e=>{if(tipOn){const g=gEl(e.target);if(g)showTip(g.dataset.g,e.clientX,e.clientY)}});
+document.addEventListener('focusin',e=>{const g=gEl(e.target);if(g){const r=g.getBoundingClientRect();showTip(g.dataset.g,r.left,r.bottom)}});
+document.addEventListener('focusout',hideTip);
+document.addEventListener('click',e=>{const g=gEl(e.target);if(g){const r=g.getBoundingClientRect();showTip(g.dataset.g,e.clientX||r.left,e.clientY||r.bottom)}else hideTip()});
+addEventListener('scroll',hideTip,{passive:true});
+function glosList(){$('#glosS').textContent=(S.lang==='it'?'Glossario':'Glossary')+` (${GD.length})`;
+ $('#glosL').innerHTML=Object.keys(GL).map(k=>GL[k][S.lang]).sort((a,b)=>a.t.localeCompare(b.t,S.lang)).map(e=>`<div><dt>${esc(e.t)}</dt><dd>${esc(e.d)}</dd></div>`).join('')}
+
+/* ---------- speech ---------- */
+const SPK={it:[['FADH₂','effe a di acca due'],['NADH','enne a di acca'],['NAD⁺','nad più'],['CO₂','ci o due'],['H₂O','acqua'],['GTP','gi ti pi'],['ATP','a ti pi'],['ADP','a di pi'],['α-','alfa '],['-CoA',' coenzima A'],['B1','B uno'],['...',', ']],
+ en:[['FADH₂','F A D H 2'],['NADH','N A D H'],['NAD⁺','NAD plus'],['CO₂','C O 2'],['α-','alpha '],['-CoA',' co-A'],['B1','B one'],['...',', ']]};
+const spoken=s=>SPK[S.lang].reduce((a,[f,r])=>a.split(f).join(r),s);
+const allV=()=>('speechSynthesis' in window)?speechSynthesis.getVoices():[];
+const langV=()=>allV().filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(S.lang));
+function fillVoices(){const sel=$('#voice'),vs=langV();sel.innerHTML='';
+ vs.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=`${v.name} (${v.lang})`;sel.appendChild(o)});
+ const o=document.createElement('option');o.value='';o.textContent=T().onlySubs;sel.appendChild(o);
+ let p=S.voice[S.lang];if(p!==''&&!vs.find(v=>v.voiceURI===p)){const best=vs.find(v=>/google|natural|neural|premium|enhanced|siri/i.test(v.name))||vs[0];p=best?best.voiceURI:''}
+ sel.value=p||'';$('#vnote').textContent=vs.length?'':T().noVoice}
+const curV=()=>{const u=$('#voice').value;return u?allV().find(v=>v.voiceURI===u):null};
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+function speak(text,done){let fin=false,g=null;const end=()=>{if(fin)return;fin=true;clearTimeout(g);done&&done()};
+ const est=Math.max(1800,text.length*64)/S.speed,v=curV();
+ if(!v){g=setTimeout(end,est+300);return}
+ const u=new SpeechSynthesisUtterance(spoken(text)),tn=TONES[S.tone];u.voice=v;u.lang=v.lang;u.rate=Math.min(2,tn.r*S.speed);u.pitch=tn.p;u.onend=end;u.onerror=end;
+ speechSynthesis.speak(u);g=setTimeout(end,est*2.2+4000)}
+
+/* ---------- player ---------- */
+const sub=t=>gloss($('#sub'),t);
+function playLine(){const sc=SC[S.scene],l=sc.lines[S.line];
+ if(!l){if(!sc.game&&S.scene<SC.length-1)goScene(S.scene+1);else{S.playing=false;ui()}return}
+ const my=++S.seq,Tk=S.token;
+ if(S.line>S.ran){S.ran=S.line;run(l.do);if(l.q)setTimeout(()=>{if(Tk===S.token)bubble(S.A[l.q.a],l.q[S.lang],3400)},900/S.speed)}
+ sub(l[S.lang]);
+ speak(l[S.lang],()=>{if(my!==S.seq||!S.playing)return;setTimeout(()=>{if(my!==S.seq||!S.playing)return;S.line++;playLine()},420/S.speed)})}
+function goScene(i){S.token++;S.seq++;hush();S.scene=i;S.line=0;S.ran=-1;S.game=null;SC[i].setup();chapUI();sub(SC[i].t[S.lang]);
+ if(S.playing){const Tk=S.token;setTimeout(()=>{if(Tk===S.token&&S.playing)playLine()},200)}}
+function play(){ac();if(S.playing)return;S.playing=true;ui();playLine()}
+function pause(){S.playing=false;S.seq++;hush();ui()}
+function ui(){$('#playB').textContent=S.playing?T().pause:T().play}
+function chapUI(){const d=$('#dots');d.innerHTML=SC.map((s,i)=>`<button class="dot ${i===S.scene?'on':i<S.scene?'done':''}" data-i="${i}" title="${esc(s.t[S.lang])}" aria-label="${esc(s.t[S.lang])}">${i+1}</button>`).join('');
+ d.querySelectorAll('.dot').forEach(b=>b.onclick=()=>{ac();$('#startOv').classList.add('hidden');goScene(+b.dataset.i)});
+ $('#chapT').textContent=SC[S.scene].t[S.lang];$('#chapN').textContent=`${T().chap} ${S.scene+1} ${T().of} ${SC.length}`}
+function applyLang(){const t=T();document.documentElement.lang=S.lang;$('#h1').textContent=t.h1;$('#lead').textContent=t.lead;$('#startB').textContent=t.start;$('#startP').textContent=t.startP;
+ $('#lVoice').textContent=t.voice;$('#lTone').textContent=t.tone;$('#lSpeed').textContent=t.speed;$('#sndB').textContent=`${t.snd}: ${S.muted?t.no:t.yes}`;
+ $('#tone').innerHTML=Object.keys(TONES).map(k=>`<option value="${k}">${TONES[k][S.lang]}</option>`).join('');$('#tone').value=S.tone;
+ [...$('#speed').options].forEach(o=>o.textContent=fmt(o.value)+'×');$('#speed').value=String(S.speed);
+ glosList();if(S.scene!=null&&SC[S.scene])sub($('#sub').textContent);$('#bIt').setAttribute('aria-pressed',S.lang==='it');$('#bEn').setAttribute('aria-pressed',S.lang==='en');fillVoices();ui()}
+function setLang(l){if(l===S.lang)return;S.lang=l;save();applyLang();if(!$('#quiz').classList.contains('hidden'))showQ();goScene(S.scene)}
+
+$('#bIt').onclick=()=>setLang('it');$('#bEn').onclick=()=>setLang('en');
+$('#startB').onclick=()=>{ac();$('#startOv').classList.add('hidden');S.playing=true;ui();goScene(0)};
+$('#playB').onclick=()=>{$('#startOv').classList.add('hidden');S.playing?pause():play()};
+$('#prevB').onclick=()=>{ac();$('#startOv').classList.add('hidden');goScene(Math.max(0,S.line>0?S.scene:S.scene-1))};
+$('#nextB').onclick=()=>{ac();$('#startOv').classList.add('hidden');if(S.scene<SC.length-1)goScene(S.scene+1)};
+$('#voice').onchange=e=>{S.voice[S.lang]=e.target.value;save();if(S.playing){S.seq++;hush();setTimeout(playLine,150)}};
+$('#tone').onchange=e=>{S.tone=e.target.value;save();if(S.playing){S.seq++;hush();setTimeout(playLine,150)}};
+$('#speed').onchange=e=>{S.speed=+e.target.value;save()};
+$('#sndB').onclick=()=>{S.muted=!S.muted;save();applyLang()};
+document.addEventListener('keydown',e=>{if(e.target.closest('select,.qcard,.chip'))return;if(e.code==='Space'){e.preventDefault();$('#playB').click()}else if(e.key==='ArrowRight')$('#nextB').click();else if(e.key==='ArrowLeft')$('#prevB').click()});
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=fillVoices;
+applyLang();goScene(0);
+}
+</script>
+</body>
+</html>

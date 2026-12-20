@@ -1,0 +1,52 @@
+# Open Anatomy 3D
+
+Free interactive anatomy and physiology in the browser, in English and Italian: https://open-anatomy-3d.pages.dev
+Made for nursing students, open to everyone. No install, no login, no tracking.
+
+Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per gli studenti di Infermieristica.
+
+| App | Path | Source |
+|---|---|---|
+| Human Skeleton 3D | `/skeleton/` | `apps/skeleton/` (sources + `build-sito.py`) |
+| Human Body 3D | `/body/` | `apps/body/` (sources + `build-sito.py`) |
+| Heart 3D | `/heart/` | `apps/heart/index.html` |
+| Lung 3D | `/lung/` | `apps/lung/index.html` |
+| Knee 3D | `/knee/` | `apps/knee/index.html` |
+| Foot 3D | `/foot/` | `apps/foot/index.html` |
+| Kidney & fluids | `/kidney/` | `apps/kidney/` (`rene3d.js` from `tools/rene3d.mjs`) |
+| Physiology animations (pacemaker, ventricular AP, calcium, ECG, advanced ECG) | `/<app>/`, Italian in `/<app>/it` | `apps/physiology/<app>.it.html` + `<app>.en.txt` |
+| The Krebs cycle, animated | `/krebs/` | `apps/krebs/index.html` |
+| Name that vertebra | `/vertebrae/` | `apps/vertebrae/` |
+| Rebuild the skull | `/skull/` | `apps/skull/index.html` |
+| Mystery patient | `/patient/` | `apps/patient/index.html` |
+| Virtual Catheter Trainer | `/catheter/` | built in [vernetto/simulatorecateterismo](https://github.com/vernetto/simulatorecateterismo) |
+| Access & procedures | `/procedures/` | built in [vernetto/accessieprocedure](https://github.com/vernetto/accessieprocedure) |
+
+## Build e deploy
+
+```bash
+python3 build.py                 # tutto il sito in dist/   (oppure: python3 build.py skeleton heart)
+npx wrangler pages deploy dist --project-name open-anatomy-3d --branch main --commit-dirty=true
+```
+
+`build.py` copia `site/` (home, immagini, favicon), costruisce ogni app in `dist/<app>/index.html`, mette l'inglese
+di default, aggiunge le meta per le anteprime social e toglie il proxy dell'assistente AI (Scheletro e Corpo):
+qui l'utente usa la propria chiave Anthropic o OpenAI, salvata solo nel suo browser.
+`?lang=it` (o `en`) nell'indirizzo sceglie la lingua di qualsiasi app.
+
+Aggiornare un'app: sostituire i suoi sorgenti in `apps/<app>/`, poi build e deploy. Se il build si ferma con
+«trovato N volte invece di 1», il codice dell'app è cambiato nel punto che `build.py` modifica: va adattata la
+voce in `APPS`. Nuova app: cartella in `apps/`, voce in `APPS` (o `ANIM` per un'animazione tradotta), immagine
+1200×630 in `site/img/`, scheda in `site/index.html` (e il numero nella scheda della sezione).
+
+Traduzioni delle animazioni di fisiologia: blocchi `@@ / testo italiano / == / testo inglese` in
+`apps/physiology/<app>.en.txt` e `comune.en.txt`; se un testo italiano non si trova più, il build si ferma.
+
+## Credits / Attribuzioni
+
+- 3D anatomy: [Z-Anatomy](https://www.z-anatomy.com) (CC BY-SA 4.0), derived from
+  [BodyParts3D](https://lifesciencedb.jp/bp3d/) © The Database Center for Life Science (CC BY-SA 2.1 JP).
+  Details in `apps/skeleton/ATTRIBUTION-modello.md`, `apps/body/ATTRIBUTION-modello.md`, `apps/skeleton/LICENSE-Z-Anatomy.txt`.
+  The 3D vertebrae come from BodyParts3D (credits in the app).
+- Photos in Kidney & fluids: Wikimedia Commons, credits shown in the app.
+- three.js (MIT).

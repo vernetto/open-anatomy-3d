@@ -1,0 +1,22 @@
+# Presentazione di circa tre minuti sul cuore
+ripristina tutto
+ritmo 1
+scrivi: Il cuore
+cuore e vasi
+inquadra il cuore
+di: Il cuore è una pompa muscolare grande come un pugno, al centro del torace, tra i due polmoni.
+colora di rosso il ventricolo sinistro
+colora di azzurro il ventricolo destro
+di: Il ventricolo sinistro, in rosso, spinge il sangue nell'aorta; il destro, in azzurro, nel tronco polmonare.
+togli i colori
+inquadra le arterie coronarie
+di: Le arterie coronarie nascono dall'aorta e nutrono il muscolo cardiaco.
+inquadra l'arteria interventricolare anteriore
+di: La discendente anteriore è l'arteria più spesso coinvolta nell'infarto.
+attendi
+sezione trasversale a 125 cm
+inquadra il cuore
+di: Con una sezione vediamo lo spessore delle pareti: il ventricolo sinistro è molto più spesso del destro.
+togli la sezione
+togli sottotitolo
+ripristina tutto

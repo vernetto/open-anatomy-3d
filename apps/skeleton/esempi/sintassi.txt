@@ -1,0 +1,36 @@
+# OGNI RIGA È UN COMANDO DELL'APP, eseguito direttamente:
+# le stesse frasi che scrivi nella barra dei comandi in alto.
+# Le righe che iniziano con # sono commenti e vengono saltate.
+
+ripristina tutto
+inquadra il cranio
+zoom avanti 2x in 3 secondi
+ruota la vista a destra di 60 gradi
+colora di rosa l'osso sfenoide
+apri il cranio
+inquadra la sella turcica
+annulla
+chiudi il cranio
+distanza 2 metri
+fletti il gomito destro
+ripristina tutto
+
+# ISTRUZIONI IN PIÙ, solo negli script:
+#   attendi 2                 aspetta 2 secondi
+#   attendi                   aspetta spazio, freccia → o il pulsante ▶
+#   di: testo                 lo legge a voce e lo mostra come sottotitolo
+#   scrivi: testo             sottotitolo senza voce (resta fino al prossimo)
+#   togli sottotitolo
+#   ritmo 1.5                 pausa automatica dopo ogni comando (0 = nessuna)
+#   voce: Alice               sceglie la voce (basta una parte del nome)
+#   velocità voce 1.1
+#   messaggi sì / no          mostra o nasconde i messaggi dei comandi
+#   console nascondi / mostra
+#   ripeti 3 ... fine         ripete le righe in mezzo
+#   attendi fine lezione      dopo «parlami del ginocchio»
+#   termina                   chiude lo script
+#
+# ZOOM: zoom avanti / zoom indietro, con quantità (3x, del 50%, un po', molto)
+# e durata (in 4 secondi); distanza 0.8 metri (o 80 cm).
+# Esc ferma lo script. Ctrl+Invio esegue solo la riga o la selezione.
+# Con una riga «# rigoroso» lo script si ferma al primo errore.

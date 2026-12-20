@@ -1,0 +1,14 @@
+# Dalla pelle alle ossa: si toglie uno strato di muscoli alla volta
+ripristina tutto
+muscoli
+vista anteriore
+di: Questi sono i muscoli superficiali.
+mostra i nomi
+attendi 3
+ripeti 3
+  togli un altro strato
+  attendi 3
+fine
+di: Ora sono rimasti solo i muscoli più profondi, a contatto con lo scheletro.
+mostra tutti i muscoli
+nascondi i nomi

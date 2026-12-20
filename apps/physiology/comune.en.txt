@@ -1,0 +1,406 @@
+# Coppie comuni a tutte le animazioni di fisiologia (italiano → inglese), applicate dopo quelle specifiche e solo se presenti.
+# Formato: "@@" su una riga, poi il testo originale, "==" su una riga, poi la traduzione.
+@@
+<html lang="it">
+==
+<html lang="en">
+@@
+<button class="big" id="start">▶ Inizia la lezione</button>
+==
+<button class="big" id="start">▶ Start the lesson</button>
+@@
+<button class="sm" id="toQuiz">Vai direttamente al gioco</button>
+==
+<button class="sm" id="toQuiz">Skip to the game</button>
+@@
+<span><i style="background:#ffd23f"></i>Na⁺ · ~145 mM fuori, ~15 dentro</span>
+==
+<span><i style="background:#ffd23f"></i>Na⁺ · ~145 mM outside, ~15 inside</span>
+@@
+<span><i style="background:#8b5cf6"></i>K⁺ · ~5 mM fuori, ~140 dentro</span>
+==
+<span><i style="background:#8b5cf6"></i>K⁺ · ~5 mM outside, ~140 inside</span>
+@@
+<span><i style="background:#22b573"></i>Ca²⁺ · ~2 mM fuori, ~0,0001 dentro</span>
+==
+<span><i style="background:#22b573"></i>Ca²⁺ · ~2 mM outside, ~0.0001 inside</span>
+@@
+<button id="qnext" hidden>Avanti ▶</button><button id="qagain" hidden>Rigioca</button><button id="qlesson" hidden>Rivedi la lezione</button>
+==
+<button id="qnext" hidden>Next ▶</button><button id="qagain" hidden>Play again</button><button id="qlesson" hidden>Review the lesson</button>
+@@
+<span class="t">Potenziale di membrana</span>
+==
+<span class="t">Membrane potential</span>
+@@
+aria-label="Capitolo precedente"
+==
+aria-label="Previous chapter"
+@@
+aria-label="Capitolo successivo"
+==
+aria-label="Next chapter"
+@@
+<label class="s">Velocità <select id="speed"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
+==
+<label class="s">Speed <select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+@@
+<label class="s">Voce <select id="voice"></select></label>
+==
+<label class="s">Voice <select id="voice"></select></label>
+@@
+<label class="s">Tono <select id="tone"><option value="brillante" selected>Brillante</option><option value="calmo">Calmo</option><option value="cartone">Cartone animato</option><option value="profondo">Profondo</option></select></label>
+==
+<label class="s">Tone <select id="tone"><option value="brillante" selected>Bright</option><option value="calmo">Calm</option><option value="cartone">Cartoon</option><option value="profondo">Deep</option></select></label>
+@@
+<button id="snd" aria-pressed="true">🔊 Suoni</button>
+==
+<button id="snd" aria-pressed="true">🔊 Sounds</button>
+@@
+<p id="novoice" hidden>Nessuna voce italiana trovata nel browser: i sottotitoli scorrono a tempo.</p>
+==
+<p id="novoice" hidden>No English voice found in this browser: the subtitles run on a timer.</p>
+@@
+>FUORI · liquido extracellulare</text>
+==
+>OUTSIDE · extracellular fluid</text>
+@@
+>DENTRO · citoplasma</text>
+==
+>INSIDE · cytoplasm</text>
+@@
+voices=all.filter(v=>/^it/i.test(v.lang))
+==
+voices=all.filter(v=>/^en/i.test(v.lang))
+@@
+'<option value="-1">Solo sottotitoli</option>'
+==
+'<option value="-1">Subtitles only</option>'
+@@
+/google|neural|online|elsa|alice|federica|isabella|diego/i
+==
+/google|neural|online|aria|jenny|guy|sonia|ryan|libby|samantha|daniel/i
+@@
+t.textContent='mV';}
+==
+t.textContent='mV';}
+@@
+$('#chNum').textContent=`Capitolo ${ci+1} di ${CHS.length}`;
+==
+$('#chNum').textContent=`Chapter ${ci+1} of ${CHS.length}`;
+@@
+$('#qnum').textContent=`Domanda ${quiz.i+1} di ${QZ.length}`;$('#qscore').textContent=`Punti: ${quiz.score}`;
+==
+$('#qnum').textContent=`Question ${quiz.i+1} of ${QZ.length}`;$('#qscore').textContent=`Score: ${quiz.score}`;
+@@
+$('#qtext').textContent=r.q+'  Clicca un canale nella cellula o qui sotto.';
+==
+$('#qtext').textContent=r.q+'  Click a channel in the cell or below.';
+@@
+showBubble(r.a,ok?'Sì, sono proprio io!':'Ero io!');if(!ok)showBubble(k,'Non sono io…');
+==
+showBubble(r.a,ok?'Yes, that’s me!':'It was me!');if(!ok)showBubble(k,'Not me…');
+@@
+$('#qscore').textContent=`Punti: ${quiz.score}`;$('#qexp').textContent=(ok?'Giusto! ':'No. ')+r.ex;speak((ok?'Giusto! ':'No. ')+r.ex);
+==
+$('#qscore').textContent=`Score: ${quiz.score}`;$('#qexp').textContent=(ok?'Right! ':'No. ')+r.ex;speak((ok?'Right! ':'No. ')+r.ex);
+@@
+$('#qnext').textContent=quiz.i<QZ.length-1?'Avanti ▶':'Vedi il punteggio';
+==
+$('#qnext').textContent=quiz.i<QZ.length-1?'Next ▶':'See your score';
+@@
+s>=n-2?'Ottimo! Ancora un ripasso e i canali non hanno più segreti.':'Niente panico: rivedi la lezione e riprova, i canali ti aspettano.';
+==
+s>=n-2?'Great! One more review and the channels will hold no secrets.':'Don’t panic: review the lesson and try again, the channels are waiting.';
+@@
+$('#qnum').textContent='Fine del gioco';$('#qtext').textContent=`Hai fatto ${s} su ${n}. ${msg}`;
+==
+$('#qnum').textContent='Game over';$('#qtext').textContent=`You got ${s} out of ${n}. ${msg}`;
+@@
+speak(`Hai fatto ${s} su ${n}. ${msg}`);
+==
+speak(`You got ${s} out of ${n}. ${msg}`);
+@@
+aria-label="Capitolo ${i+1}: ${esc(c.title)}"
+==
+aria-label="Chapter ${i+1}: ${esc(c.title)}"
+@@
+$('#play').textContent=playing?'⏸ Pausa':'▶ Play';
+==
+$('#play').textContent=playing?'⏸ Pause':'▶ Play';
+@@
+e.currentTarget.textContent=sOn?'🔊 Suoni':'🔇 Suoni';
+==
+e.currentTarget.textContent=sOn?'🔊 Sounds':'🔇 Sounds';
+@@
+{title:'Gioco: trova il colpevole',quiz:true}
+==
+{title:'Game: find the culprit',quiz:true}
+@@
+>tempo (s)</text>
+==
+>time (s)</text>
+@@
+>tempo (ms)</text>
+==
+>time (ms)</text>
+@@
+<title>ECG per tutti: il cuore ha la corrente</title>
+==
+<title>ECG for everyone: the heart runs on electricity</title>
+@@
+<span id="rhName">Ritmo sinusale normale</span>
+==
+<span id="rhName">Normal sinus rhythm</span>
+@@
+title="Passo indietro"
+==
+title="Step back"
+@@
+title="Passo avanti"
+==
+title="Step forward"
+@@
+title="Play / pausa"
+==
+title="Play / pause"
+@@
+title="Capitolo precedente"
+==
+title="Previous chapter"
+@@
+title="Capitolo successivo"
+==
+title="Next chapter"
+@@
+<label>Velocità voce<select id="speed"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select></label>
+==
+<label>Voice speed<select id="speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option></select></label>
+@@
+<label>Voce<select id="voice"></select></label>
+==
+<label>Voice<select id="voice"></select></label>
+@@
+<label>Tono<select id="tone"><option value="brillante" selected>brillante</option><option value="normale">normale</option><option value="calmo">calmo</option><option value="profondo">profondo</option><option value="cartone">cartone animato</option><option value="robot">robot</option></select></label>
+==
+<label>Tone<select id="tone"><option value="brillante" selected>bright</option><option value="normale">normal</option><option value="calmo">calm</option><option value="profondo">deep</option><option value="cartone">cartoon</option><option value="robot">robot</option></select></label>
+@@
+title="Effetti sonori"
+==
+title="Sound effects"
+@@
+<p class="foot">Semplificazione didattica: una sola derivazione (DII), tracciati sintetici. Un ECG vero ha 12 derivazioni e la diagnosi la fa un medico. In emergenza: 112 (Svizzera: 144).</p>
+==
+<p class="foot">A teaching simplification: a single lead (II), synthetic traces. A real ECG has 12 leads and the diagnosis is made by a doctor. In an emergency call 112 (Europe) or 911 (US).</p>
+@@
+<h2>Impara a leggere un ECG</h2>
+==
+<h2>Learn to read an ECG</h2>
+@@
+<button class="btn" id="start">▶ Inizia</button>
+==
+<button class="btn" id="start">▶ Start</button>
+@@
+aria-label="Cuore animato con sistema di conduzione"
+==
+aria-label="Animated heart with its conduction system"
+@@
+>braccio dx</text>
+==
+>right arm</text>
+@@
+>gamba sx</text>
+==
+>left leg</text>
+@@
+normal:{name:'Ritmo sinusale normale',short:'Sinusale normale',
+==
+normal:{name:'Normal sinus rhythm',short:'Normal sinus',
+@@
+brady:{name:'Bradicardia sinusale',short:'Bradicardia',
+==
+brady:{name:'Sinus bradycardia',short:'Bradycardia',
+@@
+tachy:{name:'Tachicardia sinusale',short:'Tachicardia',
+==
+tachy:{name:'Sinus tachycardia',short:'Tachycardia',
+@@
+af:{name:'Fibrillazione atriale',short:'Fibrillazione atriale',
+==
+af:{name:'Atrial fibrillation',short:'Atrial fibrillation',
+@@
+bav1:{name:'BAV di 1° grado',short:'BAV 1° grado',
+==
+bav1:{name:'1st-degree AV block',short:'1st-degree AV block',
+@@
+bav3:{name:'BAV di 3° grado (completo)',short:'BAV 3° grado',
+==
+bav3:{name:'3rd-degree (complete) AV block',short:'3rd-degree AV block',
+@@
+stemi:{name:'STEMI: ST sopraslivellato',short:'Infarto STEMI',
+==
+stemi:{name:'STEMI: ST elevation',short:'STEMI heart attack',
+@@
+vf:{name:'Fibrillazione ventricolare',short:'Fibrillazione ventricolare',
+==
+vf:{name:'Ventricular fibrillation',short:'Ventricular fibrillation',
+@@
+function sec(v){return `${fmt(v)} s · ${Math.round(v/0.04)} q.`}
+==
+function sec(v){return `${fmt(v)} s · ${Math.round(v/0.04)} mm`}
+@@
+`R-R ${fmt(n,1)} quadratoni → 300 ÷ ${fmt(n,1)} ≈ ${Math.round(300/n)}/min`
+==
+`R-R ${fmt(n,1)} large squares → 300 ÷ ${fmt(n,1)} ≈ ${Math.round(300/n)}/min`
+@@
+'▢ quadratone = 0,20 s · 0,5 mV'
+==
+'▢ large square = 0.20 s · 0.5 mV'
+@@
+'■ quadretto = 0,04 s · 0,1 mV'
+==
+'■ small square = 0.04 s · 0.1 mV'
+@@
+const fmt=(v,d=2)=>v.toFixed(d).replace('.',',');
+==
+const fmt=(v,d=2)=>v.toFixed(d);
+@@
+const it=voices.filter(v=>/^it/i.test(v.lang)),other=voices.filter(v=>!/^it/i.test(v.lang));
+==
+const it=voices.filter(v=>/^en/i.test(v.lang)),other=voices.filter(v=>!/^en/i.test(v.lang));
+@@
+og.label='Italiano';
+==
+og.label='English';
+@@
+add('subs','🔇 Solo sottotitoli');
+==
+add('subs','🔇 Subtitles only');
+@@
+og.label='Altre lingue (accento buffo)';
+==
+og.label='Other languages (funny accent)';
+@@
+/google|elsa|alice|isabella|federica|luca|diego/i
+==
+/google|aria|jenny|guy|sonia|ryan|libby|samantha|daniel/i
+@@
+'Nessuna voce italiana nel browser: narrazione con sottotitoli a tempo.'
+==
+'No English voice in this browser: narration with timed subtitles.'
+@@
+u.lang=v?v.lang:'it-IT';
+==
+u.lang=v?v.lang:'en-US';
+@@
+'Ciao! Ti piace questa voce?'
+==
+'Hi! Do you like this voice?'
+@@
+['🦠','Ameba elettrica: rivedi il capitolo 1 e riprova!']
+==
+['🦠','Electric amoeba: review chapter 1 and try again!']
+@@
+['🦠','Ameba elettrica: rivedi i capitoli e riprova!']
+==
+['🦠','Electric amoeba: review the chapters and try again!']
+@@
+['🔦','Tirocinante con la lucina: ci sei quasi!']:sc<=8?['🩺','Specializzando in cardiologia: bravo!']:['🏆','Cardiologo honoris causa!']
+==
+['🔦','Student with a penlight: almost there!']:sc<=8?['🩺','Cardiology resident: well done!']:['🏆','Honorary cardiologist!']
+@@
+<button class="btn" id="again">🔁 Rigioca</button>
+==
+<button class="btn" id="again">🔁 Play again</button>
+@@
+speak(`Hai fatto ${sc} su dieci. ${rank}`)
+==
+speak(`You got ${sc} out of ten. ${rank}`)
+@@
+<h2>🕵️ Il detective dell'ECG</h2><span class="pill">Domanda ${G.i+1}/${G.rounds.length} · ⭐ ${G.score}</span>
+==
+<h2>🕵️ ECG detective</h2><span class="pill">Question ${G.i+1}/${G.rounds.length} · ⭐ ${G.score}</span>
+@@
+>Avanti ➜</button>
+==
+>Next ➜</button>
+@@
+pick(['Esatto!','Colpito!','Perfetto, dottore!','Bravo!']):pick(['Eh no!','Quasi... ma no.','Ahi ahi!'])
+==
+pick(['Correct!','Spot on!','Perfect, doctor!','Well done!']):pick(['Oh no!','Close... but no.','Ouch!'])
+@@
+'Risultato 🏁':'Avanti ➜'
+==
+'Result 🏁':'Next ➜'
+@@
+s.querySelector('.pill').textContent=`Domanda ${G.i+1}/${G.rounds.length} · ⭐ ${G.score}`;
+==
+s.querySelector('.pill').textContent=`Question ${G.i+1}/${G.rounds.length} · ⭐ ${G.score}`;
+@@
+return {q:'Che ritmo è?',
+==
+return {q:'Which rhythm is it?',
+@@
+const WHO={sa:'Nodo SA',av:'Nodo AV',purk:'Purkinje',atri:'Gli atri',vent:'I ventricoli',heart:'Il cuore'
+==
+const WHO={sa:'SA node',av:'AV node',purk:'Purkinje',atri:'The atria',vent:'The ventricles',heart:'The heart'
+@@
+,elec:'Elettrodo +'};
+==
+,elec:'Electrode +'};
+@@
+'<b>Bradicardia</b>: tutto normale ma sotto 60/min','<b>Tachicardia</b>: tutto normale ma sopra 100/min'
+==
+'<b>Bradycardia</b>: all normal but below 60/min','<b>Tachycardia</b>: all normal but above 100/min'
+@@
+'<b>STEMI</b>: ST sollevato → 112 / 144'
+==
+'<b>STEMI</b>: ST raised → call 112 / 911'
+@@
+'Zzz... con calma.'
+==
+'Zzz... no rush.'
+@@
+'Ho visto il conto del dentista!'
+==
+'I’ve just seen the dentist’s bill!'
+@@
+'Bzzz! Ognuno fa quello che vuole!'
+==
+'Bzzz! Everyone does whatever they like!'
+@@
+'Prego, attendere in linea...'
+==
+'Please hold the line...'
+@@
+'Chiuso per sciopero!'
+==
+'Closed: we’re on strike!'
+@@
+'Ahi! Mi manca il sangue!'
+==
+'Ouch! I’m short of blood!'
+@@
+'Aiuto! Non riusciamo a spingere!'
+==
+'Help! We can’t push!'
+@@
+'Fammi fare bella figura!'
+==
+'Make me look good!'
+@@
+'Zzzap! Consegna espresso!'
+==
+'Zzzap! Express delivery!'
+@@
+'Visto? Comando io.'
+==
+'See? I’m the boss.'
+@@
+'<b>Fibrillazione ventricolare</b>
+==
+'<b>Ventricular fibrillation</b>
+@@
+'<b>Fibrillazione atriale</b>
+==
+'<b>Atrial fibrillation</b>

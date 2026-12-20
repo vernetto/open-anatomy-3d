@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corpo umano 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Spectral:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: sala di anatomia di notte, chiara e calma: il corpo è il preparato al centro.
+COLOUR and TYPE: ardesia profonda; muscolo rosso, organi nei loro colori; accento corallo per la selezione, oro per lezioni; Manrope per l'interfaccia, Spectral corsivo per i nomi latini.
+LAYOUT: palco pieno; a sinistra i sistemi da sfogliare strato per strato, in alto i comandi, a destra il cartellino della struttura.
+*/
+:root{color-scheme:dark;--bg:#0d1216;--panel:#151c22f0;--line:#2a343d;--ink:#e8e3d8;--mute:#9aa6ae;--acc:#ff6f5e;--acc2:#f2c66d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 50% 30%,#1f2a32 0%,#111820 55%,#080b0e 100%);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;gap:10px;align-items:center;padding:10px 14px;z-index:5;pointer-events:none;flex-wrap:wrap}
+header>*{pointer-events:auto}
+h1{font:600 19px/1.1 Manrope;margin:0 8px 0 0;white-space:nowrap}h1 small{display:block;font:italic 400 13px Spectral,serif;color:var(--mute)}
+.btn{background:#1b242bcc;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:0 12px;height:38px;font:600 13.5px Manrope;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#47545f}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc2);outline-offset:1px}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#1a0d0a}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+#panel{position:fixed;left:12px;top:70px;bottom:12px;width:330px;background:var(--panel);border:1px solid var(--line);border-radius:14px;z-index:4;display:flex;flex-direction:column;backdrop-filter:blur(8px)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;color:var(--mute);font:600 13.5px Manrope;height:44px;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.tab{overflow:auto;padding:10px 14px 18px;flex:1;display:none}.tab.on{display:block}
+.hint{color:var(--mute);font-size:13px;margin:4px 0 10px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.presets .btn{height:34px;font-size:13px}
+.sys{border:1px solid #232d35;border-radius:10px;padding:8px 10px;margin:0 0 8px;background:#11181d}
+.sys .top{display:flex;align-items:center;gap:8px}.sys .top label{font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer;flex:1}
+.sys .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sys input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.sys .op{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);margin-top:4px}
+.sys .sub{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12.5px}.sys .sub label{display:flex;gap:5px;align-items:center;cursor:pointer}
+input[type=range]{accent-color:var(--acc);width:100%}
+.depth{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:6px}.depth button{height:30px;border-radius:7px;border:1px solid var(--line);background:#1b242b;color:var(--ink);font:600 11.5px Manrope;cursor:pointer;padding:0}.depth button.on{background:var(--acc);color:#1a0d0a;border-color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 52px;gap:2px 8px;align-items:center;margin:6px 0 10px}.row label{font-size:13.5px}.row output{text-align:right;color:var(--acc2);font-variant-numeric:tabular-nums}.row input{grid-column:1/-1}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:13.5px;cursor:pointer}
+#card{position:fixed;right:14px;bottom:14px;width:min(380px,calc(100% - 28px));max-height:calc(100% - 100px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:6;display:none;backdrop-filter:blur(8px)}#card.on{display:block}
+#card h2{font:700 18px/1.25 Manrope;margin:0 36px 2px 0}#card .la{font:italic 15px Spectral,serif;color:var(--mute)}#card .meta{font-size:12.5px;color:var(--mute);margin:6px 0}
+#card p{margin:8px 0;font-size:14px;color:#d8d3c8}#card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13.5px;margin:8px 0}#card dt{color:var(--acc2);font-weight:700}#card dd{margin:0}
+#card .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#card .acts .btn{height:34px;font-size:13px}
+.x{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;justify-content:center}
+#tip{position:fixed;pointer-events:none;z-index:9;background:#0b1014ee;border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-size:13px;display:none;white-space:nowrap}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:3}
+.lab{position:absolute;transform:translate(-50%,-100%);background:#0b1014e6;border:1px solid #3a4651;border-radius:6px;padding:1px 6px;font:600 11.5px Manrope;white-space:nowrap;pointer-events:auto;cursor:pointer}
+.lab::after{content:"";position:absolute;left:50%;top:100%;width:5px;height:5px;border-radius:50%;background:var(--acc2);transform:translate(-50%,2px)}
+.lab.feat{border-color:var(--acc2)}.lab.sel{border-color:var(--acc)}
+#cmd{position:fixed;left:356px;top:68px;width:min(640px,calc(100% - 380px));z-index:5}
+#cmdf{display:flex;gap:6px}#cmdIn{flex:1;height:42px;border-radius:10px;border:1px solid #3a4651;background:#0d1418e6;color:var(--ink);padding:0 14px;font:16px Manrope}
+#cmdOut .msg{margin-top:6px;background:#0f161bf2;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}#cmdOut .msg.err{border-color:#7a3b35}#cmdOut .msg.old{opacity:.55}
+#cmdOut .sg{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;color:var(--mute);font-size:12.5px}#cmdOut button,.chips button{background:#1b242b;border:1px solid var(--line);color:var(--ink);border-radius:7px;font:12.5px Manrope;padding:4px 8px;cursor:pointer;min-height:30px}
+#acList{position:absolute;left:0;right:100px;top:46px;background:#0f161bf8;border:1px solid var(--line);border-radius:10px;display:none;max-height:300px;overflow:auto;z-index:7}#acList.on{display:block}
+#acList div{padding:7px 12px;cursor:pointer;font-size:14px}#acList div.on,#acList div:hover{background:#26313a}#acList small{color:var(--mute);margin-left:6px}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:#0b1014}#load b{font:600 18px Manrope}#bar{width:280px;height:6px;background:#222c34;border-radius:3px;margin:12px 0}#bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px;transition:width .2s}#lt{color:var(--mute);font-size:13px}
+#lesson{position:fixed;left:356px;right:12px;bottom:14px;max-width:900px;margin:0 auto;background:#0f161bf2;border:1px solid var(--acc2);border-radius:14px;padding:10px 16px 12px;z-index:7;display:none;backdrop-filter:blur(8px)}#lesson.on{display:block}
+#lesson.free{margin:0;max-width:none;resize:both;overflow:auto;min-width:330px;min-height:120px}
+.lsHead{display:flex;align-items:center;gap:10px;font-size:14px;cursor:move;user-select:none;touch-action:none}.lsHead b{color:var(--acc2);font-size:15px}.lsHead span{color:var(--mute);font-size:12.5px}
+.lsHead .mini{width:34px;height:34px;padding:0;justify-content:center}.lsHead .sp{margin-left:auto}.lsHead .x2{width:34px;height:34px;padding:0;justify-content:center}
+#lesson.min #lsSub,#lesson.min #lsDots{display:none}#lesson.min{min-height:0;height:auto!important}
+#lsSub{font:500 19px/1.45 Manrope;margin:6px 0 8px;min-height:2.9em}#lsSub .btn{height:36px;margin-right:6px}
+#lsDots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}#lsDots button{width:22px;height:8px;border-radius:4px;border:0;background:#2a343d;cursor:pointer;padding:0}#lsDots button.done{background:#6b5a40}#lsDots button.on{background:var(--acc2)}
+.lsCtl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.lsCtl .btn{height:36px;font-size:13px}.lsCtl label{font-size:12.5px;color:var(--mute);display:flex;gap:4px;align-items:center}.lsCtl select{background:#1b242b;color:var(--ink);border:1px solid var(--line);border-radius:7px;height:32px;font:13px Manrope;max-width:170px}
+#quiz{position:fixed;left:50%;top:120px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--panel);border:1px solid var(--acc);border-radius:14px;padding:12px 16px;z-index:8;display:none}#quiz.on{display:block}#qzHead{font-size:12.5px;color:var(--mute)}#qzText{font-size:18px;margin:4px 40px 6px 0}#qzMsg{min-height:1.4em}#qzMsg.ok{color:#7fd39a;font-weight:700}#qzMsg.no{color:#ff8a7a;font-weight:700}
+#help{position:fixed;inset:0;background:#05080acc;z-index:15;display:none;place-items:center}#help.on{display:grid}
+#help .hbox{width:min(860px,calc(100% - 24px));max-height:calc(100% - 40px);overflow:auto;background:#10171c;border:1px solid var(--line);border-radius:14px;padding:18px 22px;position:relative}
+#help h2{margin:0 0 6px}#help h3{font:700 15px Manrope;color:var(--acc2);margin:16px 0 4px}#help ul{list-style:none;margin:0;padding:0}#help li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 14px;padding:5px 0;border-bottom:1px solid #1b242a}
+#help li button{background:#1b242b;border:1px solid var(--line);color:var(--ink);border-radius:8px;font:13px Manrope;padding:5px 9px;cursor:pointer;text-align:left}#help li span{font-size:13.5px;color:#c9d0d4}
+#script{position:fixed;right:16px;top:120px;width:min(560px,calc(100% - 24px));height:min(540px,calc(100% - 140px));min-width:340px;min-height:260px;resize:both;overflow:hidden;background:#0f161bf5;border:1px solid var(--acc);border-radius:14px;z-index:8;display:none;flex-direction:column;backdrop-filter:blur(8px)}#script.on{display:flex}
+#script .scHead{display:flex;align-items:center;gap:8px;padding:8px 10px 6px 14px;cursor:move;user-select:none;touch-action:none;border-bottom:1px solid var(--line)}#script .scHead b{color:var(--acc);font-size:15px}#script .scHead span{color:var(--mute);font-size:12px}#script .scHead .x2{margin-left:auto;width:34px;height:34px;padding:0;justify-content:center}
+#script .scBar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;align-items:center}#script .scBar .btn{height:34px;font-size:13px}#script select{background:#1b242b;color:var(--ink);border:1px solid var(--line);border-radius:7px;height:32px;font:13px Manrope;max-width:190px}
+#scWrap{position:relative;flex:1;min-height:80px;margin:0 10px;display:flex;border:1px solid #3a4651;border-radius:9px;background:#0a1013;overflow:hidden}
+#scNums{padding:8px 6px 8px 8px;color:#55626c;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;text-align:right;user-select:none;white-space:pre;overflow:hidden;min-width:34px}#scNums .cur{color:var(--acc2);font-weight:700}#scNums .bad{color:#ff8a7a;font-weight:700}
+#scText{flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--ink);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:8px;white-space:pre;overflow:auto;tab-size:2}
+#scLog{height:92px;margin:8px 10px 10px;overflow:auto;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#b9c3c9;background:#0a1013;border:1px solid var(--line);border-radius:9px;padding:6px 8px}#scLog .e{color:#ff8a7a}#scLog .o{color:#7fd39a}#scLog .i{color:var(--mute)}
+#scCap{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:min(900px,calc(100% - 40px));background:#0f161bf0;border:1px solid var(--acc2);border-radius:12px;padding:10px 18px;font:500 20px/1.45 Manrope;z-index:9;display:none;text-align:center;pointer-events:none}#scCap.on{display:block}
+#scRun{position:fixed;right:16px;bottom:16px;z-index:9;display:none;gap:6px;align-items:center;background:#0f161bf0;border:1px solid var(--acc);border-radius:10px;padding:6px 8px;font-size:12.5px;color:var(--mute)}#scRun.on{display:flex}#scRun .btn{height:32px}
+#modebadge{position:fixed;left:50%;top:118px;transform:translateX(-50%);background:var(--acc);color:#1a0d0a;font-weight:700;font-size:13px;padding:5px 12px;border-radius:20px;z-index:5;display:none}#modebadge.on{display:block}
+#credits{position:fixed;left:356px;bottom:10px;font-size:11.5px;color:#7d8a93;z-index:2;max-width:420px}#credits a{color:#9fb0bb}
+#drawer{display:none}
+@media(max-width:760px){
+ #panel{transform:translateX(-110%);transition:transform .25s;top:60px;width:min(330px,calc(100% - 24px))}#panel.open{transform:none}
+ #drawer{display:inline-flex}#cmd{left:12px;width:calc(100% - 24px);top:auto;bottom:12px}#credits{display:none}
+ #lesson{left:8px;right:8px;bottom:70px}#lsSub{font-size:16px}.hide-sm{display:none}#card{bottom:70px}
+}
+#scCap{pointer-events:auto;padding:0 0 10px;overflow:hidden}#scCap .capH{display:flex;align-items:center;gap:4px;padding:3px 6px 2px 10px;cursor:move;user-select:none;opacity:.55;transition:opacity .2s}#scCap:hover .capH{opacity:1}
+#scCap .grip{flex:1;font:500 11px Manrope,sans-serif;color:var(--mute);text-align:left}#scCap .capH button{background:none;border:0;color:var(--mute);font:600 12px Manrope,sans-serif;cursor:pointer;padding:1px 5px;border-radius:5px}#scCap .capH button:hover{color:var(--ink);background:#ffffff14}
+#scCapT{padding:0 18px;font-size:var(--capfs,20px)}#scCap.free{resize:both;overflow:auto;min-width:220px;min-height:60px;max-width:none}#scCap.off{display:none!important}
+.fgrip{cursor:move;user-select:none;color:var(--mute);font:600 10.5px Manrope,sans-serif;letter-spacing:.04em;text-align:center;padding:2px 0 3px;opacity:.55;transition:opacity .2s;touch-action:none}.fgrip:hover{opacity:1}
+.fl.free{resize:both;overflow:auto;min-width:220px;min-height:70px;max-height:calc(100vh - 16px)!important;max-width:calc(100vw - 16px)!important}.fl.free.nores{resize:none}
+@media (max-width:760px){.fgrip{display:none}}
+</style>
+<script src="i18n.js" data-dict="i18n_en.json"></script>
+<script src="ai.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+</head>
+<body>
+<div id="load"><div><b>Preparo il corpo umano…</b><div id="bar"><i></i></div><span id="lt">Scarico i modelli anatomici</span></div></div>
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="tip"></div>
+<div id="modebadge">Bisturi: clicca una struttura per toglierla · Esc per uscire</div>
+<header>
+  <h1>Corpo umano 3D<small>muscoli, organi, vasi e nervi da Z-Anatomy</small></h1>
+  <button class="btn" id="drawer" aria-label="Apri pannello">☰</button>
+  <div class="seg">
+    <button class="btn" id="bScalpel" title="Clicca una struttura per toglierla (tasto T); «annulla» la rimette">Bisturi</button>
+    <button class="btn" id="bLabels" title="Mostra i nomi sul modello (tasto N)">Nomi</button>
+    <button class="btn" id="bScript" title="Console degli script">Script</button>
+  </div>
+  <div class="seg hide-sm">
+    <button class="btn" data-view="front">Davanti</button><button class="btn" data-view="back">Dietro</button><button class="btn" data-view="side">Lato</button>
+    <button class="btn" id="bReset" title="Ripristina tutto (tasto R per la sola vista)">Ripristina</button>
+  </div>
+</header>
+<aside id="panel">
+  <div class="tabs"><button class="on" data-tab="tSys">Sistemi</button><button data-tab="tCut">Sezioni</button><button data-tab="tView">Vista</button><button data-tab="tLes">Lezioni</button></div>
+  <div class="tab on" id="tSys">
+    <div class="presets" id="presets"></div>
+    <div id="sysList"></div>
+    <p class="hint">Doppio clic su una struttura: la centra. Con il <b>Bisturi</b> un clic la toglie. Tasto destro o due dita per spostare la vista.</p>
+  </div>
+  <div class="tab" id="tCut">
+    <p class="hint">Taglia il corpo con un piano: guardi dentro come in una TC o in una sezione anatomica.</p>
+    <div class="presets"><button class="btn" data-cut="">Nessuna</button><button class="btn" data-cut="y">Trasversale</button><button class="btn" data-cut="x">Sagittale</button><button class="btn" data-cut="z">Coronale</button></div>
+    <div class="row"><label for="cutPos">Posizione del piano</label><output id="cutV">–</output><input type="range" id="cutPos" min="0" max="1000" value="600"></div>
+    <label class="chk"><input type="checkbox" id="cutFlip"> Tieni l'altra metà</label>
+    <p class="hint">Esempi: «sezione trasversale a 125 cm» (all'altezza del cuore), «sezione sagittale», «togli la sezione».</p>
+  </div>
+  <div class="tab" id="tView">
+    <div class="presets" id="views"></div>
+    <p class="hint">Trascina per ruotare, rotellina per lo zoom (Shift+rotellina rapido, Ctrl+rotellina lento, tasti + e −), doppio clic per centrare.</p>
+    <label class="chk"><input type="checkbox" id="spin"> Rotazione automatica</label>
+  </div>
+  <div class="tab" id="tLes">
+    <p class="hint">Il corpo diventa professore: lezioni parlate con sottotitoli, mentre la vista segue l'argomento. Scrivi o di' «parlami del cuore».</p>
+    <div class="presets" id="lsList"></div>
+    <p class="hint">Durante la lezione: spazio per la pausa, Esc o «basta» per smettere, «avanti», «indietro», «ripeti».</p>
+    <p class="hint">Per le altre strutture: «parlami del fegato», «parlami del muscolo deltoide», «cos'è il pancreas».</p>
+  </div>
+</aside>
+<div id="cmd">
+  <form id="cmdf" autocomplete="off">
+    <input id="cmdIn" placeholder="Scrivi un comando: «inquadra il cuore», «togli i muscoli superficiali»…" aria-label="Comando">
+    <button type="button" class="btn" id="mic" title="Comando vocale" aria-label="Comando vocale"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button type="button" class="btn" id="cmdHelp" title="Guida ai comandi" aria-label="Guida">?</button>
+  </form>
+  <div id="acList" role="listbox"></div>
+  <div id="cmdOut" aria-live="polite"></div>
+</div>
+<div id="card" role="dialog" aria-live="polite">
+  <button class="btn x" id="cardX" aria-label="Chiudi">✕</button>
+  <h2 id="cName"></h2><div class="la" id="cLat"></div><div class="meta" id="cMeta"></div>
+  <div id="cDesc"></div>
+  <div class="acts"><button class="btn" id="aFocus">Centra</button><button class="btn" id="aIso">Isola</button><button class="btn" id="aHide">Nascondi</button><button class="btn" id="aFeat" style="display:none">Dettagli</button><button class="btn" id="aTalk">Parlamene</button></div>
+</div>
+<div id="lesson" role="region" aria-label="Lezione" aria-live="polite">
+ <div class="lsHead" title="Trascina per spostare; angolo in basso a destra per ridimensionare"><b id="lsTitle"></b><span id="lsStep"></span><button class="btn mini sp" id="lsMin" title="Riduci">▁</button><button class="btn mini" id="lsPos" title="Rimetti al suo posto">⤢</button><button class="btn x2" id="lsX" aria-label="Chiudi lezione">✕</button></div>
+ <div id="lsSub"></div><div id="lsDots"></div>
+ <div class="lsCtl"><button type="button" class="btn" id="lsPrev">Indietro</button><button type="button" class="btn on" id="lsPlay">Pausa</button><button type="button" class="btn" id="lsNext">Avanti</button>
+  <label>Voce <select id="lsVoice"></select></label><label>Tono <select id="lsTone"><option value="brillante" selected>brillante</option><option value="calmo">calmo</option><option value="profondo">profondo</option></select></label><label>Velocità <select id="lsRate"><option value="0.85">lenta</option><option value="1" selected>normale</option><option value="1.15">veloce</option><option value="1.3">molto veloce</option></select></label></div>
+</div>
+<div id="quiz" role="dialog" aria-live="polite"><button class="btn x" id="qzX" aria-label="Chiudi quiz">✕</button><div id="qzHead"></div><div id="qzText"></div><div id="qzMsg"></div><button type="button" class="btn" id="qzSkip">Salta</button></div>
+<div id="help" role="dialog" aria-modal="true" aria-label="Guida"><div class="hbox"><button class="btn x" id="hX" aria-label="Chiudi guida">✕</button><h2>Guida ai comandi</h2><div id="hBody"></div></div></div>
+<div id="script" role="dialog" aria-label="Console degli script">
+ <div class="scHead"><b>Console script</b><span id="scState">pronta</span><button class="btn x2" id="scX" aria-label="Chiudi console">✕</button></div>
+ <div class="scBar"><button type="button" class="btn on" id="scGo">▶ Esegui</button><button type="button" class="btn" id="scStop">■ Ferma</button><select id="scEx" aria-label="Esempi"><option value="">Esempi…</option></select><button type="button" class="btn" id="scOpen">Apri…</button><button type="button" class="btn" id="scSave">Salva</button>
+  <label style="font-size:12.5px;color:var(--mute);display:flex;gap:4px;align-items:center"><input type="checkbox" id="scHide"> nascondi durante l'esecuzione</label><input type="file" id="scFile" accept=".txt,text/plain" hidden></div>
+ <div id="scWrap"><div id="scNums" aria-hidden="true"></div><textarea id="scText" spellcheck="false" aria-label="Testo dello script"></textarea></div>
+ <div id="scLog" aria-live="polite"></div>
+</div>
+<div id="scCap"><div class="capH" title="Trascina per spostare; angolo in basso a destra per ridimensionare; doppio clic per rimetterlo al centro"><span class="grip">⠿ sottotitolo</span><button type="button" id="capSm" title="Testo più piccolo">A−</button><button type="button" id="capLg" title="Testo più grande">A+</button><button type="button" id="capHide" title="Nascondi i sottotitoli (la voce continua)">✕</button></div><div id="scCapT" aria-live="polite"></div></div>
+<div id="scRun"><span id="scRunT">Script in corso</span><button type="button" class="btn" id="scRunNext" title="Continua (spazio o →)">▶</button><button type="button" class="btn" id="scRunStop">■</button></div>
+<div id="credits">Modello: <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), derivato da BodyParts3D © DBCLS (CC BY-SA 2.1 JP). Mesh semplificate e ricolorate. Modello maschile adulto.</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

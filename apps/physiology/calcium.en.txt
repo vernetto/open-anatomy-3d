@@ -1,0 +1,685 @@
+# Calcio chiama calcio → Calcium calls calcium
+@@
+<title>Calcio chiama calcio</title>
+==
+<title>Calcium calls calcium</title>
+@@
+<h1>Calcio chiama calcio</h1>
+==
+<h1>Calcium calls calcium</h1>
+@@
+<p class="lead">Accoppiamento eccitazione–contrazione nelle cellule contrattili del cuore</p>
+==
+<p class="lead">Excitation–contraction coupling in the contractile cells of the heart</p>
+@@
+<div class="chap" id="chap">Prologo</div>
+==
+<div class="chap" id="chap">Prologue</div>
+@@
+<button class="start" id="start">▶ Inizia la storia</button>
+==
+<button class="start" id="start">▶ Start the story</button>
+@@
+<h2>Gioco 1 · Rimetti in ordine le tappe</h2>
+==
+<h2>Game 1 · Put the steps in order</h2>
+@@
+<p>Tocca le tappe nell'ordine giusto, dalla prima all'ultima.</p>
+==
+<p>Tap the steps in the right order, from first to last.</p>
+@@
+>↻ Rimescola</button>
+==
+>↻ Shuffle</button>
+@@
+<h2>Gioco 2 · Quiz del calcio</h2>
+==
+<h2>Game 2 · Calcium quiz</h2>
+@@
+<p>Otto domande. Dopo ogni risposta trovi la spiegazione.</p>
+==
+<p>Eight questions. After each answer you get the explanation.</p>
+@@
+<div class="sub" id="sub" aria-live="polite">Premi «Inizia la storia» per partire.</div>
+==
+<div class="sub" id="sub" aria-live="polite">Press “Start the story” to begin.</div>
+@@
+aria-label="Play o pausa"
+==
+aria-label="Play or pause"
+@@
+<label>Velocità <select id="speed"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select></label>
+==
+<label>Speed <select id="speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option></select></label>
+@@
+<label>Voce <select id="voice"></select></label>
+==
+<label>Voice <select id="voice"></select></label>
+@@
+<label>Tono <select id="tone"></select></label>
+==
+<label>Tone <select id="tone"></select></label>
+@@
+<label><input type="checkbox" id="sfx" checked> Effetti</label>
+==
+<label><input type="checkbox" id="sfx" checked> Sound effects</label>
+@@
+<p class="small">Fonte dello schema: diapositiva del corso (fasi 1–8). Percentuali di rimozione del Ca²⁺ riferite al ventricolo umano (≈70% SERCA, ≈28% NCX, ≈2% PMCA e altri). Tastiera: spazio = play/pausa, frecce = capitoli.</p>
+==
+<p class="small">Scheme based on a course slide (steps 1–8). Ca²⁺ removal percentages refer to the human ventricle (≈70% SERCA, ≈28% NCX, ≈2% PMCA and others). Keyboard: space = play/pause, arrows = chapters.</p>
+@@
+'Calcio chiama calcio!'
+==
+'Calcium calls calcium!'
+@@
+'Come un segnale elettrico fa contrarre il cuore'
+==
+'How an electrical signal makes the heart contract'
+@@
+'Tu-tum! Ma chi mi fa contrarre?'
+==
+'Lub-dub! But who makes me contract?'
+@@
+'≈ muscolo scheletrico'
+==
+'≈ skeletal muscle'
+@@
+'≈ muscolo liscio: Ca²⁺ da fuori'
+==
+'≈ smooth muscle: Ca²⁺ from outside'
+@@
+'Ciao! Sono Cal, lo ione calcio. Senza di me il cuore non batte!'
+==
+'Hi! I’m Cal, the calcium ion. Without me the heart doesn’t beat!'
+@@
+'Cellula autoritmica o contrattile'
+==
+'Autorhythmic or contractile cell'
+@@
+'Cellula contrattile'
+==
+'Contractile cell'
+@@
+'Giunzione comunicante'
+==
+'Gap junction'
+@@
+'(connessine)'
+==
+'(connexins)'
+@@
+'Disco intercalare'
+==
+'Intercalated disc'
+@@
+'Nuovo potenziale d\'azione!'
+==
+'New action potential!'
+@@
+'Sincizio funzionale: le cellule si contraggono quasi insieme'
+==
+'Functional syncytium: the cells contract almost together'
+@@
+'Passate, cariche positive! Niente biglietto.'
+==
+'Come through, positive charges! No ticket needed.'
+@@
+'Liquido extracellulare'
+==
+'Extracellular fluid'
+@@
+'Sarcolemma (membrana plasmatica)'
+==
+'Sarcolemma (plasma membrane)'
+@@
+'Tubulo T'
+==
+'T tubule'
+@@
+'Reticolo sarcoplasmatico (RS)'
+==
+'Sarcoplasmic reticulum (SR)'
+@@
+'Reticolo sarcoplasmatico'
+==
+'Sarcoplasmic reticulum'
+@@
+'Diade = tubulo T + cisterna'
+==
+'Dyad = T tubule + cistern'
+@@
+'Giù nel tubulo T, wheee!'
+==
+'Down the T tubule, wheee!'
+@@
+'Potenziale d\'azione'
+==
+'Action potential'
+@@
+'fase 2: plateau (entra Ca²⁺)'
+==
+'phase 2: plateau (Ca²⁺ enters)'
+@@
+'Lume del tubulo T (liquido extracellulare)'
+==
+'T-tubule lumen (extracellular fluid)'
+@@
+'Citoplasma: [Ca²⁺] ≈ 0,1 µM'
+==
+'Cytoplasm: [Ca²⁺] ≈ 0.1 µM'
+@@
+'Canale del Ca²⁺ di tipo L'
+==
+'L-type Ca²⁺ channel'
+@@
+'(recettore diidropiridinico, DHPR)'
+==
+'(dihydropyridine receptor, DHPR)'
+@@
+'Si apre! Entrate... ma pochi alla volta!'
+==
+'I’m open! Come in... but a few at a time!'
+@@
+'Siamo troppo pochi per contrarre!'
+==
+'There are too few of us to contract!'
+@@
+txt('Citoplasma',
+==
+txt('Cytoplasm',
+@@
+'Canale L'
+==
+'L channel'
+@@
+'Recettore della rianodina (RyR2)'
+==
+'Ryanodine receptor (RyR2)'
+@@
+'scintilla di Ca²⁺! ≈ 3/4 del Ca²⁺'
+==
+'Ca²⁺ spark! ≈ 3/4 of the Ca²⁺'
+@@
+'Attenzione!'
+==
+'Careful!'
+@@
+'La rianodina è un alcaloide vegetale. La proteina-canale è il RECETTORE della rianodina (RyR2), chiamato così perché la lega.'
+==
+'Ryanodine is a plant alkaloid. The channel protein is the ryanodine RECEPTOR (RyR2), named that way because it binds ryanodine.'
+@@
+'Scheletrico'
+==
+'Skeletal'
+@@
+'Cardiaco'
+==
+'Cardiac'
+@@
+'collegati: apertura meccanica'
+==
+'linked: mechanical opening'
+@@
+'serve il Ca²⁺ esterno'
+==
+'needs outside Ca²⁺'
+@@
+'Toc toc! È permesso?'
+==
+'Knock knock! May I come in?'
+@@
+'Calcio?! Apro le paratie!'
+==
+'Calcium?! Open the floodgates!'
+@@
+'Ca²⁺ nel citoplasma'
+==
+'Ca²⁺ in the cytoplasm'
+@@
+'0,1 → ~1 µM'
+==
+'0.1 → ~1 µM'
+@@
+'Siti di legame per la miosina scoperti!'
+==
+'Myosin-binding sites uncovered!'
+@@
+'TnC (lega Ca²⁺)'
+==
+'TnC (binds Ca²⁺)'
+@@
+'Tropomiosina'
+==
+'Tropomyosin'
+@@
+'Actina'
+==
+'Actin'
+@@
+'Miosina'
+==
+'Myosin'
+@@
+'Calcio a bordo! Cambio forma!'
+==
+'Calcium on board! Changing shape!'
+@@
+'Ok ok, mi sposto!'
+==
+'OK, OK, I’m moving!'
+@@
+'Finalmente si lavora!'
+==
+'Finally, some work!'
+@@
+'Il filamento sottile scorre verso il centro del sarcomero'
+==
+'The thin filament slides towards the centre of the sarcomere'
+@@
+txt('Forza',
+==
+txt('Force',
+@@
+'Filamento spesso (miosina)'
+==
+'Thick filament (myosin)'
+@@
+'Filamento sottile (actina)'
+==
+'Thin filament (actin)'
+@@
+'più Ca²⁺ → più ponti → più forza'
+==
+'more Ca²⁺ → more bridges → more force'
+@@
+'attacco → colpo di forza → ATP: distacco → ricarica'
+==
+'attach → power stroke → ATP: detach → recock'
+@@
+'Oh-issa!'
+==
+'Heave-ho!'
+@@
+'Un ATP e mi stacco!'
+==
+'One ATP and I let go!'
+@@
+txt('RS',
+==
+txt('SR',
+@@
+'frenata dal fosfolambano'
+==
+'held back by phospholamban'
+@@
+'scambiatore Na⁺/Ca²⁺'
+==
+'Na⁺/Ca²⁺ exchanger'
+@@
+'Ca²⁺-ATPasi'
+==
+'Ca²⁺-ATPase'
+@@
+'Pompa Na⁺/K⁺'
+==
+'Na⁺/K⁺ pump'
+@@
+'Ora bisogna sgomberare!'
+==
+'Time to clear out!'
+@@
+'Tutti a casa, nel magazzino!'
+==
+'Everyone home, back to the store!'
+@@
+'Tre Na⁺ dentro, un Ca²⁺ fuori: affare fatto!'
+==
+'Three Na⁺ in, one Ca²⁺ out: deal!'
+@@
+'Fuori di qui! Pago io in ATP.'
+==
+'Out you go! I pay in ATP.'
+@@
+'E io rimetto a posto il sodio!'
+==
+'And I put the sodium back!'
+@@
+'Torno a coprire tutto. Buonanotte!'
+==
+'Covering everything up again. Good night!'
+@@
+'Diastole: il cuore si riempie di sangue'
+==
+'Diastole: the heart fills with blood'
+@@
+'Periodo refrattario'
+==
+'Refractory period'
+@@
+txt('Contrazione',
+==
+txt('Contraction',
+@@
+'Niente tetano:'
+==
+'No tetanus:'
+@@
+'prima si rilassa,'
+==
+'it relaxes first,'
+@@
+'poi ribatte'
+==
+'then beats again'
+@@
+'Calcio-antagonisti','verapamil, diltiazem',['Bloccano i canali di tipo L','↓ ingresso di Ca²⁺','↓ forza (inotropo negativo)','↓ frequenza cardiaca']
+==
+'Calcium channel blockers','verapamil, diltiazem',['Block the L-type channels','↓ Ca²⁺ entry','↓ force (negative inotrope)','↓ heart rate']
+@@
+'BLOCCO'
+==
+'BLOCKED'
+@@
+'Digossina','glicoside cardiaco',['Blocca la Na⁺/K⁺-ATPasi','Na⁺ dentro ↑ → NCX lavora meno','Ca²⁺ ↑ → forza ↑','⚠ potassio basso = più tossicità']
+==
+'Digoxin','cardiac glycoside',['Blocks the Na⁺/K⁺-ATPase','Na⁺ inside ↑ → NCX works less','Ca²⁺ ↑ → force ↑','⚠ low potassium = more toxicity']
+@@
+'Adrenalina','recettori β1 → AMPc → PKA',['PKA fosforila i canali L: più Ca²⁺','e il fosfolambano: SERCA più veloce','forza ↑, rilasciamento più rapido']
+==
+'Adrenaline','β1 receptors → cAMP → PKA',['PKA phosphorylates L channels: more Ca²⁺','and phospholamban: faster SERCA','force ↑, faster relaxation']
+@@
+'In corsia: farmaci che parlano al calcio'
+==
+'On the ward: drugs that talk to calcium'
+@@
+'Dalla teoria al letto del paziente!'
+==
+'From theory to the bedside!'
+@@
+{t:'Prologo · Il battito chiama',
+==
+{t:'Prologue · The heartbeat calls',
+@@
+"Benvenuti! Oggi scopriamo come un potenziale d'azione, cioè un segnale elettrico, riesce a far contrarre una cellula del muscolo cardiaco."
+==
+"Welcome! Today we find out how an action potential, an electrical signal, manages to make a heart muscle cell contract."
+@@
+"Questo collegamento tra segnale elettrico e contrazione si chiama accoppiamento eccitazione-contrazione."
+==
+"This link between electrical signal and contraction is called excitation-contraction coupling."
+@@
+"Il meccanismo somiglia a quello del muscolo scheletrico, ma ha un tratto in comune con il muscolo liscio: ha bisogno anche del calcio che arriva da fuori della cellula."
+==
+"The mechanism resembles that of skeletal muscle, but it has something in common with smooth muscle: it also needs calcium coming from outside the cell."
+@@
+"E il protagonista è proprio lui: lo ione calcio. Seguiamolo in otto tappe!"
+==
+"And the star is exactly that: the calcium ion. Let's follow it in eight steps!"
+@@
+{t:'Atto 1 · La porta tra le cellule',
+==
+{t:'Act 1 · The door between cells',
+@@
+"Tappa uno. Il potenziale d'azione nasce in una cellula vicina: può essere una cellula autoritmica, come quelle del nodo seno-atriale, oppure un'altra cellula contrattile."
+==
+"Step one. The action potential starts in a neighbouring cell: it may be an autorhythmic cell, like those of the sinoatrial node, or another contractile cell."
+@@
+"Le cellule del cuore sono unite dai dischi intercalari, dove si trovano le giunzioni comunicanti, chiamate anche gap junction."
+==
+"Heart cells are joined by intercalated discs, which contain gap junctions."
+@@
+"Sono canali fatti di proteine chiamate connessine: gli ioni positivi passano direttamente da una cellula all'altra, come una corrente depolarizzante."
+==
+"They are channels made of proteins called connexins: positive ions pass directly from one cell to the next, as a depolarizing current."
+@@
+"Così la cellula accanto si depolarizza fino alla soglia e parte un nuovo potenziale d'azione. Il cuore si comporta come un sincizio funzionale: le cellule si contraggono quasi insieme."
+==
+"So the next cell depolarizes to threshold and a new action potential fires. The heart behaves as a functional syncytium: the cells contract almost together."
+@@
+{t:'Atto 2 · Giù per i tubuli T',
+==
+{t:'Act 2 · Down the T tubules',
+@@
+"Tappa due. Il potenziale d'azione corre lungo la membrana plasmatica della cellula, il sarcolemma."
+==
+"Step two. The action potential runs along the cell's plasma membrane, the sarcolemma."
+@@
+"E si tuffa nei tubuli T: profonde invaginazioni della membrana che portano il segnale elettrico all'interno della cellula."
+==
+"And it dives into the T tubules: deep infoldings of the membrane that carry the electrical signal into the cell."
+@@
+"Accanto al tubulo T c'è una cisterna del reticolo sarcoplasmatico, il magazzino del calcio. Nel cuore tubulo e cisterna formano una diade; nel muscolo scheletrico invece ci sono le triadi."
+==
+"Next to the T tubule lies a cistern of the sarcoplasmic reticulum, the calcium store. In the heart, tubule and cistern form a dyad; skeletal muscle has triads instead."
+@@
+{t:'Atto 3 · Si apre il canale L',
+==
+{t:'Act 3 · The L channel opens',
+@@
+"Tappa tre. La depolarizzazione apre i canali per il calcio voltaggio-dipendenti di tipo L, chiamati anche recettori diidropiridinici, nella membrana del tubulo T."
+==
+"Step three. Depolarization opens the voltage-gated L-type calcium channels, also called dihydropyridine receptors, in the T-tubule membrane."
+@@
+"Una piccola quantità di calcio entra dal liquido extracellulare, seguendo il suo gradiente: fuori il calcio è circa diecimila volte più concentrato che nel citoplasma a riposo."
+==
+"A small amount of calcium comes in from the extracellular fluid, down its gradient: outside, calcium is about ten thousand times more concentrated than in the resting cytoplasm."
+@@
+"Questa entrata di calcio è anche ciò che sostiene il plateau del potenziale d'azione cardiaco, la fase due."
+==
+"This calcium entry is also what holds up the plateau of the cardiac action potential, phase two."
+@@
+"Ma quel poco calcio da solo non basta per contrarre la cellula. Serve un amplificatore!"
+==
+"But that little calcium is not enough on its own to make the cell contract. It needs an amplifier!"
+@@
+{t:'Atto 4 · Calcio chiama calcio',
+==
+{t:'Act 4 · Calcium calls calcium',
+@@
+"Tappa quattro: il cuore del meccanismo, il rilascio di calcio indotto dal calcio."
+==
+"Step four: the heart of the mechanism, calcium-induced calcium release."
+@@
+"Il calcio appena entrato si lega ai recettori della rianodina di tipo due, sulla membrana del reticolo sarcoplasmatico. Attenzione: la rianodina è un alcaloide vegetale; la proteina canale si chiama recettore della rianodina perché la lega."
+==
+"The calcium that has just come in binds to type two ryanodine receptors on the membrane of the sarcoplasmic reticulum. Careful: ryanodine is a plant alkaloid; the channel protein is called the ryanodine receptor because it binds it."
+@@
+"Il recettore si apre e dal reticolo esce una valanga di calcio: una scintilla di calcio. Nell'uomo circa tre quarti del calcio della contrazione arriva da qui."
+==
+"The receptor opens and an avalanche of calcium pours out of the reticulum: a calcium spark. In humans about three quarters of the calcium for contraction comes from here."
+@@
+"Ecco la differenza con il muscolo scheletrico: lì il recettore diidropiridinico è collegato meccanicamente al recettore della rianodina e lo apre direttamente. Nel cuore invece serve il calcio esterno: senza, niente contrazione."
+==
+"Here's the difference from skeletal muscle: there the dihydropyridine receptor is mechanically linked to the ryanodine receptor and opens it directly. The heart instead needs outside calcium: without it, no contraction."
+@@
+{t:'Atto 5 · Troponina e tropomiosina',
+==
+{t:'Act 5 · Troponin and tropomyosin',
+@@
+"Tappa cinque. Ora il calcio libero nel citoplasma sale di circa dieci volte."
+==
+"Step five. Now free calcium in the cytoplasm rises about tenfold."
+@@
+"Il calcio si lega alla troponina C, una parte del complesso della troponina, attaccato al filamento sottile di actina."
+==
+"Calcium binds to troponin C, part of the troponin complex attached to the thin actin filament."
+@@
+"La troponina cambia forma e sposta la tropomiosina, il lungo filamento che copriva l'actina."
+==
+"Troponin changes shape and moves tropomyosin, the long strand that was covering the actin."
+@@
+"Ora i siti di legame per la miosina sono scoperti!"
+==
+"Now the myosin-binding sites are uncovered!"
+@@
+{t:'Atto 6 · Oh-issa! I ponti trasversali',
+==
+{t:'Act 6 · Heave-ho! The cross-bridges',
+@@
+"Tappa sei. Le teste della miosina si attaccano all'actina e formano i ponti trasversali."
+==
+"Step six. The myosin heads attach to actin and form cross-bridges."
+@@
+"Le teste ruotano, è il colpo di forza, e tirano il filamento sottile verso il centro del sarcomero: i filamenti scorrono e la cellula si accorcia."
+==
+"The heads swivel, the power stroke, and pull the thin filament towards the centre of the sarcomere: the filaments slide and the cell shortens."
+@@
+"Ogni ciclo è così: attacco, colpo di forza, distacco quando arriva una nuova molecola di ATP, e ricarica della testa grazie all'idrolisi dell'ATP."
+==
+"Every cycle goes like this: attach, power stroke, detach when a new ATP molecule arrives, and recocking of the head thanks to ATP hydrolysis."
+@@
+"Nel cuore la forza è graduabile: più calcio arriva nel citoplasma, più ponti si formano e più forte è la contrazione."
+==
+"In the heart, force can be graded: the more calcium reaches the cytoplasm, the more bridges form and the stronger the contraction."
+@@
+{t:'Atto 7 · Tre uscite per il calcio',
+==
+{t:'Act 7 · Three exits for calcium',
+@@
+"Tappa sette. Per rilassarsi, il cuore deve togliere il calcio dal citoplasma. Ci sono tre meccanismi."
+==
+"Step seven. To relax, the heart has to remove calcium from the cytoplasm. There are three mechanisms."
+@@
+"Primo: la pompa SERCA, una calcio-ATPasi del reticolo sarcoplasmatico, usa ATP per riportare il calcio nel magazzino. È frenata dal fosfolambano, e nell'uomo fa circa il settanta per cento del lavoro."
+==
+"First: the SERCA pump, a calcium ATPase of the sarcoplasmic reticulum, uses ATP to bring calcium back into the store. It is held back by phospholamban, and in humans it does about seventy per cent of the work."
+@@
+"Secondo: lo scambiatore sodio-calcio della membrana plasmatica. Fa entrare tre ioni sodio e uscire un ione calcio. È un trasporto attivo secondario: sfrutta il gradiente del sodio, non l'ATP direttamente."
+==
+"Second: the sodium-calcium exchanger in the plasma membrane. It lets three sodium ions in and one calcium ion out. It is secondary active transport: it uses the sodium gradient, not ATP directly."
+@@
+"Terzo: la calcio-ATPasi della membrana plasmatica, che usa ATP per spingere il calcio fuori dalla cellula. Il suo contributo è piccolo."
+==
+"Third: the plasma membrane calcium ATPase, which uses ATP to push calcium out of the cell. Its contribution is small."
+@@
+"E il sodio entrato? Lo riporta fuori la pompa sodio-potassio, che consuma ATP: fa uscire tre ioni sodio e fa entrare due ioni potassio."
+==
+"And the sodium that came in? The sodium-potassium pump takes it back out, using ATP: it moves three sodium ions out and two potassium ions in."
+@@
+{t:'Atto 8 · Si torna a riposo',
+==
+{t:'Act 8 · Back to rest',
+@@
+"Tappa otto. Il calcio si stacca dalla troponina, e la tropomiosina torna a coprire i siti di legame della miosina."
+==
+"Step eight. Calcium comes off troponin, and tropomyosin covers the myosin-binding sites again."
+@@
+"I ponti trasversali si staccano e la fibra muscolare si rilascia: è la diastole, quando il cuore si riempie di sangue."
+==
+"The cross-bridges detach and the muscle fibre relaxes: this is diastole, when the heart fills with blood."
+@@
+"Un dettaglio vitale: il periodo refrattario del cuore è lungo, quasi quanto la contrazione. Per questo il muscolo cardiaco non può andare in tetano: deve rilassarsi prima di contrarsi di nuovo."
+==
+"A vital detail: the heart's refractory period is long, almost as long as the contraction. That's why heart muscle cannot go into tetanus: it has to relax before it can contract again."
+@@
+{t:'Bonus · In corsia',
+==
+{t:'Bonus · On the ward',
+@@
+"Bonus in corsia: perché tutto questo serve a un infermiere?"
+==
+"Bonus on the ward: why does all this matter to a nurse?"
+@@
+"I calcio-antagonisti come verapamil e diltiazem bloccano i canali di tipo L: entra meno calcio, la contrazione è più debole e la frequenza rallenta."
+==
+"Calcium channel blockers such as verapamil and diltiazem block the L-type channels: less calcium comes in, contraction is weaker and the heart rate slows."
+@@
+"La digossina blocca la pompa sodio-potassio: il sodio dentro la cellula aumenta, lo scambiatore sodio-calcio lavora meno, resta più calcio e la contrazione si rinforza. Ha un margine terapeutico stretto, e il potassio basso ne aumenta la tossicità."
+==
+"Digoxin blocks the sodium-potassium pump: sodium inside the cell rises, the sodium-calcium exchanger works less, more calcium stays in and contraction gets stronger. It has a narrow therapeutic margin, and low potassium increases its toxicity."
+@@
+"L'adrenalina, attraverso i recettori beta uno, attiva la protein chinasi A, che fosforila i canali di tipo L e il fosfolambano. Risultato: contrazione più forte e rilasciamento più veloce."
+==
+"Adrenaline, through beta one receptors, activates protein kinase A, which phosphorylates the L-type channels and phospholamban. Result: stronger contraction and faster relaxation."
+@@
+{t:'Finale · Gioco e quiz',
+==
+{t:'Finale · Game and quiz',
+@@
+"Ora tocca a te! Rimetti in ordine le tappe, poi mettiti alla prova con il quiz."
+==
+"Your turn! Put the steps back in order, then test yourself with the quiz."
+@@
+const TONES={brillante:{n:'Brillante',p:1.35,r:1.07},cartone:{n:'Cartone animato',p:1.75,r:1.12},narratore:{n:'Narratore',p:1.05,r:1},calmo:{n:'Calmo',p:.95,r:.9},profondo:{n:'Profondo',p:.7,r:.92}};
+==
+const TONES={brillante:{n:'Bright',p:1.35,r:1.07},cartone:{n:'Cartoon',p:1.75,r:1.12},narratore:{n:'Narrator',p:1.05,r:1},calmo:{n:'Calm',p:.95,r:.9},profondo:{n:'Deep',p:.7,r:.92}};
+@@
+sel.innerHTML='<option value="none">Solo sottotitoli</option>';useVoice=false;$('#note').textContent='Sintesi vocale non disponibile: sottotitoli temporizzati.';
+==
+sel.innerHTML='<option value="none">Subtitles only</option>';useVoice=false;$('#note').textContent='Speech synthesis not available: timed subtitles.';
+@@
+voices=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang));
+==
+voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+@@
++'<option value="none">Solo sottotitoli</option>';
+==
++'<option value="none">Subtitles only</option>';
+@@
+/google|alice|federica|elsa|isabella|diego|paola/i
+==
+/google|aria|jenny|guy|sonia|ryan|libby|samantha|daniel/i
+@@
+'Nessuna voce italiana: sottotitoli temporizzati.':(useVoice?'':'Modalità sottotitoli temporizzati.')
+==
+'No English voice: timed subtitles.':(useVoice?'':'Timed subtitles mode.')
+@@
+const STEPS=['La corrente passa attraverso le giunzioni comunicanti','Il PA corre sul sarcolemma e nei tubuli T','Si aprono i canali L: entra un po\' di Ca²⁺','Il Ca²⁺ apre i recettori della rianodina: esce Ca²⁺ dal RS','Il Ca²⁺ si lega alla troponina C','Ponti trasversali: la cellula si contrae','SERCA, NCX e PMCA tolgono il Ca²⁺','La tropomiosina ricopre i siti: rilasciamento'];
+==
+const STEPS=['Current flows through the gap junctions','The AP runs along the sarcolemma and into the T tubules','L channels open: a little Ca²⁺ comes in','Ca²⁺ opens the ryanodine receptors: Ca²⁺ leaves the SR','Ca²⁺ binds to troponin C','Cross-bridges: the cell contracts','SERCA, NCX and PMCA remove the Ca²⁺','Tropomyosin covers the sites again: relaxation'];
+@@
+`Perfetto! Sequenza completa con ${seqErr} ${seqErr===1?'errore':'errori'}.`:'Giusto!'
+==
+`Perfect! Sequence complete with ${seqErr} ${seqErr===1?'mistake':'mistakes'}.`:'Right!'
+@@
+'Non ancora: cosa succede prima?'
+==
+'Not yet: what happens first?'
+@@
+{q:'Da dove arriva il calcio «innesco» che avvia la contrazione cardiaca?',o:['Dal liquido extracellulare, attraverso i canali di tipo L','Dalle giunzioni comunicanti','Dai mitocondri','Dalla pompa SERCA'],e:'I canali L del tubulo T si aprono con la depolarizzazione e fanno entrare un po\' di Ca²⁺ dall\'esterno.'},
+==
+{q:'Where does the “trigger” calcium that starts cardiac contraction come from?',o:['From the extracellular fluid, through L-type channels','From the gap junctions','From the mitochondria','From the SERCA pump'],e:'The L channels of the T tubule open with depolarization and let a little Ca²⁺ in from outside.'},
+@@
+{q:'Come si chiama il canale del reticolo sarcoplasmatico che libera il calcio?',o:['Recettore della rianodina (RyR2)','Rianodina','Recettore diidropiridinico','Troponina C'],e:'La rianodina è un alcaloide vegetale che si lega al canale: per questo il canale si chiama recettore della rianodina.'},
+==
+{q:'What is the sarcoplasmic reticulum channel that releases calcium called?',o:['Ryanodine receptor (RyR2)','Ryanodine','Dihydropyridine receptor','Troponin C'],e:'Ryanodine is a plant alkaloid that binds to the channel: that’s why the channel is called the ryanodine receptor.'},
+@@
+{q:'Lo scambiatore sodio-calcio (NCX)…',o:['fa entrare 3 Na⁺ e uscire 1 Ca²⁺','fa uscire 3 Na⁺ ed entrare 2 K⁺','usa direttamente ATP per espellere il Ca²⁺','riporta il Ca²⁺ nel reticolo'],e:'È un trasporto attivo secondario: sfrutta il gradiente del sodio creato dalla pompa Na⁺/K⁺.'},
+==
+{q:'The sodium-calcium exchanger (NCX)…',o:['brings 3 Na⁺ in and moves 1 Ca²⁺ out','moves 3 Na⁺ out and brings 2 K⁺ in','uses ATP directly to expel Ca²⁺','returns Ca²⁺ to the reticulum'],e:'It is secondary active transport: it uses the sodium gradient created by the Na⁺/K⁺ pump.'},
+@@
+{q:'A quale proteina si lega il calcio per scoprire i siti della miosina?',o:['Troponina C','Tropomiosina','Actina','Miosina'],e:'La troponina C lega il Ca²⁺, cambia forma e sposta la tropomiosina.'},
+==
+{q:'Which protein does calcium bind to in order to uncover the myosin sites?',o:['Troponin C','Tropomyosin','Actin','Myosin'],e:'Troponin C binds Ca²⁺, changes shape and moves tropomyosin.'},
+@@
+{q:'Cosa cambia rispetto al muscolo scheletrico?',o:['Nel cuore serve Ca²⁺ esterno per aprire RyR2; nello scheletrico il DHPR apre RyR1 meccanicamente','Nel cuore non c\'è reticolo sarcoplasmatico','Nello scheletrico il calcio si lega alla calmodulina','Il cuore usa il sodio al posto del calcio'],e:'Nel cuore c\'è il rilascio di calcio indotto dal calcio; nello scheletrico l\'accoppiamento è meccanico.'},
+==
+{q:'What is different from skeletal muscle?',o:['The heart needs outside Ca²⁺ to open RyR2; in skeletal muscle DHPR opens RyR1 mechanically','The heart has no sarcoplasmic reticulum','In skeletal muscle calcium binds to calmodulin','The heart uses sodium instead of calcium'],e:'The heart has calcium-induced calcium release; in skeletal muscle the coupling is mechanical.'},
+@@
+{q:'Perché il muscolo cardiaco non va in tetano?',o:['Il periodo refrattario dura quasi quanto la contrazione','Le gap junction bloccano i potenziali in arrivo','Il calcio non viene mai rimosso','Manca la pompa SERCA'],e:'Un nuovo PA può partire solo quando la contrazione è quasi finita: niente sommazione, niente tetano.'},
+==
+{q:'Why doesn’t heart muscle go into tetanus?',o:['The refractory period lasts almost as long as the contraction','Gap junctions block incoming potentials','Calcium is never removed','There is no SERCA pump'],e:'A new AP can only start when the contraction is almost over: no summation, no tetanus.'},
+@@
+{q:'La digossina rinforza la contrazione perché…',o:['inibisce la Na⁺/K⁺-ATPasi: più Na⁺ dentro, NCX meno efficace, più Ca²⁺','apre i canali di tipo L','blocca la troponina','aumenta il potassio extracellulare'],e:'Attenzione all\'ipokaliemia: aumenta il rischio di tossicità da digossina.'},
+==
+{q:'Digoxin strengthens contraction because it…',o:['inhibits the Na⁺/K⁺-ATPase: more Na⁺ inside, less effective NCX, more Ca²⁺','opens the L-type channels','blocks troponin','raises extracellular potassium'],e:'Watch out for hypokalaemia: it increases the risk of digoxin toxicity.'},
+@@
+{q:'Il verapamil (calcio-antagonista) sul cuore…',o:['riduce forza e frequenza','aumenta la forza di contrazione','blocca la SERCA','attiva i recettori β1'],e:'Bloccando i canali L entra meno Ca²⁺: effetto inotropo e cronotropo negativo.'}
+==
+{q:'On the heart, verapamil (a calcium channel blocker)…',o:['reduces force and rate','increases the force of contraction','blocks SERCA','activates β1 receptors'],e:'By blocking L channels less Ca²⁺ comes in: negative inotropic and chronotropic effect.'}
+@@
+const msg=score>=7?'Cuore d\'acciaio... anzi, di calcio!':score>=5?'Bene! Un ripasso dell\'atto 4 e del 7 e sei imbattibile.':'Riguarda gli atti con calma e riprova!';box.innerHTML=`<p class="q">Punteggio: ${score} su ${Q.length}</p><p>${msg}</p><button class="btn" id="qre" style="font-size:15px;padding:0 14px">↻ Ricomincia il quiz</button>`;
+==
+const msg=score>=7?'A heart of steel... no, of calcium!':score>=5?'Good! Review acts 4 and 7 and you’ll be unbeatable.':'Go back over the acts calmly and try again!';box.innerHTML=`<p class="q">Score: ${score} out of ${Q.length}</p><p>${msg}</p><button class="btn" id="qre" style="font-size:15px;padding:0 14px">↻ Restart the quiz</button>`;
+@@
+<div class="qn">Domanda ${qi+1} di ${Q.length} · punti ${score}</div>
+==
+<div class="qn">Question ${qi+1} of ${Q.length} · score ${score}</div>
+@@
+<b>${ok?'Esatto!':'Non proprio.'}</b>
+==
+<b>${ok?'Correct!':'Not quite.'}</b>
+@@
+>Avanti →</button>
+==
+>Next →</button>

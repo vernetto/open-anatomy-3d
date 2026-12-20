@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il cuore che spinge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: giocoso ma preciso, seguito della lezione sul pacemaker
+   IDEA: la membrana come palcoscenico, cinque canali-personaggi, il grafico come la figura del libro
+   PICTURE: cellula ventricolare in sezione con ioni che passano + tracciato del potenziale d'azione dal vivo
+   COLOUR and TYPE: Na giallo, K viola, Ca verde; fasi colorate come nella figura; Baloo 2 + Nunito
+   LAYOUT: titolo, scena, sottotitoli, grafico con misuratori, comandi, capitoli */
+:root{color-scheme:light dark;--bg:light-dark(#fff8f0,#17121c);--card:light-dark(#ffffff,#231a2a);--ink:light-dark(#2a1f33,#f3ecf7);--mut:light-dark(#6d5f78,#b9aac4);--line:light-dark(#eadfd6,#3d3247);--acc:#e8455a;--trace:light-dark(#2c2a6b,#d6d1ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:18px max(3vw,10px) 40px}
+h1{font:800 clamp(28px,4.4vw,44px)/1.05 'Baloo 2',system-ui,sans-serif;margin:0;text-wrap:balance}
+.lead{margin:4px 0 14px;color:var(--mut)}
+.chap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.chap b{font:800 22px/1.1 'Baloo 2',sans-serif}
+.chap span{color:var(--mut);font-weight:700}
+.stage{position:relative;border-radius:20px;overflow:hidden;border:2px solid var(--line);background:#eaf5ff}
+.stage svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:8px 2px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px;border:2px solid #fff;box-shadow:0 0 0 1px #0002}
+.sub{min-height:84px;margin:10px 0;padding:14px 18px;border-radius:16px;background:var(--card);border:2px solid var(--line);font-size:clamp(17px,2vw,20px);font-weight:700;line-height:1.4}
+#bubline{display:none;margin:-4px 0 10px;font-weight:800;font-size:15px}
+@media(max-width:700px){#bubline:not(:empty){display:block}}
+.gcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 12px 4px}
+.ghead{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.ghead .t{font-weight:800;color:var(--mut)}
+#vread{font:800 30px/1 'Baloo 2',sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+#phase{font-weight:800}
+.meters{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+.meter{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
+.meter .bar{width:90px;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter .bar div{height:100%;width:0;border-radius:99px}
+#graph{display:block;width:100%;height:auto}
+.gl{font:700 13px Nunito,sans-serif;fill:var(--mut)}
+.ax{stroke:var(--mut);stroke-width:1.5}
+.grid{stroke:var(--line);stroke-width:1}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 8px}
+button,select{font:800 16px Nunito,sans-serif;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#play{background:var(--acc);border-color:var(--acc);color:#fff;min-width:120px}
+label.s{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--mut);font-size:14px}
+label.s select{font-size:15px;padding:0 8px;max-width:210px}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{min-width:44px;padding:0 10px;font-size:14px}
+.dots button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#novoice{color:var(--mut);font-size:14px;margin:4px 0}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#ffffffcc;backdrop-filter:blur(2px);text-align:center;padding:12px}
+.ov p{margin:0;color:#2a1f33;font-weight:800;font-size:clamp(16px,2.4vw,22px)}
+.ov .big{font-size:22px;min-height:56px;padding:0 28px;background:var(--acc);color:#fff;border:0}
+.ov .sm{background:#fff;color:#2a1f33}
+.quiz{margin:10px 0;padding:16px 18px;border-radius:16px;background:var(--card);border:3px solid var(--acc)}
+.qhead{display:flex;justify-content:space-between;font-weight:800;color:var(--mut)}
+#qtext{font-size:clamp(17px,2vw,20px);font-weight:800;margin:6px 0 12px}
+.qbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.qbtns button{display:flex;align-items:center;gap:8px;text-align:left;padding:8px 12px;font-size:15px}
+.qbtns i{width:18px;height:18px;border-radius:50%;flex:none}
+.qbtns button.ok{border-color:#1fa67a;background:light-dark(#dff7ec,#123a2c)}
+.qbtns button.no{border-color:#e0453a;background:light-dark(#ffe3e0,#3d1715)}
+#qexp{font-weight:700;margin:12px 0 8px;min-height:1em}
+.ch{cursor:pointer;transition:opacity .4s}
+.bw{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bub{background:#fff;color:#2a1f33;border:3px solid var(--bc);border-radius:16px;padding:7px 10px;font:800 14.5px/1.25 Nunito,sans-serif;position:relative;margin-bottom:12px;box-shadow:0 3px 0 #0002;text-align:center}
+.bub::after{content:"";position:absolute;left:var(--tl,50%);bottom:-13px;margin-left:-9px;border:9px solid transparent;border-top-color:var(--bc);border-bottom:0}
+@keyframes pulse{50%{r:11}}
+.pdot{animation:pulse 1s infinite}
+@media(prefers-reduced-motion:reduce){.pdot{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Il cuore che spinge</h1>
+  <p class="lead">Il potenziale d'azione delle cellule contrattili dei ventricoli: Na⁺, K⁺ e Ca²⁺, fase per fase.</p>
+  <div class="chap"><b id="chTitle"></b><span id="chNum"></span></div>
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 1000 400" role="img" aria-label="Membrana di una cellula contrattile ventricolare con cinque canali ionici e ioni che la attraversano">
+      <defs>
+        <pattern id="lip" width="14" height="50" patternUnits="userSpaceOnUse" y="180">
+          <line x1="5" y1="11" x2="5" y2="22" stroke="#e39b84" stroke-width="2"/><line x1="9" y1="11" x2="9" y2="22" stroke="#e39b84" stroke-width="2"/>
+          <line x1="5" y1="28" x2="5" y2="39" stroke="#e39b84" stroke-width="2"/><line x1="9" y1="28" x2="9" y2="39" stroke="#e39b84" stroke-width="2"/>
+          <circle cx="7" cy="6" r="5.5" fill="#f4a58e"/><circle cx="7" cy="44" r="5.5" fill="#f4a58e"/>
+        </pattern>
+      </defs>
+      <rect width="1000" height="180" fill="#e6f3ff"/>
+      <rect id="cyto" y="230" width="1000" height="170" fill="#cfe0ff"/>
+      <g id="rs" style="display:none">
+        <ellipse cx="500" cy="356" rx="120" ry="18" fill="#ffd6e6" stroke="#d1608e" stroke-width="2.5"/>
+        <text x="500" y="361" text-anchor="middle" font-size="13" font-weight="800" fill="#9c2f5d" font-family="Nunito">reticolo sarcoplasmatico</text>
+      </g>
+      <g id="gapLbl" style="display:none">
+        <rect x="0" y="300" width="14" height="60" rx="4" fill="#ff9c5a"/>
+        <text x="20" y="378" font-size="13" font-weight="800" fill="#b8500f" font-family="Nunito">← dalla cellula vicina (gap junction)</text>
+      </g>
+      <rect y="180" width="1000" height="50" fill="#fde7dd"/>
+      <rect y="180" width="1000" height="50" fill="url(#lip)"/>
+      <g id="lCharge"></g>
+      <g id="lIon"></g>
+      <g id="lCh"></g>
+      <g id="lFx"></g>
+      <text x="12" y="20" font-size="15" font-weight="800" fill="#2a5f9e" font-family="Nunito">FUORI · liquido extracellulare</text>
+      <text x="988" y="392" text-anchor="end" font-size="15" font-weight="800" fill="#3b3470" font-family="Nunito">DENTRO · citoplasma</text>
+      <g id="lBub"></g>
+    </svg>
+    <div class="ov" id="ov">
+      <p>Seguito della lezione sul pacemaker: 9 capitoli narrati + un gioco finale.</p>
+      <button class="big" id="start">▶ Inizia la lezione</button>
+      <button class="sm" id="toQuiz">Vai direttamente al gioco</button>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#ffd23f"></i>Na⁺ · ~145 mM fuori, ~15 dentro</span>
+    <span><i style="background:#8b5cf6"></i>K⁺ · ~5 mM fuori, ~140 dentro</span>
+    <span><i style="background:#22b573"></i>Ca²⁺ · ~2 mM fuori, ~0,0001 dentro</span>
+  </div>
+  <div class="sub" id="sub" aria-live="polite"></div>
+  <div id="bubline"></div>
+  <section class="quiz" id="quiz" hidden>
+    <div class="qhead"><span id="qnum"></span><span id="qscore"></span></div>
+    <p id="qtext"></p>
+    <div class="qbtns" id="qbtns"></div>
+    <p id="qexp"></p>
+    <div class="ctrl" style="margin:0"><button id="qnext" hidden>Avanti ▶</button><button id="qagain" hidden>Rigioca</button><button id="qlesson" hidden>Rivedi la lezione</button></div>
+  </section>
+  <div class="gcard">
+    <div class="ghead"><span class="t">Potenziale di membrana</span><span id="vread">−90 mV</span><span id="phase"></span>
+      <span class="meters"><span class="meter">Ca²⁺ dentro<span class="bar"><div id="mCa" style="background:#22b573"></div></span></span><span class="meter">Contrazione<span class="bar"><div id="mF" style="background:#e8455a"></div></span></span></span></div>
+    <svg id="graph" viewBox="0 0 1000 250" aria-label="Grafico del potenziale d'azione nel tempo">
+      <g id="gStatic"></g><g id="gDyn"></g>
+    </svg>
+  </div>
+  <div class="ctrl">
+    <button id="prev" aria-label="Capitolo precedente">⏮</button>
+    <button id="play">▶ Play</button>
+    <button id="next" aria-label="Capitolo successivo">⏭</button>
+    <label class="s">Velocità <select id="speed"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
+    <label class="s">Voce <select id="voice"></select></label>
+    <label class="s">Tono <select id="tone"><option value="brillante" selected>Brillante</option><option value="calmo">Calmo</option><option value="cartone">Cartone animato</option><option value="profondo">Profondo</option></select></label>
+    <button id="snd" aria-pressed="true">🔊 Suoni</button>
+  </div>
+  <p id="novoice" hidden>Nessuna voce italiana trovata nel browser: i sottotitoli scorrono a tempo.</p>
+  <div class="dots" id="dots"></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+
+/* ---------- FISIOLOGIA (tempo in ms, 0 = inizio fase 0) ---------- */
+const T=560,OFF=60; // ciclo da -60 a 500 ms
+const KEYS=[[-60,-90,0],[-8,-90,0],[-1,-70,4],[2,22,0],[15,8,-.15],[90,2,-.08],[150,-8,-.35],[200,-50,-1.1],[250,-84,-.25],[290,-90,0],[500,-90,0]];
+function Vt(t){const k=KEYS;if(t<=k[0][0])return k[0][1];
+  for(let i=0;i<k.length-1;i++){const a=k[i],b=k[i+1];if(t<=b[0]){const h=b[0]-a[0],s=(t-a[0])/h,s2=s*s,s3=s2*s;
+    return (2*s3-3*s2+1)*a[1]+(s3-2*s2+s)*h*a[2]+(-2*s3+3*s2)*b[1]+(s3-s2)*h*b[2];}}
+  return -90;}
+const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const cl=x=>x<0?0:x>1?1:x;
+const win=(t,a,ra,b,rb)=>sm((t-a)/ra)*(1-sm((t-b)/rb));
+function chan(t){return {
+  saetta:win(t,-1.6,.5,1.2,.6),inact:t>1.2&&t<235,
+  tito:win(t,1,2,10,8),titoT:t>18&&t<110,
+  cal:win(t,1.5,4,150,30),calT:t>185&&t<275,
+  rino:1-.9*win(t,-2,3,205,25),
+  kappa:win(t,30,90,250,30)};}
+const phaseOf=t=>t<-1||t>=290?4:t<2?0:t<15?1:t<150?2:3;
+
+/* ---------- STATO ---------- */
+const S={cs:-OFF,tp:-OFF,tau:-OFF,v:-90,seg:null,loop:null,hide:false,cicr:false,gap:false};
+let trace=[],W0=-100;const WL=520;let chBase=0;
+const tauOf=tp=>((((tp-S.cs)%T)+T)%T)-OFF;
+function syncV(){S.tau=S.tp-S.cs-OFF;S.v=Vt(S.tau);}
+function prefill(a,b){for(let t=a;t<=b;t+=1){const tau=tauOf(t);trace.push({t,v:Vt(tau),ph:phaseOf(tau)});}}
+function setTp(t){const pv=S.v;S.tp=t;while(S.tp-S.cs>=T)S.cs+=T;syncV();
+  const lp=trace[trace.length-1];const step=S.tau>-3&&S.tau<5?.05:.8;
+  if(!lp||S.tp-lp.t>step)trace.push({t:S.tp,v:S.v,ph:phaseOf(S.tau)});
+  if(pv<-70&&S.v>=-70)sfx.ding();}
+
+/* ---------- SUONI ---------- */
+let AC=null,sOn=true,lastPop=0;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,vol,f2,delay){const a=AC;if(!a||!sOn)return;const t=a.currentTime+(delay||0);const o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.03);}
+const sfx={pop:()=>{const n=performance.now();if(n-lastPop<90)return;lastPop=n;tone(500+Math.random()*500,.07,'sine',.022,280);},
+  boing:f=>tone(f,.3,'triangle',.06,f*1.9),
+  ding:()=>{tone(1320,.6,'sine',.07);tone(1980,.5,'sine',.035,null,.08);},
+  zap:()=>{tone(1800,.18,'sawtooth',.04,300);},
+  clunk:()=>tone(140,.18,'square',.05,90),
+  ok:()=>{tone(660,.15,'triangle',.08);tone(990,.3,'triangle',.08,null,.12);},
+  bad:()=>tone(210,.35,'square',.04,120)};
+
+/* ---------- SCENA ---------- */
+const ION={Na:{c:'#ffd23f',tc:'#4a3600',l:'Na⁺'},K:{c:'#8b5cf6',tc:'#fff',l:'K⁺'},Ca:{c:'#22b573',tc:'#fff',l:'Ca²⁺'},P:{c:'#fff',tc:'#d8392e',l:'+'}};
+const CH=[
+ {k:'saetta',x:100,name:'Saetta',l1:'Na⁺ veloce',l2:'Nav1.5 · I Na',col:'#ffc21a',dk:'#a87400',f:700,dir:1,intro:'Sono Saetta, canale Na⁺ veloce: apro in un lampo nella fase 0… e poi mi blocco!'},
+ {k:'tito',x:300,name:'Tito',l1:'K⁺ transitorio',l2:'in uscita · I to',col:'#ff7aa8',dk:'#b8336a',f:380,dir:-1,intro:'Sono Tito, corrente transitoria in uscita: nella fase 1 faccio la tacca.'},
+ {k:'cal',x:500,name:'Lello',l1:'Ca²⁺ tipo L',l2:'I Ca,L',col:'#1fa67a',dk:'#0c6449',f:520,dir:1,intro:'Sono Lello, Ca²⁺ di tipo L: tengo su il plateau e porto il calcio per la contrazione.'},
+ {k:'rino',x:700,name:'Rino',l1:'K⁺ rettificante',l2:'in ingresso · I K1',col:'#5b8def',dk:'#2b56b0',f:300,dir:-1,intro:'Sono Rino, rettificante in ingresso: tengo la cellula a −90 mV a riposo.'},
+ {k:'kappa',x:900,name:'Kappa',l1:'K⁺ rettificante',l2:'tardivo · I Kr, I Ks',col:'#8b5cf6',dk:'#5428b8',f:260,dir:-1,intro:'Sono Kappa, rettificante tardivo: arrivo con calma e guido la fase 3.'}];
+const CHM={};CH.forEach(c=>CHM[c.k]=c);
+const lIon=$('#lIon'),lFx=$('#lFx'),lCh=$('#lCh'),lBub=$('#lBub'),lCharge=$('#lCharge');
+function ionNode(t,parent){const g=el('g',{},parent);el('circle',{r:t==='Ca'?12.5:11.5,fill:ION[t].c,stroke:t==='P'?'#d8392e':'#fff','stroke-width':2},g);
+  const tx=el('text',{y:t==='P'?6:4,'text-anchor':'middle','font-size':t==='Ca'?9.5:t==='P'?17:10.5,'font-weight':800,fill:ION[t].tc,'font-family':'Nunito'},g);tx.textContent=ION[t].l;return g;}
+const REG={out:[22,985,34,158],in:[22,985,316,382]};
+const bg=[];
+[['out','Na',16],['out','K',3],['out','Ca',6],['in','Na',3],['in','K',16]].forEach(([s,t,n])=>{for(let i=0;i<n;i++){const r=REG[s];
+  bg.push({t,s,g:ionNode(t,lIon),x:r[0]+Math.random()*(r[1]-r[0]),y:r[2]+Math.random()*(r[3]-r[2]),vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30});}});
+const fx=[];
+function addFx(t,p,dur){if(fx.length>80)return;fx.push({t,g:ionNode(t,lFx),p,u:0,life:0,dur:dur||1.3});sfx.pop();}
+function spawn(c,t,dir){const out={x:c.x+Math.random()*110-55,y:45+Math.random()*100},pore={x:c.x,y:205},inn={x:c.x+Math.random()*130-65,y:320+Math.random()*40};
+  addFx(t,dir>0?[out,pore,inn]:[inn,pore,out]);}
+CH.forEach(c=>{const g=el('g',{class:'ch',transform:`translate(${c.x},0)`},lCh);
+  el('rect',{x:-60,y:150,width:120,height:165,fill:'transparent'},g);
+  el('rect',{x:-13,y:172,width:26,height:66,rx:8,fill:'#ffffff'},g);
+  const halves=[-1,1].map(sg=>{const h=el('g',{},g);
+    el('rect',{x:sg<0?-36:0,y:164,width:36,height:84,rx:16,fill:c.col,stroke:c.dk,'stroke-width':3},h);
+    el('circle',{cx:sg*17,cy:184,r:8,fill:'#fff',stroke:c.dk,'stroke-width':1.5},h);
+    const pu=el('circle',{cx:sg*17,cy:185,r:3.8,fill:'#1d1626'},h);
+    const lid=el('path',{fill:c.col,stroke:c.dk,'stroke-width':1.5},h);
+    el('path',{d:sg<0?'M-15 201 Q-8 208 0 208':'M0 208 Q8 208 15 201',fill:'none',stroke:c.dk,'stroke-width':2.6,'stroke-linecap':'round'},h);
+    return {h,pu,lid,sg};});
+  let ball=null,chain=null;
+  if(c.k==='saetta'){chain=el('line',{stroke:c.dk,'stroke-width':2.5,'stroke-dasharray':'3 2'},g);ball=el('circle',{r:8,fill:c.dk,stroke:'#fff','stroke-width':2},g);}
+  const n=el('text',{y:276,'text-anchor':'middle','font-size':18,'font-weight':800,fill:c.dk,'font-family':'Baloo 2, sans-serif',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},g);n.textContent=c.name;
+  [[c.l1,292],[c.l2,306]].forEach(([s,y])=>{const t=el('text',{y,'text-anchor':'middle','font-size':12.5,'font-weight':800,fill:'#3a2f44','font-family':'Nunito',stroke:'#fff','stroke-width':3.5,'paint-order':'stroke'},g);t.textContent=s;});
+  const z=el('text',{x:30,y:162,'font-size':16,'font-weight':800,fill:c.dk,'font-family':'Nunito',style:'display:none'},g);z.textContent='zzz';
+  Object.assign(c,{g,halves,z,ball,chain,ballY:258,open:0,tgt:0,acc:{},blink:0,nextBlink:2+Math.random()*4,wasInact:false});
+  g.addEventListener('click',()=>{ac();if(quiz.on)answer(c.k);else showBubble(c.k,c.intro);});});
+const CX=[30,175,225,375,425,575,625,775,825,970];
+const chIn=CX.map(x=>el('text',{x,y:252,'text-anchor':'middle','font-size':24,'font-weight':800,'font-family':'Nunito'},lCharge));
+const chOut=CX.map(x=>el('text',{x,y:176,'text-anchor':'middle','font-size':24,'font-weight':800,'font-family':'Nunito'},lCharge));
+const bubs={};
+function showBubble(k,text){const c=CHM[k];let b=bubs[k];
+  if(!b){const bx=Math.max(2,Math.min(998-230,c.x-115));const fo=el('foreignObject',{x:bx,y:4,width:230,height:150},lBub);const w=document.createElement('div');w.className='bw';
+    const d=document.createElement('div');d.className='bub';d.style.setProperty('--bc',c.col);d.style.setProperty('--tl',((c.x-bx)/230*100)+'%');w.appendChild(d);fo.appendChild(w);b=bubs[k]={fo,d};}
+  b.d.textContent=text;b.fo.style.display='';
+  const line=$('#bubline');line.textContent='';const s=document.createElement('span');s.style.color=c.dk;s.textContent=c.name+': ';line.appendChild(s);line.appendChild(document.createTextNode('«'+text+'»'));}
+function clearBubbles(){for(const k in bubs)bubs[k].fo.style.display='none';$('#bubline').textContent='';}
+let focus=null,hlIon=null;
+function lidPath(cx,cy,r,f){if(f<=.02)return '';f=Math.min(1,f);const yl=cy-r+2*r*f,w=Math.sqrt(Math.max(0,r*r-(yl-cy)**2));
+  return `M${cx-w} ${yl} A${r} ${r} 0 ${f>.5?1:0} 1 ${cx+w} ${yl} Z`;}
+function lerpC(a,b,t){return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(',')})`;}
+let rsAcc=0,gapAcc=0;
+function renderScene(dt,run,sdt){
+  const st=chan(S.tau),v=S.v;
+  CH.forEach(c=>{const prev=c.tgt;let tgt=S.hide?0:st[c.k];
+    const inact=c.k==='saetta'&&!S.hide&&st.inact;
+    if(inact)tgt=Math.max(tgt,.55);
+    c.tgt=tgt;
+    if(run&&prev<.5&&tgt>=.5&&!inact){sfx.boing(c.f);if(c.k==='saetta')sfx.zap();}
+    c.open+=(c.tgt-c.open)*Math.min(1,dt*(c.k==='saetta'?20:8));
+    const gap=c.open*13;c.halves[0].h.setAttribute('transform',`translate(${-gap},0)`);c.halves[1].h.setAttribute('transform',`translate(${gap},0)`);
+    const tired=!S.hide&&((c.k==='cal'&&st.calT)||(c.k==='tito'&&st.titoT));
+    c.nextBlink-=dt;if(c.nextBlink<0){c.blink=.14;c.nextBlink=2.5+Math.random()*4;}
+    if(c.blink>0)c.blink-=dt;
+    const lid=c.blink>0?1:inact?.6:tired?.72:S.hide?.3:c.open>.5?0:.45;
+    const look=c.open>.4&&!inact?(c.dir>0?2.6:-2.6):0;
+    c.halves.forEach(h=>{h.lid.setAttribute('d',lidPath(h.sg*17,184,8,lid));h.pu.setAttribute('cy',185+look);});
+    c.z.style.display=tired?'':'none';
+    if(c.ball){if(run&&inact&&!c.wasInact)sfx.clunk();c.wasInact=inact;const ty=inact?240:258,tx=inact?0:24;c.ballY+=(ty-c.ballY)*Math.min(1,dt*14);
+      const bx=24+(tx-24)*((258-c.ballY)/18);c.ball.setAttribute('cx',bx.toFixed(1));c.ball.setAttribute('cy',c.ballY.toFixed(1));
+      c.chain.setAttribute('x1',gap+14);c.chain.setAttribute('y1',246);c.chain.setAttribute('x2',bx.toFixed(1));c.chain.setAttribute('y2',c.ballY.toFixed(1));}
+    c.g.style.opacity=!focus||focus.includes(c.k)?1:.3;
+    if(run&&!S.hide){const o=c.open;const fl=[];
+      if(c.k==='saetta'&&!inact)fl.push(['Na',1,16*o]);
+      if(c.k==='tito')fl.push(['K',-1,6*o]);
+      if(c.k==='cal')fl.push(['Ca',1,4.5*o]);
+      if(c.k==='rino'){fl.push(['K',-1,o*(.8+6*cl((v+88)/50))]);fl.push(['K',1,o*.75*(1-cl((v+88)/8))]);}
+      if(c.k==='kappa')fl.push(['K',-1,6*o*cl((v+92)/40)]);
+      fl.forEach(([t,dir,rate])=>{const key=t+dir;c.acc[key]=(c.acc[key]||0)+rate*sdt;while(c.acc[key]>=1){c.acc[key]-=1;spawn(c,t,dir);}});}});
+  if(run&&!S.hide&&S.gap&&S.tau>-10&&S.tau<-1){gapAcc+=8*sdt;while(gapAcc>=1){gapAcc-=1;const y=300+Math.random()*50;addFx('P',[{x:-10,y},{x:60,y:y+Math.random()*10-5},{x:160+Math.random()*200,y:300+Math.random()*50}],1.1);}}
+  $('#rs').style.display=S.cicr?'':'none';$('#gapLbl').style.display=S.gap?'':'none';
+  if(run&&!S.hide&&S.cicr&&S.tau>4&&S.tau<160){rsAcc+=3.2*sdt*st.cal;while(rsAcc>=1){rsAcc-=1;const x=420+Math.random()*160;addFx('Ca',[{x,y:350},{x:x+Math.random()*40-20,y:330},{x:x+Math.random()*80-40,y:285+Math.random()*25}],1.4);}}
+  bg.forEach(o=>{if(run){o.vx+=(Math.random()-.5)*60*dt;o.vy+=(Math.random()-.5)*60*dt;const sp=Math.hypot(o.vx,o.vy);if(sp>28){o.vx*=28/sp;o.vy*=28/sp;}
+    o.x+=o.vx*dt;o.y+=o.vy*dt;const r=REG[o.s];if(o.x<r[0]||o.x>r[1])o.vx*=-1;if(o.y<r[2]||o.y>r[3])o.vy*=-1;o.x=Math.max(r[0],Math.min(r[1],o.x));o.y=Math.max(r[2],Math.min(r[3],o.y));}
+    o.g.setAttribute('transform',`translate(${o.x.toFixed(1)},${o.y.toFixed(1)})`);o.g.style.opacity=hlIon&&hlIon!==o.t?.18:1;});
+  for(let i=fx.length-1;i>=0;i--){const f=fx[i];if(run){if(f.u<1)f.u=Math.min(1,f.u+sdt/f.dur);else f.life+=dt;}
+    const u=f.u<.5?sm(f.u*2):sm((f.u-.5)*2),[a,b]=f.u<.5?[f.p[0],f.p[1]]:[f.p[1],f.p[2]];
+    f.g.setAttribute('transform',`translate(${(a.x+(b.x-a.x)*u).toFixed(1)},${(a.y+(b.y-a.y)*u).toFixed(1)}) scale(1.12)`);
+    f.g.style.opacity=Math.min(1,f.u*8)*(1-f.life/.6)*(hlIon&&hlIon!==f.t?.2:1);
+    if(f.life>.6){f.g.remove();fx.splice(i,1);}}
+  const n=Math.round(Math.min(1,Math.abs(v)/90)*CX.length),sIn=v<0?'−':'+',sOut=v<0?'+':'−';
+  chIn.forEach((t,i)=>{t.textContent=i<n?sIn:'';t.setAttribute('fill',sIn==='−'?'#2f5fd0':'#d8392e');});
+  chOut.forEach((t,i)=>{t.textContent=i<n?sOut:'';t.setAttribute('fill',sOut==='−'?'#2f5fd0':'#d8392e');});
+  $('#cyto').setAttribute('fill',lerpC([200,218,255],[255,206,190],cl((v+92)/115)));
+  $('#mCa').style.width=(100*win(S.tau,3,20,150,60)).toFixed(0)+'%';
+  $('#mF').style.width=(100*win(S.tau,20,80,200,80)).toFixed(0)+'%';}
+
+/* ---------- GRAFICO ---------- */
+const gS=$('#gStatic'),gD=$('#gDyn');
+const gx=t=>70+(t-W0)/WL*905,gy=v=>15+(40-v)/140*207;
+[[20,'+20'],[0,'0'],[-50,'−50'],[-90,'−90']].forEach(([v,l])=>{el('line',{x1:70,x2:978,y1:gy(v),y2:gy(v),class:'grid'},gS);const t=el('text',{x:62,y:gy(v)+4,'text-anchor':'end',class:'gl'},gS);t.textContent=l;});
+el('line',{x1:70,x2:978,y1:gy(-70),y2:gy(-70),stroke:'#2fa8e0','stroke-width':2,'stroke-dasharray':'7 6'},gS);
+{const t=el('text',{x:975,y:gy(-70)-6,'text-anchor':'end',class:'gl',style:'fill:#2fa8e0'},gS);t.textContent='Soglia ≈ −70';}
+el('line',{x1:70,x2:70,y1:10,y2:224,class:'ax'},gS);el('line',{x1:70,x2:978,y1:224,y2:224,class:'ax'},gS);
+{const t=el('text',{x:62,y:12,'text-anchor':'end',class:'gl'},gS);t.textContent='mV';}
+const PHC={4:'#58a9d8',0:'#7cc26b',1:'#f2c94c',2:'#ff9c5a',3:'#c48ad8'};
+const PHT={4:'4) Riposo',0:'0) Depolarizzazione',1:'1) Breve ripolarizzazione',2:'2) Plateau',3:'3) Ripolarizzazione'};
+const PHO={4:[0,-20],0:[-22,0],1:[18,-16],2:[0,-20],3:[24,0]};
+let marker=false;
+function renderGraph(){
+  if(S.tp>W0+WL-8)W0=S.tp-WL+8;
+  while(trace.length&&trace[0].t<W0-2)trace.shift();
+  let h='';const groups=[];let cur=null;
+  trace.forEach(p=>{if(!cur||cur.ph!==p.ph){cur={ph:p.ph,pts:[]};groups.push(cur);}cur.pts.push(p);});
+  groups.forEach((g,i)=>{const nx=groups[i+1];const pts=nx?g.pts.concat([nx.pts[0]]):g.pts;
+    h+=`<polyline points="${pts.map(p=>gx(p.t).toFixed(1)+','+gy(p.v).toFixed(1)).join(' ')}" fill="none" stroke="${PHC[g.ph]}" stroke-opacity=".5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;});
+  h+=`<polyline points="${trace.map(p=>gx(p.t).toFixed(1)+','+gy(p.v).toFixed(1)).join(' ')}" fill="none" style="stroke:var(--trace)" stroke-width="3.2" stroke-linejoin="round"/>`;
+  groups.forEach(g=>{const span=g.pts[g.pts.length-1].t-g.pts[0].t;if(g.ph!==0&&span<6)return;if(g.ph===0&&g.pts[g.pts.length-1].v<0)return;
+    const m=g.ph===0?g.pts[g.pts.length>>1]:g.pts.reduce((a,p)=>Math.abs(p.t-(g.pts[0].t+span/2))<Math.abs(a.t-(g.pts[0].t+span/2))?p:a);
+    const [dx,dy]=PHO[g.ph];const x=gx(m.t)+dx,y=gy(m.v)+dy;
+    h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="var(--card)" stroke="#e0302a" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" font-family="Nunito" fill="#e0302a">${g.ph}</text>`;});
+  for(let t=Math.ceil(W0/100)*100;t<=W0+WL;t+=100){const x=gx(t);if(x<75||x>890)continue;h+=`<line x1="${x}" x2="${x}" y1="224" y2="230" class="ax"/><text x="${x}" y="245" text-anchor="middle" class="gl">${Math.round(t)}</text>`;}
+  h+=`<text x="975" y="245" text-anchor="end" class="gl">tempo (ms)</text>`;
+  if(trace.length){const p=trace[trace.length-1];
+    if(marker)h+=`<circle cx="${gx(p.t)}" cy="${gy(p.v)}" r="16" fill="none" stroke="#e0302a" stroke-width="3" stroke-dasharray="5 4"/><text x="${gx(p.t)+20}" y="${gy(p.v)-14}" font-size="22" font-weight="800" fill="#e0302a" font-family="Baloo 2">?</text>`;
+    h+=`<circle class="pdot" cx="${gx(p.t)}" cy="${gy(p.v)}" r="7" fill="${PHC[p.ph]}" stroke="#fff" stroke-width="2.5"/>`;}
+  gD.innerHTML=h;
+  $('#vread').textContent=(S.v<0?'−':'+')+Math.abs(Math.round(S.v))+' mV';
+  const ph=phaseOf(S.tau);const pe=$('#phase');if(pe.dataset.p!=ph){pe.dataset.p=ph;pe.textContent=PHT[ph];pe.style.color=ph===1?'#b88a00':PHC[ph];}}
+
+/* ---------- COPIONE ---------- */
+const CHS=[
+ {title:'Le cellule contrattili',tau:-60,steps:[
+  {say:`Torniamo nel cuore, ma stavolta nel muscolo dei ventricoli: le cellule contrattili. Sono quelle che fanno il lavoro pesante: si contraggono e spingono il sangue.`},
+  {say:`A differenza delle cellule pacemaker, hanno un potenziale di riposo stabile, circa −90 mV. Da sole non partono: aspettano il segnale che arriva dal nodo seno-atriale.`},
+  {say:`Il loro potenziale d'azione è lungo, circa 250–300 millisecondi, e ha cinque fasi, numerate da 0 a 4, proprio come nella tua figura.`},
+  {say:`Ecco la squadra: cinque canali. Due li conosci già!`,f:[]},
+  {say:`Saetta, il canale veloce del sodio. È lui che fa la depolarizzazione.`,f:['saetta'],b:['saetta','Sono Saetta, Na⁺ veloce. Apro in un lampo… e mi blocco subito!']},
+  {say:`Tito, il canale del potassio della corrente transitoria in uscita.`,f:['tito'],b:['tito','Tito, K⁺ transitorio in uscita. Un attimo e via!']},
+  {say:`Lello, il canale del calcio di tipo L: lo conosci dalle cellule pacemaker.`,f:['cal'],b:['cal','Di nuovo io, Lello! Qui faccio il plateau.']},
+  {say:`Rino, il canale del potassio rettificante in ingresso, la corrente I K1.`,f:['rino'],b:['rino','Rino, rettificante in ingresso. Sono il custode del riposo.']},
+  {say:`E Kappa, il rettificante tardivo, parente dei canali del potassio dei neuroni. Lo conosci anche lui!`,f:['kappa'],b:['kappa','Kappa! Arrivo con calma, ma chiudo io la partita.']}]},
+ {title:'4) Il riposo, −90 mV',tau:-60,steps:[
+  {say:`Partiamo dal riposo, la fase 4. Chi è aperto? Rino. Praticamente solo lui.`,f:['rino']},
+  {say:`A riposo la membrana è molto più permeabile al K⁺ che al Na⁺ e al Ca²⁺. Il potassio tende a uscire, seguendo il suo gradiente di concentrazione…`,f:['rino'],ions:'K'},
+  {say:`…ma ogni K⁺ che esce lascia dentro una carica negativa in più. Verso −90 mV l'attrazione elettrica bilancia il gradiente: entrano quasi tanti K⁺ quanti ne escono.`,f:['rino'],ions:'K',b:['rino','Uno esce, uno entra… equilibrio!']},
+  {say:`È il potenziale di equilibrio del potassio, tra −90 e −95 mV. Il potenziale di riposo gli è vicinissimo, perché la permeabilità al potassio domina.`},
+  {say:`Le pompe, come la sodio-potassio, mantengono i gradienti nel tempo. E senza uno stimolo non succede nulla: la curva resta piatta.`}]},
+ {title:'0) Depolarizzazione',tau:-14,gap:true,steps:[
+  {say:`Arriva il segnale! Attraverso le giunzioni comunicanti, le gap junction, entrano cariche positive dalla cellula vicina, e la membrana sale verso la soglia, circa −70 mV.`,f:[],seg:[-1,6]},
+  {say:`Alla soglia Saetta si apre: in meno di un millisecondo il Na⁺ entra in massa e il potenziale schizza fino a circa +20 mV. È la fase 0.`,f:['saetta'],b:['saetta','Soglia! VIA!'],seg:[1.2,5]},
+  {say:`Intanto Rino si chiude: con la depolarizzazione, i rettificanti in ingresso lasciano uscire pochissimo K⁺.`,f:['rino'],b:['rino','Troppo positivo per me… chiudo.']},
+  {say:`E Saetta? Si inattiva quasi subito: una seconda porta, la porta di inattivazione, tappa il canale dall'interno.`,f:['saetta'],b:['saetta','Ops… porta bloccata!'],seg:[2,2.5]},
+  {say:`Nel frattempo la depolarizzazione ha dato il via anche a Lello: i canali del calcio di tipo L cominciano ad aprirsi, più lentamente.`,f:['cal']}]},
+ {title:'1) Breve ripolarizzazione',tau:2,steps:[
+  {say:`Fase 1, la ripolarizzazione iniziale. I canali del sodio aperti nella fase 0 si inattivano: la permeabilità al Na⁺ cala, entra meno sodio e il potenziale scende verso valori meno positivi.`,f:['saetta']},
+  {say:`Inoltre si apre brevemente Tito, la corrente transitoria in uscita. Esce un po' di K⁺, e il potenziale fa una piccola discesa: è la tacca del grafico.`,f:['tito'],b:['tito','Tocca a me! Un attimo e via.'],seg:[10,5]},
+  {say:`La discesa però resta piccola e lenta, per due eventi partiti già nella fase 0. Primo: Rino, il rettificante in ingresso, è in gran parte chiuso, quindi esce poco potassio.`,f:['rino'],seg:[15,3]},
+  {say:`Secondo: Lello è aperto e fa entrare Ca²⁺. Così il potenziale non torna giù, ma si ferma: siamo pronti per il plateau.`,f:['cal'],b:['cal','Calcio, avanti! Qui non si scende.']}]},
+ {title:'2) Il plateau',tau:15,cicr:true,steps:[
+  {say:`Fase 2, il plateau. La maggior parte dei canali del potassio chiusi nella fase 1 resta chiusa: la permeabilità al K⁺ rimane bassa.`,f:['rino','tito']},
+  {say:`Intanto quasi tutti i Lello restano aperti, e la permeabilità al Ca²⁺ resta alta. Il calcio che entra bilancia più o meno il potassio che esce.`,f:['cal'],seg:[80,7]},
+  {say:`Per questo la membrana resta depolarizzata, quasi ferma, per molti millisecondi. Guarda Kappa: si sta svegliando piano piano. Ci servirà tra poco.`,f:['cal','kappa'],seg:[125,6]},
+  {say:`A cosa serve il plateau? Primo: il Ca²⁺ che entra apre i recettori rianodinici del reticolo sarcoplasmatico, che liberano molto altro calcio. È questo calcio ad attivare la contrazione.`,f:['cal'],b:['cal','Io do la scintilla, il reticolo fa il resto!']},
+  {say:`Secondo: dà al ventricolo il tempo di contrarsi del tutto. E finché dura, Saetta resta inattivato: la cellula non si può rieccitare. È il periodo refrattario, che impedisce al cuore di andare in tetano.`,f:['saetta','cal'],seg:[150,4]}]},
+ {title:'3) Ripolarizzazione',tau:150,steps:[
+  {say:`Fase 3, la ripolarizzazione. La permeabilità al K⁺ aumenta: si aprono i Kappa, i rettificanti tardivi, simili ai canali dei neuroni. Si aprono in risposta alla depolarizzazione, ma in ritardo.`,f:['kappa'],b:['kappa','Eccomi! Ora comando io.'],seg:[185,6]},
+  {say:`Intanto Lello si inattiva e l'ingresso di Ca²⁺ si riduce.`,f:['cal'],b:['cal','Uff… sono stanco.'],seg:[200,2]},
+  {say:`La discesa del potenziale toglie lo stimolo che teneva chiusi i Rino: si riaprono, e aumentano ancora l'uscita di potassio.`,f:['rino','kappa'],b:['rino',"Si torna giù? Riapro anch'io!"],seg:[245,5]},
+  {say:`Il K⁺ esce in massa e il potenziale torna a −90 mV.`,f:['rino','kappa'],seg:[290,3]},
+  {say:`Un dettaglio clinico: alcuni farmaci rallentano questa fase, di solito bloccando proprio i canali di Kappa della corrente I Kr, detti hERG. Il potenziale d'azione si allunga.`,f:['kappa'],b:['kappa','Se mi bloccano, la fase 3 si allunga…']},
+  {say:`All'ECG si vede un intervallo QT più lungo, che può favorire aritmie pericolose, come le torsioni di punta. Alcuni antibiotici, antipsicotici e antiemetici hanno questo effetto: per questo, prima di certe terapie, il medico chiede un ECG.`}]},
+ {title:'4) Di nuovo a riposo',tau:290,steps:[
+  {say:`Fase 4, il riposo. Le permeabilità al K⁺, al Na⁺ e al Ca²⁺ tornano ai loro valori di riposo.`,f:['rino'],seg:[330,4]},
+  {say:`Poiché la membrana è molto più permeabile al potassio che al sodio e al calcio, il potenziale è circa −90 mV, vicino al potenziale di equilibrio del potassio.`,f:['rino']},
+  {say:`E Saetta? Tornato il negativo, la porta di inattivazione si è staccata: il canale è di nuovo pronto ad aprirsi. Fine del periodo refrattario.`,f:['saetta'],b:['saetta','Ricaricato! Pronto per il prossimo battito.']},
+  {say:`Intanto lo scambiatore sodio-calcio e le pompe riportano il calcio fuori dal citoplasma e dentro il reticolo. Il calcio cala e il muscolo si rilassa.`}]},
+ {title:'Il ciclo completo',tau:-60,loop:140,cicr:true,gap:true,steps:[
+  {say:`Ora il ciclo completo, al rallentatore. Segui i canali, la curva e i misuratori di calcio e contrazione.`},
+  {say:`Fase 0: Saetta, entra Na⁺. Fase 1: Saetta si inattiva, Tito fa uscire un po' di K⁺: la tacca.`,f:['saetta','tito']},
+  {say:`Fase 2: Lello fa entrare Ca²⁺ mentre il potassio esce poco: il plateau. E il calcio fa partire la contrazione.`,f:['cal']},
+  {say:`Fase 3: Kappa e poi Rino fanno uscire K⁺, Lello si spegne. Fase 4: Rino tiene la cellula a −90 mV, in attesa del prossimo segnale.`,f:['kappa','rino'],wait:2000}]},
+ {title:'Pacemaker e contrattili a confronto',tau:-60,loop:160,gap:true,steps:[
+  {say:`Confrontiamo con le cellule pacemaker della lezione precedente.`},
+  {say:`Riposo: qui è stabile a −90 mV grazie a Rino. Nel pacemaker non c'è un vero riposo: Funny fa salire il potenziale da solo.`,f:['rino']},
+  {say:`Salita: qui la fa il Na⁺ con Saetta, ripidissima. Nel pacemaker la fa il Ca²⁺ con Lello, più lenta.`,f:['saetta','cal']},
+  {say:`Plateau: qui c'è, lungo, grazie al Ca²⁺. Nel pacemaker no. La discesa invece, in entrambi, la fa il K⁺.`,f:['cal','kappa']},
+  {say:`Stesso cuore, due caratteri: il pacemaker dà il ritmo, le cellule contrattili lo trasformano in forza. Ora, al gioco!`}]},
+ {title:'Gioco: trova il colpevole',quiz:true}];
+
+/* ---------- VOCE ---------- */
+const TONES={brillante:{pitch:1.25,rate:1.05},calmo:{pitch:1,rate:.93},cartone:{pitch:1.6,rate:1.1},profondo:{pitch:.75,rate:.95}};
+let voices=[],speed=1,spTok=0,vUser=null;const hasTTS='speechSynthesis' in window;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function loadVoices(){const all=hasTTS?speechSynthesis.getVoices():[];voices=all.filter(v=>/^it/i.test(v.lang));const sel=$('#voice'),prev=sel.value;
+  sel.innerHTML=voices.map((v,i)=>`<option value="${i}">${esc(v.name)}</option>`).join('')+'<option value="-1">Solo sottotitoli</option>';
+  if(!voices.length){sel.value='-1';$('#novoice').hidden=false;return;}
+  $('#novoice').hidden=true;let best=voices.findIndex(v=>/natural/i.test(v.name));if(best<0)best=voices.findIndex(v=>/google|neural|online|elsa|alice|federica|isabella|diego/i.test(v.name));if(best<0)best=0;
+  const ui=vUser&&vUser!=='-1'?voices.findIndex(v=>v.name===vUser):-1;sel.value=vUser==='-1'?'-1':ui>=0?String(ui):String(best);}
+if(hasTTS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}else loadVoices();
+function speechText(s){return s.replace(/I K1/g,'i kappa uno').replace(/I Kr/g,'i kappa erre').replace(/I Ks/g,'i kappa esse').replace(/I to\b/g,'i ti o').replace(/I Ca,L/g,'i calcio elle')
+  .replace(/hERG/g,'erg').replace(/Nav1\.5/g,'na vu uno punto cinque').replace(/ECG/g,'elettrocardiogramma').replace(/QT/g,'cu ti')
+  .replace(/Na⁺/g,'sodio').replace(/K⁺/g,'potassio').replace(/Ca²⁺/g,'calcio')
+  .replace(/(\d)–(\d)/g,'$1 a $2').replace(/−\s?(\d)/g,'meno $1').replace(/\+(\d)/g,'più $1').replace(/mV/g,'millivolt');}
+function stopSpeech(){spTok++;if(hasTTS)speechSynthesis.cancel();}
+function speak(text,cb){const tok=++spTok;const est=Math.max(2.2,text.length*.068)/speed*1000;
+  const done=()=>{if(tok!==spTok)return;spTok++;cb&&cb();};
+  const vi=+$('#voice').value;
+  if(!hasTTS||vi<0||!voices[vi]){setTimeout(done,est);return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(speechText(text));u.voice=voices[vi];u.lang=voices[vi].lang;
+  const t=TONES[$('#tone').value];u.rate=Math.min(2,t.rate*speed);u.pitch=t.pitch;u.onend=done;u.onerror=done;
+  setTimeout(()=>{if(tok===spTok)speechSynthesis.speak(u);},60);
+  setTimeout(done,est*1.8+4000);}
+
+/* ---------- MOTORE ---------- */
+let ci=0,si=0,playing=false,spDone=false,segDone=true,adv=null;
+const quiz={on:false,i:0,score:0,ans:false};
+function initChapter(c){S.cs=-OFF;S.tp=c.tau??-60;S.seg=null;S.loop=c.loop||null;S.hide=!!c.closed;S.cicr=!!c.cicr;S.gap=!!c.gap;chBase=0;
+  syncV();trace=[];W0=-100;prefill(-100,S.tp);fx.forEach(f=>f.g.remove());fx.length=0;marker=false;}
+function applyStep(st){clearBubbles();focus=st.f||null;hlIon=st.ions||null;if(st.b)showBubble(st.b[0],st.b[1]);
+  if(st.seg){const to=chBase+st.seg[0];if(to>S.tp+1e-4){S.seg={from:S.tp,to,dur:st.seg[1],t:0};segDone=false;}else segDone=true;}else segDone=true;}
+function setSub(t){$('#sub').textContent=t;}
+function runStep(){if(!playing)return;const st=CHS[ci].steps[si];applyStep(st);setSub(st.say);spDone=false;clearTimeout(adv);adv=null;speak(st.say,()=>{spDone=true;});}
+function nextStep(){si++;if(si>=CHS[ci].steps.length)goChapter(ci+1);else runStep();}
+function setPlayBtn(){$('#play').textContent=playing?'⏸ Pausa':'▶ Play';}
+function pause(){playing=false;stopSpeech();clearTimeout(adv);adv=null;setPlayBtn();}
+function play(){if(quiz.on)return;ac();playing=true;$('#ov').hidden=true;setPlayBtn();runStep();}
+function goChapter(n){stopSpeech();clearTimeout(adv);adv=null;ci=Math.max(0,Math.min(CHS.length-1,n));si=0;
+  const c=CHS[ci];$('#chTitle').textContent=c.title;$('#chNum').textContent=`Capitolo ${ci+1} di ${CHS.length}`;
+  [...$('#dots').children].forEach((b,i)=>b.classList.toggle('on',i===ci));
+  if(c.quiz){startQuiz();return;}
+  quiz.on=false;$('#quiz').hidden=true;$('#sub').hidden=false;$('#play').disabled=false;
+  initChapter(c);if(playing)runStep();else{applyStep(c.steps[0]);setSub(c.steps[0].say);}}
+
+/* ---------- GIOCO ---------- */
+const QZ=[
+ {tau:.3,q:`Fase 0: il potenziale schizza in su in meno di un millisecondo. Chi è il responsabile?`,a:'saetta',ex:`Saetta, il canale Na⁺ veloce: alla soglia si apre e il sodio entra in massa.`},
+ {tau:7,q:`Fase 1: la piccola tacca dopo il picco. Chi fa uscire K⁺ per un attimo?`,a:'tito',ex:`Tito, la corrente transitoria in uscita (I to). Intanto Saetta si è inattivato.`},
+ {tau:80,q:`Fase 2, il plateau: chi fa entrare cariche positive che bilanciano il K⁺ in uscita?`,a:'cal',ex:`Lello, il canale Ca²⁺ di tipo L. E quel calcio fa partire anche la contrazione.`},
+ {tau:205,q:`Fase 3: chi si apre in ritardo in risposta alla depolarizzazione e guida la ripolarizzazione?`,a:'kappa',ex:`Kappa, il rettificante tardivo (I Kr, I Ks). Poi lo aiuta Rino, che si riapre.`},
+ {tau:420,q:`Fase 4: chi tiene la membrana a −90 mV, vicino al potenziale di equilibrio del potassio?`,a:'rino',ex:`Rino, il rettificante in ingresso (I K1): a riposo domina la permeabilità.`},
+ {q:`Molti farmaci che allungano il QT bloccano soprattutto i canali di…`,a:'kappa',ex:`…Kappa: in particolare la corrente I Kr, i canali hERG. La fase 3 rallenta e il potenziale d'azione si allunga.`},
+ {q:`Durante il plateau la cellula non si può rieccitare: niente tetano. Chi resta inattivato?`,a:'saetta',ex:`Saetta: la porta di inattivazione si stacca solo quando la membrana torna negativa. È il periodo refrattario.`}];
+$('#qbtns').innerHTML=CH.map(c=>`<button data-k="${c.k}"><i style="background:${c.col}"></i>${c.name} · ${c.l1}</button>`).join('');
+function startQuiz(){playing=false;setPlayBtn();stopSpeech();$('#play').disabled=true;$('#ov').hidden=true;
+  Object.assign(quiz,{on:true,i:0,score:0});$('#quiz').hidden=false;$('#sub').hidden=true;showRound();}
+function showRound(){const r=QZ[quiz.i];quiz.ans=false;clearBubbles();focus=null;hlIon=null;
+  initChapter({tau:r.tau??-60,closed:true});marker=r.tau!=null;
+  $('#qnum').textContent=`Domanda ${quiz.i+1} di ${QZ.length}`;$('#qscore').textContent=`Punti: ${quiz.score}`;
+  $('#qtext').textContent=r.q+'  Clicca un canale nella cellula o qui sotto.';$('#qexp').textContent='';
+  $('#qbtns').hidden=false;[...$('#qbtns').children].forEach(b=>{b.className='';b.disabled=false;});
+  $('#qnext').hidden=true;$('#qagain').hidden=true;$('#qlesson').hidden=true;speak(r.q);}
+function answer(k){if(!quiz.on||quiz.ans||quiz.i>=QZ.length)return;quiz.ans=true;const r=QZ[quiz.i],ok=k===r.a;
+  if(ok){quiz.score++;sfx.ok();}else sfx.bad();
+  [...$('#qbtns').children].forEach(b=>{b.disabled=true;if(b.dataset.k===r.a)b.className='ok';else if(b.dataset.k===k)b.className='no';});
+  showBubble(r.a,ok?'Sì, sono proprio io!':'Ero io!');if(!ok)showBubble(k,'Non sono io…');
+  S.hide=false;focus=ok?[r.a]:[r.a,k];marker=false;S.loop=r.tau!=null?(r.tau<3?.4:8):140;S.gap=r.tau==null;
+  $('#qscore').textContent=`Punti: ${quiz.score}`;$('#qexp').textContent=(ok?'Giusto! ':'No. ')+r.ex;speak((ok?'Giusto! ':'No. ')+r.ex);
+  $('#qnext').hidden=false;$('#qnext').textContent=quiz.i<QZ.length-1?'Avanti ▶':'Vedi il punteggio';$('#qnext').focus();}
+function finish(){quiz.i=QZ.length;clearBubbles();const s=quiz.score,n=QZ.length;
+  const msg=s===n?'Perfetto! Conosci il potenziale d\'azione ventricolare come le tue tasche.':s>=n-2?'Ottimo! Ancora un ripasso e i canali non hanno più segreti.':'Niente panico: rivedi la lezione e riprova, i canali ti aspettano.';
+  $('#qnum').textContent='Fine del gioco';$('#qtext').textContent=`Hai fatto ${s} su ${n}. ${msg}`;$('#qexp').textContent='';$('#qbtns').hidden=true;
+  $('#qnext').hidden=true;$('#qagain').hidden=false;$('#qlesson').hidden=false;S.hide=false;S.loop=140;S.gap=true;S.cicr=true;focus=null;
+  speak(`Hai fatto ${s} su ${n}. ${msg}`);if(s>=n-1){sfx.ok();setTimeout(sfx.ding,350);}}
+$('#qbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(b.dataset.k);});
+$('#qnext').addEventListener('click',()=>{stopSpeech();quiz.i++;if(quiz.i>=QZ.length)finish();else showRound();});
+$('#qagain').addEventListener('click',()=>{ac();startQuiz();});
+$('#qlesson').addEventListener('click',()=>{quiz.on=false;goChapter(0);play();});
+
+/* ---------- COMANDI ---------- */
+$('#dots').innerHTML=CHS.map((c,i)=>`<button title="${esc(c.title)}" aria-label="Capitolo ${i+1}: ${esc(c.title)}">${c.quiz?'🎮':i+1}</button>`).join('');
+[...$('#dots').children].forEach((b,i)=>b.addEventListener('click',()=>{ac();$('#ov').hidden=true;goChapter(i);}));
+$('#play').addEventListener('click',()=>playing?pause():play());
+$('#prev').addEventListener('click',()=>{ac();goChapter(ci-1);});
+$('#next').addEventListener('click',()=>{ac();goChapter(ci+1);});
+$('#start').addEventListener('click',()=>{ac();$('#ov').hidden=true;goChapter(0);play();});
+$('#toQuiz').addEventListener('click',()=>{ac();goChapter(CHS.length-1);});
+$('#speed').addEventListener('change',e=>{speed=+e.target.value;if(playing)runStep();});
+$('#tone').addEventListener('change',()=>{if(playing)runStep();});
+$('#voice').addEventListener('change',e=>{vUser=e.target.value==='-1'?'-1':(voices[+e.target.value]||{}).name||null;if(playing)runStep();});
+$('#snd').addEventListener('click',e=>{sOn=!sOn;e.currentTarget.textContent=sOn?'🔊 Suoni':'🔇 Suoni';e.currentTarget.setAttribute('aria-pressed',sOn);});
+document.addEventListener('keydown',e=>{if(e.target.closest('select'))return;if(e.key===' '&&!quiz.on&&e.target.tagName!=='BUTTON'){e.preventDefault();playing?pause():play();}
+  if(e.key==='ArrowRight')goChapter(ci+1);if(e.key==='ArrowLeft')goChapter(ci-1);});
+
+/* ---------- LOOP ---------- */
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const run=playing||quiz.on;const sdt=run?dt*speed:0;
+  if(run){if(S.seg){const g=S.seg;g.t+=sdt;const u=Math.min(1,g.t/g.dur);setTp(g.from+(g.to-g.from)*u);if(u>=1){S.seg=null;segDone=true;}}
+    else if(S.loop){let rem=S.loop*sdt;while(rem>1e-6){const st=S.tau>-10&&S.tau<20?Math.min(rem,.25):rem;setTp(S.tp+st);rem-=st;}}}
+  renderScene(dt,run,sdt);renderGraph();
+  if(playing&&!quiz.on&&spDone&&segDone&&!adv){const st=CHS[ci].steps[si];adv=setTimeout(()=>{adv=null;if(playing)nextStep();},(450+(st&&st.wait||0))/speed);}
+  requestAnimationFrame(frame);}
+goChapter(0);$('#ov').hidden=false;
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

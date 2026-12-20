@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rimonta il cranio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: giocoso, da laboratorio di anatomia un po' cartoon, contenuti esatti
+   IDEA: il banco dell'anatomista: vassoio con le ossa sparse e la sagoma del cranio da ricomporre
+   PICTURE: il tavolo di gioco SVG (vista laterale o frontale + vassoio), poi le suture numerate
+   COLOUR and TYPE: verde-acqua da sala operatoria, ossa pastello, accento corallo; Fredoka + Nunito
+   LAYOUT: barra compatta, tavolo grande (in verticale su telefono), scheda dell'osso e quiz sotto */
+:root{color-scheme:light dark;--bg:light-dark(#dff1ee,#0f2422);--panel:light-dark(#ffffff,#173431);--ink:light-dark(#173230,#e6f4f1);--muted:light-dark(#46635f,#a6c6c1);--acc:#ff6b5a;--ok:#2fae6b;--table:light-dark(#c4e4df,#12302c);--line:light-dark(#9cc7c0,#2a514c);--tray:light-dark(#eef8f6,#0d2826)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:14px max(3vw,10px) 40px}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:8px}
+h1{font:700 clamp(26px,4vw,40px)/1.05 Fredoka,sans-serif;margin:0}
+.mascot{display:flex;align-items:center;gap:10px;flex:1 1 320px}
+.bubble{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:8px 14px;font-weight:700;min-height:44px;display:flex;align-items:center}
+.bubble::before{content:"";position:absolute;left:-10px;top:50%;transform:translateY(-50%);border:8px solid transparent;border-right-color:var(--line);border-left:0}
+.stats{display:flex;gap:14px;font:600 15px Fredoka,sans-serif;color:var(--muted);flex-wrap:wrap}
+.stats b{color:var(--ink);font-size:18px}.stats i{font-style:normal}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tabs{display:inline-flex;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.tabs button{border:0;border-radius:0}
+button{font:600 15px Fredoka,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.board{background:var(--table);border-radius:20px;border:2px solid var(--line);overflow:hidden;position:relative}
+#svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.ttl{font:600 15px Fredoka,sans-serif;fill:var(--muted)}
+.trayR{fill:var(--tray);stroke:var(--line);stroke-width:2;stroke-dasharray:8 6}
+.sil{fill:light-dark(#5d545b,#04100e);opacity:.5}
+.hole{fill:#1a1216;opacity:.8}
+.hole2{fill:#2a1d18}
+.tooth{fill:#fffaf0;stroke:#3a2f2a;stroke-width:1}
+.piece{cursor:grab}.piece.drag{cursor:grabbing;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}
+.piece.placed{cursor:default}
+.piece path.b{stroke:#3a2f2a;stroke-width:1.6;stroke-linejoin:round}
+.piece.placed path.b{stroke-width:1.1}
+.ghost{fill:none;stroke:light-dark(#4f7f78,#6aa9a0);stroke-width:1.3;stroke-dasharray:5 4}
+.ghosts.off .ghost{display:none}
+.ghost.flash{display:inline!important;stroke:var(--acc);stroke-width:4;stroke-dasharray:none;animation:fl .5s 3 alternate}
+@keyframes fl{to{opacity:.2}}
+.piece.good path.b{stroke:var(--ok);stroke-width:4}.piece.bad path.b{stroke:#e0302a;stroke-width:4}
+.lab{pointer-events:none}
+.lab rect{fill:#fffdf7;stroke:#3a2f2a;stroke-width:.9;opacity:.96}
+.lab text{font:700 12px Fredoka,sans-serif;fill:#1b1410}
+#svg.portrait .lab text{font-size:16px}
+#svg.portrait .ttl{font-size:19px}
+.nolabels .lab,.lab.hide{display:none}
+.sut.off,.legend.off{visibility:hidden;pointer-events:none}
+.sline{fill:none;stroke:#b8231a;stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.sline.dash{stroke-dasharray:4 4}
+.sline.hi{stroke:#ffd000;stroke-width:5;filter:drop-shadow(0 0 2px #000)}
+.lead{stroke:#3a2f2a;stroke-width:1;pointer-events:none}
+.mk{cursor:pointer}.mk circle{fill:#b8231a;stroke:#fff;stroke-width:1.5}.mk.pt circle{fill:#1d4ed8}
+.mk text{font:700 10px Fredoka,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+.mk.hi circle{fill:#ffd000;stroke:#000}.mk.hi text{fill:#000}
+.dia{fill:#1d4ed8;stroke:#fff;stroke-width:1.2;pointer-events:none}
+.lrow{cursor:pointer}.lrow rect.hit{fill:transparent}.lrow:hover rect.hit,.lrow.hi rect.hit{fill:light-dark(#ffe98a,#4a4210)}
+.lrow circle{fill:#b8231a}.lrow.pt circle{fill:#1d4ed8}
+.lrow text.n{font:700 11px Fredoka,sans-serif;fill:#fff;text-anchor:middle}
+.lrow text.t{font:600 15px Fredoka,sans-serif;fill:var(--ink)}
+.lrow tspan.j{font:400 13px Nunito,sans-serif;fill:var(--muted)}
+#svg.portrait .lrow text.t{font-size:19px}#svg.portrait .lrow tspan.j{font-size:15px}#svg.portrait .lrow text.n{font-size:13px}
+.lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.card h2{font:700 22px/1.15 Fredoka,sans-serif;margin:0 0 6px}
+.card p{margin:4px 0;max-width:70ch}
+.muted{color:var(--muted);font-size:15px}
+.list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:600 13px Fredoka,sans-serif;padding:4px 10px;border-radius:99px;border:1.5px solid var(--line);color:var(--muted)}
+.chip.done{background:var(--ok);border-color:var(--ok);color:#fff}
+#quizQ{font:600 19px/1.3 Fredoka,sans-serif;margin:6px 0 10px}
+.overlay{position:absolute;inset:0;display:none;place-items:center;background:#0006;padding:12px}
+.overlay.show{display:grid}
+.win{background:var(--panel);border-radius:22px;padding:22px 26px;text-align:center;max-width:440px;border:3px solid var(--acc)}
+.win h2{font:700 30px Fredoka,sans-serif;margin:0 0 6px}
+.stars{font-size:38px;letter-spacing:6px;color:#f5b301}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ghost.flash{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 data-i="h1">Rimonta il cranio</h1>
+  <div class="mascot">
+    <svg width="54" height="54" viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="27" rx="22" ry="20" fill="#f3e6cf" stroke="#3a2f2a" stroke-width="2"/><rect x="18" y="40" width="24" height="12" rx="4" fill="#f3e6cf" stroke="#3a2f2a" stroke-width="2"/><circle cx="21" cy="27" r="7" fill="#fff" stroke="#3a2f2a" stroke-width="1.5"/><circle cx="39" cy="27" r="7" fill="#fff" stroke="#3a2f2a" stroke-width="1.5"/><circle id="eyeL" cx="22" cy="28" r="3" fill="#222"/><circle id="eyeR" cx="40" cy="28" r="3" fill="#222"/><path d="M27 38l3-4 3 4z" fill="#3a2f2a"/><path d="M24 44v7M30 44v7M36 44v7" stroke="#3a2f2a" stroke-width="1.5"/></svg>
+    <div class="bubble" id="say">Ciao, sono Yorick! Mi sono smontato… mi rimetti insieme?</div>
+  </div>
+  <div class="stats"><span><i data-i="bones">Ossa</i> <b id="sPlaced">0</b>/<b id="sTot">11</b></span><span><i data-i="time">Tempo</i> <b id="sTime">0:00</b></span><span><i data-i="moves">Mosse</i> <b id="sMoves">0</b></span><span><i data-i="hints">Aiuti</i> <b id="sHints">0</b></span></div>
+</header>
+
+<div class="bar">
+  <div class="tabs" role="group" aria-label="Vista" data-ia="view"><button id="vLat" class="on" aria-pressed="true" data-i="vLat">Vista laterale</button><button id="vFro" aria-pressed="false" data-i="vFro">Vista frontale</button></div>
+  <button id="bNew" class="main" data-i="new">Nuova partita</button>
+  <button id="bHint" data-i="hint">Aiuto: dove va?</button>
+  <button id="bLabels" class="on" aria-pressed="true" data-i="labels">Nomi</button>
+  <button id="bGhost" class="on" aria-pressed="true" data-i="ghost">Contorni guida</button>
+  <button id="bSut" aria-pressed="false" disabled title="Si sblocca a cranio completo" data-i="sut" data-it="sutT">Suture</button>
+  <button id="bSound" class="on" aria-pressed="true" data-i="sound">Suoni</button>
+  <button id="bLang" title="English / Italiano">EN</button>
+</div>
+
+<div class="board" id="board">
+  <svg id="svg" viewBox="0 0 1040 560" aria-label="Tavolo di gioco: sagoma del cranio e vassoio con le ossa" data-ia="board">
+    <defs><pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#0001"/></pattern></defs>
+    <rect id="trayR" class="trayR" rx="18"/>
+    <text id="trayT" class="ttl" text-anchor="middle">vassoio delle ossa</text>
+    <text id="viewT" class="ttl"></text>
+    <g id="skull" transform="translate(-110,-50) scale(1.3)">
+      <path id="silh" class="sil"/>
+      <g id="cav"></g>
+      <g id="ghosts" class="ghosts"></g>
+      <g id="pieces"></g>
+      <g id="sut" class="sut off"></g>
+      <g id="labs"></g>
+    </g>
+    <g id="legend" class="legend off"></g>
+  </svg>
+  <div class="overlay" id="win"><div class="win">
+    <h2 data-i="done">Cranio completo!</h2>
+    <div class="stars" id="stars">★★★</div>
+    <p id="winTxt"></p>
+    <div class="bar" style="justify-content:center"><button class="main" id="bQuiz" data-i="quiz">Fai il quiz</button><button id="bShowSut" data-i="showSut">Mostra le suture</button><button id="bClose" data-i="close">Chiudi</button></div>
+  </div></div>
+</div>
+
+<div class="lower">
+  <div class="card" id="info">
+    <h2 id="iName">Come si gioca</h2>
+    <p id="iFact"></p>
+    <p class="muted" id="iExtra"></p>
+  </div>
+  <div class="card">
+    <h2 data-i="quizH">Quiz finale</h2>
+    <div id="quizQ" class="muted">Si sblocca quando il cranio è completo: 8 domande, rispondi cliccando sull'osso giusto.</div>
+    <div class="stats"><span><i data-i="points">Punti</i> <b id="qScore">0</b>/<b>8</b></span><span><i data-i="question">Domanda</i> <b id="qNum">–</b></span></div>
+    <div class="bar"><button id="bQuiz2" class="main" disabled data-i="startQuiz">Inizia il quiz</button></div>
+    <div class="list" id="chips"></div>
+  </div>
+</div>
+</div>
+
+<script>
+{
+const K=1.3,OX=-110,OY=-50,NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const mir=d=>d.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g,(m,x,y)=>(600-+x)+','+y);
+const teeth=(x0,step,y,n,h,w,sx)=>{let s='';for(let i=0;i<n;i++){let x=x0+i*step;if(sx)x=600-x-w;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.5" class="tooth"/>`}return s};
+
+const F={
+ frontale:{a:'il',n:'Frontale',c:'#f6d6a8',f:'Forma la fronte e il tetto delle orbite. Dentro ha i seni frontali. Alla nascita è diviso in due metà, unite dalla sutura metopica che di solito si chiude nel primo anno.',q:'Quale osso forma la fronte e il tetto delle orbite?',s:'Ecco la mia fronte! Ora posso pensare.'},
+ parietale:{a:'il',n:'Parietale',c:'#bfe0f5',f:'Osso pari: i due parietali formano gran parte della volta e delle pareti laterali. Si uniscono tra loro nella sutura sagittale, al frontale con la coronale, all\'occipitale con la lambdoidea.',q:'Quale osso pari si unisce al suo gemello nella sutura sagittale?',s:'Il tetto è a posto, niente più spifferi.'},
+ temporale:{a:'il',n:'Temporale',c:'#c9eac0',f:'Contiene l\'orecchio medio e interno nella rocca petrosa. Di lato si vedono il meato acustico esterno, il processo mastoideo e il processo stiloideo. Si articola con la mandibola (ATM).',q:'Quale osso ospita l\'orecchio medio e interno?',s:'Ah, finalmente ci sento!'},
+ occipitale:{a:"l'",n:'Occipitale',c:'#e3c8f0',f:'Forma la nuca e la parte posteriore della base. Ha il forame magno, dove il tronco encefalico continua nel midollo spinale, e i condili occipitali che si articolano con l\'atlante.',q:'Quale osso ha il forame magno?',s:'La nuca c\'è. Mi sento più sostenuto.'},
+ sfenoide:{a:'lo',n:'Sfenoide',c:'#ffb3a7',f:'Osso impari a forma di farfalla al centro della base cranica: di lato vedi solo la grande ala, al pterion. Nel corpo ha la sella turcica, che ospita l\'ipofisi.',q:'Quale osso a farfalla ospita l\'ipofisi nella sella turcica?',s:'Piccolino qui fuori, ma dentro sono una farfalla!'},
+ etmoide:{a:"l'",n:'Etmoide',c:'#ffe58a',f:'Osso leggero e spugnoso tra le orbite. Di lato si vede la lamina orbitaria nella parete mediale dell\'orbita. In alto ha la lamina cribrosa, attraversata dai filamenti del nervo olfattivo.',q:'Quale osso ha la lamina cribrosa attraversata dai nervi olfattivi?',s:'Ora sento anche gli odori. Chi ha fatto la pizza?'},
+ lacrimale:{a:'il',n:'Lacrimale',c:'#a8e6e0',f:'Il più piccolo e fragile osso della faccia, nella parete mediale dell\'orbita. Accoglie la fossa del sacco lacrimale, da cui le lacrime scendono nel naso.',q:'Qual è il più piccolo osso della faccia, vicino al sacco lacrimale?',s:'Così piccolo… mi commuovo.'},
+ nasale:{a:'il',n:'Nasale',c:'#f7c6dd',f:'Ossa pari, sottili, che formano il dorso del naso. Il resto della piramide nasale è cartilagine, che nel cranio secco non c\'è.',q:'Quali ossa pari formano il dorso del naso?',s:'Il naso! Senza cartilagine, ma è già qualcosa.'},
+ zigomatico:{a:'lo',n:'Zigomatico',c:'#d7d0ff',f:'È lo zigomo. Forma il margine laterale e inferiore dell\'orbita; il suo processo temporale si unisce al processo zigomatico del temporale formando l\'arcata zigomatica.',q:'Quale osso forma lo zigomo?',s:'Che zigomi da modello!'},
+ mascellare:{a:'il',n:'Mascellare',c:'#ffd0a0',f:'Osso pari che porta i denti superiori e forma gran parte del palato duro. Contiene il seno mascellare, il più grande dei seni paranasali. Sotto l\'orbita ha il forame infraorbitario.',q:'Quale osso porta i denti superiori e il seno paranasale più grande?',s:'Denti di sopra: presenti!'},
+ mandibola:{a:'la',n:'Mandibola',c:'#f0e2c4',f:'L\'unico osso del cranio mobile (ossicini dell\'udito a parte): si articola con il temporale nell\'articolazione temporo-mandibolare. È l\'osso più robusto della faccia; sul davanti ha i due forami mentonieri.',q:'Qual è l\'unico osso del cranio unito agli altri da un\'articolazione mobile?',s:'Finalmente posso parlare… e masticare!'},
+ vomere:{a:'il',n:'Vomere',c:'#8fd3c8',f:'Osso impari, sottile, a forma di vomere d\'aratro: forma la parte inferiore e posteriore del setto nasale. In alto si unisce alla lamina perpendicolare dell\'etmoide; davanti il setto continua con la cartilagine.',q:'Quale osso forma la parte inferiore e posteriore del setto nasale?',s:'Setto nasale dritto, nessuna deviazione!'},
+ cornetto:{a:'il',n:'Cornetto nasale inferiore',sh:'Cornetto inf.',c:'#e2a6ff',f:'Osso pari e indipendente sulla parete laterale della cavità nasale. I cornetti superiore e medio invece sono parti dell\'etmoide. Sotto il cornetto inferiore sbocca il dotto naso-lacrimale.',q:'Quale osso pari e indipendente sta in basso sulla parete laterale della cavità nasale?',s:'Cornetti a posto: l\'aria gira bene.'}
+};
+
+/* ---------- vista laterale ---------- */
+const LAT={
+ title:'vista laterale sinistra · la faccia guarda a sinistra',
+ intro:'Trascina ogni osso dal vassoio alla sua posizione sulla sagoma: se è abbastanza vicino scatta al suo posto. Senza nomi e senza contorni guida è molto più difficile.',
+ extra:'In questa vista vedi 11 ossa. Sfenoide ed etmoide stanno in gran parte dentro il cranio: qui si vedono solo la grande ala dello sfenoide e la lamina orbitaria dell\'etmoide.',
+ sil:'M138,216 C130,200 132,170 150,140 C175,105 230,85 290,85 C345,80 400,100 430,140 C455,165 478,200 476,240 C474,280 455,310 420,330 L396,322 Q380,356 360,336 L336,312 L326,302 L330,320 C328,350 326,370 322,385 C300,398 250,396 200,398 C165,400 140,405 125,398 L116,380 L120,332 L106,302 L112,260 Z',
+ holes:['M148,220 L195,231 L196,250 L185,268 L170,272 L158,256 L148,256 Z'],
+ bones:[
+  {id:'frontale',t:'frontale',d:'M290,85 Q255,150 229,224 L206,230 L195,231 L190,225 L165,218 L148,220 L143,222 L138,216 C130,200 132,170 150,140 C175,105 230,85 290,85 Z'},
+  {id:'parietale',t:'parietale',d:'M290,85 C345,80 400,100 430,140 C418,190 410,240 405,285 C404,262 398,232 380,215 C340,192 270,203 236,240 L229,224 Q255,150 290,85 Z'},
+  {id:'temporale',t:'temporale',d:'M236,240 C270,203 340,192 380,215 C398,232 404,262 405,285 L396,322 Q380,356 360,336 L336,312 L300,298 L255,292 L250,278 L290,276 L268,268 L241,266 Z',
+   x:'<ellipse cx="342" cy="288" rx="9" ry="11" class="hole2"/><path d="M338,318 L322,362" stroke="#3a2f2a" stroke-width="3" stroke-linecap="round"/>',ly:-25},
+  {id:'occipitale',t:'occipitale',d:'M430,140 C455,165 478,200 476,240 C474,280 455,310 420,330 L396,322 L405,285 C410,240 418,190 430,140 Z'},
+  {id:'sfenoide',t:'sfenoide',d:'M206,230 L229,224 L236,240 L241,266 L228,268 L214,250 L206,231 Z'},
+  {id:'etmoide',t:'etmoide',d:'M158,230 L178,232 L180,250 L158,252 Z'},
+  {id:'lacrimale',t:'lacrimale',d:'M148,238 L158,236 L158,256 L148,256 Z'},
+  {id:'nasale',t:'nasale',d:'M138,216 L143,222 L134,258 L116,266 L112,260 Z'},
+  {id:'zigomatico',t:'zigomatico',d:'M195,231 L206,231 L214,250 L228,268 L250,278 L255,292 L238,298 L215,306 L192,290 L170,272 L185,268 L196,250 Z'},
+  {id:'mascellare',t:'mascellare',d:'M143,222 L148,220 L148,256 L158,256 L170,272 L192,290 L215,306 L218,318 L212,330 L120,332 L106,302 L118,282 L116,266 L134,258 Z',x:teeth(122,9.6,330,9,11,8.6)},
+  {id:'mandibola',t:'mandibola',d:'M122,350 L215,350 C240,340 252,320 262,298 L275,306 Q290,322 305,305 L312,298 L326,302 L330,320 C328,350 326,370 322,385 C300,398 250,396 200,398 C165,400 140,405 125,398 L116,380 Z',x:teeth(126,9.6,341,9,10,8.6),ly:12}
+ ],
+ sut:[
+  {n:'Coronale',j:'frontale + parietale',d:'M290,85 Q255,150 229,224',f:'Separa il frontale dai parietali e attraversa la volta da un lato all\'altro. Dove incrocia la sagittale c\'è il bregma, sede della fontanella anteriore nel neonato.'},
+  {n:'Squamosa',j:'parietale + temporale',d:'M236,240 C270,203 340,192 380,215',f:'Unisce il parietale alla squama del temporale. I bordi sono tagliati obliqui e si sovrappongono come squame: per questo è meno seghettata delle altre.'},
+  {n:'Parietomastoidea',j:'parietale + temporale',d:'M380,215 C398,232 404,262 405,285',f:'Prosecuzione posteriore della squamosa: unisce il parietale alla parte mastoidea del temporale e arriva all\'asterion.'},
+  {n:'Lambdoidea',j:'parietale + occipitale',d:'M430,140 C418,190 410,240 405,285',f:'Unisce i parietali all\'occipitale; vista da dietro ha la forma della lettera greca lambda (λ).'},
+  {n:'Occipitomastoidea',j:'occipitale + temporale',d:'M405,285 L396,322',m:[418,312],f:'Unisce l\'occipitale al processo mastoideo del temporale, sotto l\'asterion.'},
+  {n:'Frontozigomatica',j:'frontale + zigomatico',d:'M195,231 L206,231',m:[192,212],f:'Sul margine laterale dell\'orbita, tra il processo zigomatico del frontale e il processo frontale dello zigomatico. Si palpa sotto la coda del sopracciglio.'},
+  {n:'Zigomaticotemporale',j:'zigomatico + temporale',d:'M250,278 L255,292',m:[262,270],f:'Al centro dell\'arcata zigomatica: il processo temporale dello zigomatico incontra il processo zigomatico del temporale.'},
+  {n:'Zigomaticomascellare',j:'zigomatico + mascellare',d:'M170,272 L192,290 L215,306',f:'Unisce lo zigomatico al mascellare, sotto l\'orbita. È un punto tipico delle fratture dello zigomo.'},
+  {n:'Nasomascellare',j:'nasale + mascellare',d:'M143,222 L134,258',m:[122,238],f:'Unisce l\'osso nasale al processo frontale del mascellare.'},
+  {n:'Frontonasale',j:'frontale + nasale',d:'M138,216 L143,222',m:[124,206],f:'Unisce il frontale alle ossa nasali. Il suo punto mediano è il nasion, alla radice del naso.'},
+  {n:'Bregma',pt:[290,85],m:[290,68],j:'coronale × sagittale',f:'Punto in cui la coronale incontra la sagittale. Nel neonato qui c\'è la fontanella anteriore (bregmatica), che si chiude verso i 18-24 mesi.'},
+  {n:'Lambda',pt:[430,140],m:[446,126],j:'sagittale × lambdoidea',f:'Punto in cui la sagittale incontra la lambdoidea. Nel neonato qui c\'è la fontanella posteriore, che si chiude nei primi 2-3 mesi.'},
+  {n:'Pterion',pt:[232,232],m:[224,205],j:'frontale, parietale, sfenoide, temporale',f:'Zona ad H dove si incontrano frontale, parietale, grande ala dello sfenoide e temporale (suture sfenofrontale, sfenoparietale, sfenosquamosa). L\'osso è sottile e sotto passa l\'arteria meningea media: un trauma qui può causare un ematoma epidurale.'},
+  {n:'Asterion',pt:[405,285],m:[424,279],j:'parietale, occipitale, temporale',f:'Punto in cui si incontrano lambdoidea, parietomastoidea e occipitomastoidea: parietale, occipitale e temporale.'}
+ ]
+};
+
+/* ---------- vista frontale ---------- */
+const pair=(t,d,x)=>[{id:t+'-dx',t,side:'dx',d,x:x?x(false):''},{id:t+'-sx',t,side:'sx',d:mir(d),x:x?x(true):''}];
+const SPH='M176,190 L186,206 L196,214 L194,232 L182,246 L176,240 L178,206 Z M220,226 L250,214 L258,224 L250,236 L236,258 L224,254 Z';
+const ETH='M297,264 L303,264 L303,292 L297,292 Z M297,272 C288,274 283,282 286,290 L297,288 Z M272,224 L288,222 L289,246 L273,248 Z';
+const FRO={
+ title:'vista frontale · il lato destro del cranio è alla tua sinistra',
+ intro:'Stesso gioco, ma di fronte. Le ossa pari hanno dx e sx: sono i lati del cranio, non i tuoi. Il destro del cranio sta alla tua sinistra, come quando guardi una persona in faccia.',
+ extra:'In questa vista vedi 17 pezzi: 12 ossa pari (6 coppie) e 5 impari. Sfenoide ed etmoide sono un pezzo unico anche se ne vedi parti separate.',
+ sil:'M300,66 C238,66 170,98 157,165 L158,190 C153,208 150,228 148,250 L152,272 L170,290 L176,302 L174,330 L180,380 L192,402 C220,420 260,432 300,434 C340,432 380,420 408,402 L420,380 L426,330 L424,302 L430,290 L448,272 L452,250 C450,228 447,208 442,190 L443,165 C430,98 362,66 300,66 Z',
+ holes:['M204,222 C212,204 250,192 282,206 L292,214 L292,250 L280,268 L240,272 L214,262 L204,240 Z',mir('M204,222 C212,204 250,192 282,206 L292,214 L292,250 L280,268 L240,272 L214,262 L204,240 Z'),'M284,258 L300,264 L316,258 L318,262 C334,280 336,305 314,320 L300,322 L286,320 C264,305 266,280 282,262 Z'],
+ bones:[
+  {id:'frontale',t:'frontale',d:'M300,82 C235,84 185,115 172,172 L176,190 L186,206 L196,214 L204,222 C212,204 250,192 282,206 L292,214 L300,222 L308,214 L318,206 C350,192 388,204 396,222 L404,214 L414,206 L424,190 L428,172 C415,115 365,84 300,82 Z',
+   x:'<circle cx="248" cy="192" r="2.6" class="hole2"/><circle cx="352" cy="192" r="2.6" class="hole2"/>'},
+  ...pair('parietale','M300,66 C238,66 170,98 157,165 L158,190 L176,190 L172,172 C185,115 235,84 300,82 Z'),
+  ...pair('temporale','M158,190 L176,190 L178,206 L176,240 L168,262 L152,272 L148,250 C150,228 153,208 158,190 Z'),
+  {id:'sfenoide',t:'sfenoide',d:SPH+' '+mir(SPH),x:'<circle cx="248" cy="226" r="4" class="hole2"/><circle cx="352" cy="226" r="4" class="hole2"/>',
+   f:'Un solo osso a farfalla: ai lati vedi le grandi ali (tempia e parete laterale dell\'orbita). Nell\'orbita, il canale ottico (il forellino) passa nella piccola ala e lascia entrare il nervo ottico. Nel corpo, la sella turcica ospita l\'ipofisi.'},
+  ...pair('zigomatico','M196,214 L204,222 L204,240 L214,262 L240,272 L238,292 L222,304 L196,302 L170,290 L152,272 L168,262 L176,240 L182,246 L194,232 Z'),
+  ...pair('nasale','M300,222 L292,218 L284,258 L300,264 Z'),
+  ...pair('mascellare','M292,214 L292,218 L284,258 L282,262 C266,280 264,305 286,320 L300,322 L300,346 L222,346 L214,330 L222,304 L238,292 L240,272 L280,268 L292,250 Z',
+     sx=>teeth(227,9,346,8,14,8,sx)+`<circle cx="${sx?342:258}" cy="290" r="3.5" class="hole2"/>`),
+  {id:'etmoide',t:'etmoide',d:ETH+' '+mir(ETH),
+   f:'Di fronte vedi tre parti dello stesso osso: la lamina perpendicolare (parte alta del setto nasale), i cornetti medi ai suoi lati e le lamine orbitarie nella parete mediale delle orbite. In alto, nascosta, c\'è la lamina cribrosa per i nervi olfattivi.'},
+  {id:'vomere',t:'vomere',d:'M297,292 L303,292 L304,318 L296,318 Z'},
+  ...pair('cornetto','M294,296 C280,293 271,301 275,312 C284,315 292,313 294,308 Z'),
+  {id:'mandibola',t:'mandibola',d:'M300,376 L226,374 L212,360 L196,320 L188,300 L176,302 L174,330 L180,380 L192,402 C220,420 260,432 300,434 C340,432 380,420 408,402 L420,380 L426,330 L424,302 L412,300 L404,320 L388,360 L374,374 Z',
+   x:teeth(228,9,361,16,13,8)+'<circle cx="254" cy="406" r="3.5" class="hole2"/><circle cx="346" cy="406" r="3.5" class="hole2"/>',ly:18}
+ ],
+ sut:[
+  {n:'Sagittale',j:'parietale + parietale',d:'M300,66 L300,82',m:[300,56],f:'Corre sulla linea mediana della volta tra i due parietali; di fronte se ne vede solo l\'inizio. La sua chiusura precoce è la craniosinostosi più frequente (scafocefalia: testa lunga e stretta).'},
+  {n:'Coronale',j:'frontale + parietali',d:'M300,82 C235,84 185,115 172,172 L176,190',both:1,f:'Separa il frontale dai parietali. Incrocia la sagittale al bregma, la fontanella anteriore del neonato.'},
+  {n:'Squamosa',j:'parietale + temporale',d:'M158,190 L176,190',both:1,side:'sx',m:[442,180],f:'Unisce il parietale alla squama del temporale, con bordi obliqui sovrapposti come squame.'},
+  {n:'Metopica',j:'metà dx + metà sx del frontale',d:'M300,82 L300,222',dash:1,m:[300,140],f:'Divide le due metà del frontale nel neonato e di solito si chiude tra i 3 e i 9 mesi (tratteggiata: nell\'adulto in genere non c\'è più). In una piccola parte degli adulti resta aperta.'},
+  {n:'Frontonasale',j:'frontale + nasali',d:'M292,218 L300,222 L308,218',m:[300,206],f:'Unisce il frontale alle ossa nasali. Il punto mediano è il nasion, alla radice del naso.'},
+  {n:'Internasale',j:'nasale + nasale',d:'M300,222 L300,264',m:[300,243],f:'Sulla linea mediana, tra le due ossa nasali: il dorso osseo del naso.'},
+  {n:'Nasomascellare',j:'nasale + mascellare',d:'M292,218 L284,258',both:1,m:[268,256],f:'Unisce ciascun osso nasale al processo frontale del mascellare.'},
+  {n:'Intermascellare',j:'mascellare + mascellare',d:'M300,322 L300,346',m:[300,334],f:'Sulla linea mediana tra i due mascellari, dalla spina nasale anteriore fino agli incisivi; continua nel palato come sutura palatina mediana.'},
+  {n:'Frontozigomatica',j:'frontale + zigomatico',d:'M196,214 L204,222',both:1,f:'Sul margine laterale dell\'orbita: si palpa sotto la coda del sopracciglio.'},
+  {n:'Zigomaticomascellare',j:'zigomatico + mascellare',d:'M240,272 L238,292 L222,304',both:1,f:'Unisce lo zigomatico al mascellare sotto l\'orbita, vicino al forame infraorbitario.'},
+  {n:'Zigomaticotemporale',j:'zigomatico + temporale',d:'M176,240 L168,262 L152,272',both:1,side:'sx',f:'Nell\'arcata zigomatica, dove il processo temporale dello zigomatico incontra il processo zigomatico del temporale.'},
+  {n:'Sfenofrontale',j:'sfenoide + frontale',d:'M176,190 L186,206 L196,214',both:1,side:'sx',m:[418,200],f:'Tra la grande ala dello sfenoide e il frontale, nella zona del pterion.'},
+  {n:'Sfenozigomatica',j:'sfenoide + zigomatico',d:'M196,214 L194,232 L182,246 L176,240',both:1,side:'sx',m:[402,236],f:'Tra la grande ala dello sfenoide e lo zigomatico, nella parete laterale dell\'orbita.'},
+  {n:'Sfenosquamosa',j:'sfenoide + temporale',d:'M176,190 L178,206 L176,240',both:1,m:[163,216],f:'Tra la grande ala dello sfenoide e la squama del temporale, nella tempia.'}
+ ]
+};
+const VIEWS={lat:LAT,fro:FRO};
+
+let LANG='it';try{LANG=localStorage.getItem('skullLang')||((navigator.language||'it').toLowerCase().startsWith('it')?'it':'en')}catch(e){}
+const EN=()=>LANG==='en',L=(i,e)=>EN()?e:i;
+const TX={
+ it:{doc:'Rimonta il cranio',h1:'Rimonta il cranio',bones:'Ossa',time:'Tempo',moves:'Mosse',hints:'Aiuti',view:'Vista',vLat:'Vista laterale',vFro:'Vista frontale',new:'Nuova partita',hint:'Aiuto: dove va?',labels:'Nomi',ghost:'Contorni guida',sut:'Suture',sutT:'Si sblocca a cranio completo',sound:'Suoni',board:'Tavolo di gioco: sagoma del cranio e vassoio con le ossa',done:'Cranio completo!',quiz:'Fai il quiz',showSut:'Mostra le suture',close:'Chiudi',quizH:'Quiz finale',points:'Punti',question:'Domanda',startQuiz:'Inizia il quiz',lang:'EN'},
+ en:{doc:'Rebuild the skull',h1:'Rebuild the skull',bones:'Bones',time:'Time',moves:'Moves',hints:'Hints',view:'View',vLat:'Lateral view',vFro:'Frontal view',new:'New game',hint:'Hint: where does it go?',labels:'Names',ghost:'Guide outlines',sut:'Sutures',sutT:'Unlocks when the skull is complete',sound:'Sounds',board:'Game table: skull outline and tray of bones',done:'Skull complete!',quiz:'Take the quiz',showSut:'Show the sutures',close:'Close',quizH:'Final quiz',points:'Score',question:'Question',startQuiz:'Start the quiz',lang:'IT'}
+};
+const FE={
+ frontale:{n:'Frontal bone',sh:'Frontal',f:'Forms the forehead and the roof of the orbits. Inside it are the frontal sinuses. At birth it is in two halves, joined by the metopic suture, which usually closes in the first year.',q:'Which bone forms the forehead and the roof of the orbits?',s:'There is my forehead! Now I can think.'},
+ parietale:{n:'Parietal bone',sh:'Parietal',f:'A paired bone: the two parietals form most of the vault and the side walls. They meet each other at the sagittal suture, the frontal bone at the coronal suture and the occipital bone at the lambdoid suture.',q:'Which paired bone joins its twin at the sagittal suture?',s:'The roof is on, no more draughts.'},
+ temporale:{n:'Temporal bone',sh:'Temporal',f:'Houses the middle and inner ear in its petrous part. On the side you can see the external acoustic meatus, the mastoid process and the styloid process. It articulates with the mandible (TMJ).',q:'Which bone houses the middle and inner ear?',s:'Ah, at last I can hear!'},
+ occipitale:{n:'Occipital bone',sh:'Occipital',f:'Forms the back of the head and the posterior part of the skull base. It has the foramen magnum, where the brainstem continues into the spinal cord, and the occipital condyles that articulate with the atlas.',q:'Which bone has the foramen magnum?',s:'The back of my head is here. I feel more supported.'},
+ sfenoide:{n:'Sphenoid bone',sh:'Sphenoid',f:'An unpaired, butterfly-shaped bone in the middle of the skull base: from the side you only see the greater wing, at the pterion. Its body holds the sella turcica, which houses the pituitary gland.',q:'Which butterfly-shaped bone houses the pituitary gland in the sella turcica?',s:'Tiny out here, but inside I am a butterfly!'},
+ etmoide:{n:'Ethmoid bone',sh:'Ethmoid',f:'A light, spongy bone between the orbits. From the side you see its orbital plate in the medial wall of the orbit. At the top it has the cribriform plate, crossed by the filaments of the olfactory nerve.',q:'Which bone has the cribriform plate crossed by the olfactory nerves?',s:'Now I can smell too. Who made pizza?'},
+ lacrimale:{n:'Lacrimal bone',sh:'Lacrimal',f:'The smallest and most fragile bone of the face, in the medial wall of the orbit. It holds the fossa for the lacrimal sac, from which tears drain into the nose.',q:'Which is the smallest bone of the face, next to the lacrimal sac?',s:'So small… I am moved to tears.'},
+ nasale:{n:'Nasal bone',sh:'Nasal',f:'Thin paired bones that form the bridge of the nose. The rest of the nose is cartilage, which is missing in a dry skull.',q:'Which paired bones form the bridge of the nose?',s:'My nose! No cartilage, but it is a start.'},
+ zigomatico:{n:'Zygomatic bone',sh:'Zygomatic',f:'The cheekbone. It forms the lateral and lower rim of the orbit; its temporal process joins the zygomatic process of the temporal bone to form the zygomatic arch.',q:'Which bone forms the cheekbone?',s:'Cheekbones like a model!'},
+ mascellare:{n:'Maxilla',f:'A paired bone that carries the upper teeth and forms most of the hard palate. It contains the maxillary sinus, the largest of the paranasal sinuses. Below the orbit it has the infraorbital foramen.',q:'Which bone carries the upper teeth and the largest paranasal sinus?',s:'Upper teeth: present!'},
+ mandibola:{n:'Mandible',f:'The only movable bone of the skull (apart from the ear ossicles): it articulates with the temporal bone at the temporomandibular joint. It is the strongest bone of the face; at the front it has the two mental foramina.',q:'Which is the only skull bone joined to the others by a movable joint?',s:'At last I can talk… and chew!'},
+ vomere:{n:'Vomer',f:'A thin, unpaired bone shaped like a ploughshare: it forms the lower and back part of the nasal septum. At the top it meets the perpendicular plate of the ethmoid; at the front the septum continues as cartilage.',q:'Which bone forms the lower and back part of the nasal septum?',s:'Straight septum, no deviation!'},
+ cornetto:{n:'Inferior nasal concha',sh:'Inf. concha',f:'A separate paired bone on the lateral wall of the nasal cavity. The superior and middle conchae, by contrast, are parts of the ethmoid. The nasolacrimal duct opens below the inferior concha.',q:'Which separate paired bone lies low on the lateral wall of the nasal cavity?',s:'Conchae in place: the air flows nicely.'}
+};
+const VE={
+ lat:{title:'left lateral view · the face looks to the left',
+  intro:'Drag each bone from the tray to its place on the outline: if it is close enough it snaps into place. Without names and guide outlines it is much harder.',
+  extra:'In this view you see 11 bones. The sphenoid and ethmoid lie mostly inside the skull: here you only see the greater wing of the sphenoid and the orbital plate of the ethmoid.',
+  sut:[['Coronal','frontal + parietal','Separates the frontal bone from the parietals and crosses the vault from side to side. Where it meets the sagittal suture is the bregma, site of the anterior fontanelle in the newborn.'],
+   ['Squamous','parietal + temporal','Joins the parietal to the squamous part of the temporal bone. Its edges are bevelled and overlap like scales: that is why it is less serrated than the others.'],
+   ['Parietomastoid','parietal + temporal','Posterior continuation of the squamous suture: it joins the parietal to the mastoid part of the temporal bone and reaches the asterion.'],
+   ['Lambdoid','parietal + occipital','Joins the parietals to the occipital bone; seen from behind it has the shape of the Greek letter lambda (λ).'],
+   ['Occipitomastoid','occipital + temporal','Joins the occipital bone to the mastoid process of the temporal bone, below the asterion.'],
+   ['Frontozygomatic','frontal + zygomatic','On the lateral rim of the orbit, between the zygomatic process of the frontal bone and the frontal process of the zygomatic bone. You can feel it under the tail of the eyebrow.'],
+   ['Zygomaticotemporal','zygomatic + temporal','In the middle of the zygomatic arch: the temporal process of the zygomatic bone meets the zygomatic process of the temporal bone.'],
+   ['Zygomaticomaxillary','zygomatic + maxilla','Joins the zygomatic bone to the maxilla, below the orbit. A typical site of cheekbone fractures.'],
+   ['Nasomaxillary','nasal + maxilla','Joins the nasal bone to the frontal process of the maxilla.'],
+   ['Frontonasal','frontal + nasal','Joins the frontal bone to the nasal bones. Its midpoint is the nasion, at the root of the nose.'],
+   ['Bregma','coronal × sagittal','Where the coronal suture meets the sagittal suture. In the newborn this is the anterior (bregmatic) fontanelle, which closes at around 18–24 months.'],
+   ['Lambda','sagittal × lambdoid','Where the sagittal suture meets the lambdoid suture. In the newborn this is the posterior fontanelle, which closes in the first 2–3 months.'],
+   ['Pterion','frontal, parietal, sphenoid, temporal','H-shaped area where the frontal, parietal, greater wing of the sphenoid and temporal bones meet (sphenofrontal, sphenoparietal and sphenosquamous sutures). The bone is thin and the middle meningeal artery runs beneath it: a blow here can cause an epidural haematoma.'],
+   ['Asterion','parietal, occipital, temporal','Where the lambdoid, parietomastoid and occipitomastoid sutures meet: parietal, occipital and temporal bones.']]},
+ fro:{title:'frontal view · the right side of the skull is on your left',
+  intro:'Same game, from the front. Paired bones are marked R and L: these are the sides of the skull, not yours. The right side of the skull is on your left, as when you look someone in the face.',
+  extra:'In this view you see 17 pieces: 12 paired bones (6 pairs) and 5 unpaired. The sphenoid and the ethmoid are one piece each, even though you see separate parts of them.',
+  bf:{sfenoide:'A single butterfly-shaped bone: at the sides you see the greater wings (temple and lateral wall of the orbit). In the orbit, the optic canal (the small hole) runs through the lesser wing and lets the optic nerve in. In the body, the sella turcica houses the pituitary gland.',
+   etmoide:'From the front you see three parts of the same bone: the perpendicular plate (upper part of the nasal septum), the middle conchae on either side of it and the orbital plates in the medial wall of the orbits. At the top, hidden, is the cribriform plate for the olfactory nerves.'},
+  sut:[['Sagittal','parietal + parietal','Runs along the midline of the vault between the two parietals; from the front you only see its start. Its premature closure is the most common craniosynostosis (scaphocephaly: a long, narrow head).'],
+   ['Coronal','frontal + parietals','Separates the frontal bone from the parietals. It meets the sagittal suture at the bregma, the anterior fontanelle of the newborn.'],
+   ['Squamous','parietal + temporal','Joins the parietal to the squamous part of the temporal bone, with bevelled edges overlapping like scales.'],
+   ['Metopic','right + left half of the frontal','Divides the two halves of the frontal bone in the newborn and usually closes between 3 and 9 months (dashed: in adults it is usually gone). In a small share of adults it stays open.'],
+   ['Frontonasal','frontal + nasals','Joins the frontal bone to the nasal bones. Its midpoint is the nasion, at the root of the nose.'],
+   ['Internasal','nasal + nasal','On the midline, between the two nasal bones: the bony bridge of the nose.'],
+   ['Nasomaxillary','nasal + maxilla','Joins each nasal bone to the frontal process of the maxilla.'],
+   ['Intermaxillary','maxilla + maxilla','On the midline between the two maxillae, from the anterior nasal spine down to the incisors; it continues in the palate as the median palatine suture.'],
+   ['Frontozygomatic','frontal + zygomatic','On the lateral rim of the orbit: you can feel it under the tail of the eyebrow.'],
+   ['Zygomaticomaxillary','zygomatic + maxilla','Joins the zygomatic bone to the maxilla below the orbit, near the infraorbital foramen.'],
+   ['Zygomaticotemporal','zygomatic + temporal','In the zygomatic arch, where the temporal process of the zygomatic bone meets the zygomatic process of the temporal bone.'],
+   ['Sphenofrontal','sphenoid + frontal','Between the greater wing of the sphenoid and the frontal bone, in the pterion area.'],
+   ['Sphenozygomatic','sphenoid + zygomatic','Between the greater wing of the sphenoid and the zygomatic bone, in the lateral wall of the orbit.'],
+   ['Sphenosquamous','sphenoid + temporal','Between the greater wing of the sphenoid and the squamous part of the temporal bone, at the temple.']]}
+};
+const vt=k=>EN()?VE[V][k]:view[k];
+const sutT=(it,i)=>EN()?{n:VE[V].sut[i][0],j:VE[V].sut[i][1],f:VE[V].sut[i][2]}:it;
+function applyStatic(){
+  const t=TX[LANG];document.documentElement.lang=LANG;document.title=t.doc;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.ia]));
+  document.querySelectorAll('[data-it]').forEach(e=>e.title=t[e.dataset.it]);
+  $('bLang').textContent=t.lang;
+}
+
+
+/* ---------- stato ---------- */
+const svg=$('svg'),P=$('pieces'),G=$('ghosts'),LB=$('labs'),SU=$('sut'),LG=$('legend');
+let V='lat',view,bones=[],st={},phase='build',moves=0,hints=0,t0=0,timer=null,sound=true,drag=null,portrait=null,sutOn=false,sel=-1;
+const SNAP=22;
+const tray=()=>portrait?{x:12,y:560,w:536,h:540}:{x:530,y:12,w:498,h:536};
+const full=b=>EN()?(b.side?(b.side==='dx'?'Right ':'Left '):'')+b.F.n:b.F.n+(b.side?(b.side==='dx'?' destro':' sinistro'):'');
+const ar=b=>EN()?'the '+full(b).toLowerCase():b.F.a+(b.F.a.endsWith("'")?'':' ')+full(b).toLowerCase();
+
+/* audio */
+let ac=null;
+function tone(f,d,type='sine',v=.15,delay=0){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sSnap=()=>{tone(660,.12,'triangle');tone(990,.18,'triangle',.12,.08)};
+const sBad=()=>tone(140,.25,'sawtooth',.08);
+const sPick=()=>tone(420,.05,'square',.04);
+const sWin=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.13,i*.12));
+const say=t=>$('say').textContent=t;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- costruzione ---------- */
+function build(){
+  view=VIEWS[V];bones=view.bones;
+  $('silh').setAttribute('d',view.sil);
+  $('cav').innerHTML=view.holes.map(d=>`<path d="${d}" class="hole"/>`).join('');
+  G.innerHTML='';P.innerHTML='';LB.innerHTML='';
+  bones.forEach(b=>{
+    b.F=EN()?{...F[b.t],sh:undefined,...FE[b.t]}:F[b.t];
+    b.lab=(b.F.sh||b.F.n)+(b.side?' '+(EN()?(b.side==='dx'?'R':'L'):b.side):'');
+    const gh=document.createElementNS(NS,'path');gh.setAttribute('d',b.d);gh.setAttribute('class','ghost');G.appendChild(gh);b.gh=gh;
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','piece');g.dataset.id=b.id;
+    g.innerHTML=`<path d="${b.d}" fill="${b.F.c}" class="b"/><path d="${b.d}" fill="url(#grain)" pointer-events="none"/>${b.x||''}`;
+    P.appendChild(g);b.g=g;
+    const bb=g.querySelector('path').getBBox();b.bb=bb;b.cx=bb.x+bb.width/2;b.cy=bb.y+bb.height/2;
+    const l=document.createElementNS(NS,'g');l.setAttribute('class','lab');
+    l.innerHTML='<rect rx="5"/><text text-anchor="middle"></text>';l.querySelector('text').textContent=b.lab;
+    LB.appendChild(l);b.lg=l;
+  });
+  $('viewT').textContent=vt('title');$('sTot').textContent=bones.length;
+  buildSut();
+}
+function sizeLabels(){
+  bones.forEach(b=>{const t=b.lg.querySelector('text'),r=b.lg.querySelector('rect');
+    const fs=parseFloat(getComputedStyle(t).fontSize)||12,w=t.getComputedTextLength();
+    t.setAttribute('y',fs*.36);r.setAttribute('x',-w/2-5);r.setAttribute('y',-fs*.72);r.setAttribute('width',w+10);r.setAttribute('height',fs*1.44)});
+}
+function setPos(b){
+  const s=st[b.id],k=s.k;
+  b.g.setAttribute('transform',k===1?`translate(${s.dx},${s.dy})`:`translate(${s.dx+b.cx},${s.dy+b.cy}) scale(${k}) translate(${-b.cx},${-b.cy})`);
+  const ly=(s.placed||k!==1)?0:(b.ly||0);
+  b.lg.setAttribute('transform',`translate(${b.cx+s.dx},${b.cy+s.dy+ly})`);
+  b.lg.classList.toggle('hide',s.placed);
+}
+function scatter(list){
+  const r=tray(),n=list.length;if(!n)return;
+  const cols=3,rows=Math.ceil(n/cols),cw=(r.w-16)/cols,ch=(r.h-44)/rows,sl=[];
+  for(let i=0;i<cols*rows;i++)sl.push({x:r.x+8+(i%cols+.5)*cw,y:r.y+38+((i/cols|0)+.5)*ch});
+  shuffle(sl);
+  [...list].sort((a,b)=>b.bb.width*b.bb.height-a.bb.width*a.bb.height).forEach((b,i)=>{
+    const s=sl[i],k=Math.max(.3,Math.min(1,cw*.92/(b.bb.width*K),ch*.82/(b.bb.height*K)));
+    const lx=(s.x-OX)/K,ly=(s.y-OY)/K;
+    st[b.id]={dx:lx-b.cx+(Math.random()*8-4),dy:ly-b.cy+(Math.random()*6-3),k,k0:k,placed:false};
+    P.appendChild(b.g);setPos(b);
+  });
+}
+
+/* ---------- suture ---------- */
+function buildSut(){
+  SU.innerHTML='';
+  view.sut.forEach((it,i)=>{
+    let anc;it.els=[];
+    if(it.d){
+      const ds=it.both?[it.d,mir(it.d)]:[it.d];
+      ds.forEach(d=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','sline'+(it.dash?' dash':''));SU.appendChild(p);it.els.push(p)});
+      const main=it.els[it.side==='sx'?1:0],L=main.getTotalLength(),q=main.getPointAtLength(L/2);anc=[q.x,q.y];
+    }else{
+      anc=it.pt;const dmd=document.createElementNS(NS,'path');dmd.setAttribute('d',`M${anc[0]},${anc[1]-5} l5,5 -5,5 -5,-5 Z`);dmd.setAttribute('class','dia');SU.appendChild(dmd);
+    }
+    const m=it.m||anc;
+    if(it.m){const ln=document.createElementNS(NS,'line');ln.setAttribute('x1',anc[0]);ln.setAttribute('y1',anc[1]);ln.setAttribute('x2',m[0]);ln.setAttribute('y2',m[1]);ln.setAttribute('class','lead');SU.insertBefore(ln,SU.firstChild)}
+    const mk=document.createElementNS(NS,'g');mk.setAttribute('class','mk'+(it.pt?' pt':''));mk.dataset.i=i;
+    mk.innerHTML=`<circle cx="${m[0]}" cy="${m[1]}" r="7.5"/><text x="${m[0]}" y="${m[1]+3.5}">${i+1}</text>`;
+    SU.appendChild(mk);it.mk=mk;
+  });
+  buildLegend();
+}
+function buildLegend(){
+  const r=tray(),n=view.sut.length,rh=Math.min(portrait?36:34,(r.h-56)/n),x=r.x+18,y0=r.y+46;
+  LG.innerHTML=view.sut.map((it,i)=>`<g class="lrow${it.pt?' pt':''}" data-i="${i}"><rect class="hit" x="${r.x+6}" y="${y0+i*rh-rh/2}" width="${r.w-12}" height="${rh}" rx="8"/><circle cx="${x+10}" cy="${y0+i*rh}" r="${portrait?11:10}"/><text class="n" x="${x+10}" y="${y0+i*rh+4}">${i+1}</text><text class="t" x="${x+30}" y="${y0+i*rh+5}">${sutT(it,i).n}<tspan class="j"> · ${sutT(it,i).j}</tspan></text></g>`).join('');
+  if(sel>=0)select(sel,true);
+}
+function select(i,quiet){
+  sel=i;const it=view.sut[i];
+  view.sut.forEach(s=>{s.els.forEach(e=>e.classList.remove('hi'));s.mk.classList.remove('hi')});
+  LG.querySelectorAll('.lrow').forEach(r=>r.classList.toggle('hi',+r.dataset.i===i));
+  it.els.forEach(e=>{e.classList.add('hi');SU.appendChild(e)});it.mk.classList.add('hi');SU.appendChild(it.mk);
+  const tt=sutT(it,i);
+  $('iName').textContent=EN()?(it.pt?'Landmark: '+tt.n:tt.n+' suture'):(it.pt?'Punto: ':'Sutura ')+(it.pt?tt.n:tt.n.toLowerCase());
+  $('iFact').textContent=tt.f;$('iExtra').textContent=(it.pt?L('Si incontrano: ','Meeting here: '):L('Unisce: ','Joins: '))+tt.j+'.';
+  if(!quiet)tone(880,.08,'triangle',.06);
+}
+SU.addEventListener('pointerdown',e=>{const m=e.target.closest('.mk');if(m){e.stopPropagation();select(+m.dataset.i)}});
+LG.addEventListener('pointerdown',e=>{const r=e.target.closest('.lrow');if(r)select(+r.dataset.i)});
+function showSut(on){
+  sutOn=on;SU.classList.toggle('off',!on);LG.classList.toggle('off',!on);
+  $('bSut').classList.toggle('on',on);$('bSut').setAttribute('aria-pressed',on);
+  $('trayT').textContent=on?L('suture e punti di repere: tocca un numero','sutures and landmarks: tap a number'):L('vassoio delle ossa','tray of bones');
+  if(on){say(L('Le cuciture del mio cranio! Toccane una.','The seams of my skull! Tap one.'));if(sel<0)select(0,true)}else{sel=-1;view.sut.forEach(s=>{s.els.forEach(e=>e.classList.remove('hi'));s.mk.classList.remove('hi')})}
+}
+
+/* ---------- layout ---------- */
+function layout(force){
+  const p=$('board').clientWidth<700;if(p===portrait&&!force)return;portrait=p;
+  svg.setAttribute('viewBox',p?'0 0 560 1112':'0 0 1040 560');svg.classList.toggle('portrait',p);
+  const r=tray(),R=$('trayR');R.setAttribute('x',r.x);R.setAttribute('y',r.y);R.setAttribute('width',r.w);R.setAttribute('height',r.h);
+  $('trayT').setAttribute('x',r.x+r.w/2);$('trayT').setAttribute('y',r.y+26);
+  $('viewT').setAttribute('x',20);$('viewT').setAttribute('y',p?548:546);
+  sizeLabels();
+  if(bones.length&&Object.keys(st).length)scatter(bones.filter(b=>!st[b.id].placed));
+  buildLegend();
+}
+new ResizeObserver(()=>layout()).observe($('board'));
+
+/* ---------- partita ---------- */
+function newGame(){
+  phase='build';moves=0;hints=0;t0=Date.now();clearInterval(timer);timer=setInterval(tick,500);
+  $('win').classList.remove('show');showSut(false);$('bSut').disabled=true;$('bQuiz2').disabled=true;
+  st={};scatter(bones);
+  $('quizQ').textContent=L('Si sblocca quando il cranio è completo: 8 domande, rispondi cliccando sull\'osso giusto (anche con le suture visibili).','Unlocks when the skull is complete: 8 questions, answer by clicking the right bone (sutures can stay visible).');
+  $('quizQ').className='muted';$('qScore').textContent=0;$('qNum').textContent='–';
+  $('iName').textContent=L('Come si gioca','How to play');$('iFact').textContent=vt('intro');$('iExtra').textContent=vt('extra');
+  say(V==='fro'?L('Ora guardami in faccia… e rimettimi insieme!','Now look me in the face… and put me back together!'):(EN()?['Hi, I\'m Yorick! I fell to pieces… will you put me back together?','In pieces again. What a day.','Come on, I trust your hands!']:['Ciao, sono Yorick! Mi sono smontato… mi rimetti insieme?','Di nuovo a pezzi. Che giornataccia.','Coraggio, ho fiducia nelle tue mani!'])[Math.random()*3|0]);
+  upd();
+}
+function tick(){const s=Math.floor((Date.now()-t0)/1000);$('sTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function upd(){
+  const n=bones.filter(b=>st[b.id]&&st[b.id].placed).length;
+  $('sPlaced').textContent=n;$('sMoves').textContent=moves;$('sHints').textContent=hints;
+  $('chips').innerHTML=bones.map(b=>`<span class="chip ${st[b.id]&&st[b.id].placed?'done':''}">${b.lab}</span>`).join('');
+  return n;
+}
+const byId=id=>bones.find(b=>b.id===id);
+function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(P.getScreenCTM().inverse())}
+
+P.addEventListener('pointerdown',e=>{
+  const g=e.target.closest('.piece');if(!g)return;const b=byId(g.dataset.id);
+  if(phase==='quiz'){answer(b);return}
+  if(phase!=='build'||st[b.id].placed)return;
+  e.preventDefault();const p=pt(e),s=st[b.id];
+  P.appendChild(g);
+  s.k=1;s.dx=p.x-b.cx;s.dy=p.y-b.cy;setPos(b);
+  drag={b,id:e.pointerId};
+  try{g.setPointerCapture(e.pointerId)}catch(_){}
+  g.classList.add('drag');sPick();
+});
+P.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;const p=pt(e),b=drag.b,s=st[b.id];
+  s.dx=p.x-b.cx;s.dy=p.y-b.cy;setPos(b);
+  const near=Math.hypot(s.dx,s.dy)<SNAP*2.5;
+  $('eyeL').setAttribute('cx',near?24:20);$('eyeR').setAttribute('cx',near?42:38);
+});
+function drop(e){
+  if(!drag||e.pointerId!==drag.id)return;const b=drag.b,s=st[b.id];drag=null;
+  b.g.classList.remove('drag');moves++;
+  if(Math.hypot(s.dx,s.dy)<SNAP){
+    s.dx=0;s.dy=0;s.placed=true;setPos(b);b.g.classList.add('placed');
+    P.insertBefore(b.g,P.firstChild);
+    bones.filter(x=>st[x.id].placed&&x.bb.width*x.bb.height<1600).forEach(x=>P.appendChild(x.g));
+    bones.filter(x=>!st[x.id].placed).forEach(x=>P.appendChild(x.g));
+    sSnap();say(b.F.s);showInfo(b);
+    if(upd()===bones.length)finish();
+    return;
+  }
+  const cx=b.cx+s.dx,cy=b.cy+s.dy,X=cx*K+OX,Y=cy*K+OY,r=tray();
+  if(X>r.x&&X<r.x+r.w&&Y>r.y&&Y<r.y+r.h){s.k=s.k0;setPos(b)}
+  else{
+    sBad();
+    const other=bones.find(o=>o!==b&&!st[o.id].placed&&Math.hypot(o.cx-cx,o.cy-cy)<26);
+    if(b.side&&Math.hypot(600-b.cx-cx,b.cy-cy)<30)say(L(`Lato sbagliato! Questo è ${ar(b)}: va dall'altra parte.`,`Wrong side! This is ${ar(b)}: it goes on the other side.`));
+    else if(other)say(L(`Ehm, lì ci va ${ar(other)}, non ${ar(b)}!`,`Erm, that is where ${ar(other)} goes, not ${ar(b)}!`));
+    else say((EN()?['Close… but not quite there.','Ouch! That is not its place.','Getting warmer!']:['Quasi… ma non proprio lì.','Ahi! Non è il suo posto.','Fuochino!'])[Math.random()*3|0]);
+  }
+  upd();
+}
+P.addEventListener('pointerup',drop);P.addEventListener('pointercancel',drop);
+
+function showInfo(b){$('iName').textContent=full(b);$('iFact').textContent=(EN()?VE[V].bf&&VE[V].bf[b.t]:b.f)||b.F.f;$('iExtra').textContent=b.side?(EN()?'Remember: the '+(b.side==='dx'?'right':'left')+' side of the skull, i.e. on your '+(b.side==='dx'?'left':'right')+' in this view.':'Ricorda: '+(b.side==='dx'?'destro':'sinistro')+' del cranio, cioè alla tua '+(b.side==='dx'?'sinistra':'destra')+' in questa vista.'):''}
+
+$('bHint').onclick=()=>{
+  if(phase!=='build')return;const left=bones.filter(b=>!st[b.id].placed);if(!left.length)return;
+  const b=left[Math.random()*left.length|0];hints++;upd();
+  b.gh.classList.remove('flash');void b.gh.getBBox();b.gh.classList.add('flash');
+  setTimeout(()=>b.gh.classList.remove('flash'),1600);
+  b.g.classList.add('good');setTimeout(()=>b.g.classList.remove('good'),1600);
+  say(L(`Guarda il contorno che lampeggia: lì va ${ar(b)}.`,`Look at the flashing outline: that is where ${ar(b)} goes.`));showInfo(b);
+};
+function toggle(btn,fn){btn.onclick=()=>{const on=!btn.classList.contains('on');btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);fn(on)}}
+toggle($('bLabels'),on=>LB.classList.toggle('nolabels',!on));
+toggle($('bGhost'),on=>G.classList.toggle('off',!on));
+toggle($('bSound'),on=>sound=on);
+$('bSut').onclick=()=>{if(!$('bSut').disabled)showSut(!sutOn)};
+$('bNew').onclick=newGame;
+function setView(v){if(v===V)return;V=v;
+  $('vLat').classList.toggle('on',v==='lat');$('vLat').setAttribute('aria-pressed',v==='lat');
+  $('vFro').classList.toggle('on',v==='fro');$('vFro').setAttribute('aria-pressed',v==='fro');
+  sel=-1;build();sizeLabels();newGame()}
+$('vLat').onclick=()=>setView('lat');$('vFro').onclick=()=>setView('fro');
+
+function finish(){
+  clearInterval(timer);phase='done';sWin();$('bSut').disabled=false;$('bQuiz2').disabled=false;
+  const s=Math.floor((Date.now()-t0)/1000),labels=$('bLabels').classList.contains('on'),ghost=$('bGhost').classList.contains('on');
+  let stars=3;if(hints>2)stars--;if(moves>bones.length+8)stars--;if(s>(V==='fro'?360:240))stars--;stars=Math.max(1,stars);
+  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
+  $('winTxt').textContent=EN()?`${$('sTime').textContent} minutes, ${moves} moves, ${hints} hints${!labels&&!ghost?' — and with no names or outlines, well done!':'.'} Now you can look at the sutures.`:`${$('sTime').textContent} minuti, ${moves} mosse, ${hints} aiuti${!labels&&!ghost?' — e senza nomi né contorni, complimenti!':'.'} Ora puoi vedere le suture.`;
+  $('win').classList.add('show');say(L('Eccomi tutto intero! Grazie, chirurgo.','All in one piece! Thank you, surgeon.'));
+}
+$('bClose').onclick=()=>$('win').classList.remove('show');
+$('bShowSut').onclick=()=>{$('win').classList.remove('show');showSut(true)};
+
+/* ---------- quiz ---------- */
+let qs=[],qi=0,score=0,lock=false;
+$('bQuiz2').onclick=()=>$('bQuiz').onclick();
+$('bQuiz').onclick=()=>{
+  $('win').classList.remove('show');phase='quiz';qi=0;score=0;
+  const types=shuffle([...new Set(bones.map(b=>b.t))]);
+  qs=types.map(t=>({q:EN()?FE[t].q:F[t].q,ok:b=>b.t===t}));
+  if(V==='fro'){const sides=shuffle(bones.filter(b=>b.side)).slice(0,2);
+    qs=shuffle(qs.slice(0,6).concat(sides.map(b=>({q:L(`Clicca ${ar(b)}. Attenzione: è il lato del cranio, non il tuo!`,`Click ${ar(b)}. Careful: it is the skull's side, not yours!`),ok:x=>x===b}))))}
+  else qs=qs.slice(0,8);
+  ask();
+  $('quizQ').scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+function ask(){$('qNum').textContent=(qi+1)+'/8';$('qScore').textContent=score;$('quizQ').className='';$('quizQ').textContent=qs[qi].q;say(L('Clicca sull\'osso giusto. Niente suggerimenti, eh!','Click the right bone. No prompting, mind!'));lock=false}
+function answer(b){
+  if(lock)return;lock=true;const q=qs[qi],good=bones.filter(q.ok);
+  if(q.ok(b)){score++;sSnap();b.g.classList.add('good');say(L('Esatto: ','Correct: ')+ar(b)+'!')}
+  else{sBad();b.g.classList.add('bad');good.forEach(x=>x.g.classList.add('good'));say(L(`No, quello è ${ar(b)}. Era ${ar(good[0])}${good.length>1?' (o il gemello)':''}.`,`No, that is ${ar(b)}. It was ${ar(good[0])}${good.length>1?' (or its twin)':''}.`))}
+  showInfo(good[0]);$('qScore').textContent=score;
+  setTimeout(()=>{bones.forEach(x=>x.g.classList.remove('good','bad'));qi++;
+    if(qi<8)ask();else{phase='done';$('quizQ').textContent=EN()?`Quiz over: ${score}/8. ${score===8?'Textbook anatomy!':score>=6?'Great work!':'Rebuild the skull and try again!'}`:`Quiz finito: ${score}/8. ${score===8?'Da manuale di anatomia!':score>=6?'Ottimo lavoro!':'Rifai il cranio e riprova!'}`;$('qNum').textContent='8/8';say(score>=6?L('Mi conosci meglio di me stesso!','You know me better than I know myself!'):L('Ripassiamo insieme? Io ho tempo… tutta l\'eternità.','Shall we revise together? I have time… all eternity.'));if(score===8)sWin()}
+  },1600);
+}
+
+function setLang(l){LANG=l;try{localStorage.setItem('skullLang',l)}catch(e){}applyStatic();sel=-1;build();layout(true);newGame()}
+$('bLang').onclick=()=>setLang(EN()?'it':'en');
+applyStatic();build();layout(true);newGame();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sizeLabels);
+}
+</script>
+</body>
+</html>

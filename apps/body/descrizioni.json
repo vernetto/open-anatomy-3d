@@ -1,0 +1,1210 @@
+{
+"Frontalis muscle": {
+"o": "aponeurosi epicranica",
+"i": "cute delle sopracciglia e della radice del naso",
+"a": "solleva le sopracciglia e corruga la fronte in senso orizzontale",
+"n": "nervo facciale (rami temporali)",
+"d": "Ventre anteriore del muscolo epicranico, un muscolo mimico."
+},
+"Occipitalis muscle": {
+"o": "linea nucale suprema dell'osso occipitale",
+"i": "aponeurosi epicranica",
+"a": "tira indietro il cuoio capelluto",
+"n": "nervo facciale (ramo auricolare posteriore)"
+},
+"Orbital part of orbicularis oculi": {
+"o": "margine mediale dell'orbita",
+"i": "fibre circolari intorno all'orbita",
+"a": "chiude con forza le palpebre",
+"n": "nervo facciale",
+"d": "Muscolo sfintere della rima palpebrale.",
+"c": "La sua paralisi (paralisi del facciale) impedisce di chiudere l'occhio: la cornea va protetta."
+},
+"Palpebral part of orbicularis oculi": {
+"o": "legamento palpebrale mediale",
+"i": "rafe palpebrale laterale",
+"a": "chiude dolcemente le palpebre (ammiccamento, sonno)",
+"n": "nervo facciale"
+},
+"Orbicularis oris muscle": {
+"o": "fibre dei muscoli vicini e mascella/mandibola",
+"i": "cute e mucosa delle labbra",
+"a": "chiude e protrude le labbra",
+"n": "nervo facciale",
+"d": "Muscolo ad anello delle labbra, fondamentale per parola, suzione e alimentazione."
+},
+"Zygomaticus major muscle": {
+"o": "faccia laterale dell'osso zigomatico",
+"i": "angolo della bocca",
+"a": "tira l'angolo della bocca in alto e in fuori: il sorriso",
+"n": "nervo facciale"
+},
+"Bucinator": {
+"o": "processi alveolari di mascella e mandibola, rafe pterigomandibolare",
+"i": "angolo della bocca",
+"a": "comprime le guance contro i denti, aiuta la masticazione e il soffio",
+"n": "nervo facciale",
+"d": "Muscolo della guancia: tiene il cibo tra i denti durante la masticazione."
+},
+"Temporalis muscle": {
+"o": "fossa temporale e fascia temporale",
+"i": "processo coronoideo e ramo della mandibola",
+"a": "eleva e retrae la mandibola: chiude la bocca",
+"n": "nervo mandibolare (nervi temporali profondi)",
+"d": "Muscolo masticatorio a ventaglio sul lato del cranio."
+},
+"masseter": {
+"o": "arcata zigomatica",
+"i": "angolo e faccia laterale del ramo della mandibola",
+"a": "eleva la mandibola: è il muscolo più potente della masticazione",
+"n": "nervo mandibolare (nervo masseterino)",
+"d": "Si palpa stringendo i denti, davanti all'angolo della mandibola."
+},
+"Medial pterygoid muscle": {
+"o": "fossa pterigoidea (lamina laterale del processo pterigoideo)",
+"i": "faccia mediale dell'angolo della mandibola",
+"a": "eleva la mandibola e la sposta lateralmente",
+"n": "nervo mandibolare"
+},
+"lateral pterygoid muscle": {
+"o": "grande ala dello sfenoide e lamina laterale del processo pterigoideo",
+"i": "collo del condilo mandibolare e disco dell'ATM",
+"a": "protrude la mandibola e apre la bocca; movimenti laterali",
+"n": "nervo mandibolare",
+"d": "Unico muscolo masticatorio che apre la bocca."
+},
+"Platysma": {
+"o": "fascia della parte superiore del torace",
+"i": "margine della mandibola e cute della parte inferiore del viso",
+"a": "tende la cute del collo, abbassa l'angolo della bocca",
+"n": "nervo facciale (ramo cervicale)",
+"d": "Muscolo sottocutaneo sottile del collo."
+},
+"Sternocleidomastoid muscle": {
+"o": "manubrio dello sterno e terzo mediale della clavicola",
+"i": "processo mastoideo e linea nucale superiore",
+"a": "contrazione di un lato: inclina la testa dallo stesso lato e la ruota dal lato opposto; insieme: flettono il collo; muscolo accessorio della respirazione",
+"n": "nervo accessorio (XI) e rami di C2-C3",
+"d": "Divide il collo nei triangoli anteriore e posteriore; è un repere per la vena giugulare interna e i linfonodi.",
+"c": "Nel torcicollo congenito è retratto. Si attiva nella dispnea come muscolo respiratorio accessorio."
+},
+"Scalenus anterior muscle": {
+"o": "processi trasversi di C3-C6",
+"i": "prima costa (tubercolo scalenico)",
+"a": "eleva la prima costa, inclina il collo",
+"n": "rami anteriori dei nervi cervicali",
+"d": "Tra scaleno anteriore e medio passano il plesso brachiale e l'arteria succlavia: lo spazio interscalenico."
+},
+"Scalenus medius muscle": {
+"o": "processi trasversi di C2-C7",
+"i": "prima costa",
+"a": "eleva la prima costa, inclina il collo",
+"n": "rami anteriori dei nervi cervicali"
+},
+"Digastric muscle": {
+"o": "ventre posteriore: incisura mastoidea; ventre anteriore: fossa digastrica della mandibola",
+"i": "tendine intermedio fissato all'osso ioide",
+"a": "eleva l'osso ioide e abbassa la mandibola",
+"n": "ventre anteriore: nervo miloioideo (V3); ventre posteriore: nervo facciale"
+},
+"Mylohyoid muscle": {
+"o": "linea miloioidea della mandibola",
+"i": "osso ioide e rafe mediano",
+"a": "forma il pavimento della bocca, eleva lo ioide e la lingua",
+"n": "nervo miloioideo (V3)"
+},
+"Sternohyoid muscle": {
+"o": "manubrio dello sterno",
+"i": "corpo dell'osso ioide",
+"a": "abbassa l'osso ioide dopo la deglutizione",
+"n": "ansa cervicale (C1-C3)"
+},
+"Omohyoid muscle": {
+"o": "margine superiore della scapola",
+"i": "corpo dell'osso ioide",
+"a": "abbassa l'osso ioide",
+"n": "ansa cervicale"
+},
+"Genioglossus muscle": {
+"o": "spina mentale della mandibola",
+"i": "lingua e osso ioide",
+"a": "protrude e abbassa la lingua",
+"n": "nervo ipoglosso (XII)",
+"c": "Nel paziente incosciente supino il genioglosso si rilascia e la lingua cade indietro ostruendo le vie aeree: si usa la manovra di sublussazione della mandibola."
+},
+"pectoralis major muscle": {
+"o": "clavicola, sterno, cartilagini costali 1-6, aponeurosi dell'obliquo esterno",
+"i": "cresta del tubercolo maggiore dell'omero",
+"a": "adduce e ruota internamente il braccio; il capo clavicolare lo flette",
+"n": "nervi pettorali laterale e mediale (C5-T1)",
+"d": "Grande muscolo a ventaglio del torace; forma la parete anteriore dell'ascella."
+},
+"Pectoralis minor muscle": {
+"o": "coste 3-5",
+"i": "processo coracoideo della scapola",
+"a": "abbassa e porta in avanti la scapola; muscolo accessorio della respirazione",
+"n": "nervo pettorale mediale"
+},
+"Serratus anterior muscle": {
+"o": "faccia esterna delle prime 8-9 coste",
+"i": "margine mediale della scapola (faccia anteriore)",
+"a": "porta in avanti la scapola e la tiene aderente al torace; con il trapezio la ruota verso l'alto",
+"n": "nervo toracico lungo (C5-C7)",
+"c": "La lesione del nervo toracico lungo causa la scapola alata."
+},
+"Subclavius muscle": {
+"o": "prima costa",
+"i": "faccia inferiore della clavicola",
+"a": "stabilizza la clavicola",
+"n": "nervo succlavio"
+},
+"External intercostal muscles": {
+"o": "margine inferiore della costa sopra",
+"i": "margine superiore della costa sotto (fibre in basso e in avanti)",
+"a": "sollevano le coste nell'inspirazione",
+"n": "nervi intercostali"
+},
+"Internal intercostal muscles": {
+"o": "margine inferiore della costa sopra",
+"i": "margine superiore della costa sotto (fibre in basso e indietro)",
+"a": "abbassano le coste nell'espirazione forzata",
+"n": "nervi intercostali"
+},
+"Diaphragm": {
+"o": "processo xifoideo, faccia interna delle ultime 6 coste, vertebre lombari L1-L3 (pilastri) e legamenti arcuati",
+"i": "centro tendineo",
+"a": "principale muscolo dell'inspirazione: contraendosi si abbassa e aumenta il volume del torace",
+"n": "nervo frenico (C3, C4, C5)",
+"d": "Setto muscolo-tendineo a cupola tra torace e addome; è attraversato da vena cava inferiore (T8), esofago (T10) e aorta (T12).",
+"c": "Una lesione midollare sopra C3-C5 paralizza il diaframma e richiede ventilazione meccanica. L'irritazione del diaframma dà dolore riferito alla spalla."
+},
+"Rectus abdominis muscle": {
+"o": "cresta pubica e sinfisi pubica",
+"i": "cartilagini costali 5-7 e processo xifoideo",
+"a": "flette il tronco, comprime l'addome",
+"n": "nervi intercostali T7-T12",
+"d": "Muscolo a nastro, diviso da intersezioni tendinee e avvolto dalla guaina del retto; i due retti sono uniti dalla linea alba.",
+"c": "La diastasi dei retti, frequente dopo la gravidanza, è un allontanamento dei due muscoli sulla linea alba."
+},
+"External abdominal oblique muscle": {
+"o": "faccia esterna delle ultime 8 coste",
+"i": "cresta iliaca, linea alba, tubercolo pubico (aponeurosi; il margine inferiore forma il legamento inguinale)",
+"a": "flette e ruota il tronco dal lato opposto, comprime l'addome",
+"n": "nervi intercostali T7-T12, ileoipogastrico",
+"d": "Il più superficiale dei muscoli larghi dell'addome: fibre in basso e in avanti, come le mani in tasca."
+},
+"Internal abdominal oblique muscle": {
+"o": "fascia toracolombare, cresta iliaca, legamento inguinale",
+"i": "ultime coste, linea alba, cresta pubica",
+"a": "flette e ruota il tronco dallo stesso lato, comprime l'addome",
+"n": "nervi T7-T12, ileoipogastrico, ileoinguinale"
+},
+"Transversus abdominis muscle": {
+"o": "cartilagini delle ultime 6 coste, fascia toracolombare, cresta iliaca, legamento inguinale",
+"i": "linea alba e cresta pubica",
+"a": "comprime l'addome e stabilizza la colonna lombare come un corsetto",
+"n": "nervi T7-T12, ileoipogastrico, ileoinguinale"
+},
+"Quadratus lumborum muscle": {
+"o": "cresta iliaca e legamento ileolombare",
+"i": "dodicesima costa e processi trasversi di L1-L4",
+"a": "inclina il tronco lateralmente, fissa la dodicesima costa nell'inspirazione",
+"n": "nervo subcostale e rami di L1-L4"
+},
+"trapezius muscle": {
+"o": "linea nucale superiore, legamento nucale, processi spinosi di C7-T12",
+"i": "terzo laterale della clavicola, acromion e spina della scapola",
+"a": "solleva, avvicina alla colonna e abbassa la scapola; ruota la scapola verso l'alto",
+"n": "nervo accessorio (XI)",
+"d": "Grande muscolo triangolare della parte alta del dorso e del collo.",
+"c": "La lesione del nervo accessorio (es. dopo interventi sul collo) fa cadere la spalla."
+},
+"Latissimus dorsi muscle": {
+"o": "processi spinosi T7-L5, fascia toracolombare, cresta iliaca, ultime coste",
+"i": "solco intertubercolare dell'omero",
+"a": "estende, adduce e ruota internamente il braccio: tirarsi su, spingersi con le stampelle",
+"n": "nervo toracodorsale (C6-C8)"
+},
+"Rhomboid major muscle": {
+"o": "processi spinosi T2-T5",
+"i": "margine mediale della scapola",
+"a": "avvicina la scapola alla colonna e la ruota verso il basso",
+"n": "nervo dorsale della scapola"
+},
+"Levator scapulae": {
+"o": "processi trasversi C1-C4",
+"i": "angolo superiore della scapola",
+"a": "solleva la scapola, inclina il collo",
+"n": "nervo dorsale della scapola e nervi cervicali"
+},
+"Erector spinae": {
+"o": "sacro, cresta iliaca, processi spinosi e trasversi",
+"i": "coste, vertebre e cranio",
+"a": "estende la colonna e la inclina lateralmente; mantiene la postura eretta",
+"n": "rami posteriori dei nervi spinali",
+"d": "Tre colonne di muscoli (ileocostale, lunghissimo, spinale) lungo la colonna."
+},
+"Iliocostalis lumborum muscle": {
+"o": "sacro, cresta iliaca, processi spinosi e trasversi",
+"i": "coste, vertebre e cranio",
+"a": "estende la colonna e la inclina lateralmente; mantiene la postura eretta",
+"n": "rami posteriori dei nervi spinali",
+"d": "Parte del muscolo erettore della colonna: Tre colonne di muscoli (ileocostale, lunghissimo, spinale) lungo la colonna."
+},
+"Iliocostalis thoracis muscle": {
+"o": "sacro, cresta iliaca, processi spinosi e trasversi",
+"i": "coste, vertebre e cranio",
+"a": "estende la colonna e la inclina lateralmente; mantiene la postura eretta",
+"n": "rami posteriori dei nervi spinali",
+"d": "Parte del muscolo erettore della colonna: Tre colonne di muscoli (ileocostale, lunghissimo, spinale) lungo la colonna."
+},
+"Iliocostalis colli muscle": {
+"o": "sacro, cresta iliaca, processi spinosi e trasversi",
+"i": "coste, vertebre e cranio",
+"a": "estende la colonna e la inclina lateralmente; mantiene la postura eretta",
+"n": "rami posteriori dei nervi spinali",
+"d": "Parte del muscolo erettore della colonna: Tre colonne di muscoli (ileocostale, lunghissimo, spinale) lungo la colonna."
+},
+"Longissimus thoracis muscle": {
+"o": "sacro, cresta iliaca, processi spinosi e trasversi",
+"i": "coste, vertebre e cranio",
+"a": "estende la colonna e la inclina lateralmente; mantiene la postura eretta",
+"n": "rami posteriori dei nervi spinali",
+"d": "Parte del muscolo erettore della colonna: Tre colonne di muscoli (ileocostale, lunghissimo, spinale) lungo la colonna."
+},
+"Longissimus colli muscle": {
+"o": "sacro, cresta iliaca, processi spinosi e trasversi",
+"i": "coste, vertebre e cranio",
+"a": "estende la colonna e la inclina lateralmente; mantiene la postura eretta",
+"n": "rami posteriori dei nervi spinali",
+"d": "Parte del muscolo erettore della colonna: Tre colonne di muscoli (ileocostale, lunghissimo, spinale) lungo la colonna."
+},
+"Longissimus capitis muscle": {
+"o": "sacro, cresta iliaca, processi spinosi e trasversi",
+"i": "coste, vertebre e cranio",
+"a": "estende la colonna e la inclina lateralmente; mantiene la postura eretta",
+"n": "rami posteriori dei nervi spinali",
+"d": "Parte del muscolo erettore della colonna: Tre colonne di muscoli (ileocostale, lunghissimo, spinale) lungo la colonna."
+},
+"Spinalis thoracis muscle": {
+"o": "sacro, cresta iliaca, processi spinosi e trasversi",
+"i": "coste, vertebre e cranio",
+"a": "estende la colonna e la inclina lateralmente; mantiene la postura eretta",
+"n": "rami posteriori dei nervi spinali",
+"d": "Parte del muscolo erettore della colonna: Tre colonne di muscoli (ileocostale, lunghissimo, spinale) lungo la colonna."
+},
+"Spinalis colli muscle": {
+"o": "sacro, cresta iliaca, processi spinosi e trasversi",
+"i": "coste, vertebre e cranio",
+"a": "estende la colonna e la inclina lateralmente; mantiene la postura eretta",
+"n": "rami posteriori dei nervi spinali",
+"d": "Parte del muscolo erettore della colonna: Tre colonne di muscoli (ileocostale, lunghissimo, spinale) lungo la colonna."
+},
+"Spinalis capitis muscle": {
+"o": "sacro, cresta iliaca, processi spinosi e trasversi",
+"i": "coste, vertebre e cranio",
+"a": "estende la colonna e la inclina lateralmente; mantiene la postura eretta",
+"n": "rami posteriori dei nervi spinali",
+"d": "Parte del muscolo erettore della colonna: Tre colonne di muscoli (ileocostale, lunghissimo, spinale) lungo la colonna."
+},
+"Multifidus lumborum muscle": {
+"o": "sacro, processi mammillari e trasversi",
+"i": "processi spinosi di 2-4 vertebre sopra",
+"a": "stabilizza i singoli segmenti vertebrali, estende e ruota la colonna",
+"n": "rami posteriori dei nervi spinali",
+"c": "Nel mal di schiena cronico il multifido lombare spesso si atrofizza e si attiva in ritardo."
+},
+"Splenius capitis muscle": {
+"o": "legamento nucale e processi spinosi C7-T3",
+"i": "processo mastoideo e linea nucale superiore",
+"a": "estende e ruota la testa dallo stesso lato",
+"n": "rami posteriori dei nervi cervicali"
+},
+"deltoid muscle": {
+"o": "terzo laterale della clavicola, acromion, spina della scapola",
+"i": "tuberosità deltoidea dell'omero",
+"a": "abduce il braccio (porzione media); flette e ruota internamente (anteriore); estende e ruota esternamente (posteriore)",
+"n": "nervo ascellare (C5-C6)",
+"d": "Dà alla spalla il suo profilo arrotondato. Sede comune di iniezione intramuscolare, al centro del muscolo, 2-5 cm sotto l'acromion.",
+"c": "Il nervo ascellare può essere lesionato nelle lussazioni di spalla e nelle fratture del collo chirurgico dell'omero."
+},
+"Supraspinatus muscle": {
+"o": "fossa sovraspinata della scapola",
+"i": "faccetta superiore del tubercolo maggiore",
+"a": "avvia l'abduzione e tiene centrata la testa dell'omero",
+"n": "nervo soprascapolare",
+"c": "È il tendine della cuffia dei rotatori che si lesiona più spesso; il conflitto sottoacromiale dà l'arco doloroso tra 60 e 120 gradi."
+},
+"Infraspinatus muscle": {
+"o": "fossa sottospinata",
+"i": "faccetta media del tubercolo maggiore",
+"a": "ruota esternamente il braccio, stabilizza la spalla",
+"n": "nervo soprascapolare"
+},
+"Teres minor muscle": {
+"o": "margine laterale della scapola",
+"i": "faccetta inferiore del tubercolo maggiore",
+"a": "ruota esternamente il braccio",
+"n": "nervo ascellare"
+},
+"Subscapularis muscle": {
+"o": "fossa sottoscapolare",
+"i": "tubercolo minore dell'omero",
+"a": "ruota internamente il braccio",
+"n": "nervi sottoscapolari superiore e inferiore"
+},
+"Teres major muscle": {
+"o": "angolo inferiore della scapola",
+"i": "cresta del tubercolo minore",
+"a": "adduce, estende e ruota internamente il braccio",
+"n": "nervo sottoscapolare inferiore"
+},
+"biceps brachii": {
+"o": "capo lungo: tubercolo sopraglenoideo; capo breve: processo coracoideo",
+"i": "tuberosità del radio e aponeurosi bicipitale",
+"a": "flette il gomito e supina l'avambraccio; flette la spalla",
+"n": "nervo muscolocutaneo (C5-C6)",
+"d": "Muscolo a due capi del braccio anteriore.",
+"c": "La rottura del capo lungo fa scendere il ventre muscolare (segno di Popeye). Il riflesso bicipitale esplora C5-C6."
+},
+"Biceps brachii muscle": {
+"o": "capo lungo: tubercolo sopraglenoideo; capo breve: processo coracoideo",
+"i": "tuberosità del radio e aponeurosi bicipitale",
+"a": "flette il gomito e supina l'avambraccio; flette la spalla",
+"n": "nervo muscolocutaneo (C5-C6)",
+"d": "Muscolo a due capi del braccio anteriore.",
+"c": "La rottura del capo lungo fa scendere il ventre muscolare (segno di Popeye). Il riflesso bicipitale esplora C5-C6."
+},
+"Brachialis muscle": {
+"o": "metà distale della faccia anteriore dell'omero",
+"i": "tuberosità e processo coronoideo dell'ulna",
+"a": "flette il gomito in qualsiasi posizione dell'avambraccio",
+"n": "nervo muscolocutaneo (e radiale)",
+"d": "Il vero flessore del gomito, sotto il bicipite."
+},
+"Coracobrachialis muscle": {
+"o": "processo coracoideo",
+"i": "faccia mediale dell'omero",
+"a": "flette e adduce il braccio",
+"n": "nervo muscolocutaneo"
+},
+"triceps brachii": {
+"o": "capo lungo: tubercolo sottoglenoideo; capi laterale e mediale: faccia posteriore dell'omero",
+"i": "olecrano dell'ulna",
+"a": "estende il gomito; il capo lungo estende e adduce il braccio",
+"n": "nervo radiale (C6-C8)",
+"c": "Il riflesso tricipitale esplora C7."
+},
+"Triceps brachii muscle": {
+"o": "capo lungo: tubercolo sottoglenoideo; capi laterale e mediale: faccia posteriore dell'omero",
+"i": "olecrano dell'ulna",
+"a": "estende il gomito; il capo lungo estende e adduce il braccio",
+"n": "nervo radiale (C6-C8)",
+"c": "Il riflesso tricipitale esplora C7."
+},
+"Brachioradialis muscle": {
+"o": "cresta sopracondiloidea laterale dell'omero",
+"i": "processo stiloideo del radio",
+"a": "flette il gomito con l'avambraccio in posizione intermedia",
+"n": "nervo radiale",
+"c": "Il riflesso stiloradiale esplora C5-C6."
+},
+"pronator teres": {
+"o": "capo omerale: epicondilo mediale; capo ulnare: processo coronoideo",
+"i": "faccia laterale del radio",
+"a": "prona l'avambraccio e flette il gomito",
+"n": "nervo mediano",
+"d": "Tra i suoi due capi passa il nervo mediano."
+},
+"Flexor carpi radialis": {
+"o": "epicondilo mediale dell'omero",
+"i": "basi del II e III metacarpo",
+"a": "flette e abduce il polso",
+"n": "nervo mediano"
+},
+"Palmaris longus muscle": {
+"o": "epicondilo mediale",
+"i": "aponeurosi palmare",
+"a": "flette il polso",
+"n": "nervo mediano",
+"d": "Manca in circa il 15% delle persone; il suo tendine si usa come innesto."
+},
+"flexor carpi ulnaris": {
+"o": "epicondilo mediale e olecrano",
+"i": "pisiforme, uncinato, V metacarpo",
+"a": "flette e adduce il polso",
+"n": "nervo ulnare"
+},
+"flexor digitorum superficialis": {
+"o": "epicondilo mediale, ulna e radio",
+"i": "falangi medie delle dita 2-5",
+"a": "flette le articolazioni interfalangee prossimali e il polso",
+"n": "nervo mediano"
+},
+"Flexor digitorum profundus": {
+"o": "faccia anteriore dell'ulna e membrana interossea",
+"i": "falangi distali delle dita 2-5",
+"a": "flette le falangi distali (unico muscolo che lo fa)",
+"n": "nervo mediano (dita 2-3) e ulnare (dita 4-5)"
+},
+"Flexor pollicis longus": {
+"o": "faccia anteriore del radio",
+"i": "falange distale del pollice",
+"a": "flette il pollice",
+"n": "nervo interosseo anteriore (mediano)"
+},
+"Pronator quadratus": {
+"o": "quarto distale dell'ulna",
+"i": "quarto distale del radio",
+"a": "prona l'avambraccio",
+"n": "nervo interosseo anteriore"
+},
+"Extensor carpi radialis longus": {
+"o": "cresta sopracondiloidea laterale",
+"i": "base del II metacarpo",
+"a": "estende e abduce il polso",
+"n": "nervo radiale"
+},
+"Extensor digitorum": {
+"o": "epicondilo laterale",
+"i": "espansioni dorsali delle dita 2-5",
+"a": "estende le dita e il polso",
+"n": "nervo interosseo posteriore (radiale)",
+"c": "L'epicondilite laterale («gomito del tennista») è una tendinopatia dell'origine comune degli estensori."
+},
+"extensor carpi ulnaris": {
+"o": "epicondilo laterale e ulna",
+"i": "base del V metacarpo",
+"a": "estende e adduce il polso",
+"n": "nervo interosseo posteriore"
+},
+"Supinator": {
+"o": "epicondilo laterale e cresta del supinatore dell'ulna",
+"i": "terzo prossimale del radio",
+"a": "supina l'avambraccio",
+"n": "nervo radiale (ramo profondo)"
+},
+"Abductor pollicis longus": {
+"o": "faccia posteriore di radio e ulna",
+"i": "base del I metacarpo",
+"a": "abduce ed estende il pollice",
+"n": "nervo interosseo posteriore",
+"c": "Con l'estensore breve del pollice è coinvolto nella tenosinovite di De Quervain."
+},
+"Abductor pollicis brevis": {
+"o": "retinacolo dei flessori, scafoide, trapezio",
+"i": "falange prossimale del pollice",
+"a": "abduce il pollice",
+"n": "nervo mediano (ramo ricorrente)",
+"c": "Si atrofizza nella sindrome del tunnel carpale."
+},
+"Opponens pollicis muscle": {
+"o": "trapezio e retinacolo dei flessori",
+"i": "I metacarpo",
+"a": "oppone il pollice",
+"n": "nervo mediano"
+},
+"adductor pollicis": {
+"o": "capitato, II e III metacarpo",
+"i": "falange prossimale del pollice",
+"a": "adduce il pollice",
+"n": "nervo ulnare",
+"c": "Il segno di Froment indica la sua debolezza nelle lesioni del nervo ulnare."
+},
+"Dorsal interossei muscles of hand": {
+"o": "facce dei metacarpi",
+"i": "falangi prossimali ed espansioni dorsali",
+"a": "abducono le dita",
+"n": "nervo ulnare"
+},
+"Gluteus maximus muscle": {
+"o": "ileo dietro la linea glutea posteriore, sacro, coccige, legamento sacrotuberoso",
+"i": "tratto ileotibiale e tuberosità glutea del femore",
+"a": "estende e ruota esternamente l'anca: alzarsi da seduti, salire le scale",
+"n": "nervo gluteo inferiore (L5-S2)",
+"d": "Il muscolo più voluminoso del corpo.",
+"c": "Nell'iniezione dorsoglutea il rischio è il nervo sciatico, che passa sotto; per questo si preferisce la sede ventroglutea."
+},
+"Gluteus medius muscle": {
+"o": "faccia esterna dell'ileo tra le linee glutee anteriore e posteriore",
+"i": "grande trocantere",
+"a": "abduce l'anca e stabilizza il bacino nell'appoggio su una gamba",
+"n": "nervo gluteo superiore (L4-S1)",
+"d": "Sede dell'iniezione ventroglutea.",
+"c": "La sua debolezza dà il segno e l'andatura di Trendelenburg."
+},
+"Gluteus minimus muscle": {
+"o": "faccia esterna dell'ileo tra le linee glutee anteriore e inferiore",
+"i": "grande trocantere",
+"a": "abduce e ruota internamente l'anca",
+"n": "nervo gluteo superiore"
+},
+"Piriformis muscle": {
+"o": "faccia anteriore del sacro",
+"i": "grande trocantere",
+"a": "ruota esternamente l'anca",
+"n": "nervo per il piriforme (S1-S2)",
+"d": "Esce dal grande forame ischiatico; il nervo sciatico passa di solito sotto di esso."
+},
+"Iliacus muscle": {
+"o": "fossa iliaca",
+"i": "piccolo trocantere (con lo psoas)",
+"a": "flette l'anca",
+"n": "nervo femorale"
+},
+"Psoas major": {
+"o": "corpi e processi trasversi di T12-L5",
+"i": "piccolo trocantere",
+"a": "flette l'anca; flette lateralmente la colonna lombare",
+"n": "rami di L1-L3",
+"d": "Con l'iliaco forma l'ileopsoas, il principale flessore dell'anca."
+},
+"Sartorius muscle": {
+"o": "spina iliaca antero-superiore",
+"i": "faccia mediale della tibia (zampa d'oca)",
+"a": "flette, abduce e ruota esternamente l'anca; flette il ginocchio",
+"n": "nervo femorale",
+"d": "Il muscolo più lungo del corpo."
+},
+"Rectus femoris muscle": {
+"o": "spina iliaca antero-inferiore e margine dell'acetabolo",
+"i": "tuberosità tibiale tramite tendine e legamento rotuleo",
+"a": "estende il ginocchio e flette l'anca",
+"n": "nervo femorale (L2-L4)",
+"d": "Unico capo del quadricipite che attraversa anche l'anca."
+},
+"Vastus lateralis muscle": {
+"o": "grande trocantere e labbro laterale della linea aspra",
+"i": "rotula e tuberosità tibiale tramite il legamento rotuleo",
+"a": "estende il ginocchio",
+"n": "nervo femorale (L2-L4)",
+"d": "Capo del quadricipite femorale."
+},
+"Vastus medialis muscle": {
+"o": "linea intertrocanterica e labbro mediale della linea aspra",
+"i": "rotula e tuberosità tibiale tramite il legamento rotuleo",
+"a": "estende il ginocchio",
+"n": "nervo femorale (L2-L4)",
+"d": "Capo del quadricipite femorale.",
+"c": "Il quadricipite si indebolisce rapidamente dopo interventi al ginocchio; il riflesso rotuleo esplora L3-L4."
+},
+"Vastus intermedius muscle": {
+"o": "faccia anteriore e laterale del femore",
+"i": "rotula e tuberosità tibiale tramite il legamento rotuleo",
+"a": "estende il ginocchio",
+"n": "nervo femorale (L2-L4)",
+"d": "Capo del quadricipite femorale."
+},
+"Gracilis muscle": {
+"o": "ramo inferiore del pube",
+"i": "faccia mediale della tibia (zampa d'oca)",
+"a": "adduce l'anca e flette il ginocchio",
+"n": "nervo otturatorio"
+},
+"Adductor longus": {
+"o": "corpo del pube",
+"i": "labbro mediale della linea aspra",
+"a": "adduce e flette l'anca",
+"n": "nervo otturatorio"
+},
+"Adductor magnus": {
+"o": "ramo ischio-pubico e tuberosità ischiatica",
+"i": "linea aspra e tubercolo degli adduttori",
+"a": "adduce l'anca; la parte ischiatica la estende",
+"n": "nervo otturatorio e componente tibiale dello sciatico"
+},
+"Pectineus muscle": {
+"o": "linea pettinea del pube",
+"i": "linea pettinea del femore",
+"a": "adduce e flette l'anca",
+"n": "nervo femorale (e otturatorio)"
+},
+"biceps femoris": {
+"o": "capo lungo: tuberosità ischiatica; capo breve: linea aspra",
+"i": "testa della fibula",
+"a": "flette il ginocchio ed estende l'anca; ruota esternamente la gamba",
+"n": "nervo sciatico (tibiale e peroneo comune)",
+"d": "Muscolo ischio-crurale laterale."
+},
+"Semitendinosus muscle": {
+"o": "tuberosità ischiatica",
+"i": "faccia mediale della tibia (zampa d'oca)",
+"a": "flette il ginocchio ed estende l'anca",
+"n": "componente tibiale del nervo sciatico",
+"d": "Il suo tendine si usa spesso per ricostruire il crociato anteriore."
+},
+"Semimembranosus muscle": {
+"o": "tuberosità ischiatica",
+"i": "condilo mediale della tibia",
+"a": "flette il ginocchio ed estende l'anca",
+"n": "componente tibiale del nervo sciatico"
+},
+"gastrocnemius": {
+"o": "capi mediale e laterale: condili del femore",
+"i": "tuberosità del calcagno tramite il tendine d'Achille",
+"a": "flessione plantare del piede e flessione del ginocchio",
+"n": "nervo tibiale (S1-S2)",
+"d": "Con il soleo forma il tricipite della sura, il polpaccio.",
+"c": "Il riflesso achilleo esplora S1. La rottura del tendine d'Achille si riconosce con il test di Thompson."
+},
+"Soleus muscle": {
+"o": "testa e faccia posteriore della fibula, linea del soleo della tibia",
+"i": "tuberosità del calcagno (tendine d'Achille)",
+"a": "flessione plantare del piede, mantiene la postura eretta",
+"n": "nervo tibiale",
+"d": "Ricco di vene: con la sua contrazione spinge il sangue verso il cuore (pompa muscolare del polpaccio)."
+},
+"Tibialis anterior muscle": {
+"o": "condilo laterale e faccia laterale della tibia",
+"i": "cuneiforme mediale e base del I metatarso",
+"a": "flessione dorsale e inversione del piede",
+"n": "nervo peroneo profondo (L4-L5)",
+"c": "La sua paralisi (lesione del nervo peroneo) dà il piede cadente."
+},
+"Extensor hallucis longus": {
+"o": "faccia mediale della fibula",
+"i": "falange distale dell'alluce",
+"a": "estende l'alluce, flessione dorsale del piede",
+"n": "nervo peroneo profondo (L5)",
+"c": "La forza dell'estensione dell'alluce esplora la radice L5."
+},
+"Extensor digitorum longus": {
+"o": "condilo laterale della tibia e fibula",
+"i": "falangi medie e distali delle dita 2-5",
+"a": "estende le dita, flessione dorsale del piede",
+"n": "nervo peroneo profondo"
+},
+"Fibularis longus muscle": {
+"o": "testa e faccia laterale della fibula",
+"i": "cuneiforme mediale e base del I metatarso",
+"a": "everte il piede e sostiene gli archi plantari",
+"n": "nervo peroneo superficiale"
+},
+"Fibularis brevis muscle": {
+"o": "faccia laterale della fibula",
+"i": "tuberosità del V metatarso",
+"a": "everte il piede",
+"n": "nervo peroneo superficiale"
+},
+"Tibialis posterior muscle": {
+"o": "membrana interossea, tibia e fibula",
+"i": "tuberosità del navicolare e altre ossa del tarso",
+"a": "inverte il piede, sostiene l'arco plantare interno",
+"n": "nervo tibiale",
+"c": "La sua disfunzione è la causa principale del piede piatto acquisito dell'adulto."
+},
+"Flexor hallucis longus": {
+"o": "faccia posteriore della fibula",
+"i": "falange distale dell'alluce",
+"a": "flette l'alluce, flessione plantare",
+"n": "nervo tibiale"
+},
+"Flexor digitorum longus": {
+"o": "faccia posteriore della tibia",
+"i": "falangi distali delle dita 2-5",
+"a": "flette le dita, flessione plantare",
+"n": "nervo tibiale"
+},
+"Popliteus muscle": {
+"o": "condilo laterale del femore e menisco laterale",
+"i": "faccia posteriore della tibia",
+"a": "sblocca il ginocchio esteso ruotando la tibia internamente",
+"n": "nervo tibiale"
+},
+"Abductor hallucis": {
+"o": "tuberosità del calcagno",
+"i": "falange prossimale dell'alluce",
+"a": "abduce e flette l'alluce, sostiene l'arco",
+"n": "nervo plantare mediale"
+},
+"Flexor digitorum brevis": {
+"o": "tuberosità del calcagno",
+"i": "falangi medie delle dita 2-5",
+"a": "flette le dita",
+"n": "nervo plantare mediale"
+},
+"Levator ani": {
+"o": "corpo del pube, arco tendineo dell'elevatore dell'ano, spina ischiatica",
+"i": "corpo perineale, coccige, legamento anococcigeo",
+"a": "sostiene gli organi pelvici, contribuisce alla continenza",
+"n": "nervo pudendo e rami di S3-S4",
+"d": "Il principale muscolo del pavimento pelvico.",
+"c": "Si indebolisce con gravidanze, parti, età e obesità; l'allenamento del pavimento pelvico è il trattamento di prima linea dell'incontinenza da sforzo."
+},
+"Pubococcygeus muscle": {
+"o": "corpo del pube, arco tendineo dell'elevatore dell'ano, spina ischiatica",
+"i": "corpo perineale, coccige, legamento anococcigeo",
+"a": "sostiene gli organi pelvici, contribuisce alla continenza",
+"n": "nervo pudendo e rami di S3-S4",
+"d": "Parte del muscolo elevatore dell'ano. Il principale muscolo del pavimento pelvico.",
+"c": "Si indebolisce con gravidanze, parti, età e obesità; l'allenamento del pavimento pelvico è il trattamento di prima linea dell'incontinenza da sforzo."
+},
+"Iliococcygeus muscle": {
+"o": "corpo del pube, arco tendineo dell'elevatore dell'ano, spina ischiatica",
+"i": "corpo perineale, coccige, legamento anococcigeo",
+"a": "sostiene gli organi pelvici, contribuisce alla continenza",
+"n": "nervo pudendo e rami di S3-S4",
+"d": "Parte del muscolo elevatore dell'ano. Il principale muscolo del pavimento pelvico.",
+"c": "Si indebolisce con gravidanze, parti, età e obesità; l'allenamento del pavimento pelvico è il trattamento di prima linea dell'incontinenza da sforzo."
+},
+"Pubo-analis muscle": {
+"o": "corpo del pube, arco tendineo dell'elevatore dell'ano, spina ischiatica",
+"i": "corpo perineale, coccige, legamento anococcigeo",
+"a": "sostiene gli organi pelvici, contribuisce alla continenza",
+"n": "nervo pudendo e rami di S3-S4",
+"d": "Parte del muscolo elevatore dell'ano. Il principale muscolo del pavimento pelvico.",
+"c": "Si indebolisce con gravidanze, parti, età e obesità; l'allenamento del pavimento pelvico è il trattamento di prima linea dell'incontinenza da sforzo."
+},
+"Tendinous arch of levator ani": {
+"o": "corpo del pube, arco tendineo dell'elevatore dell'ano, spina ischiatica",
+"i": "corpo perineale, coccige, legamento anococcigeo",
+"a": "sostiene gli organi pelvici, contribuisce alla continenza",
+"n": "nervo pudendo e rami di S3-S4",
+"d": "Parte del muscolo elevatore dell'ano. Il principale muscolo del pavimento pelvico.",
+"c": "Si indebolisce con gravidanze, parti, età e obesità; l'allenamento del pavimento pelvico è il trattamento di prima linea dell'incontinenza da sforzo."
+},
+"External anal sphincter": {
+"o": "corpo perineale e legamento anococcigeo",
+"i": "circonda il canale anale",
+"a": "chiude volontariamente l'ano",
+"n": "nervo pudendo (S2-S4)"
+},
+"Calcaneal tendon": {
+"o": "unione dei tendini del gastrocnemio e del soleo",
+"i": "tuberosità del calcagno",
+"a": "trasmette la forza del tricipite della sura: flessione plantare",
+"d": "Il tendine d'Achille, il più robusto del corpo."
+},
+"Liver": {
+"d": "Il fegato è il più grande organo interno (circa 1,5 kg), nel quadrante superiore destro dell'addome, sotto il diaframma. È diviso in 8 segmenti funzionali secondo Couinaud.",
+"f": "Produce la bile, metabolizza carboidrati, grassi e proteine, sintetizza albumina e fattori della coagulazione, immagazzina glicogeno, vitamine e ferro, detossifica farmaci e sostanze tossiche e trasforma l'ammoniaca in urea.",
+"v": "Riceve sangue dall'arteria epatica (circa 25%) e dalla vena porta (circa 75%); drena nelle vene epatiche e nella vena cava inferiore.",
+"c": "Cirrosi, epatiti e insufficienza epatica si manifestano con ittero, ascite, disturbi della coagulazione ed encefalopatia."
+},
+"Gallbladder": {
+"d": "La cistifellea (colecisti) è un sacco a forma di pera sotto la faccia viscerale del fegato, nella fossa colecistica.",
+"f": "Concentra e immagazzina la bile e la rilascia nel duodeno dopo i pasti, soprattutto grassi, per stimolo della colecistochinina.",
+"c": "I calcoli biliari possono causare colica biliare e colecistite: dolore all'ipocondrio destro, spesso dopo pasti grassi, a volte irradiato alla spalla destra."
+},
+"Bile duct": {
+"d": "Il coledoco nasce dall'unione del dotto epatico comune e del dotto cistico e sbocca nel duodeno, nella papilla maggiore, spesso insieme al dotto pancreatico.",
+"f": "Porta la bile nel duodeno.",
+"c": "Un calcolo nel coledoco causa ittero e può provocare colangite e pancreatite."
+},
+"Pancreas": {
+"d": "Il pancreas è una ghiandola allungata, dietro lo stomaco, con testa nell'ansa duodenale, collo, corpo e coda verso la milza.",
+"f": "È una ghiandola mista: esocrina (succo pancreatico con enzimi digestivi e bicarbonato) ed endocrina (isole di Langerhans: insulina, glucagone, somatostatina).",
+"c": "Pancreatite acuta (spesso da calcoli o alcol), diabete mellito, tumore della testa del pancreas con ittero indolore."
+},
+"Stomach": {
+"d": "Lo stomaco è il tratto più dilatato del tubo digerente, nell'addome superiore a sinistra. Si distinguono cardias, fondo, corpo e parte pilorica.",
+"f": "Immagazzina il cibo, lo mescola e lo digerisce con acido cloridrico e pepsina; produce fattore intrinseco (necessario per la vitamina B12) e ormoni come la gastrina.",
+"v": "Arterie gastriche e gastroepiploiche, rami del tronco celiaco.",
+"c": "Gastrite, ulcera peptica (anche da Helicobacter pylori e antinfiammatori), sanguinamento digestivo superiore con ematemesi o melena."
+},
+"Oesophagus": {
+"d": "L'esofago è un tubo muscolare di circa 25 cm, dalla faringe allo stomaco, dietro la trachea e il cuore; attraversa il diaframma a livello di T10.",
+"f": "Trasporta il bolo alimentare allo stomaco con la peristalsi; lo sfintere esofageo inferiore impedisce il reflusso.",
+"c": "Malattia da reflusso gastroesofageo, varici esofagee nell'ipertensione portale, disfagia."
+},
+"Duodenum": {
+"d": "Il duodeno è la prima parte dell'intestino tenue (circa 25 cm), a forma di C intorno alla testa del pancreas.",
+"f": "Riceve il chimo dallo stomaco, la bile e il succo pancreatico; neutralizza l'acido e inizia la digestione intestinale.",
+"c": "Sede frequente di ulcera peptica."
+},
+"Jejunum": {
+"d": "Digiuno e ileo formano la maggior parte dell'intestino tenue (circa 6 metri in tutto), sospesi al mesentere.",
+"f": "Digestione e assorbimento dei nutrienti grazie a pliche, villi e microvilli; l'ileo terminale assorbe vitamina B12 e sali biliari.",
+"c": "Occlusione intestinale, malattia di Crohn, celiachia."
+},
+"Ascending colon": {
+"d": "Il colon ascendente sale sul lato destro dell'addome dal cieco alla flessura epatica.",
+"f": "Assorbe acqua ed elettroliti e forma le feci."
+},
+"Transverse colon": {
+"d": "Il colon trasverso attraversa l'addome da destra a sinistra, sospeso al mesocolon trasverso.",
+"f": "Assorbimento di acqua; trasporto delle feci."
+},
+"Descending colon": {
+"d": "Il colon discendente scende sul lato sinistro dell'addome dalla flessura splenica al colon sigmoideo.",
+"f": "Assorbimento di acqua; trasporto delle feci."
+},
+"Sigmoid colon": {
+"d": "Il colon sigmoideo ha la forma di una S, nella fossa iliaca sinistra, e continua nel retto.",
+"f": "Accumula le feci prima della defecazione.",
+"c": "Sede tipica della diverticolosi e diverticolite, con dolore in fossa iliaca sinistra."
+},
+"Vermiform appendix": {
+"d": "L'appendice vermiforme è un piccolo tubo cieco che nasce dal cieco, nella fossa iliaca destra.",
+"f": "Contiene tessuto linfatico.",
+"c": "L'appendicite acuta inizia spesso con dolore intorno all'ombelico che migra in fossa iliaca destra (punto di McBurney)."
+},
+"Spleen": {
+"d": "La milza è nell'ipocondrio sinistro, sotto il diaframma, protetta dalle coste 9-11.",
+"f": "Filtra il sangue, elimina i globuli rossi invecchiati, partecipa alle risposte immunitarie e contiene riserve di piastrine.",
+"c": "Si può rompere nei traumi addominali (dolore alla spalla sinistra, segno di Kehr). Dopo la splenectomia aumenta il rischio di infezioni da batteri capsulati: servono vaccinazioni."
+},
+"Kidney": {
+"d": "I reni sono due organi a forma di fagiolo, nel retroperitoneo ai lati della colonna, tra T12 e L3; il destro è più basso per la presenza del fegato.",
+"f": "Filtrano il sangue e producono l'urina, regolano acqua, elettroliti, equilibrio acido-base e pressione arteriosa (renina), producono eritropoietina e attivano la vitamina D.",
+"v": "Arterie renali dall'aorta; vene renali alla vena cava inferiore. Ricevono circa un quinto della gittata cardiaca.",
+"c": "Insufficienza renale acuta e cronica, calcolosi (colica renale), pielonefrite."
+},
+"Renal pelvis": {
+"d": "La pelvi renale è la parte iniziale, dilatata, della via escretrice, nel seno renale; raccoglie l'urina dai calici.",
+"f": "Convoglia l'urina verso l'uretere."
+},
+"Ureter": {
+"d": "Gli ureteri sono due tubi muscolari di circa 25-30 cm che portano l'urina dai reni alla vescica.",
+"f": "Trasportano l'urina con onde peristaltiche.",
+"c": "Un calcolo che si incunea nell'uretere provoca la colica renale, con dolore al fianco irradiato all'inguine."
+},
+"Urinary bladder": {
+"d": "La vescica urinaria è un organo muscolare cavo dietro la sinfisi pubica; quando è piena sale nell'addome.",
+"f": "Raccoglie l'urina e la espelle con la minzione (muscolo detrusore).",
+"c": "Ritenzione urinaria (globo vescicale), infezioni, incontinenza. Il cateterismo vescicale è la principale causa di infezioni urinarie correlate all'assistenza."
+},
+"Urethra": {
+"d": "L'uretra porta l'urina dalla vescica all'esterno; nel maschio è lunga circa 18-20 cm e attraversa la prostata e il pene, nella femmina circa 4 cm.",
+"f": "Conduce l'urina e, nel maschio, anche lo sperma.",
+"c": "Nel cateterismo maschile si raddrizza la curva sollevando il pene; non si forza mai."
+},
+"Trachea": {
+"d": "La trachea è un tubo di circa 10-12 cm sostenuto da anelli cartilaginei a forma di C, dal margine inferiore della laringe (C6) alla carena (circa T4-T5), dove si divide nei bronchi principali.",
+"f": "Conduce l'aria ai polmoni; il muco e le ciglia rimuovono le particelle.",
+"c": "Il bronco principale destro è più verticale e più largo: i corpi estranei inalati e un tubo endotracheale troppo profondo finiscono più spesso a destra."
+},
+"Right main bronchus": {
+"d": "Il bronco principale destro è più corto, più largo e più verticale del sinistro.",
+"f": "Porta l'aria al polmone destro."
+},
+"Left main bronchus": {
+"d": "Il bronco principale sinistro è più lungo e più orizzontale, passa sotto l'arco aortico.",
+"f": "Porta l'aria al polmone sinistro."
+},
+"Superior lobe of right lung": {
+"d": "Lobo superiore del polmone destro. Il polmone destro ha tre lobi separati dalle scissure obliqua e orizzontale; il sinistro due, per lasciare spazio al cuore.",
+"f": "Scambi gassosi: negli alveoli l'ossigeno passa nel sangue e l'anidride carbonica nell'aria.",
+"v": "Le arterie polmonari portano sangue povero di ossigeno; le vene polmonari riportano sangue ossigenato all'atrio sinistro. Le arterie bronchiali nutrono il tessuto.",
+"c": "Polmonite, BPCO, embolia polmonare, pneumotorace. Le basi polmonari si auscultano dietro, sotto la punta della scapola."
+},
+"Middle lobe of right lung": {
+"d": "Lobo medio del polmone destro, presente solo a destra. Il polmone destro ha tre lobi separati dalle scissure obliqua e orizzontale; il sinistro due, per lasciare spazio al cuore.",
+"f": "Scambi gassosi: negli alveoli l'ossigeno passa nel sangue e l'anidride carbonica nell'aria.",
+"v": "Le arterie polmonari portano sangue povero di ossigeno; le vene polmonari riportano sangue ossigenato all'atrio sinistro. Le arterie bronchiali nutrono il tessuto.",
+"c": "Polmonite, BPCO, embolia polmonare, pneumotorace. Le basi polmonari si auscultano dietro, sotto la punta della scapola."
+},
+"Inferior lobe of right lung": {
+"d": "Lobo inferiore del polmone destro. Il polmone destro ha tre lobi separati dalle scissure obliqua e orizzontale; il sinistro due, per lasciare spazio al cuore.",
+"f": "Scambi gassosi: negli alveoli l'ossigeno passa nel sangue e l'anidride carbonica nell'aria.",
+"v": "Le arterie polmonari portano sangue povero di ossigeno; le vene polmonari riportano sangue ossigenato all'atrio sinistro. Le arterie bronchiali nutrono il tessuto.",
+"c": "Polmonite, BPCO, embolia polmonare, pneumotorace. Le basi polmonari si auscultano dietro, sotto la punta della scapola."
+},
+"Superior lobe of left lung": {
+"d": "Lobo superiore del polmone sinistro, con la lingula. Il polmone destro ha tre lobi separati dalle scissure obliqua e orizzontale; il sinistro due, per lasciare spazio al cuore.",
+"f": "Scambi gassosi: negli alveoli l'ossigeno passa nel sangue e l'anidride carbonica nell'aria.",
+"v": "Le arterie polmonari portano sangue povero di ossigeno; le vene polmonari riportano sangue ossigenato all'atrio sinistro. Le arterie bronchiali nutrono il tessuto.",
+"c": "Polmonite, BPCO, embolia polmonare, pneumotorace. Le basi polmonari si auscultano dietro, sotto la punta della scapola."
+},
+"Inferior lobe of left lung": {
+"d": "Lobo inferiore del polmone sinistro. Il polmone destro ha tre lobi separati dalle scissure obliqua e orizzontale; il sinistro due, per lasciare spazio al cuore.",
+"f": "Scambi gassosi: negli alveoli l'ossigeno passa nel sangue e l'anidride carbonica nell'aria.",
+"v": "Le arterie polmonari portano sangue povero di ossigeno; le vene polmonari riportano sangue ossigenato all'atrio sinistro. Le arterie bronchiali nutrono il tessuto.",
+"c": "Polmonite, BPCO, embolia polmonare, pneumotorace. Le basi polmonari si auscultano dietro, sotto la punta della scapola."
+},
+"Epiglottis": {
+"d": "L'epiglottide è una lamina di cartilagine elastica a forma di foglia, sopra l'ingresso della laringe.",
+"f": "Durante la deglutizione si abbassa e protegge le vie aeree dal cibo.",
+"c": "L'epiglottite è un'emergenza delle vie aeree."
+},
+"Tongue": {
+"d": "La lingua è un organo muscolare della bocca, rivestito di mucosa con papille gustative.",
+"f": "Masticazione, deglutizione, gusto e parola.",
+"c": "Nel paziente incosciente la lingua può cadere indietro e ostruire le vie aeree."
+},
+"Thyroid gland": {
+"d": "La tiroide è una ghiandola endocrina a forma di farfalla davanti alla trachea, sotto la cartilagine tiroidea: due lobi uniti dall'istmo.",
+"f": "Produce gli ormoni tiroidei (T3 e T4), che regolano il metabolismo, e la calcitonina.",
+"c": "Ipotiroidismo e ipertiroidismo, gozzo, noduli. Dopo la tiroidectomia si sorvegliano raucedine (nervo laringeo ricorrente) e ipocalcemia (paratiroidi)."
+},
+"Superior parathyroid gland": {
+"d": "Le paratiroidi sono quattro piccole ghiandole sulla faccia posteriore della tiroide.",
+"f": "Producono il paratormone, che aumenta il calcio nel sangue.",
+"c": "Dopo interventi sul collo la loro lesione causa ipocalcemia: formicolii intorno alla bocca e alle dita, crampi, segni di Chvostek e Trousseau."
+},
+"Inferior parathyroid gland": {
+"d": "Le paratiroidi sono quattro piccole ghiandole sulla faccia posteriore della tiroide.",
+"f": "Producono il paratormone, che aumenta il calcio nel sangue.",
+"c": "Dopo interventi sul collo la loro lesione causa ipocalcemia: formicolii intorno alla bocca e alle dita, crampi, segni di Chvostek e Trousseau."
+},
+"Suprarenal gland": {
+"d": "Le ghiandole surrenali sono sopra i reni: la corticale produce cortisolo, aldosterone e androgeni; la midollare adrenalina e noradrenalina.",
+"f": "Risposta allo stress, metabolismo, equilibrio di sodio, potassio e pressione arteriosa.",
+"c": "Insufficienza surrenalica (morbo di Addison), sindrome di Cushing, feocromocitoma. La sospensione brusca di corticosteroidi assunti a lungo può causare una crisi surrenalica."
+},
+"Adenohypophysis": {
+"d": "L'adenoipofisi (ipofisi anteriore) è la parte ghiandolare dell'ipofisi, nella sella turcica.",
+"f": "Produce GH, TSH, ACTH, FSH, LH e prolattina, controllata dall'ipotalamo."
+},
+"Neurohypophysis": {
+"d": "La neuroipofisi (ipofisi posteriore) è una continuazione dell'ipotalamo.",
+"f": "Libera l'ormone antidiuretico (ADH) e l'ossitocina, prodotti nell'ipotalamo.",
+"c": "Il deficit di ADH causa il diabete insipido: urine abbondanti e diluite, per esempio dopo interventi sull'ipofisi o traumi cranici."
+},
+"Pineal gland": {
+"d": "L'epifisi (ghiandola pineale) è una piccola ghiandola del diencefalo.",
+"f": "Produce la melatonina, che regola il ritmo sonno-veglia."
+},
+"Left lobe of thymus": {
+"d": "Il timo è un organo linfatico primario nel mediastino anteriore, dietro lo sterno; è grande nel bambino e regredisce dopo la pubertà.",
+"f": "Maturazione dei linfociti T."
+},
+"Right lobe of thymus": {
+"d": "Il timo è un organo linfatico primario nel mediastino anteriore, dietro lo sterno; è grande nel bambino e regredisce dopo la pubertà.",
+"f": "Maturazione dei linfociti T."
+},
+"Parotid gland": {
+"d": "La parotide è la più grande ghiandola salivare, davanti all'orecchio; il nervo facciale la attraversa.",
+"f": "Produce saliva sierosa, che sbocca nella bocca con il dotto parotideo all'altezza del secondo molare superiore.",
+"c": "La parotite (orecchioni) e la parotite del paziente disidratato con scarsa igiene orale."
+},
+"Submandibular gland": {
+"d": "La ghiandola sottomandibolare è sotto il corpo della mandibola.",
+"f": "Produce saliva mista; il suo dotto sbocca sotto la lingua."
+},
+"Sublingual gland": {
+"d": "La ghiandola sottolinguale è sotto la mucosa del pavimento della bocca.",
+"f": "Produce saliva mucosa."
+},
+"Prostate": {
+"d": "La prostata è una ghiandola sotto la vescica, attraversata dall'uretra; si palpa con l'esplorazione rettale.",
+"f": "Produce parte del liquido seminale.",
+"c": "L'ipertrofia prostatica benigna, frequente negli anziani, rende difficile la minzione e il cateterismo."
+},
+"Testis": {
+"d": "Il testicolo è la gonade maschile, nello scroto.",
+"f": "Produce spermatozoi e testosterone.",
+"c": "La torsione del testicolo è un'emergenza chirurgica."
+},
+"Greater omentum": {
+"d": "Il grande omento è un grembiule di peritoneo ricco di grasso che pende dallo stomaco davanti all'intestino.",
+"f": "Deposito di grasso, difesa immunitaria: tende a circoscrivere le infiammazioni addominali."
+},
+"Pharynx": {
+"d": "La faringe è un canale muscolo-membranoso comune alle vie digestive e respiratorie, dalla base del cranio a C6; si divide in rinofaringe, orofaringe e laringofaringe.",
+"f": "Deglutizione e passaggio dell'aria."
+},
+"Right atrium": {
+"d": "L'atrio destro riceve il sangue venoso dalle vene cave superiore e inferiore e dal seno coronarico. Contiene il nodo seno-atriale, il pacemaker naturale del cuore.",
+"f": "Passa il sangue al ventricolo destro attraverso la valvola tricuspide."
+},
+"Right ventricle": {
+"d": "Il ventricolo destro forma gran parte della faccia anteriore del cuore; ha parete più sottile del sinistro.",
+"f": "Pompa il sangue povero di ossigeno nel tronco polmonare, verso i polmoni, a bassa pressione.",
+"c": "Si dilata nell'embolia polmonare massiva e nell'ipertensione polmonare."
+},
+"Left atrium": {
+"d": "L'atrio sinistro è la camera più posteriore del cuore, vicino all'esofago; riceve le quattro vene polmonari.",
+"f": "Passa il sangue ossigenato al ventricolo sinistro attraverso la valvola mitrale.",
+"c": "Nella fibrillazione atriale si possono formare trombi nell'auricola sinistra, con rischio di ictus."
+},
+"Left ventricle": {
+"d": "Il ventricolo sinistro forma l'apice del cuore e ha la parete più spessa (circa 1 cm).",
+"f": "Pompa il sangue ossigenato nell'aorta, a pressione elevata, verso tutto il corpo.",
+"c": "L'infarto colpisce soprattutto il ventricolo sinistro; la sua insufficienza causa congestione polmonare e dispnea."
+},
+"Right coronary artery": {
+"d": "L'arteria coronaria destra nasce dal seno aortico destro e decorre nel solco atrioventricolare destro.",
+"f": "Irrora atrio e ventricolo destro, parte inferiore del ventricolo sinistro e, nella maggior parte delle persone, i nodi seno-atriale e atrioventricolare.",
+"c": "La sua occlusione causa infarti inferiori, spesso con bradicardia e blocchi."
+},
+"Left coronary artery": {
+"d": "Il tronco comune della coronaria sinistra si divide presto in arteria interventricolare anteriore (discendente anteriore) e circonflessa.",
+"f": "Irrora gran parte del ventricolo sinistro e del setto.",
+"c": "L'occlusione della discendente anteriore causa infarti anteriori estesi."
+},
+"Anterior interventricular artery": {
+"d": "L'arteria interventricolare anteriore (discendente anteriore) scende nel solco interventricolare anteriore.",
+"f": "Irrora la parete anteriore del ventricolo sinistro e i due terzi anteriori del setto."
+},
+"Ascending aorta": {
+"d": "L'aorta ascendente nasce dal ventricolo sinistro; dai suoi seni nascono le arterie coronarie.",
+"f": "Porta il sangue ossigenato dal cuore a tutto il corpo."
+},
+"Aortic arch": {
+"d": "L'arco aortico curva sopra il bronco sinistro e dà origine al tronco brachiocefalico, alla carotide comune sinistra e alla succlavia sinistra.",
+"f": "Distribuisce il sangue alla testa e agli arti superiori."
+},
+"Thoracic aorta": {
+"d": "L'aorta toracica discendente scende nel mediastino posteriore, a sinistra della colonna, fino al diaframma (T12).",
+"f": "Dà le arterie intercostali, bronchiali ed esofagee."
+},
+"Abdominal aorta": {
+"d": "L'aorta addominale va da T12 a L4, dove si divide nelle due iliache comuni; dà tronco celiaco, mesenteriche, renali e gonadiche.",
+"f": "Irrora i visceri addominali e, tramite le iliache, la pelvi e gli arti inferiori.",
+"c": "L'aneurisma dell'aorta addominale si può palpare come massa pulsante; la sua rottura è un'emergenza."
+},
+"Superior vena cava": {
+"d": "La vena cava superiore raccoglie il sangue di testa, collo, arti superiori e torace e lo porta all'atrio destro.",
+"f": "Ritorno venoso.",
+"c": "La punta dei cateteri venosi centrali si posiziona di solito alla giunzione tra vena cava superiore e atrio destro."
+},
+"Inferior vena cava (abdominal part)": {
+"d": "La vena cava inferiore sale a destra dell'aorta e raccoglie il sangue degli arti inferiori, della pelvi e dell'addome.",
+"f": "Ritorno venoso all'atrio destro.",
+"c": "Nell'ultimo trimestre di gravidanza l'utero può comprimerla in posizione supina (sindrome della vena cava): si fa stare la donna sul fianco sinistro."
+},
+"Pulmonary trunk": {
+"d": "Il tronco polmonare nasce dal ventricolo destro e si divide nelle arterie polmonari destra e sinistra.",
+"f": "Porta il sangue povero di ossigeno ai polmoni."
+},
+"Femoral artery": {
+"d": "L'arteria femorale continua l'iliaca esterna sotto il legamento inguinale, nel triangolo femorale.",
+"f": "Irrora l'arto inferiore.",
+"c": "Il polso femorale si palpa a metà tra spina iliaca antero-superiore e sinfisi pubica; è un accesso per i cateterismi."
+},
+"Internal carotid artery": {
+"d": "La carotide interna entra nel cranio dal canale carotico e irrora gran parte del cervello e l'occhio.",
+"f": "Irrorazione cerebrale.",
+"c": "La stenosi carotidea è una causa di ictus e attacchi ischemici transitori."
+},
+"Internal jugular vein": {
+"d": "La vena giugulare interna scende nel collo accanto alla carotide e si unisce alla succlavia nella vena brachiocefalica.",
+"f": "Drena il sangue del cervello e del collo.",
+"c": "È una sede frequente per i cateteri venosi centrali, sotto guida ecografica."
+},
+"Great saphenous vein": {
+"d": "La grande safena sale sul lato mediale della gamba e della coscia, davanti al malleolo mediale, e sbocca nella vena femorale.",
+"f": "Vena superficiale dell'arto inferiore.",
+"c": "Sede di varici; si usa come innesto nei bypass coronarici."
+},
+"Precentral gyrus": {
+"d": "Il giro precentrale, davanti al solco centrale, contiene l'area motoria primaria.",
+"f": "Comanda i movimenti volontari del lato opposto del corpo, con una mappa del corpo (omuncolo motorio).",
+"c": "Un ictus che lo colpisce dà paralisi del lato opposto."
+},
+"Postcentral gyrus": {
+"d": "Il giro postcentrale, dietro il solco centrale, contiene l'area somatosensitiva primaria.",
+"f": "Riceve la sensibilità del lato opposto del corpo."
+},
+"Superior temporal gyrus (Lateral part)": {
+"d": "Il giro temporale superiore contiene la corteccia uditiva e, a sinistra, l'area di Wernicke.",
+"f": "Udito e comprensione del linguaggio.",
+"c": "Una lesione dell'area di Wernicke dà afasia fluente con comprensione compromessa."
+},
+"Opercular part of inferior frontal gyrus": {
+"d": "Le parti opercolare e triangolare del giro frontale inferiore sinistro formano l'area di Broca.",
+"f": "Produzione del linguaggio.",
+"c": "Una lesione dà afasia non fluente: il paziente capisce ma parla con fatica."
+},
+"Triangular part of inferior frontal gyrus": {
+"d": "Le parti opercolare e triangolare del giro frontale inferiore sinistro formano l'area di Broca.",
+"f": "Produzione del linguaggio.",
+"c": "Una lesione dà afasia non fluente: il paziente capisce ma parla con fatica."
+},
+"Hippocampus": {
+"d": "L'ippocampo è una struttura del lobo temporale mediale, parte del sistema limbico.",
+"f": "Formazione di nuovi ricordi e orientamento spaziale.",
+"c": "È tra le prime strutture colpite nella malattia di Alzheimer."
+},
+"Thalamus": {
+"d": "Il talamo è una grande massa di sostanza grigia del diencefalo.",
+"f": "Stazione di smistamento di quasi tutte le informazioni sensitive verso la corteccia; partecipa a coscienza e vigilanza."
+},
+"Hypothalamus": {
+"d": "L'ipotalamo è sotto il talamo, collegato all'ipofisi.",
+"f": "Controlla temperatura, fame, sete, ritmo sonno-veglia, sistema nervoso autonomo e ipofisi."
+},
+"Corpus callosum": {
+"d": "Il corpo calloso è il grande fascio di fibre che unisce i due emisferi.",
+"f": "Comunicazione tra emisfero destro e sinistro."
+},
+"Caudate nucleus": {
+"d": "Il nucleo caudato fa parte dei nuclei della base, a forma di C accanto al ventricolo laterale.",
+"f": "Controllo del movimento, apprendimento e motivazione.",
+"c": "Si atrofizza nella malattia di Huntington."
+},
+"Putamen": {
+"d": "Il putamen fa parte dei nuclei della base.",
+"f": "Controllo del movimento.",
+"c": "I nuclei della base sono coinvolti nella malattia di Parkinson."
+},
+"Pons": {
+"d": "Il ponte è la parte media del tronco encefalico, davanti al cervelletto.",
+"f": "Contiene vie motorie e sensitive, nuclei di nervi cranici (V-VIII) e centri della respirazione."
+},
+"Medulla oblongata": {
+"d": "Il midollo allungato (bulbo) è la parte più bassa del tronco encefalico, che continua nel midollo spinale al forame magno.",
+"f": "Centri vitali: respirazione, frequenza cardiaca, pressione; riflessi di tosse, deglutizione e vomito.",
+"c": "L'erniazione delle tonsille cerebellari nel forame magno comprime il bulbo: arresto respiratorio."
+},
+"Midbrain": {
+"d": "Il mesencefalo è la parte superiore del tronco encefalico.",
+"f": "Vie motorie e sensitive, nuclei dei nervi oculomotore e trocleare, riflessi visivi e uditivi; la sostanza nera produce dopamina."
+},
+"White matter of spinal cord": {
+"d": "Il midollo spinale va dal forame magno a L1-L2 nell'adulto; la sostanza bianca contiene le vie ascendenti e discendenti, la grigia a farfalla i neuroni.",
+"f": "Conduce gli impulsi tra encefalo e periferia ed è sede dei riflessi spinali.",
+"c": "Una lesione midollare causa paralisi e perdita di sensibilità sotto il livello."
+},
+"Sciatic nerve": {
+"d": "Il nervo sciatico (L4-S3) è il più grosso del corpo: esce dal bacino sotto il piriforme e scende dietro la coscia, dividendosi in tibiale e peroneo comune.",
+"f": "Innerva i muscoli posteriori della coscia e tutti i muscoli di gamba e piede; sensibilità di gran parte di gamba e piede.",
+"c": "A rischio nelle iniezioni dorsoglutee eseguite male, nelle lussazioni posteriori dell'anca e nelle protesi."
+},
+"Femoral nerve": {
+"d": "Il nervo femorale (L2-L4) passa sotto il legamento inguinale, lateralmente all'arteria femorale.",
+"f": "Innerva quadricipite, sartorio e ileopsoas; sensibilità della coscia anteriore e, con il safeno, della gamba mediale.",
+"c": "Il blocco del nervo femorale dà ottima analgesia dopo interventi su anca e ginocchio ma indebolisce il quadricipite: rischio di caduta."
+},
+"Median nerve": {
+"d": "Il nervo mediano scende nel braccio con l'arteria brachiale e passa nel tunnel carpale.",
+"f": "Innerva la maggior parte dei flessori dell'avambraccio e i muscoli dell'eminenza tenar; sensibilità del palmo dal pollice a metà dell'anulare.",
+"c": "La sua compressione nel tunnel carpale causa formicolii notturni alle prime tre dita."
+},
+"Ulnar nerve": {
+"d": "Il nervo ulnare passa dietro l'epicondilo mediale (il «punto del gomito»).",
+"f": "Innerva gran parte dei muscoli intrinseci della mano; sensibilità del mignolo e di metà dell'anulare.",
+"c": "La sua lesione dà la mano ad artiglio."
+},
+"Radial nerve": {
+"d": "Il nervo radiale gira dietro l'omero nel solco radiale.",
+"f": "Innerva gli estensori del gomito, del polso e delle dita.",
+"c": "La sua lesione (fratture dell'omero, stampelle usate male) dà il polso cadente."
+},
+"Vagus nerve (X)": {
+"d": "Il nervo vago (X nervo cranico) scende dal collo al torace e all'addome.",
+"f": "Innervazione parasimpatica di cuore, polmoni e tubo digerente; muscoli di faringe e laringe; sensibilità dei visceri.",
+"c": "La sua stimolazione (aspirazione, manovre in gola) può provocare bradicardia."
+},
+"Phrenic nerve": {
+"d": "Il nervo frenico (C3-C5) scende sul muscolo scaleno anteriore e nel torace fino al diaframma.",
+"f": "Innerva il diaframma.",
+"c": "Il blocco interscalenico lo raggiunge quasi sempre: paralisi temporanea dell'emidiaframma."
+},
+"Optic nerve (II)": {
+"d": "Il nervo ottico porta le informazioni visive dalla retina al chiasma ottico.",
+"f": "Vista.",
+"c": "Il papilledema, visibile nel fondo dell'occhio, è segno di ipertensione endocranica."
+},
+"Cochlea": {
+"d": "La coclea è la parte dell'orecchio interno a forma di chiocciola.",
+"f": "Trasforma le vibrazioni sonore in impulsi nervosi (udito).",
+"c": "Alcuni farmaci (aminoglicosidi, diuretici dell'ansa ad alte dosi) sono ototossici."
+},
+"Lens": {
+"d": "Il cristallino è una lente biconvessa trasparente dietro l'iride.",
+"f": "Mette a fuoco le immagini sulla retina (accomodazione).",
+"c": "La sua opacizzazione è la cataratta."
+},
+"Retina": {
+"d": "La retina è lo strato nervoso interno dell'occhio, con coni e bastoncelli.",
+"f": "Trasforma la luce in impulsi nervosi.",
+"c": "Il distacco di retina è un'urgenza oculistica."
+},
+"Cornea": {
+"d": "La cornea è la parte anteriore trasparente dell'occhio.",
+"f": "Fa passare e rifrange la luce.",
+"c": "Nel paziente incosciente, con riflesso corneale assente, la cornea va protetta e idratata."
+}
+}

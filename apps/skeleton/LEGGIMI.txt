@@ -1,0 +1,141 @@
+Istruzioni complete: MANUALE.md
+
+Scheletro umano 3D — istruzioni per pubblicarlo sul tuo sito
+
+Contenuto (tutti i file vanno nella STESSA cartella):
+  index.html     la pagina
+  rig.json       nomi delle ossa e centri articolari
+  feats.json     le 931 parti di dettaglio delle ossa (creste, processi, fosse...)
+  skeleton.glb   il modello 3D (circa 7,4 MB)
+
+1. Carica la cartella così com'è su qualunque hosting statico
+   (GitHub Pages, Cloudflare Pages, Netlify, il tuo server web).
+2. Apri https://tuosito/.../scheletro-3d/index.html
+
+Non funziona aprendo index.html con doppio clic (file://): i browser bloccano
+il caricamento di file locali. Per provarlo sul tuo computer:
+  cd scheletro-3d
+  python3 -m http.server 8000
+  poi apri http://localhost:8000
+
+Serve una connessione a internet: three.js e three-mesh-bvh si caricano
+da cdn.jsdelivr.net, il font da Google Fonts.
+
+Se il server non conosce l'estensione .glb non importa: la pagina legge il
+file come dati binari, il tipo MIME non conta.
+
+Licenza del modello: BodyParts3D, © The Database Center for Life Science,
+CC BY-SA 2.1 Japan (vedi ATTRIBUTION-modello.md). Se lo pubblichi lascia
+visibili i crediti in fondo alla pagina; il modello adattato resta sotto
+la stessa licenza.
+
+Comandi scritti e vocali
+  Scrivi nella barra in alto (tasto / per andarci) frasi come
+  «fletti il gomito destro», «alza le braccia», «inquadra il cranio»,
+  «apri il cranio», «gira la testa a sinistra di 45 gradi», «siediti».
+  Il pulsante ? mostra altri esempi.
+  Il microfono usa il riconoscimento vocale del browser: funziona solo
+  in HTTPS (o su localhost) con Chrome, Edge o Safari; Firefox non lo
+  supporta. In Chrome e Edge l'audio viene trascritto dai server del
+  produttore del browser.
+
+Colori e annulla
+  «colora di rosa l'osso sfenoide», «colora di blu le vertebre lombari»,
+  «togli il colore dal cranio», «togli tutti i colori».
+  «annulla» torna indietro di un comando, «annulla tutto» allo stato iniziale.
+
+Punti di repere e ripristino
+  «inquadra la cresta iliaca», «inquadra la tuberosità ischiatica sinistra»,
+  «dov'è l'acromion», «inquadra la sella turcica».
+  «vista iniziale» (o tasto R) rimette l'inquadratura di partenza;
+  «ripristina tutto» (o pulsante Ripristina) azzera posa, vista, colori e sezioni.
+
+Esplorare le parti di un osso
+  Seleziona un osso e premi «Esplora le parti», oppure scrivi
+  «esplora il bacino», «esplora il femore sinistro». «esci» chiude.
+  Nomi e posizioni delle parti vengono da Z-Anatomy
+  (https://github.com/Z-Anatomy/Models-of-human-anatomy), licenza CC BY-SA 4.0,
+  con terminologia italiana e latina dal loro file TA2.
+
+Articolazioni con nome
+  «inquadra l'articolazione acromio-claveare», «temporo-mandibolare sinistra»,
+  «sacro-iliaca», «radio-ulnare distale», «Lisfranc», «Chopart»...
+  Le due ossa che la formano si colorano di arancio.
+
+Strumenti di studio
+  Nella scheda di ogni osso: tipo di osso e ossa con cui si articola (cliccabili).
+  Domande: «quante ossa ha la mano?», «quali ossa formano il carpo?»,
+  «con quali ossa si articola lo sfenoide?», «che tipo di osso è la rotula?».
+  Quiz: «interrogami sulle ossa della mano», «quiz sulle parti del femore»,
+  «quiz» (tutto lo scheletro). «esci dal quiz» per smettere.
+  Se un comando non viene capito, compaiono i suggerimenti «Forse intendevi».
+  Coccige, ossicini dell'udito e denti vengono da Z-Anatomy (CC BY-SA 4.0).
+
+Autocompletamento e guida
+  Scrivendo nella barra compaiono i suggerimenti (comandi e termini anatomici):
+  frecce per scegliere, Tab per completare, Invio per eseguire.
+  Il pulsante ? (o il comando «aiuto») apre la guida: tutti i comandi con esempi
+  cliccabili, l'indice cercabile di tutti i termini (ossa, parti, articolazioni)
+  e i comandi di mouse, tastiera e voce.
+
+Lezioni parlate
+  «parlami del cranio» (o ginocchio, spalla, colonna, bacino, piede): lezione
+  narrata con sottotitoli; la vista segue l'argomento e le articolazioni si muovono.
+  «parlami del femore», «parlami dell'articolazione acromio-claveare»: lezione
+  costruita dai dati per qualsiasi osso o articolazione.
+  Usa le voci italiane installate nel sistema (scelta voce, tono, velocità);
+  senza voce italiana mostra solo i sottotitoli a tempo.
+
+LEZIONI PARLATE
+La cartella lezioni/ contiene le sei lezioni lunghe (cranio, ginocchio, spalla,
+colonna, bacino, piede): un file lezione.json per lezione, con testo, capitoli e
+animazioni. La voce è quella del browser (menu Voce). Carica la cartella sul sito
+accanto a index.html, con la stessa struttura. Se manca, partono le lezioni brevi.
+
+SCRIPT E PRESENTAZIONI
+Il pulsante «Script» apre la console. Ogni riga è un comando dell'app
+(«inquadra il cranio», «fletti il ginocchio destro di 90 gradi»…), più:
+  attendi 2            attendi (aspetta spazio/→)     di: testo (voce + sottotitolo)
+  scrivi: testo        togli sottotitolo              ritmo 1.5 (pausa dopo ogni comando)
+  voce: Alice          velocità voce 1.1              messaggi sì / no
+  console nascondi     ripeti 3 ... fine              attendi fine lezione     termina
+Esc ferma, Ctrl+Invio esegue la riga o la selezione. Esempi nella cartella esempi/.
+Avvio automatico da indirizzo: index.html?script=esempi/presentazione-cranio.txt&avvia=1
+Dalla console JavaScript del browser: Scheletro.esegui("inquadra il cranio\nattendi 2")
+
+TELECOMANDO (API REMOTA)
+Serve un piccolo server, server.py (solo Python 3, nessuna libreria esterna):
+  python3 server.py --porta 8080
+Al primo avvio crea una chiave API in ~/.scheletro_api_key e la stampa.
+Il server pubblica anche il sito, quindi basta aprire
+  https://tuosito/index.html?canale=aula1
+(oppure Script > Telecomando > Collega). La pagina mostra «telecomando attivo».
+Da terminale, su qualsiasi computer:
+  export SCHELETRO_URL=https://tuosito  SCHELETRO_CANALE=aula1  SCHELETRO_API_KEY=...
+  python3 scheletro.py esegui esempi/presentazione-cranio.txt
+  python3 scheletro.py comando "apri il cranio"
+  python3 scheletro.py ferma | stato | shell
+oppure con curl:
+  curl -H "Authorization: Bearer $SCHELETRO_API_KEY" --data-binary @script.txt \
+       "https://tuosito/api/canali/aula1/esegui?attendi=600"
+
+Sicurezza
+- Per inviare script serve la chiave API (confronto a tempo costante, blocco
+  dopo 10 tentativi errati in 10 minuti, script massimo 64 KB).
+- Gli script contengono solo comandi dell'app: nel browser non si esegue codice.
+- La pagina riceve script solo se qualcuno la collega a un canale.
+- Facoltativo: SCHELETRO_VIEW_KEY=... richiede una chiave anche per collegare
+  una pagina (index.html?canale=aula1&t=chiave).
+- Il server ascolta su 127.0.0.1: mettilo dietro un proxy HTTPS. Con Caddy:
+    tuosito.org {
+      reverse_proxy 127.0.0.1:8080 { flush_interval -1 }
+    }
+  e avvia il server con --proxy. Con nginx: proxy_buffering off per /api/.
+- Se il sito è servito altrove (es. GitHub Pages) e il server su un altro
+  dominio: --origine https://tuosito e nella console indica l'indirizzo del server.
+
+Assistente AI (pulsante AI)
+  Istruzioni in AI.md. Il file _worker.js fa da proxy sicuro su /api/ai:
+  deve stare nella cartella principale del progetto Pages; le chiavi si
+  mettono come segreti nelle impostazioni del progetto. Senza configurazione
+  il sito funziona come prima, solo senza AI.

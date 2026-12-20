@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Costruisce il sito Open Anatomy 3D in dist/ a partire dai sorgenti in apps/ e site/.
+
+Uso:  python3 build.py [app ...]      (senza argomenti: tutto il sito)
+Poi:  npx wrangler pages deploy dist --project-name open-anatomy-3d --branch main --commit-dirty=true
+
+- site/: home, immagini, favicon, _headers → copiati in dist/.
+- apps/<app>/index.html: una pagina per app (Piede, Ginocchio, Cuore, Polmone, Paziente misterioso, Krebs, Cranio...).
+  Le app con copia=True portano con sé gli altri file della cartella (modelli, foto).
+- apps/skeleton e apps/body: sorgenti veri (index.html, modelli .glb, lezioni, i18n): build-sito.py li
+  incorpora in una pagina unica.
+- apps/catheter e apps/procedures: pagine uniche generate nei loro repository (vernetto/simulatorecateterismo,
+  vernetto/accessieprocedure) con tools/build-single.py, copiate qui.
+- apps/physiology/<app>.it.html: le 5 animazioni di Fisiologia in italiano; build applica le traduzioni di
+  <app>.en.txt + comune.en.txt: inglese in /<app>/, italiano in /<app>/it.html.
+
+Modifiche fatte dal build:
+- assistente AI (Scheletro, Corpo): niente proxy /api/ai: l'utente usa la propria chiave, salvata solo nel suo browser;
+- inglese di default; ?lang=it (o en) nell'indirizzo sceglie la lingua in tutte le app (il sito del corso
+  di Infermieristica di Aosta linka le app con ?lang=it);
+- meta Open Graph / Twitter e canonical per le anteprime nei social.
+"""
+import os, shutil, subprocess, sys, tempfile
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+APPS_DIR = os.path.join(ROOT, 'apps')
+DIST = os.path.join(ROOT, 'dist')
+TR = os.path.join(APPS_DIR, 'physiology')   # animazioni di fisiologia: <app>.it.html + traduzioni (formato in comune.en.txt)
+URL = 'https://open-anatomy-3d.pages.dev'
+
+AI_NO_PROXY = [("proxy:'/api/ai'", "proxy:''")]
+# Scheletro e Corpo (i18n.js): inglese se non scelto altrimenti (?lang=it o scelta salvata), invece della lingua del browser
+EN_DEFAULT_ATLANTI = [("(navigator.language||'it')", "'en'")]
+
+APPS = {
+    'foot': dict(lang_ls="('foot_lang', JSON.stringify(l))", img='foot.jpg',
+                 title='Foot 3D – flatfoot, hallux valgus and gait',
+                 desc='Interactive 3D foot: arches, windlass mechanism, gait, flatfoot and hallux valgus. 15 narrated lessons and a quiz. Free, in the browser. English and Italian.',
+                 subs=[('xi.g("lang","it")==="en"?"en":"it"', 'xi.g("lang","en")==="it"?"it":"en"'),
+                       ('localStorage.getItem("piede_"+n)', 'localStorage.getItem("foot_"+n)'),
+                       ('localStorage.setItem("piede_"+n,', 'localStorage.setItem("foot_"+n,'),
+                       ('<html lang="it">', '<html lang="en">'),
+                       ('<title>Piede 3D</title>', '<title>Foot 3D</title>'),
+                       ('<div id="carica">Sto montando il piede…</div>', '<div id="carica">Assembling the foot…</div>')]),
+    'skeleton': dict(build='build-sito.py', img='skeleton.jpg',
+                     title='Human Skeleton 3D – interactive skeleton in your browser',
+                     desc='Interactive 3D human skeleton: 277 structures, joints to bend, skull opening, simulated fractures, knee lab, narrated lessons, quiz, typed and voice commands, AI assistant with your own key. English and Italian.',
+                     subs=AI_NO_PROXY + EN_DEFAULT_ATLANTI),
+    'body': dict(build='build-sito.py', img='body.jpg',
+                 title='Human Body 3D – muscles, organs, vessels and nerves',
+                 desc='Interactive 3D human body: 2212 structures, layered muscles, organs, heart and vessels, nervous system; origin, insertion, action and innervation; ten narrated lessons, quiz, sections. English and Italian.',
+                 subs=AI_NO_PROXY + EN_DEFAULT_ATLANTI),
+    'knee': dict(lang_ls="('gin_lingua', JSON.stringify(l))", img='knee.jpg',
+                 title='Knee 3D – ligaments, menisci, injuries and clinical tests',
+                 desc='Interactive 3D knee: kinematics from contact surfaces, 17 lessons, 38 simulated injuries (ligaments, menisci, Schatzker fractures), 10 clinical tests, quiz. English and Italian.',
+                 subs=[('Xe.g("lingua","it")', 'Xe.g("lingua","en")'),
+                       ('<html lang="it">', '<html lang="en">'),
+                       ('<title>Ginocchio 3D</title>', '<title>Knee 3D</title>'),
+                       ('<div id="carica">Sto montando il ginocchio…</div>', '<div id="carica">Assembling the knee…</div>')]),
+    'heart': dict(lang_ls="('cuore.lang', l)", img='heart.jpg',
+                  title='Heart 3D – a beating heart lab: ECG, arrhythmias, infarction, valves',
+                  desc='A beating heart in section and 3D with live pressures, valve states, heart sounds, 12-lead ECG and pressure traces. 18 arrhythmias with CPR and defibrillation, infarctions, valve diseases, 12 narrated lessons, quiz. English and Italian.',
+                  subs=[('hn.get("lang")==="en"', 'hn.get("lang")!=="it"'),
+                        ('<html lang="it">', '<html lang="en">'),
+                        ('<title>Cuore 3D</title>', '<title>Heart 3D</title>'),
+                        ('document.title="Cuore 3D"', 'document.title=eA("Cuore 3D","Heart 3D")')]),
+    'lung': dict(lang_ls="('polmone.lang', l)", img='lung.jpg',
+                 title='Lung 3D – a breathing lab: mechanics, blood gases, breath sounds',
+                 desc='A breathing chest in section, in 3D and down to the alveolus, with live pressures, volumes, blood gases and breath sounds. 15 lung conditions, oxygen and ventilation, drugs, chest drain, spirometry, 12 narrated lessons, quiz. English and Italian.',
+                 subs=[('yt.get("lang")==="en"', 'yt.get("lang")!=="it"'),
+                       ('<html lang="it">', '<html lang="en">'),
+                       ('<title>Polmone 3D</title>', '<title>Lung 3D</title>')]),
+    'patient': dict(lang_ls="('pm-lang', l)", img='patient.jpg',
+                    title='Mystery Patient – emergency room simulation',
+                    desc='Emergency room simulation with 28 random conditions: examine, ask, order tests, treat, diagnose, then debrief with a score. English and Italian.',
+                    subs=[("lang=localStorage.getItem('pm-lang')||'it'", "lang=localStorage.getItem('pm-lang')||'en'"),
+                          ('<html lang="it">', '<html lang="en">'),
+                          ('<title>Paziente misterioso</title>', '<title>Mystery patient</title>')]),
+    'vertebrae': dict(lang_ls="('vertLang', l)", copia=True, img='vertebrae.jpg',
+                      title='Name that vertebra – a 3D osteology game',
+                      desc='Real 3D vertebrae from C1 to the sacrum: rotate each one, guess which it is, then read its card with the key features and a clinical note. 10-round game or free exploration, optional narrator voice. English and Italian.',
+                      subs=[("(navigator.language||'it').toLowerCase().startsWith('it')?'it':'en'", "'en'"),
+                            ('<html lang="it">', '<html lang="en">'),
+                            ('<title>Riconosci la vertebra</title>', '<title>Name that vertebra</title>')]),
+    'skull': dict(lang_ls="('skullLang', l)", copia=True, img='skull.jpg',
+                  title='Rebuild the skull – a cranial bones puzzle',
+                  desc='Drag the bones of the skull from the tray to their place, in lateral and frontal view; then explore the sutures, the bregma, lambda, pterion and asterion, and take a quiz by clicking the right bone. Hints, guide outlines and a talking skull. English and Italian.',
+                  subs=[("(navigator.language||'it').toLowerCase().startsWith('it')?'it':'en'", "'en'"),
+                        ('<html lang="it">', '<html lang="en">'),
+                        ('<title>Rimonta il cranio</title>', '<title>Rebuild the skull</title>')]),
+    'krebs': dict(lang_ls="('krebs-set', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('krebs-set') || '{}'), {lang: l})))", copia=True, img='krebs.jpg',
+                  title='The Krebs cycle, animated',
+                  desc='An animated, narrated lesson on the Krebs (citric acid) cycle: cartoon molecules travel around the wheel inside the mitochondrion, enzymes chomp, electron taxis carry NADH and FADH2. Chapters, subtitles, a clinical section on lactate and thiamine, an ordering game, a quiz and a glossary. English and Italian.',
+                  subs=[("speed:1,lang:'it'", "speed:1,lang:'en'"),
+                        ('<html lang="it">', '<html lang="en">'),
+                        ('<title>Ciclo di Krebs animato</title>', '<title>The Krebs cycle, animated</title>')]),
+    'kidney': dict(lang_ls="('kidney-lang', l)", copia=True, img='kidney.jpg',
+                   title='Kidney & fluids – the nephron, with filtration worked out live',
+                   desc='From the kidney section down to a single nephron: change blood pressure, ADH, aldosterone or add a diuretic and watch filtration, urine output, sodium and potassium move in real time. Animated glomerular filtration, transporters you can click, eight narrated lessons, five clinical cases (dehydration, kidney failure, obstruction, heart failure, SIADH) and a quiz. A rotatable 3D model of the kidneys and urinary tract with labelled parts, real specimen photos and micrographs. Basic and advanced levels, each with a step-by-step path. English and Italian.',
+                   subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
+                         ('<html lang="it">', '<html lang="en">'),
+                         ('<title>Rene e liquidi – dal rene al nefrone</title>', '<title>Kidney &amp; fluids – from the kidney to the nephron</title>')]),
+    'catheter': dict(copia=True, img='catheter.jpg',
+                     title='Virtual Catheter Trainer – urinary catheterisation simulator',
+                     desc='Practise urinary catheter insertion in men and women: equipment, catheter choice, patient preparation and asepsis, anatomy, then advance the catheter with a live resistance gauge (penoscrotal and bulbar curves, sphincter, prostate). Four clinical scenarios, scored assessment. English and Italian.',
+                     subs=[("(navigator.language||'it').toLowerCase().startsWith('it')?'it':'en'", "'en'"),
+                           ('<html lang="it">', '<html lang="en">'),
+                           ('<title>Virtual Catheter Trainer – Simulatore di cateterismo vescicale</title>', '<title>Virtual Catheter Trainer – Urinary catheterisation simulator</title>')]),
+    'procedures': dict(copia=True, img='procedures.jpg',
+                       title='Access & procedures – nursing procedures on 3D anatomy',
+                       desc='Venepuncture, radial arterial blood gas, ventrogluteal intramuscular injection and nasogastric tube on real 3D anatomy with transparent skin: move the needle or the tube and see every layer you cross. Wrong site or angle and you hit the artery or the nerve. Equipment with photos, sequences, scored assessment. English and Italian.',
+                       subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
+                             ('<html lang="it">', '<html lang="en">'),
+                             ('<title>Accessi e procedure – simulatore di procedure infermieristiche</title>', '<title>Access &amp; procedures – nursing procedure simulator</title>')]),
+}
+
+# Animazioni di Fisiologia (lezione del 19/11): originale italiano → /<app>/it.html, versione inglese → /<app>/
+ANIM = {
+    'pacemaker': dict(file='20261119Fisiologia_Animazione_chi_accende_il_cuore_nodo_seno_atriale_e_pacemaker.html',
+                      title='Who sparks the heart? – pacemaker cells of the sinoatrial node',
+                      desc='Animated, narrated lesson on the pacemaker potential: funny (HCN), T- and L-type calcium and potassium channels as cartoon characters, a live membrane-potential graph, sympathetic and vagal control, ivabradine. 8 chapters and a game. English and Italian.'),
+    'ventricular-ap': dict(file='20261119Fisiologia_Animazione_il_cuore_che_spinge_potenziale_d_azione_ventricolare.html',
+                           title='The heart that pushes – the ventricular action potential',
+                           desc='Animated, narrated lesson on the action potential of ventricular muscle cells, phase by phase: fast sodium channels, transient outward current, L-type calcium plateau, potassium rectifiers, refractory period, QT prolongation. 9 chapters and a game. English and Italian.'),
+    'calcium': dict(file='20261119Fisiologia_Animazione_calcio_chiama_calcio_accoppiamento_eccitazione_contrazione.html',
+                    title='Calcium calls calcium – excitation–contraction coupling in the heart',
+                    desc='Animated story of cardiac excitation–contraction coupling in eight steps: gap junctions, T tubules, L-type channels, calcium-induced calcium release, troponin, cross-bridges, calcium removal, relaxation, plus calcium channel blockers, digoxin and adrenaline. Ordering game and quiz. English and Italian.'),
+    'ecg': dict(file='20261119Fisiologia_Animazione_ECG_per_tutti_il_cuore_ha_la_corrente.html',
+                title='ECG for everyone – learn to read an ECG',
+                desc='A cartoon heart and its ECG, in sync: one beat in slow motion, the grid, a 4-question method to read a rhythm, and the best-known abnormalities from bradycardia to ventricular fibrillation. Narrated, with a 10-question detective game. English and Italian.'),
+    'ecg-advanced': dict(file='20261119Fisiologia_Animazione_ECG_per_tutti_versione_avanzata.html',
+                         title='ECG for everyone, advanced – the heart runs on electricity',
+                         desc='The longer ECG course: conduction system, leads and electrodes, the paper grid, P wave, PR, QRS, ST and T, QT, a 5-step reading method and a gallery of abnormal rhythms, with a rhythm lab and a detective game. English and Italian.'),
+}
+
+LANG_BTN = ('<a href="{href}" lang="{lang}" style="position:fixed;right:12px;bottom:12px;z-index:9999;'
+            'font:700 14px/1 system-ui,sans-serif;padding:9px 13px;border-radius:999px;background:#1d2a33;color:#fff;'
+            'text-decoration:none;box-shadow:0 3px 10px #0005" title="{title}">{label}</a>')
+
+
+def coppie(nome):
+    """Legge un file di traduzioni: blocchi "@@ / originale / == / traduzione" (le righe con # iniziale prima del primo @@ sono commenti)."""
+    t = open(os.path.join(TR, nome), encoding='utf8').read()
+    out = []
+    for blocco in t.split('\n@@\n')[1:]:
+        if blocco.endswith('\n'):
+            blocco = blocco[:-1]
+        old, sep, new = blocco.partition('\n==\n')
+        if not sep:
+            sys.exit(f'{nome}: blocco senza "==": {blocco[:60]}')
+        out.append((old, new))
+    return out
+
+
+def traduci(key, s):
+    # prima i testi più lunghi: una coppia corta (es. un'etichetta) non deve rovinare una frase che la contiene
+    for old, new in sorted(coppie(key + '.en.txt'), key=lambda c: -len(c[0])):
+        if old not in s:
+            sys.exit(f'{key}: testo da tradurre non trovato: «{old[:80]}»')
+        s = s.replace(old, new)
+    for old, new in sorted(coppie('comune.en.txt'), key=lambda c: -len(c[0])):
+        s = s.replace(old, new)
+    return s
+
+
+def build_anim(key):
+    a = ANIM[key]
+    it = open(os.path.join(TR, key + '.it.html'), encoding='utf8').read()
+    en = traduci(key, it)
+    d = os.path.join(DIST, key)
+    os.makedirs(d, exist_ok=True)
+    for s, nome, meta_a, btn in (
+            (en, 'index.html', a, LANG_BTN.format(href='it', lang='it', title='Versione italiana', label='🇮🇹 Italiano')),
+            (it, 'it.html', None, LANG_BTN.format(href='./', lang='en', title='English version', label='🇬🇧 English'))):
+        i = s.find('</title>') + len('</title>')
+        if meta_a:
+            s = s[:i] + meta(key, dict(meta_a, img=key + '.jpg')) + s[i:]
+        else:
+            s = s[:i] + f'\n<link rel="canonical" href="{URL}/{key}/it">\n' + s[i:]
+        j = s.rfind('</body>')
+        s = s[:j] + btn + '\n' + s[j:]
+        open(os.path.join(d, nome), 'w', encoding='utf8').write(s)
+    print(f'{key}: {len(en.encode()) // 1024} KB → dist/{key}/index.html (+ it.html)')
+
+
+def meta(key, a):
+    u = f'{URL}/{key}/'
+    return (f'\n<meta name="description" content="{a["desc"]}">'
+            f'\n<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 256x256">'
+            f'\n<meta property="og:type" content="website"><meta property="og:site_name" content="Open Anatomy 3D">'
+            f'\n<meta property="og:title" content="{a["title"]}">'
+            f'\n<meta property="og:description" content="{a["desc"]}">'
+            f'\n<meta property="og:url" content="{u}"><meta property="og:image" content="{URL}/img/{a["img"]}">'
+            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'\n<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="{u}">\n')
+
+
+def lingua(a):
+    """?lang=it|en nell'indirizzo: la scrive dove l'app la cerca, prima che parta (se l'app non legge già ?lang)."""
+    if 'lang_ls' not in a:
+        return ''
+    return ("\n<script>(()=>{const l=new URLSearchParams(location.search).get('lang');"
+            f"if(l==='it'||l==='en')try{{localStorage.setItem{a['lang_ls']}}}catch(e){{}}}})()</script>")
+
+
+def build(key):
+    a = APPS[key]
+    src = os.path.join(APPS_DIR, key)
+    out = os.path.join(DIST, key, 'index.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if 'build' in a:
+        with tempfile.TemporaryDirectory() as tmp:
+            pagina = os.path.join(tmp, 'index.html')
+            subprocess.run([sys.executable, os.path.join(src, a['build']), src, pagina], check=True, stdout=subprocess.DEVNULL)
+            s = open(pagina, encoding='utf8').read()
+    else:
+        if a.get('copia'):
+            for f in os.listdir(src):
+                if f != 'index.html' and os.path.isfile(os.path.join(src, f)):
+                    shutil.copyfile(os.path.join(src, f), os.path.join(DIST, key, f))
+        s = open(os.path.join(src, 'index.html'), encoding='utf8').read()
+    for old, new in a['subs']:
+        n = s.count(old)
+        if n != 1:
+            sys.exit(f'{key}: «{old}» trovato {n} volte invece di 1: la pagina è cambiata, adatta build.py')
+        s = s.replace(old, new)
+    i = s.find('</title>')
+    if i < 0:
+        sys.exit(f'{key}: manca <title>')
+    i += len('</title>')
+    s = s[:i] + meta(key, a) + lingua(a) + s[i:]
+    open(out, 'w', encoding='utf8').write(s)
+    print(f'{key}: {len(s.encode()) // 1024} KB → dist/{key}/index.html')
+
+
+def sito():
+    """Home, immagini, favicon e intestazioni da site/."""
+    os.makedirs(DIST, exist_ok=True)
+    shutil.copytree(os.path.join(ROOT, 'site'), DIST, dirs_exist_ok=True)
+
+
+if len(sys.argv) == 1:
+    shutil.rmtree(DIST, ignore_errors=True)
+sito()
+for k in (sys.argv[1:] or list(APPS) + list(ANIM)):
+    if k not in APPS and k not in ANIM:
+        sys.exit(f'app sconosciuta: {k} (app: {", ".join(list(APPS) + list(ANIM))})')
+    build_anim(k) if k in ANIM else build(k)

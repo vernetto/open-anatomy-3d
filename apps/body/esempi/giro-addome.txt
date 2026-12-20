@@ -1,0 +1,22 @@
+# Giro degli organi dell'addome; lo script si ferma e aspetta che tu prema spazio
+ripristina tutto
+organi
+addome
+di: Gli organi dell'addome.
+inquadra il fegato
+di: Il fegato, sotto il diaframma a destra.
+attendi
+inquadra lo stomaco
+di: Lo stomaco, nell'addome superiore a sinistra.
+attendi
+inquadra il pancreas
+di: Il pancreas, dietro lo stomaco.
+attendi
+inquadra la milza
+di: La milza, nell'ipocondrio sinistro.
+attendi
+inquadra i reni
+di: I reni, contro la parete posteriore.
+attendi
+mostra tutto
+ripristina tutto

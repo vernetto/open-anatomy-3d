@@ -1,0 +1,16 @@
+# Ripasso della colonna: lo script si ferma e aspetta che tu prema spazio
+ripristina tutto
+messaggi sì
+inquadra la colonna
+scrivi: Quante sono le vertebre cervicali?
+attendi
+scrivi: Sette. La prima è l'atlante, la seconda l'epistrofeo.
+inquadra l'atlante
+attendi
+scrivi: Dove termina il midollo spinale nell'adulto?
+attendi
+scrivi: Tra la prima e la seconda vertebra lombare.
+inquadra la vertebra L1
+attendi
+togli sottotitolo
+ripristina tutto

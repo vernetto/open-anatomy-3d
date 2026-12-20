@@ -1,0 +1,345 @@
+# ECG per tutti (versione base) → ECG for everyone
+@@
+<header><h1>⚡ ECG per tutti</h1>
+==
+<header><h1>⚡ ECG for everyone</h1>
+@@
+🧪 Prova un ritmo: <span id="chips"
+==
+🧪 Try a rhythm: <span id="chips"
+@@
+<small id="lH">NEL CUORE</small>
+==
+<small id="lH">IN THE HEART</small>
+@@
+<small id="lT">SUL TRACCIATO</small>
+==
+<small id="lT">ON THE TRACE</small>
+@@
+<small id="lD">COME LO CHIAMA IL MEDICO</small>
+==
+<small id="lD">WHAT THE DOCTOR CALLS IT</small>
+@@
+<p>Partiamo da <b>un solo battito</b>, al rallentatore, fermandoci a ogni pezzo. Il riquadro <b>ADESSO</b> ti dice sempre cosa succede nel cuore e cosa compare sul tracciato. Alla fine, il gioco del detective.</p>
+==
+<p>We start from <b>a single beat</b>, in slow motion, stopping at every piece. The <b>NOW</b> box always tells you what is happening in the heart and what appears on the trace. At the end, the detective game.</p>
+@@
+Alza il volume. Puoi andare avanti e indietro di un passo con ⏪ ⏩.
+==
+Turn the volume up. You can step back and forward with ⏪ ⏩.
+@@
+>atrio dx</text>
+==
+>right atrium</text>
+@@
+>atrio sx</text>
+==
+>left atrium</text>
+@@
+>ventricolo dx</text>
+==
+>right ventricle</text>
+@@
+>ventricolo sx</text>
+==
+>left ventricle</text>
+@@
+'▢ quadratone = 0,20 s'
+==
+'▢ large square = 0.20 s'
+@@
+'■ quadretto = 0,04 s'
+==
+'■ small square = 0.04 s'
+@@
+w:'atri si accendono'}
+==
+w:'atria switch on'}
+@@
+w:'attesa nel nodo AV'}
+==
+w:'waiting in the AV node'}
+@@
+w:'ventricoli si accendono'}
+==
+w:'ventricles switch on'}
+@@
+w:'ventricoli spingono'}
+==
+w:'ventricles push'}
+@@
+w:'ventricoli si ricaricano'}
+==
+w:'ventricles recharge'}
+@@
+$('#rhName').textContent='Un battito al rallentatore';$('#hudSub').textContent='derivazione DII'
+==
+$('#rhName').textContent='One beat in slow motion';$('#hudSub').textContent='lead II'
+@@
+c.fillText('ADESSO',
+==
+c.fillText('NOW',
+@@
+'5 quadratoni = 1 secondo → 60 battiti al minuto'
+==
+'5 large squares = 1 second → 60 beats per minute'
+@@
+'P: 2,5 quadretti (normale < 3)'
+==
+'P: 2.5 small squares (normal < 3)'
+@@
+'PR: 4 quadretti (normale 3–5)'
+==
+'PR: 4 small squares (normal 3–5)'
+@@
+`QRS: ${fmt(BG.qrs/.04,1)} quadretti (normale < 3)`
+==
+`QRS: ${fmt(BG.qrs/.04,1)} small squares (normal < 3)`
+@@
+const TABLE=[['P','Onda P','Gli atri si accendono'],['PR','Tratto PR','La corrente aspetta nel nodo AV; intanto gli atri si stringono'],['QRS','QRS','I ventricoli si accendono'],['ST','Tratto ST','I ventricoli si stringono e spingono il sangue'],['T','Onda T','I ventricoli si ricaricano']];
+==
+const TABLE=[['P','P wave','The atria switch on'],['PR','PR segment','The current waits in the AV node; meanwhile the atria squeeze'],['QRS','QRS','The ventricles switch on'],['ST','ST segment','The ventricles squeeze and push the blood out'],['T','T wave','The ventricles recharge']];
+@@
+{title:'Un battito al rallentatore',short:'1 · Un battito',
+==
+{title:'One beat in slow motion',short:'1 · One beat',
+@@
+t:'Ecco un cuore e, accanto, il foglio dell\'elettrocardiogramma. Guarderemo un solo battito, al rallentatore, fermandoci a ogni pezzo. Per ora il cuore è a riposo: nessuna corrente si muove, e la penna disegna una linea piatta.',n:{h:'Tutto a riposo. Nessuna corrente si muove.',t:'Linea piatta.',d:'Linea di base (isoelettrica)'},b:['heart','Ciao! Io sono il cuore. Quello accanto è il mio elettrocardiogramma.']
+==
+t:'Here is a heart and, next to it, the electrocardiogram paper. We will watch a single beat, in slow motion, stopping at every piece. For now the heart is at rest: no current is moving, and the pen draws a flat line.',n:{h:'Everything at rest. No current is moving.',t:'Flat line.',d:'Baseline (isoelectric line)'},b:['heart','Hi! I’m the heart. The thing next to me is my electrocardiogram.']
+@@
+t:'Tutto comincia qui, nel nodo seno-atriale: un gruppetto di cellule in alto nell\'atrio destro. È la candela d\'accensione del cuore: fa una scintilla elettrica, da solo, circa una volta al secondo.',n:{h:'Il nodo SA (il pallino giallo) fa la scintilla.',t:'Ancora niente: la scintilla è troppo piccola per vedersi.',d:'Nodo seno-atriale = il pacemaker naturale',c:'P'},b:['sa','Scintilla! Il ritmo lo decido io.']
+==
+t:'It all starts here, in the sinoatrial node: a small cluster of cells high up in the right atrium. It is the heart’s spark plug: it makes an electrical spark, on its own, about once a second.',n:{h:'The SA node (the yellow dot) makes the spark.',t:'Nothing yet: the spark is too small to see.',d:'Sinoatrial node = the natural pacemaker',c:'P'},b:['sa','Spark! I set the rhythm.']
+@@
+t:'La scintilla si allarga su tutti e due gli atri, le camere in alto. Mentre gli atri si accendono, guarda il foglio: la penna sale e scende, e disegna una piccola gobba. Si chiama onda P.',n:{h:'Gli atri si accendono (blu).',t:'Una piccola gobba: l\'onda P.',d:'Onda P = depolarizzazione degli atri',c:'P'}
+==
+t:'The spark spreads over both atria, the upper chambers. As the atria switch on, look at the paper: the pen goes up and down and draws a small bump. It is called the P wave.',n:{h:'The atria switch on (blue).',t:'A small bump: the P wave.',d:'P wave = depolarization of the atria',c:'P'}
+@@
+t:'Ora la linea torna piatta per un attimo. Il nodo atrio-ventricolare, il vigile tra atri e ventricoli, ferma la corrente per una frazione di secondo. Intanto gli atri si stringono e spingono il sangue giù, nei ventricoli.',n:{h:'Il nodo AV fa aspettare la corrente (viola). Gli atri si stringono.',t:'Un tratto piatto dopo la P.',d:'Tratto PR: il ritardo nel nodo AV',c:'PR'},b:['av','Alt! Prima si riempiono i ventricoli, poi passi.']
+==
+t:'Now the line goes flat for a moment. The atrioventricular node, the traffic warden between atria and ventricles, holds the current for a fraction of a second. Meanwhile the atria squeeze and push the blood down into the ventricles.',n:{h:'The AV node makes the current wait (purple). The atria squeeze.',t:'A flat stretch after the P.',d:'PR segment: the delay in the AV node',c:'PR'},b:['av','Stop! First the ventricles fill, then you go.']
+@@
+t:'Il nodo AV lascia passare. La corrente scende velocissima lungo i fili del cuore, il fascio di His e le fibre di Purkinje, e accende i ventricoli quasi tutti insieme. Sul foglio la penna fa una punta alta: il QRS. È alto perché i ventricoli sono il muscolo più grosso.',n:{h:'I ventricoli si accendono (rosso).',t:'Una punta alta: il QRS.',d:'QRS = depolarizzazione dei ventricoli',c:'QRS'}
+==
+t:'The AV node lets it through. The current races down the heart’s wiring, the bundle of His and the Purkinje fibres, and switches on the ventricles almost all at once. On the paper the pen draws a tall spike: the QRS. It is tall because the ventricles are the biggest muscle.',n:{h:'The ventricles switch on (red).',t:'A tall spike: the QRS.',d:'QRS = depolarization of the ventricles',c:'QRS'}
+@@
+t:'Adesso i ventricoli sono tutti accesi e si stringono con forza: spingono il sangue nel corpo e nei polmoni. È il colpo che senti al polso. Ma la corrente è ferma, perché è già tutto acceso: la linea torna piatta.',n:{h:'I ventricoli si stringono e spingono il sangue (arancione).',t:'Di nuovo piatto.',d:'Tratto ST (intanto: sistole, la spinta)',c:'ST'},b:['vent','Spingiamo! Fuori il sangue!']
+==
+t:'Now the ventricles are fully switched on and squeeze hard: they push blood into the body and the lungs. That’s the beat you feel at your wrist. But the current is still, because everything is already on: the line goes flat again.',n:{h:'The ventricles squeeze and push the blood (orange).',t:'Flat again.',d:'ST segment (meanwhile: systole, the push)',c:'ST'},b:['vent','Push! Blood out!']
+@@
+t:'Poi i ventricoli si ricaricano, come una batteria, per essere pronti al battito dopo. Questa ricarica disegna una gobba larga e morbida: l\'onda T.',n:{h:'I ventricoli si ricaricano (verde).',t:'Una gobba larga: l\'onda T.',d:'Onda T = ripolarizzazione dei ventricoli',c:'T'}
+==
+t:'Then the ventricles recharge, like a battery, ready for the next beat. This recharge draws a broad, smooth bump: the T wave.',n:{h:'The ventricles recharge (green).',t:'A broad bump: the T wave.',d:'T wave = repolarization of the ventricles',c:'T'}
+@@
+t:'Fine del lavoro. Il cuore si rilassa e si riempie di sangue. La linea resta piatta finché il nodo seno-atriale non fa la prossima scintilla.',n:{h:'Tutto si rilassa e si riempie di sangue.',t:'Linea piatta fino al prossimo battito.',d:'Diastole (riposo e riempimento)'}
+==
+t:'Job done. The heart relaxes and fills with blood. The line stays flat until the sinoatrial node makes the next spark.',n:{h:'Everything relaxes and fills with blood.',t:'Flat line until the next beat.',d:'Diastole (rest and filling)'}
+@@
+t:'Fatto! Un battito, sul foglio, è sempre fatto così: P, tratto piatto, QRS, tratto piatto, T. Il riassunto è qui sotto.',n:{h:'Atri → attesa → ventricoli → spinta → ricarica',t:'P → PR → QRS → ST → T',d:'Un battito completo (ciclo cardiaco)'},b:['heart','Tutto qui! Cinque pezzi, sempre in quest\'ordine.']
+==
+t:'Done! On paper, a beat always looks like this: P, flat stretch, QRS, flat stretch, T. The summary is below.',n:{h:'Atria → wait → ventricles → push → recharge',t:'P → PR → QRS → ST → T',d:'One complete beat (cardiac cycle)'},b:['heart','That’s it! Five pieces, always in this order.']
+@@
+{title:'Rivediamolo tutto di fila',short:'2 · Di fila',
+==
+{title:'All in one go',short:'2 · In one go',
+@@
+t:'Rivediamo il battito intero, senza fermarci, sempre al rallentatore. Segui i colori: sul cuore e sul foglio, lo stesso colore vuol dire la stessa cosa.',n:{h:'Guarda i colori sul cuore...',t:'...e gli stessi colori sul foglio.',d:'Stesso colore = stessa cosa'}
+==
+t:'Let’s watch the whole beat again, without stopping, still in slow motion. Follow the colours: on the heart and on the paper, the same colour means the same thing.',n:{h:'Look at the colours on the heart...',t:'...and the same colours on the paper.',d:'Same colour = same thing'}
+@@
+t:'Ora le due parole da dottore, e poi basta. Depolarizzazione vuol dire: si accende. Ripolarizzazione vuol dire: si ricarica.',n:{lh:'DEPOLARIZZAZIONE',h:'= si accende',lt:'RIPOLARIZZAZIONE',t:'= si ricarica',d:'Le uniche due parole difficili'}
+==
+t:'Now the two doctor words, and that’s all. Depolarization means: it switches on. Repolarization means: it recharges.',n:{lh:'DEPOLARIZATION',h:'= switches on',lt:'REPOLARIZATION',t:'= recharges',d:'The only two difficult words'}
+@@
+t:'Quindi: onda P, gli atri si accendono. QRS, i ventricoli si accendono. Onda T, i ventricoli si ricaricano. E gli atri, quando si ricaricano? Durante il QRS: il loro segnale è piccolo e resta nascosto sotto la punta.',n:{h:'Gli atri si ricaricano durante il QRS.',t:'Non si vede: è nascosto sotto il QRS.',d:'Ripolarizzazione atriale'},b:['atri','Noi ci ricarichiamo di nascosto!']
+==
+t:'So: P wave, the atria switch on. QRS, the ventricles switch on. T wave, the ventricles recharge. And the atria, when do they recharge? During the QRS: their signal is small and stays hidden under the spike.',n:{h:'The atria recharge during the QRS.',t:'You can’t see it: it’s hidden under the QRS.',d:'Atrial repolarization'},b:['atri','We recharge in secret!']
+@@
+t:'L\'errore più comune dei principianti: pensare che il tracciato mostri il cuore che si muove. No: mostra la corrente. Prima arriva la corrente, e solo dopo il muscolo si stringe.',n:{h:'Prima la corrente, poi il muscolo si stringe.',t:'Il tracciato mostra solo la corrente.',d:'Attività elettrica ≠ contrazione'}
+==
+t:'The most common beginner’s mistake: thinking the trace shows the heart moving. No: it shows the current. The current comes first, and only then does the muscle squeeze.',n:{h:'Current first, then the muscle squeezes.',t:'The trace shows only the current.',d:'Electrical activity ≠ contraction'}
+@@
+{title:'Tanti battiti: il ritmo',short:'3 · Il ritmo',
+==
+{title:'Many beats: the rhythm',short:'3 · Rhythm',
+@@
+card:['Il battito si ripete: tanti battiti in fila = un ritmo','Ogni QRS fa bip: è il colpo che senti al polso','Una P davanti a ogni QRS = <b>ritmo sinusale</b>, il ritmo normale']
+==
+card:['The beat repeats: many beats in a row = a rhythm','Every QRS beeps: it’s the beat you feel at your wrist','A P before every QRS = <b>sinus rhythm</b>, the normal rhythm']
+@@
+t:'Nella realtà il battito si ripete, uno dopo l\'altro. Questo è il monitor dell\'ospedale: il foglio scorre, e i battiti arrivano in fila.',n:{h:'Il cuore batte e ribatte.',t:'Tanti battiti in fila.',d:'Ritmo cardiaco'}
+==
+t:'In real life the beat repeats, one after another. This is the hospital monitor: the paper scrolls, and the beats come in a row.',n:{h:'The heart beats and beats again.',t:'Many beats in a row.',d:'Heart rhythm'}
+@@
+t:'Adesso a velocità vera. Ogni bip è un QRS, cioè un colpo dei ventricoli: lo stesso che senti al polso.',n:{h:'Ogni colpo dei ventricoli...',t:'...è un QRS, e fa bip.',d:'Frequenza cardiaca = colpi al minuto',c:'QRS'}
+==
+t:'Now at real speed. Every beep is a QRS, a beat of the ventricles: the same one you feel at your wrist.',n:{h:'Every beat of the ventricles...',t:'...is a QRS, and it beeps.',d:'Heart rate = beats per minute',c:'QRS'}
+@@
+t:'Guarda: davanti a ogni QRS c\'è sempre la sua onda P. Vuol dire che il comando parte sempre dal nodo seno-atriale. È il ritmo normale, e si chiama ritmo sinusale.',n:{h:'Il nodo SA comanda ogni battito.',t:'Una P davanti a ogni QRS.',d:'Ritmo sinusale',c:'P'},b:['sa','Visto? Comando sempre io.']
+==
+t:'Look: before every QRS there is always its P wave. That means the command always comes from the sinoatrial node. It is the normal rhythm, and it is called sinus rhythm.',n:{h:'The SA node commands every beat.',t:'A P before every QRS.',d:'Sinus rhythm',c:'P'},b:['sa','See? I’m always the boss.']
+@@
+{title:'I quadretti misurano il tempo',short:'4 · Quadretti',
+==
+{title:'The squares measure time',short:'4 · Squares',
+@@
+card:['1 quadretto = <b>0,04 s</b> · 1 quadratone = <b>0,20 s</b>','5 quadratoni = <b>1 secondo</b>','P meno di 3 quadretti · PR da 3 a 5 · QRS meno di 3']
+==
+card:['1 small square = <b>0.04 s</b> · 1 large square = <b>0.20 s</b>','5 large squares = <b>1 second</b>','P under 3 small squares · PR 3 to 5 · QRS under 3']
+@@
+t:'Il foglio ha i quadretti, e i quadretti servono a misurare il tempo. Il foglio scorre sempre alla stessa velocità: venticinque millimetri al secondo.',n:{lh:'IN ORIZZONTALE',h:'Si misura il tempo.',lt:'VELOCITÀ DEL FOGLIO',t:'25 millimetri al secondo.',d:'Uguale in tutti gli ospedali'}
+==
+t:'The paper has squares, and the squares are there to measure time. The paper always moves at the same speed: twenty-five millimetres per second.',n:{lh:'HORIZONTALLY',h:'You measure time.',lt:'PAPER SPEED',t:'25 millimetres per second.',d:'The same in every hospital'}
+@@
+t:'Un quadretto piccolo vale quattro centesimi di secondo. Un quadratone, che contiene cinque quadretti per lato, vale due decimi di secondo.',n:{lh:'QUADRETTO PICCOLO',h:'0,04 secondi',lt:'QUADRATONE',t:'0,20 secondi',d:'In verticale: 10 quadretti = 1 millivolt'}
+==
+t:'A small square is worth four hundredths of a second. A large square, five small squares on each side, is worth two tenths of a second.',n:{lh:'SMALL SQUARE',h:'0.04 seconds',lt:'LARGE SQUARE',t:'0.20 seconds',d:'Vertically: 10 small squares = 1 millivolt'}
+@@
+t:'Quindi cinque quadratoni fanno un secondo. In questo battito, da una scintilla alla successiva passa proprio un secondo: un battito al secondo, cioè sessanta al minuto.',n:{lh:'5 QUADRATONI',h:'1 secondo',lt:'UN BATTITO AL SECONDO',t:'60 battiti al minuto',d:'Frequenza = battiti al minuto'}
+==
+t:'So five large squares make one second. In this beat, exactly one second passes from one spark to the next: one beat per second, that is sixty per minute.',n:{lh:'5 LARGE SQUARES',h:'1 second',lt:'ONE BEAT PER SECOND',t:'60 beats per minute',d:'Rate = beats per minute'}
+@@
+t:'Le misure normali, da ricordare. La P è corta: meno di tre quadretti. Dall\'inizio della P all\'inizio del QRS: da tre a cinque quadretti. Il QRS è stretto: meno di tre quadretti.',n:{lh:'P',h:'meno di 3 quadretti',lt:'PR · QRS',t:'PR 3–5 quadretti · QRS meno di 3',d:'PR lungo = nodo AV troppo lento · QRS largo = la corrente fa una strada lenta'}
+==
+t:'The normal measurements, worth remembering. The P is short: less than three small squares. From the start of the P to the start of the QRS: three to five small squares. The QRS is narrow: less than three small squares.',n:{lh:'P',h:'under 3 small squares',lt:'PR · QRS',t:'PR 3–5 small squares · QRS under 3',d:'Long PR = AV node too slow · wide QRS = the current takes a slow route'}
+@@
+{title:'Leggere un ECG in 4 domande',short:'5 · 4 domande',
+==
+{title:'Reading an ECG in 4 questions',short:'5 · 4 questions',
+@@
+card:['<b>1. Quanto va veloce?</b> 300 ÷ quadratoni tra due punte (1→300, 2→150, 3→100, 4→75, 5→60, 6→50)','<b>2. È regolare?</b> Punte tutte alla stessa distanza?','<b>3. Chi comanda?</b> Una P davanti a ogni QRS?','<b>4. Forme normali?</b> QRS stretto, ST piatto','Sotto 60 = lento (bradicardia) · sopra 100 = veloce (tachicardia)']
+==
+card:['<b>1. How fast?</b> 300 ÷ large squares between two spikes (1→300, 2→150, 3→100, 4→75, 5→60, 6→50)','<b>2. Is it regular?</b> All spikes the same distance apart?','<b>3. Who is in charge?</b> A P before every QRS?','<b>4. Normal shapes?</b> Narrow QRS, flat ST','Below 60 = slow (bradycardia) · above 100 = fast (tachycardia)']
+@@
+t:'Ora il metodo: quattro domande. Domanda uno: quanto va veloce? Il trucco: conta i quadratoni tra due punte, e dividi trecento per quel numero.',n:{lh:'DOMANDA 1',h:'Quanto va veloce?',lt:'IL TRUCCO',t:'300 ÷ quadratoni tra due punte',d:'Qui: circa 4 quadratoni → 300 ÷ 4 ≈ 75 al minuto'},b:['heart','300 diviso i quadratoni. Facile!']
+==
+t:'Now the method: four questions. Question one: how fast is it? The trick: count the large squares between two spikes, and divide three hundred by that number.',n:{lh:'QUESTION 1',h:'How fast?',lt:'THE TRICK',t:'300 ÷ large squares between two spikes',d:'Here: about 4 large squares → 300 ÷ 4 ≈ 75 per minute'},b:['heart','300 divided by the large squares. Easy!']
+@@
+t:'Un quadratone: trecento. Due: centocinquanta. Tre: cento. Quattro: settantacinque. Cinque: sessanta. Sei: cinquanta. Sotto sessanta il cuore è lento, sopra cento è veloce.',n:{lh:'QUADRATONI → BATTITI',h:'1→300 · 2→150 · 3→100',lt:'QUADRATONI → BATTITI',t:'4→75 · 5→60 · 6→50',d:'Sotto 60 = bradicardia (lento) · sopra 100 = tachicardia (veloce)'}
+==
+t:'One large square: three hundred. Two: one hundred and fifty. Three: one hundred. Four: seventy-five. Five: sixty. Six: fifty. Below sixty the heart is slow, above one hundred it is fast.',n:{lh:'LARGE SQUARES → BEATS',h:'1→300 · 2→150 · 3→100',lt:'LARGE SQUARES → BEATS',t:'4→75 · 5→60 · 6→50',d:'Below 60 = bradycardia (slow) · above 100 = tachycardia (fast)'}
+@@
+t:'Domanda due: è regolare? Le punte sono tutte alla stessa distanza?',n:{lh:'DOMANDA 2',h:'È regolare?',lt:'COME',t:'Distanze tra le punte tutte uguali?',d:'Ritmo regolare'}
+==
+t:'Question two: is it regular? Are all the spikes the same distance apart?',n:{lh:'QUESTION 2',h:'Is it regular?',lt:'HOW',t:'All gaps between spikes equal?',d:'Regular rhythm'}
+@@
+t:'Domanda tre: c\'è una P davanti a ogni QRS? Se sì, comanda il nodo seno-atriale.',n:{lh:'DOMANDA 3',h:'Chi comanda?',lt:'COME',t:'Una P davanti a ogni QRS?',d:'Sì = ritmo sinusale',c:'P'}
+==
+t:'Question three: is there a P before every QRS? If so, the sinoatrial node is in charge.',n:{lh:'QUESTION 3',h:'Who is in charge?',lt:'HOW',t:'A P before every QRS?',d:'Yes = sinus rhythm',c:'P'}
+@@
+t:'Domanda quattro: le forme sono normali? QRS stretto, e tratto ST piatto, alla stessa altezza della linea di base.',n:{lh:'DOMANDA 4',h:'Forme normali?',lt:'COME',t:'QRS stretto · ST piatto sulla linea di base',d:'ST sollevato = possibile infarto',c:'ST'}
+==
+t:'Question four: are the shapes normal? A narrow QRS, and a flat ST segment, level with the baseline.',n:{lh:'QUESTION 4',h:'Normal shapes?',lt:'HOW',t:'Narrow QRS · flat ST on the baseline',d:'Raised ST = possible heart attack',c:'ST'}
+@@
+t:'Tra sessanta e cento, regolare, una P davanti a ogni QRS, forme normali? Allora è un ritmo sinusale normale. Complimenti: hai letto il tuo primo elettrocardiogramma.',n:{lh:'RISPOSTE',h:'75/min · regolare · P ok · forme ok',lt:'DIAGNOSI',t:'Ritmo sinusale normale ✅',d:'Hai letto il tuo primo ECG!'},b:['heart','Bravo! Mi hai letto!']
+==
+t:'Between sixty and one hundred, regular, a P before every QRS, normal shapes? Then it is normal sinus rhythm. Congratulations: you have read your first electrocardiogram.',n:{lh:'ANSWERS',h:'75/min · regular · P ok · shapes ok',lt:'DIAGNOSIS',t:'Normal sinus rhythm ✅',d:'You have read your first ECG!'},b:['heart','Well done! You read me!']
+@@
+{title:'I guai più famosi',short:'6 · I guai',
+==
+{title:'The best-known troubles',short:'6 · Troubles',
+@@
+'<b>Fibrillazione atriale</b>: niente P, linea che trema, punte irregolari','<b>BAV 1° grado</b>: PR più lungo di 5 quadretti','<b>BAV 3° grado</b>: P e QRS scollegati, QRS lenti e larghi'
+==
+'<b>Atrial fibrillation</b>: no P, trembling line, irregular spikes','<b>1st-degree AV block</b>: PR longer than 5 small squares','<b>3rd-degree AV block</b>: P and QRS unlinked, slow wide QRS'
+@@
+'<b>Fibrillazione ventricolare</b>: niente QRS → massaggio cardiaco + defibrillatore'
+==
+'<b>Ventricular fibrillation</b>: no QRS → chest compressions + defibrillator'
+@@
+t:'Bradicardia: tutto normale, ma lento. Meno di sessanta battiti al minuto: le punte sono lontane. Negli sportivi e durante il sonno può essere normale.',n:{lh:'COSA VEDI',h:'Tutto normale, ma punte lontane.',lt:'COSA SUCCEDE',t:'Il nodo SA va piano.',ld:'NOME',d:'Bradicardia sinusale (sotto 60/min)'}
+==
+t:'Bradycardia: everything normal, but slow. Fewer than sixty beats per minute: the spikes are far apart. In athletes and during sleep it can be normal.',n:{lh:'WHAT YOU SEE',h:'All normal, but spikes far apart.',lt:'WHAT’S HAPPENING',t:'The SA node is going slowly.',ld:'NAME',d:'Sinus bradycardia (below 60/min)'}
+@@
+t:'Tachicardia: tutto normale, ma veloce. Più di cento al minuto: le punte sono vicine. Succede con la corsa, la febbre, la paura.',n:{lh:'COSA VEDI',h:'Tutto normale, ma punte vicine.',lt:'COSA SUCCEDE',t:'Il nodo SA va di fretta.',ld:'NOME',d:'Tachicardia sinusale (sopra 100/min)'}
+==
+t:'Tachycardia: everything normal, but fast. More than one hundred per minute: the spikes are close together. It happens with running, fever, fear.',n:{lh:'WHAT YOU SEE',h:'All normal, but spikes close together.',lt:'WHAT’S HAPPENING',t:'The SA node is in a hurry.',ld:'NAME',d:'Sinus tachycardia (above 100/min)'}
+@@
+t:'Fibrillazione atriale: gli atri non battono più, tremano nel caos. Sul foglio: niente onde P, una linea che trema, e punte a distanze tutte diverse.',n:{lh:'COSA VEDI',h:'Niente P, linea che trema, punte irregolari.',lt:'COSA SUCCEDE',t:'Gli atri tremano invece di battere.',ld:'NOME',d:'Fibrillazione atriale'}
+==
+t:'Atrial fibrillation: the atria no longer beat, they quiver in chaos. On the paper: no P waves, a trembling line, and spikes at all different distances.',n:{lh:'WHAT YOU SEE',h:'No P, trembling line, irregular spikes.',lt:'WHAT’S HAPPENING',t:'The atria quiver instead of beating.',ld:'NAME',d:'Atrial fibrillation'}
+@@
+t:'Blocco atrio-ventricolare di primo grado: il vigile è troppo lento. Ogni P ha il suo QRS, ma il tratto tra P e QRS è lungo, più di cinque quadretti.',n:{lh:'COSA VEDI',h:'PR lungo: più di 5 quadretti.',lt:'COSA SUCCEDE',t:'Il nodo AV fa aspettare troppo.',ld:'NOME',d:'Blocco AV di 1° grado',c:'PR'}
+==
+t:'First-degree atrioventricular block: the traffic warden is too slow. Every P has its QRS, but the stretch between P and QRS is long, more than five small squares.',n:{lh:'WHAT YOU SEE',h:'Long PR: more than 5 small squares.',lt:'WHAT’S HAPPENING',t:'The AV node makes it wait too long.',ld:'NAME',d:'1st-degree AV block',c:'PR'}
+@@
+t:'Blocco completo: atri e ventricoli non si parlano più. Le P vanno per conto loro, i QRS per conto loro: lenti e larghi, perché li fa partire un pacemaker di riserva dentro i ventricoli.',n:{lh:'COSA VEDI',h:'P e QRS scollegati; QRS lenti e larghi.',lt:'COSA SUCCEDE',t:'Il nodo AV non lascia passare niente.',ld:'NOME',d:'Blocco AV di 3° grado (completo)'}
+==
+t:'Complete block: atria and ventricles no longer talk to each other. The P waves go their own way, the QRS complexes go theirs: slow and wide, because a backup pacemaker inside the ventricles fires them.',n:{lh:'WHAT YOU SEE',h:'P and QRS unlinked; slow, wide QRS.',lt:'WHAT’S HAPPENING',t:'The AV node lets nothing through.',ld:'NAME',d:'3rd-degree (complete) AV block'}
+@@
+t:'Infarto: un pezzo di cuore resta senza sangue. Il segnale più famoso: il tratto ST si solleva sopra la linea di base. Si chiama subito il centododici; in Svizzera il centoquarantaquattro.',n:{lh:'COSA VEDI',h:'Tratto ST sollevato sopra la linea di base.',lt:'COSA SUCCEDE',t:'Un pezzo di muscolo soffre senza sangue.',ld:'NOME',d:'STEMI: infarto con ST sopraslivellato → 112 / 144',c:'ST'}
+==
+t:'Heart attack: a piece of heart is left without blood. The best-known sign: the ST segment rises above the baseline. Call the emergency number straight away: one one two in Europe, nine one one in the US.',n:{lh:'WHAT YOU SEE',h:'ST segment raised above the baseline.',lt:'WHAT’S HAPPENING',t:'A piece of muscle suffers without blood.',ld:'NAME',d:'STEMI: ST-elevation heart attack → call 112 / 911',c:'ST'}
+@@
+t:'Fibrillazione ventricolare: nessun QRS, solo onde caotiche. I ventricoli tremano e non pompano: è arresto cardiaco. Servono subito massaggio cardiaco e defibrillatore.',n:{lh:'COSA VEDI',h:'Nessun QRS, solo onde caotiche.',lt:'COSA SUCCEDE',t:'I ventricoli tremano e non pompano.',ld:'NOME',d:'Fibrillazione ventricolare = arresto cardiaco'}
+==
+t:'Ventricular fibrillation: no QRS, just chaotic waves. The ventricles quiver and don’t pump: this is cardiac arrest. Chest compressions and a defibrillator are needed at once.',n:{lh:'WHAT YOU SEE',h:'No QRS, just chaotic waves.',lt:'WHAT’S HAPPENING',t:'The ventricles quiver and don’t pump.',ld:'NAME',d:'Ventricular fibrillation = cardiac arrest'}
+@@
+t:'Qui vedi una sola derivazione. Una diagnosi vera la fa un medico, con dodici derivazioni e il paziente davanti. E adesso, il gioco!',n:{lh:'RICORDA',h:'Qui c\'è una sola derivazione.',lt:'NELLA REALTÀ',t:'12 derivazioni + il medico.',ld:'',d:'Usa i bottoni qui sopra per rivedere i ritmi'}
+==
+t:'Here you see a single lead. A real diagnosis is made by a doctor, with twelve leads and the patient in front of them. And now, the game!',n:{lh:'REMEMBER',h:'Here there is only one lead.',lt:'IN REAL LIFE',t:'12 leads + the doctor.',ld:'',d:'Use the buttons above to review the rhythms'}
+@@
+{title:'Il detective dell\'ECG',short:'🎮 Gioco',
+==
+{title:'ECG detective',short:'🎮 Game',
+@@
+card:['10 domande: onde, frequenza, ritmi','Usa le 4 domande e il trucco del 300','Puoi provare i ritmi con i bottoni sotto il monitor']
+==
+card:['10 questions: waves, rate, rhythms','Use the 4 questions and the 300 trick','You can try the rhythms with the buttons under the monitor']
+@@
+t:'Tocca a te: dieci domande. Usa le quattro domande e il trucco del trecento.',n:{lh:'IL GIOCO',h:'10 domande qui sotto.',lt:'AIUTO',t:'Puoi provare i ritmi sotto il monitor.',d:'Buona fortuna, detective!'}
+==
+t:'Your turn: ten questions. Use the four questions and the three hundred trick.',n:{lh:'THE GAME',h:'10 questions below.',lt:'HELP',t:'You can try the rhythms under the monitor.',d:'Good luck, detective!'}
+@@
+$('#lH').textContent=n.lh||'NEL CUORE';$('#lT').textContent=n.lt||'SUL TRACCIATO';$('#lD').textContent=n.ld!=null&&n.ld!==''?n.ld:'COME LO CHIAMA IL MEDICO';
+==
+$('#lH').textContent=n.lh||'IN THE HEART';$('#lT').textContent=n.lt||'ON THE TRACE';$('#lD').textContent=n.ld!=null&&n.ld!==''?n.ld:'WHAT THE DOCTOR CALLS IT';
+@@
+<h3>📌 Il riassunto di un battito</h3>
+==
+<h3>📌 One beat, summarized</h3>
+@@
+<h3>📌 Da ricordare</h3>
+==
+<h3>📌 Remember</h3>
+@@
+$('#stepInfo').textContent=`passo ${si+1} di ${ch.steps.length}`;
+==
+$('#stepInfo').textContent=`step ${si+1} of ${ch.steps.length}`;
+@@
+setNow({lh:'COSA VEDI',h:EXPL[k],lt:'RITMO',t:RH[k].name,ld:'',d:'Ritmo di prova: premi ▶ per riprendere la lezione'})
+==
+setNow({lh:'WHAT YOU SEE',h:EXPL[k],lt:'RHYTHM',t:RH[k].name,ld:'',d:'Practice rhythm: press ▶ to resume the lesson'})
+@@
+${st.sim<1?' · 🐢 rallentato':''}${anim?'':' · ⏸ fermo'}
+==
+${st.sim<1?' · 🐢 slowed down':''}${anim?'':' · ⏸ paused'}
+@@
+const WAVEM={P:'Gli atri si accendono',PR:'La corrente aspetta nel nodo AV',QRS:'I ventricoli si accendono',ST:'I ventricoli spingono il sangue',T:'I ventricoli si ricaricano'};
+==
+const WAVEM={P:'The atria switch on',PR:'The current waits in the AV node',QRS:'The ventricles switch on',ST:'The ventricles push the blood out',T:'The ventricles recharge'};
+@@
+const EXPL={normal:'P davanti a ogni QRS, regolare, forme normali, tra 60 e 100 al minuto.',brady:'Tutto normale ma lento: punte distanti più di 5 quadratoni, sotto 60 al minuto.',tachy:'Tutto normale ma veloce: punte a meno di 3 quadratoni, sopra 100 al minuto.',af:'Niente P, linea che trema, distanze tra le punte tutte diverse.',bav1:'Ogni P ha il suo QRS, ma il PR supera i 5 quadretti.',bav3:'Le P e i QRS vanno ognuno per conto suo; QRS lenti e larghi.',stemi:'Il tratto ST è sollevato sopra la linea di base: possibile infarto. 112 (Svizzera 144)!',vf:'Nessun QRS, solo onde caotiche: arresto cardiaco. Massaggio e defibrillatore!'};
+==
+const EXPL={normal:'A P before every QRS, regular, normal shapes, between 60 and 100 per minute.',brady:'All normal but slow: spikes more than 5 large squares apart, below 60 per minute.',tachy:'All normal but fast: spikes less than 3 large squares apart, above 100 per minute.',af:'No P, trembling line, all the gaps between spikes different.',bav1:'Every P has its QRS, but the PR is longer than 5 small squares.',bav3:'The P waves and the QRS complexes each go their own way; slow, wide QRS.',stemi:'The ST segment is raised above the baseline: possible heart attack. Call 112 / 911!',vf:'No QRS, just chaotic waves: cardiac arrest. Compressions and defibrillator!'};
+@@
+const WNAME={P:"l'onda P",PR:'il tratto PR',QRS:'il QRS',ST:'il tratto ST',T:"l'onda T"};
+==
+const WNAME={P:"the P wave",PR:'the PR segment',QRS:'the QRS',ST:'the ST segment',T:"the T wave"};
+@@
+return {q:'Il pezzo colorato: cosa sta succedendo nel cuore?',
+==
+return {q:'The coloured piece: what is happening in the heart?',
+@@
+ex:`È ${WNAME[k]}: ${WAVEM[k].toLowerCase()}.`}}
+==
+ex:`It’s ${WNAME[k]}: ${WAVEM[k].toLowerCase()}.`}}
+@@
+return {q:'Quanti battiti al minuto? Conta i quadratoni tra due punte.',
+==
+return {q:'How many beats per minute? Count the large squares between two spikes.',
+@@
+opts:opts.map(x=>x+' al minuto'),ans:opts.indexOf(bpm),ex:`Tra due punte ci sono ${N} quadratoni: 300 ÷ ${N} = ${bpm} battiti al minuto.`}}
+==
+opts:opts.map(x=>x+' per minute'),ans:opts.indexOf(bpm),ex:`There are ${N} large squares between two spikes: 300 ÷ ${N} = ${bpm} beats per minute.`}}

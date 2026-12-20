@@ -1,0 +1,29 @@
+Corpo umano 3D: organi, muscoli, vasi e nervi
+Istruzioni complete: MANUALE.md
+
+Pubblicazione
+  Carica la cartella così com'è su un hosting statico (Cloudflare Pages,
+  dietro Cloudflare Access come lo scheletro). Tutti i file restano insieme,
+  con le sottocartelle lezioni/ ed esempi/. Non serve nessun server.
+  Apri https://tuosito/.../corpo-umano-3d/index.html
+
+Prova in locale
+  cd corpo-umano-3d
+  python3 -m http.server 8000
+  poi apri http://localhost:8000   (il doppio clic su index.html non funziona)
+
+Serve internet: three.js viene caricato da cdn.jsdelivr.net.
+
+Per iniziare
+  «organi», «inquadra il cuore», «togli i muscoli superficiali»,
+  «sezione trasversale a 125 cm», «parlami del fegato», «quiz sugli organi».
+  Il pulsante ? mostra tutti i comandi.
+
+Licenza del modello: Z-Anatomy, CC BY-SA 4.0, derivato da BodyParts3D
+(DBCLS, CC BY-SA 2.1 JP). Vedi ATTRIBUTION-modello.md e LICENSE-Z-Anatomy.txt.
+
+Assistente AI (pulsante AI)
+  Istruzioni in AI.md. Il file _worker.js fa da proxy sicuro su /api/ai:
+  deve stare nella cartella principale del progetto Pages; le chiavi si
+  mettono come segreti nelle impostazioni del progetto. Senza configurazione
+  il sito funziona come prima, solo senza AI.

@@ -1,0 +1,5 @@
+# Open Anatomy 3D: solo file statici, nessuna Function.
+# Deploy: python3 build.py && npx wrangler pages deploy dist --project-name open-anatomy-3d --branch main --commit-dirty=true
+name = "open-anatomy-3d"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-09-01"

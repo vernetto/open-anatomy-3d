@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECG per tutti: il cuore ha la corrente</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ef;--ink:#2a1d1f;--mut:#7a6a6c;--card:#fff;--line:#f0dcd0;--P:#2f6fed;--PR:#9b51e0;--QRS:#e5383b;--ST:#f2994a;--T:#16a34a;--acc:#e5383b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+header{padding:12px 18px 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+h1{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.6rem;margin:0;line-height:1.1}
+#chTitle{font-family:'Baloo 2';font-weight:800;color:var(--acc);font-size:1.2rem}
+main{max-width:1180px;margin:0 auto;padding:0 14px 30px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 3px 0 #f0dcd0}
+.stage{display:grid;grid-template-columns:minmax(250px,340px) 1fr;gap:14px;align-items:stretch}
+@media (max-width:820px){.stage{grid-template-columns:1fr}.heartp{max-width:340px;margin:0 auto;width:100%}}
+.heartp{display:flex;flex-direction:column;justify-content:center}
+#heartBox{position:relative;width:100%;aspect-ratio:1/1}
+#hs{width:100%;height:100%;display:block;overflow:visible}
+.bubble{margin-top:8px;min-height:44px;background:#fff7d6;border:2.5px solid var(--ink);border-radius:14px;padding:6px 10px;font-weight:700;font-size:.92rem;line-height:1.25;opacity:0;transform:scale(.9);transition:opacity .25s,transform .25s}
+.bubble.on{opacity:1;transform:scale(1)}
+.bubble b{color:var(--acc);margin-right:4px}
+.monp{display:flex;flex-direction:column;justify-content:center}
+.monwrap{position:relative;border-radius:12px;overflow:hidden;border:2px solid #e8b9b9}
+#mon{display:block;width:100%}
+.hud{position:absolute;top:6px;background:rgba(255,255,255,.9);border-radius:10px;padding:3px 9px;font-size:.82rem;font-weight:700}
+.hud.l{left:6px}.hud.r{right:6px;font-size:1rem}
+.hud small{display:block;font-weight:400;color:var(--mut);font-size:.72rem}
+#hb{display:inline-block;color:var(--acc);transition:transform .08s}
+.lab{margin-top:8px;font-size:.85rem;font-weight:700;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.now{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:700px){.now{grid-template-columns:1fr}}
+.nrow{background:#fff;border:2px solid var(--line);border-left:10px solid var(--c,#cbd5e1);border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center;transition:border-color .3s}
+.nrow .ico{font-size:1.9rem}
+.nrow small{display:block;font-size:.72rem;font-weight:900;letter-spacing:.06em;color:var(--mut)}
+.nrow b{font-size:1.18rem;line-height:1.25}
+.nrow.tech{grid-column:1/-1;background:#fbf6ff;border-left-color:#c4b5fd;padding:6px 14px}
+.nrow.tech b{font-size:.98rem;font-weight:700}
+.nrow.tech .ico{font-size:1.3rem}
+.subs{margin:12px 0 10px;background:#2a1d1f;color:#fff;border-radius:14px;padding:10px 16px;font-size:1rem;line-height:1.45;min-height:50px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.controls button.big{width:48px;height:48px;border-radius:50%;border:none;background:var(--acc);color:#fff;font-size:1.25rem;cursor:pointer;box-shadow:0 3px 0 #a3202a}
+.controls button.big.sec{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.stepinfo{font-size:.8rem;color:var(--mut);font-weight:700;min-width:70px;text-align:center}
+.controls label{font-size:.78rem;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+select{font:inherit;font-size:.85rem;border:2px solid var(--line);border-radius:10px;padding:4px 6px;background:#fff;color:var(--ink);max-width:190px}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots button{border-radius:999px;border:2px solid var(--line);background:#fff;font:inherit;font-size:.78rem;font-weight:900;cursor:pointer;color:var(--mut);padding:4px 10px}
+#dots button.done{background:#ffe1e1;color:var(--ink)}
+#dots button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{margin-top:14px}
+.card h3,.game h2{font-family:'Baloo 2';margin:0 0 6px}
+.card ul{margin:0;padding-left:20px;line-height:1.6}
+table.rec{border-collapse:collapse;width:100%;font-size:1rem}
+table.rec td{padding:7px 8px;border-bottom:1px solid var(--line)}
+table.rec td:first-child{font-weight:900;white-space:nowrap}
+table.rec tr.hide{opacity:.12}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.game{margin-top:16px}
+.hidden{display:none!important}
+.gq{font-weight:900;font-size:1.1rem;margin:6px 0 8px}
+.gstrip{border-radius:12px;overflow:hidden;border:2px solid #e8b9b9}
+.gstrip canvas{display:block;width:100%}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{border:2.5px solid var(--line);background:#fff;border-radius:14px;padding:10px;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{background:#dcfce7;border-color:#16a34a}.opt.ko{background:#fee2e2;border-color:#e5383b}
+.fb{margin-top:10px;font-weight:700;min-height:24px}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{background:#2a1d1f;color:#fff;border-radius:999px;padding:3px 12px;font-weight:900;font-size:.85rem}
+.btn{border:none;background:var(--acc);color:#fff;font:inherit;font-weight:900;border-radius:12px;padding:9px 16px;cursor:pointer;box-shadow:0 3px 0 #a3202a}
+.final{text-align:center;padding:10px}.final .big{font-size:3rem}
+.foot{font-size:.78rem;color:var(--mut);margin-top:16px}
+.overlay{position:fixed;inset:0;background:rgba(42,29,31,.75);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ovcard{background:#fff;border-radius:22px;padding:24px;max-width:480px;text-align:center}
+.ovcard h2{font-family:'Baloo 2';font-size:1.8rem;margin:0 0 6px}
+.ovcard p{color:var(--mut);margin:6px 0 14px}
+.ovcard .btn{font-size:1.2rem;padding:12px 26px}
+#notice{font-size:.8rem;color:#b45309;margin-top:6px}
+</style>
+</head>
+<body>
+<header><h1>⚡ ECG per tutti</h1><div id="chTitle"></div></header>
+<main>
+<section class="stage">
+  <div class="panel heartp"><div id="heartBox"></div><div id="bubble" class="bubble"><b></b><span></span></div></div>
+  <div class="panel monp">
+    <div class="monwrap"><canvas id="mon"></canvas>
+      <div class="hud l" id="hudL"><span id="rhName">Ritmo sinusale normale</span><small id="hudSub"></small></div>
+      <div class="hud r" id="hudR"><span id="hb">❤</span> <b id="bpm">--</b> <small style="display:inline">bpm</small></div>
+    </div>
+    <div class="lab" id="labBox">🧪 Prova un ritmo: <span id="chips" style="display:contents"></span></div>
+  </div>
+</section>
+<section class="now">
+  <div class="nrow" id="nH"><span class="ico">🫀</span><div><small id="lH">NEL CUORE</small><b id="tH"></b></div></div>
+  <div class="nrow" id="nT"><span class="ico">📈</span><div><small id="lT">SUL TRACCIATO</small><b id="tT"></b></div></div>
+  <div class="nrow tech" id="nD"><span class="ico">🎓</span><div><small id="lD">COME LO CHIAMA IL MEDICO</small><b id="tD"></b></div></div>
+</section>
+<div id="subs" class="subs"></div>
+<div class="controls">
+  <button class="big sec" id="prev" title="Passo indietro">⏪</button>
+  <button class="big" id="play" title="Play / pausa">▶</button>
+  <button class="big sec" id="next" title="Passo avanti">⏩</button>
+  <span class="stepinfo" id="stepInfo"></span>
+  <div id="dots"></div>
+</div>
+<div class="controls" style="margin-top:10px">
+  <label>Velocità voce<select id="speed"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select></label>
+  <label>Voce<select id="voice"></select></label>
+  <label>Tono<select id="tone"><option value="brillante" selected>brillante</option><option value="normale">normale</option><option value="calmo">calmo</option><option value="profondo">profondo</option><option value="cartone">cartone animato</option><option value="robot">robot</option></select></label>
+  <button class="big sec" id="snd" title="Effetti sonori">🔊</button>
+</div>
+<div id="notice"></div>
+<section class="panel card" id="card"></section>
+<section class="panel game hidden" id="game"></section>
+<p class="foot">Semplificazione didattica: una sola derivazione (DII), tracciati sintetici. Un ECG vero ha 12 derivazioni e la diagnosi la fa un medico. In emergenza: 112 (Svizzera: 144).</p>
+</main>
+<div id="intro" class="overlay"><div class="ovcard">
+  <div style="font-size:3.2rem">🫀⚡📈</div>
+  <h2>Impara a leggere un ECG</h2>
+  <p>Partiamo da <b>un solo battito</b>, al rallentatore, fermandoci a ogni pezzo. Il riquadro <b>ADESSO</b> ti dice sempre cosa succede nel cuore e cosa compare sul tracciato. Alla fine, il gioco del detective.</p>
+  <button class="btn" id="start">▶ Inizia</button>
+  <p style="font-size:.8rem;margin-top:12px">Alza il volume. Puoi andare avanti e indietro di un passo con ⏪ ⏩.</p>
+</div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const g=(x,m,s)=>Math.exp(-0.5*((x-m)/s)**2);
+const sstep=(x,a,b)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)};
+const fmt=(v,d=2)=>v.toFixed(d).replace('.',',');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const COL=['#1f2937','#2f6fed','#9b51e0','#e5383b','#f2994a','#16a34a'];
+const LI={P:1,PR:2,QRS:3,ST:4,T:5};
+/* ================= RITMI E MODELLO DEL SEGNALE ================= */
+const RH={
+  normal:{name:'Ritmo sinusale normale',short:'Sinusale normale',type:'sinus',rr:60/72,pr:.16,mood:'smile'},
+  brady:{name:'Bradicardia sinusale',short:'Bradicardia',type:'sinus',rr:60/45,pr:.17,mood:'sleepy'},
+  tachy:{name:'Tachicardia sinusale',short:'Tachicardia',type:'sinus',rr:60/130,pr:.13,mood:'open'},
+  af:{name:'Fibrillazione atriale',short:'Fibrillazione atriale',type:'af',mood:'wavy'},
+  bav1:{name:'BAV di 1° grado',short:'BAV 1° grado',type:'sinus',rr:60/66,pr:.32,mood:'smile'},
+  bav3:{name:'BAV di 3° grado (completo)',short:'BAV 3° grado',type:'bav3',arr:60/80,vrr:60/36,mood:'sad'},
+  stemi:{name:'STEMI: ST sopraslivellato',short:'Infarto STEMI',type:'sinus',rr:60/88,pr:.16,st:.28,tAmp:.42,mood:'o'},
+  vf:{name:'Fibrillazione ventricolare',short:'Fibrillazione ventricolare',type:'vf',mood:'zig'}
+};
+function geo(e){
+  if(e._g) return e._g;
+  const w=e.wide?2.2:1, qrs=0.092*w, k=clamp(Math.sqrt(e.rr),.7,1.12);
+  const qt=clamp(0.40*Math.sqrt(e.rr),0.27,0.5)+(e.wide?0.08:0);
+  const sl=0.05*k, sr=0.032*k, tp=qt-2*sr, ts=Math.max(qrs+0.02,tp-2*sl);
+  return e._g={qrs,qt,tp,ts,sl,sr,rT:e.wide?0.07:0.037};
+}
+function qrst(d,e){
+  const G=geo(e); let v=0;
+  if(e.wide) v+=0.95*g(d,0.07,0.03)-0.28*g(d,0.145,0.025);
+  else v+=-0.1*g(d,.015,.007)+1.3*g(d,.037,.0095)-0.3*g(d,.06,.01);
+  v+=(e.tAmp??.3)*g(d,G.tp,d<G.tp?G.sl:G.sr);
+  if(e.st) v+=e.st*sstep(d,G.qrs-0.03,G.qrs+0.004)*(1-sstep(d,G.tp,G.qt));
+  return v;
+}
+const afSig=t=>0.045*(Math.sin(2*Math.PI*5.7*t)+0.8*Math.sin(2*Math.PI*7.3*t+1.3)+0.6*Math.sin(2*Math.PI*9.1*t+2.1))*(0.7+0.3*Math.sin(2*Math.PI*0.3*t));
+const vfSig=t=>(0.42+0.22*Math.sin(2*Math.PI*0.27*t))*Math.sin(2*Math.PI*5*t+2.2*Math.sin(2*Math.PI*0.7*t))+0.12*Math.sin(2*Math.PI*7.7*t+1);
+function signal(t,atr,ven,rk,nz=true){
+  if(rk==='vf') return vfSig(t)+(nz?(Math.random()-.5)*0.02:0);
+  let v=0;
+  for(let i=atr.length-1;i>=0;i--){const d=t-atr[i].t;if(d<-0.05)continue;if(d>0.2)break;v+=0.15*g(d,0.05,0.019)}
+  for(let i=ven.length-1;i>=0;i--){const d=t-ven[i].q;if(d<-0.05)continue;if(d>0.9)break;v+=qrst(d,ven[i])}
+  if(rk==='af') v+=afSig(t);
+  return v+(nz?(Math.random()-.5)*0.012:0);
+}
+function label(t,atr,ven,rk){
+  if(rk==='vf') return 0;
+  for(let i=ven.length-1;i>=0;i--){
+    const e=ven[i],d=t-e.q; if(d<-0.45)continue; if(d>1.2)break;
+    const G=geo(e);
+    if(d>=0&&d<G.qrs) return 3; if(d>=G.qrs&&d<G.ts) return 4; if(d>=G.ts&&d<G.qt) return 5;
+    if(e.pOn!=null&&t>=e.pOn+0.1&&t<e.q) return 2;
+  }
+  for(let i=atr.length-1;i>=0;i--){const d=t-atr[i].t;if(d<0)continue;if(d>0.2)break;if(d<0.1)return 1}
+  return 0;
+}
+
+/* ================= SIMULATORE IN TEMPO REALE ================= */
+const sim={t:0,atr:[],ven:[],rh:'normal',na:0.3,nv:0.3,
+  set(k){
+    if(k===this.rh) return;
+    const t=this.t;
+    this.ven=this.ven.filter(e=>e.q<t);
+    this.atr=this.atr.filter(e=>e.t<t&&(e.q==null||e.q<t));
+    const lv=this.ven[this.ven.length-1];
+    let s=t+0.15; if(lv) s=Math.max(s,lv.q+geo(lv).qt+0.12);
+    this.rh=k; this.na=s; this.nv=s+(k==='bav3'?0.45:0);
+    onRhythm();
+  },
+  schedule(tMax){
+    const c=RH[this.rh];
+    if(c.type==='sinus'){
+      while(this.na<tMax){const rr=c.rr*(1+(Math.random()-.5)*.04),p=this.na,q=p+c.pr;
+        this.atr.push({t:p,q});this.ven.push({q,rr,pOn:p,st:c.st||0,tAmp:c.tAmp??.3});this.na+=rr}
+    }else if(c.type==='af'){
+      while(this.nv<tMax){this.ven.push({q:this.nv,rr:.7,pOn:null,tAmp:.25});this.nv+=.4+Math.random()*.65}
+    }else if(c.type==='bav3'){
+      while(this.na<tMax){this.atr.push({t:this.na,q:null});this.na+=c.arr}
+      while(this.nv<tMax){this.ven.push({q:this.nv,rr:c.vrr,wide:true,tAmp:-.35,pOn:null});this.nv+=c.vrr}
+    }
+    const old=this.t-14;
+    while(this.atr.length&&this.atr[0].t<old)this.atr.shift();
+    while(this.ven.length&&this.ven[0].q<old)this.ven.shift();
+  }
+};
+
+/* ================= CUORE SVG ================= */
+const PA={
+ ra:'M80,125 C78,82 118,62 160,70 C192,78 204,108 200,150 C196,168 125,176 98,167 C84,160 80,142 80,125Z',
+ la:'M206,112 C208,78 258,64 298,78 C330,90 337,128 322,154 C304,170 232,170 211,156 C205,142 204,128 206,112Z',
+ rv:'M86,174 C124,170 172,172 208,178 L216,250 L228,362 C156,328 82,262 80,210 C80,194 82,182 86,174Z',
+ lv:'M208,178 C252,171 300,166 328,170 C346,232 312,316 228,362 L216,250Z'
+};
+const CP={
+ inter:'M150,80 Q168,128 199,163', bach:'M156,86 Q212,78 268,104',
+ his:'M199,163 L210,196', rbb:'M210,196 Q203,258 212,318', lbb:'M210,196 Q230,258 228,324',
+ pkr:'M212,318 Q160,322 122,272 Q98,238 96,200', pkl:'M228,324 Q286,306 312,252 Q326,216 318,186',
+ pkr2:'M168,306 Q138,262 150,214', pkl2:'M272,302 Q292,258 282,212'
+};
+const condPath=(k,col)=>`<path d="${CP[k]}" stroke="#fde68a" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/><path id="L_${k}" d="${CP[k]}" pathLength="1" stroke="${col}" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-dasharray="0 1" filter="url(#gl)" opacity="0"/>`;
+$('#heartBox').insertAdjacentHTML('afterbegin',`
+<svg id="hs" viewBox="0 0 400 400" aria-label="Cuore animato con sistema di conduzione">
+<defs>
+ <clipPath id="cA"><path d="${PA.ra}"/><path d="${PA.la}"/></clipPath>
+ <clipPath id="cV"><path d="${PA.rv}"/><path d="${PA.lv}"/></clipPath>
+ <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#f59e0b"/></marker>
+</defs>
+<path d="M298,100 C300,34 226,28 224,98" stroke="#e8707c" stroke-width="24" fill="none" stroke-linecap="round"/>
+<rect x="118" y="4" width="36" height="86" rx="14" fill="#6f95cf"/>
+<g id="atria">
+ <path id="pRA" d="${PA.ra}" fill="#e46a73" stroke="#a83244" stroke-width="3"/>
+ <path id="pLA" d="${PA.la}" fill="#d65866" stroke="#a83244" stroke-width="3"/>
+ <g clip-path="url(#cA)"><circle id="aW" cx="150" cy="80" r="0" fill="${COL[1]}" opacity="0"/><g id="aBl"></g></g>
+ ${condPath('inter',COL[1])}${condPath('bach',COL[1])}
+ <text x="98" y="140" font-size="11.5" font-weight="900" fill="#fff">atrio dx</text>
+ <text x="246" y="140" font-size="11.5" font-weight="900" fill="#fff">atrio sx</text>
+ <g id="saC" transform="translate(150,80)"><circle id="saB" r="12" fill="#fde047" stroke="#854d0e" stroke-width="2.5"/><circle cx="-4" cy="-2" r="2.2" fill="#1f1020"/><circle cx="4" cy="-2" r="2.2" fill="#1f1020"/><path d="M-4,4 Q0,7 4,4" stroke="#1f1020" stroke-width="1.6" fill="none"/><text x="-30" y="5" font-size="12" font-weight="900" fill="#854d0e">SA</text></g>
+</g>
+<path d="M88,170 Q206,184 326,166" stroke="#f6d27a" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g id="vents">
+ <path id="pRV" d="${PA.rv}" fill="#e46a73" stroke="#a83244" stroke-width="3"/>
+ <path id="pLV" d="${PA.lv}" fill="#d1495b" stroke="#a83244" stroke-width="3"/>
+ <g clip-path="url(#cV)"><circle id="vW" cx="215" cy="240" r="0" fill="${COL[3]}" opacity="0"/><g id="vBl"></g></g>
+ <path d="M208,178 L216,250 L228,362" stroke="#a83244" stroke-width="2.5" fill="none"/>
+ <g id="face">
+  <circle cx="126" cy="266" r="10" fill="#ff9aa8" opacity=".6"/><circle cx="300" cy="258" r="10" fill="#ff9aa8" opacity=".6"/>
+  <g id="eyeL"><ellipse cx="150" cy="232" rx="17" ry="20" fill="#fff" stroke="#3b0d16" stroke-width="2.5"/><g class="pup"><circle cx="153" cy="236" r="7.5" fill="#1f1020"/><circle cx="156" cy="232" r="2.6" fill="#fff"/></g></g>
+  <g id="eyeR"><ellipse cx="272" cy="228" rx="17" ry="20" fill="#fff" stroke="#3b0d16" stroke-width="2.5"/><g class="pup"><circle cx="275" cy="232" r="7.5" fill="#1f1020"/><circle cx="278" cy="228" r="2.6" fill="#fff"/></g></g>
+  <path id="lidL" d="M132,232 A18,21 0 0,1 168,232 Z" fill="#b8404f" stroke="#3b0d16" stroke-width="2" opacity="0"/>
+  <path id="lidR" d="M254,228 A18,21 0 0,1 290,228 Z" fill="#b8404f" stroke="#3b0d16" stroke-width="2" opacity="0"/>
+  <path id="mouth" d="M182,284 Q210,306 238,284" stroke="#3b0d16" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="sweat" d="M306,186 q9,13 0,19 q-9,-6 0,-19Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5" opacity="0"/>
+ </g>
+ ${condPath('his',COL[3])}${condPath('rbb',COL[3])}${condPath('lbb',COL[3])}${condPath('pkr',COL[3])}${condPath('pkl',COL[3])}${condPath('pkr2',COL[3])}${condPath('pkl2',COL[3])}
+ <text x="96" y="200" font-size="11.5" font-weight="900" fill="#fff">ventricolo dx</text>
+ <text x="246" y="196" font-size="11.5" font-weight="900" fill="#fff">ventricolo sx</text>
+</g>
+<g id="avC" transform="translate(199,163)"><circle id="avB" r="11" fill="#ddd6fe" stroke="#5b21b6" stroke-width="2.5"/><circle cx="-3.6" cy="-2" r="2" fill="#1f1020"/><circle cx="3.6" cy="-2" r="2" fill="#1f1020"/><path d="M-4,4 L4,4" stroke="#1f1020" stroke-width="1.6"/><text x="14" y="-6" font-size="12" font-weight="900" fill="#5b21b6">AV</text>
+ <g id="avX" opacity="0"><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/></g></g>
+<g id="leads" opacity="0" style="transition:opacity .6s">
+ <path d="M34,44 L366,372" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 6"/>
+ <path d="M196,170 L282,306" stroke="#f59e0b" stroke-width="6" marker-end="url(#arr)" opacity=".9"/>
+ <g transform="translate(34,44)"><circle r="17" fill="#e5e7eb" stroke="#374151" stroke-width="3"/><text y="8" text-anchor="middle" font-size="24" font-weight="900">−</text></g>
+ <text x="4" y="78" font-size="12" font-weight="700" fill="#374151">braccio dx</text>
+ <g transform="translate(366,372)"><circle r="18" fill="#fef3c7" stroke="#374151" stroke-width="3"/><text y="8" text-anchor="middle" font-size="24" font-weight="900">+</text></g>
+ <text x="300" y="400" font-size="12" font-weight="700" fill="#374151">gamba sx</text>
+</g>
+</svg>`);
+const E=id=>document.getElementById(id);
+const H={pRA:E('pRA'),pLA:E('pLA'),pRV:E('pRV'),pLV:E('pLV'),aW:E('aW'),vW:E('vW'),aBl:E('aBl'),vBl:E('vBl'),atria:E('atria'),vents:E('vents'),saB:E('saB'),saC:E('saC'),avB:E('avB'),avX:E('avX'),mouth:E('mouth'),lidL:E('lidL'),lidR:E('lidR'),sweat:E('sweat'),eyeL:E('eyeL'),eyeR:E('eyeR'),leads:E('leads')};
+const LIT={};Object.keys(CP).forEach(k=>LIT[k]=E('L_'+k));
+const NS='http://www.w3.org/2000/svg';
+for(let i=0;i<6;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('fill',COL[1]);H.aBl.appendChild(c)}
+for(let i=0;i<7;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('fill',COL[3]);H.vBl.appendChild(c)}
+const MOODS={
+ smile:{m:'M182,284 Q210,306 238,284',f:'none'},
+ sleepy:{m:'M192,288 Q210,298 228,288',f:'none',lid:1},
+ open:{m:'M188,280 Q210,318 232,280 Z',f:'#5b1020',sw:1},
+ wavy:{m:'M182,290 Q192,278 202,290 Q212,302 222,290 Q230,280 238,290',f:'none',jit:1.5},
+ sad:{m:'M186,300 Q210,280 234,300',f:'none',lid:.5},
+ o:{m:'M199,292 a11,10 0 1,0 22,0 a11,10 0 1,0 -22,0',f:'#5b1020',sw:1},
+ zig:{m:'M182,290 L192,280 L202,296 L212,280 L222,296 L232,280 L240,290',f:'none',jit:4,sw:1}
+};
+let mood=MOODS.smile;
+function onRhythm(){
+  const c=RH[sim.rh]; mood=MOODS[c.mood]||MOODS.smile;
+  H.mouth.setAttribute('d',mood.m); H.mouth.setAttribute('fill',mood.f);
+  H.lidL.setAttribute('opacity',mood.lid||0); H.lidR.setAttribute('opacity',mood.lid||0);
+  H.sweat.setAttribute('opacity',mood.sw?1:0);
+  H.avX.setAttribute('opacity',sim.rh==='bav3'?1:0);
+  $('#rhName').textContent=c.name;
+  document.querySelectorAll('#chips .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===sim.rh));
+}
+const tf=(el,cx,cy,sx,sy=sx)=>el.setAttribute('transform',`translate(${cx} ${cy}) scale(${sx} ${sy}) translate(${-cx} ${-cy})`);
+let blobT=0,blinkAt=2,lastSA=-1;
+function updHeart(T,now,atr,ven,rk){
+  // ATRI
+  let aR=0,aOp=0,aSq=0,inter=0,interOp=0,sa=0,av=0;
+  for(let i=atr.length-1;i>=0;i--){
+    const e=atr[i],d=T-e.t; if(d<-0.06)continue;
+    sa=Math.max(sa,g(d,0.01,0.03));
+    if(d<0)continue;
+    const fade=e.q!=null?(e.q-e.t)+0.03:0.24;
+    aR=sstep(d,0,0.09)*240; aOp=0.72*(1-sstep(d,fade,fade+0.09));
+    inter=sstep(d,0,0.05); interOp=1-sstep(d,0.12,0.22);
+    aSq=sstep(d,0.06,0.13)*(1-sstep(d,0.17,0.32));
+    if(e.q!=null&&d>0.05&&T<e.q+0.01) av=1;
+    break;
+  }
+  // VENTRICOLI
+  let vR=0,vOp=0,vCol=COL[3],vSq=0,his=0,br=0,pk=0,cOp=0,wide=false;
+  for(let i=ven.length-1;i>=0;i--){
+    const e=ven[i],d=T-e.q; if(d<0)continue;
+    const G=geo(e); wide=!!e.wide;
+    if(d<G.qt+0.15){
+      vR=sstep(d,0,G.qrs)*280; vCol=d<G.qrs?COL[3]:d<G.ts?COL[4]:COL[5];
+      vOp=0.72*(1-sstep(d,G.tp,G.qt+0.04));
+      if(!wide){his=sstep(d,0,.014);br=sstep(d,.01,.04);pk=sstep(d,.03,.07);cOp=1-sstep(d,G.qrs+.03,G.qrs+.13)}
+      vSq=sstep(d,.05,.15)*(1-sstep(d,G.qt-.05,G.qt+.12));
+    }
+    break;
+  }
+  const chaosA=rk==='af', chaosV=rk==='vf';
+  if(chaosA||chaosV){
+    if(now-blobT>0.07){blobT=now;
+      if(chaosA)[...H.aBl.children].forEach(c=>{c.setAttribute('cx',85+Math.random()*240);c.setAttribute('cy',70+Math.random()*95);c.setAttribute('r',10+Math.random()*22);c.setAttribute('opacity',.25+Math.random()*.45)});
+      if(chaosV)[...H.vBl.children].forEach(c=>{c.setAttribute('cx',90+Math.random()*230);c.setAttribute('cy',180+Math.random()*160);c.setAttribute('r',12+Math.random()*26);c.setAttribute('opacity',.25+Math.random()*.5)});
+    }
+  }
+  H.aBl.style.display=chaosA?'':'none'; H.vBl.style.display=chaosV?'':'none';
+  if(chaosA){aOp=0;interOp=0;av=Math.random()<.25?1:0;aSq=Math.random()*0.012}
+  if(chaosV){vOp=0;cOp=0;vSq=0.02*Math.random()}
+  H.aW.setAttribute('r',aR.toFixed(1)); H.aW.setAttribute('opacity',aOp.toFixed(3));
+  ['inter','bach'].forEach(k=>{LIT[k].setAttribute('stroke-dasharray',`${inter.toFixed(3)} 1`);LIT[k].setAttribute('opacity',(interOp*(aOp>0.02?1:0)).toFixed(3))});
+  H.vW.setAttribute('cx',wide?305:214); H.vW.setAttribute('cy',wide?245:236);
+  H.vW.setAttribute('r',vR.toFixed(1)); H.vW.setAttribute('fill',vCol); H.vW.setAttribute('opacity',vOp.toFixed(3));
+  LIT.his.setAttribute('stroke-dasharray',`${his.toFixed(3)} 1`);
+  ['rbb','lbb'].forEach(k=>LIT[k].setAttribute('stroke-dasharray',`${br.toFixed(3)} 1`));
+  ['pkr','pkl','pkr2','pkl2'].forEach(k=>LIT[k].setAttribute('stroke-dasharray',`${pk.toFixed(3)} 1`));
+  ['his','rbb','lbb','pkr','pkl','pkr2','pkl2'].forEach(k=>LIT[k].setAttribute('opacity',cOp.toFixed(3)));
+  tf(H.atria,205,120,1-0.07*aSq);
+  tf(H.vents,212,262,1-0.09*vSq);
+  H.saB.setAttribute('fill',sa>0.3?'#fff176':'#fde047'); tf(H.saC,0,0,1); H.saC.setAttribute('transform',`translate(150,80) scale(${(1+0.5*sa).toFixed(3)})`);
+  H.avB.setAttribute('fill',av?'#a855f7':'#ddd6fe');
+  // occhi
+  let sy=1; if(now>blinkAt){ if(now>blinkAt+0.14){blinkAt=now+2.5+Math.random()*3} else sy=0.12 }
+  const j=mood.jit||0;
+  document.querySelectorAll('#face .pup').forEach(p=>p.setAttribute('transform',j?`translate(${(Math.random()-.5)*j*2} ${(Math.random()-.5)*j*2})`:''));
+  tf(H.eyeL,150,232,1,sy); tf(H.eyeR,272,228,1,sy);
+  const aOn=aOp>0.15,vOn=vOp>0.15;
+  [H.pRA,H.pLA].forEach(p=>{p.setAttribute('stroke',aOn?COL[1]:'#a83244');p.setAttribute('stroke-width',aOn?6:3)});
+  [H.pRV,H.pLV].forEach(p=>{p.setAttribute('stroke',vOn?vCol:'#a83244');p.setAttribute('stroke-width',vOn?6:3)});
+}
+
+/* ================= MONITOR ECG ================= */
+const mon=$('#mon'),mctx=mon.getContext('2d');
+let W=0,Hh=0,ppm=5,pps=125,base=0,vals,labs,valid,head=0,sampT=0,gap=30,dpr=1;
+function drawGrid(ctx,w,h,pm,b){
+  ctx.fillStyle='#fff7f5';ctx.fillRect(0,0,w,h);
+  for(const [step,col,lw] of [[pm,'#f7d9d9',0.6],[5*pm,'#eaa7a7',1.1]]){
+    ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();
+    for(let x=0;x<=w;x+=step){const X=Math.round(x)+.5;ctx.moveTo(X,0);ctx.lineTo(X,h)}
+    for(let y=b;y<=h;y+=step){const Y=Math.round(y)+.5;ctx.moveTo(0,Y);ctx.lineTo(w,Y)}
+    for(let y=b-step;y>=0;y-=step){const Y=Math.round(y)+.5;ctx.moveTo(0,Y);ctx.lineTo(w,Y)}
+    ctx.stroke();
+  }
+}
+function styleFor(lab,hlm){
+  if(hlm==='none') return ['#1f2937',2];
+  if(hlm==='all') return lab?[COL[lab],2.8]:['#1f2937',2];
+  return lab===LI[hlm]?[COL[lab],3.8]:['#9aa1ab',1.7];
+}
+function drawTrace(ctx,vs,ls,ok,pm,b,hlm){
+  const paths={};
+  for(let x=1;x<vs.length;x++){
+    if(!ok(x)||!ok(x-1)) continue;
+    const l=ls[x],k=styleFor(l,hlm).join('|');
+    (paths[k]||(paths[k]={s:styleFor(l,hlm),p:new Path2D()})).p.moveTo(x-1,b-vs[x-1]*10*pm);
+    paths[k].p.lineTo(x,b-vs[x]*10*pm);
+  }
+  ctx.lineJoin='round';ctx.lineCap='round';
+  Object.values(paths).sort((a,b2)=>a.s[1]-b2.s[1]).forEach(o=>{ctx.strokeStyle=o.s[0];ctx.lineWidth=o.s[1];ctx.stroke(o.p)});
+}
+function inGap(x){let d=x-head;if(d<0)d+=W;return d<gap}
+function drawMon(){
+  const c=mctx; c.setTransform(dpr,0,0,dpr,0,0);
+  drawGrid(c,W,Hh,ppm,base);
+  drawAnn(c,true);
+  drawTrace(c,vals,labs,x=>valid[x]&&!inGap(x),ppm,base,st.hl);
+  const hx=(head-1+W)%W; if(valid[hx]){const y=base-vals[hx]*10*ppm;c.fillStyle='rgba(229,56,59,.25)';c.beginPath();c.arc(hx,y,9,0,7);c.fill();c.fillStyle='#e5383b';c.beginPath();c.arc(hx,y,3.5,0,7);c.fill()}
+  drawAnn(c,false);
+}
+const xs=t=>{const back=(sampT-t)*pps;if(back<0||back>W-gap-4)return null;let x=head-1-back;if(x<0)x+=W;return x};
+function bracket(c,x1,x2,y,col,txt,up){
+  c.strokeStyle=col;c.fillStyle=col;c.lineWidth=2.2;c.beginPath();
+  const tk=up?6:-6;c.moveTo(x1,y+tk);c.lineTo(x1,y);c.lineTo(x2,y);c.lineTo(x2,y+tk);c.stroke();
+  c.font='900 12px Nunito, sans-serif';c.textAlign='center';
+  const tw=c.measureText(txt).width; const ty=up?y-6:y+15; const cx=clamp((x1+x2)/2,tw/2+3,W-tw/2-3);
+  c.fillStyle='rgba(255,255,255,.9)';c.fillRect(cx-tw/2-3,ty-11,tw+6,15);c.fillStyle=col;c.fillText(txt,cx,ty);
+}
+function shade(c,x1,x2,col){c.fillStyle=col+'1c';c.fillRect(x1,0,x2-x1,Hh)}
+function sec(v){return `${fmt(v)} s · ${Math.round(v/0.04)} q.`}
+function drawAnn(c,under){
+  if(!st.ann.length) return;
+  if(!under&&st.ann.includes('scale')) drawScale(c);
+  const need=st.ann.filter(a=>a!=='scale'); if(!need.length) return;
+  const mv=v=>base-v*10*ppm;
+  for(let i=sim.ven.length-1;i>=1;i--){
+    const e=sim.ven[i],G=geo(e),pv=sim.ven[i-1];
+    if(e.q+G.qt+0.03>sampT) continue;
+    const P={q:xs(e.q),qe:xs(e.q+G.qrs),ts:xs(e.q+G.ts),qt:xs(e.q+G.qt),p:e.pOn!=null?xs(e.pOn):null,pe:e.pOn!=null?xs(e.pOn+0.1):null,r:xs(e.q+G.rT),r0:xs(pv.q+geo(pv).rT)};
+    const nP=need.some(a=>a==='P'||a==='PR'),nR=need.some(a=>a==='RR'||a==='count');
+    let ok=P.q!=null&&P.qt!=null&&P.qt>P.q; if(nP) ok=ok&&P.p!=null&&P.q>P.p; if(nR) ok=ok&&P.r0!=null&&P.r!=null&&P.r>P.r0;
+    if(!ok) continue;
+    if(under){
+      if(need.includes('P')) shade(c,P.p,P.pe,COL[1]);
+      if(need.includes('PR')) shade(c,P.p,P.q,COL[2]);
+      if(need.includes('QRS')) shade(c,P.q,P.qe,COL[3]);
+      if(need.includes('ST')) shade(c,P.qe,P.ts,COL[4]);
+      if(need.includes('T')) shade(c,P.ts,P.qt,COL[5]);
+      return;
+    }
+    if(need.includes('P')) bracket(c,P.p,P.pe,mv(0.38),COL[1],'P  '+sec(0.1),true);
+    if(need.includes('PR')) bracket(c,P.p,P.q,mv(-0.42),COL[2],'PR '+sec(e.q-e.pOn),false);
+    if(need.includes('QRS')) bracket(c,P.q,P.qe,mv(1.48),COL[3],'QRS '+sec(G.qrs),true);
+    if(need.includes('ST')) bracket(c,P.qe,P.ts,mv(-0.42),COL[4],'ST',false);
+    if(need.includes('T')) bracket(c,P.ts,P.qt,mv(0.62),COL[5],'T',true);
+    if(need.includes('QT')) bracket(c,P.q,P.qt,mv(-0.8),'#374151','QT '+sec(G.qt),false);
+    if(need.includes('RR')||need.includes('count')){
+      c.setLineDash([4,4]);c.strokeStyle='#374151';c.lineWidth=1.5;c.beginPath();c.moveTo(P.r0,10);c.lineTo(P.r0,Hh);c.moveTo(P.r,10);c.lineTo(P.r,Hh);c.stroke();c.setLineDash([]);
+      const rr=e.q-pv.q,n=rr/0.2;
+      if(need.includes('count')){
+        c.font='900 11px Nunito';c.textAlign='center';
+        for(let k=1;k<=Math.floor(n);k++){const x=P.r0+k*5*ppm;c.fillStyle='#e5383b';c.beginPath();c.arc(x,mv(1.62),Math.min(8,ppm*2.3),0,7);c.fill();c.fillStyle='#fff';c.fillText(k,x,mv(1.62)+4)}
+      }
+      bracket(c,P.r0,P.r,mv(-1.0),'#111827',`R-R ${fmt(n,1)} quadratoni → 300 ÷ ${fmt(n,1)} ≈ ${Math.round(300/n)}/min`,false);
+    }
+    return;
+  }
+}
+function drawScale(c){
+  const s=5*ppm,x0=s*2,y0=base-s*4;
+  c.fillStyle='rgba(255,255,255,.92)';c.fillRect(x0-4,y0-4,s*9,s+8);
+  drawGridMini(c,x0,y0,s);
+  c.strokeStyle='#2f6fed';c.lineWidth=3;c.strokeRect(x0,y0,s,s);
+  c.fillStyle='rgba(229,56,59,.55)';c.fillRect(x0,y0+s-ppm,ppm,ppm);
+  c.fillStyle='#111827';c.font='900 12px Nunito';c.textAlign='left';
+  c.fillText('▢ quadratone = 0,20 s · 0,5 mV',x0+s+8,y0+s*0.42);
+  c.fillStyle='#b91c1c';c.fillText('■ quadretto = 0,04 s · 0,1 mV',x0+s+8,y0+s*0.42+15);
+}
+function drawGridMini(c,x0,y0,s){c.strokeStyle='#eaa7a7';c.lineWidth=.6;c.beginPath();for(let k=1;k<5;k++){c.moveTo(x0+k*ppm,y0);c.lineTo(x0+k*ppm,y0+s);c.moveTo(x0,y0+k*ppm);c.lineTo(x0+s,y0+k*ppm)}c.stroke()}
+
+/* ================= AUDIO ================= */
+let actx=null,soundOn=true;
+function ensureAudio(){try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
+function tone(f,d,type='sine',vol=.07,when=0,f2){
+  if(!actx)return;const t=actx.currentTime+when,o=actx.createOscillator(),gn=actx.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+.008);gn.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(gn).connect(actx.destination);o.start(t);o.stop(t+d+.02);
+}
+function sfx(n){
+  if(!soundOn||!actx)return;
+  if(n==='beep')tone(988,.08,'sine',.05);
+  else if(n==='zap')tone(1800,.09,'square',.012,0,500);
+  else if(n==='whoosh'){const b=actx.createBuffer(1,actx.sampleRate*.4,actx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=actx.createBufferSource();s.buffer=b;const f=actx.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(400,actx.currentTime);f.frequency.exponentialRampToValueAtTime(3000,actx.currentTime+.35);const gn=actx.createGain();gn.gain.value=.12;s.connect(f).connect(gn).connect(actx.destination);s.start()}
+  else if(n==='ok'){tone(660,.12,'triangle',.09);tone(990,.22,'triangle',.09,.1)}
+  else if(n==='ko'){tone(180,.3,'sawtooth',.05,0,110)}
+  else if(n==='alarm'){for(let i=0;i<3;i++)tone(880,.14,'square',.03,i*.2)}
+  else if(n==='fanfare'){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.08,i*.13))}
+}
+
+/* ================= VOCE ================= */
+const TONES={brillante:{pitch:1.25,rate:1.06},normale:{pitch:1,rate:1},calmo:{pitch:.95,rate:.9},profondo:{pitch:.7,rate:.95},cartone:{pitch:1.75,rate:1.12},robot:{pitch:.3,rate:.95}};
+const synth=window.speechSynthesis||null;let voices=[],voiceSel='auto';
+function loadVoices(){
+  const sel=$('#voice');voices=synth?synth.getVoices():[];
+  const it=voices.filter(v=>/^it/i.test(v.lang)),other=voices.filter(v=>!/^it/i.test(v.lang));
+  const cur=voiceSel;sel.innerHTML='';
+  const add=(v,t,p=sel)=>{const o=document.createElement('option');o.value=v;o.textContent=t;p.appendChild(o)};
+  if(it.length){const og=document.createElement('optgroup');og.label='Italiano';sel.appendChild(og);it.forEach(v=>add(v.name,v.name.replace(/Microsoft |Google /,'')+(v.localService?'':' ☁'),og))}
+  add('subs','🔇 Solo sottotitoli');
+  if(other.length){const og=document.createElement('optgroup');og.label='Altre lingue (accento buffo)';sel.appendChild(og);other.forEach(v=>add(v.name,v.name+' ('+v.lang+')',og))}
+  if([...sel.options].some(o=>o.value===cur)&&cur!=='auto') sel.value=cur;
+  else if(it.length){const best=it.find(v=>/natural/i.test(v.name))||it.find(v=>/google|elsa|alice|isabella|federica|luca|diego/i.test(v.name))||it[0];sel.value=best.name}
+  else sel.value='subs';
+  $('#notice').textContent=it.length?'':'Nessuna voce italiana nel browser: narrazione con sottotitoli a tempo.';
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else loadVoices();
+$('#voice').addEventListener('change',e=>{voiceSel=e.target.value});
+const speedMul=()=>parseFloat($('#speed').value);
+const estimate=t=>(t.split(/\s+/).length*370+700)/speedMul();
+let speakTok=0;
+function speak(text,done){
+  const my=++speakTok,clean=text.replace(/<[^>]+>/g,''),est=estimate(clean),vname=$('#voice').value;
+  const finish=()=>{if(my===speakTok)done&&done()};
+  if(!synth||vname==='subs'){setTimeout(finish,est);return}
+  synth.cancel();
+  const parts=clean.match(/[^.!?]+[.!?]*/g)||[clean];let k=0,fin=false;
+  const safety=setTimeout(()=>{if(!fin){fin=true;finish()}},est*2.2+4000);
+  const v=voices.find(x=>x.name===vname),tn=TONES[$('#tone').value];
+  const next=()=>{
+    if(my!==speakTok){clearTimeout(safety);return}
+    if(k>=parts.length){if(!fin){fin=true;clearTimeout(safety);finish()}return}
+    const u=new SpeechSynthesisUtterance(parts[k++].trim());
+    u.lang=v?v.lang:'it-IT';if(v)u.voice=v;u.pitch=tn.pitch;u.rate=clamp(tn.rate*speedMul(),.5,2);
+    u.onend=next;u.onerror=next;synth.speak(u);
+  };
+  next();
+}
+function stopSpeech(){speakTok++;if(synth)synth.cancel()}
+
+
+/* ================= UN BATTITO AL RALLENTATORE ================= */
+const BEAT={atr:[{t:.2,q:.36},{t:1.2,q:1.36}],ven:[{q:.36,rr:1,pOn:.2,tAmp:.3}]};
+const BG=geo(BEAT.ven[0]);
+const SEG=[
+ {l:'P',a:.2,b:.3,v:.15,up:true,w:'atri si accendono'},
+ {l:'PR',a:.3,b:.36,v:0,up:false,w:'attesa nel nodo AV'},
+ {l:'QRS',a:.36,b:.36+BG.qrs,v:1.3,up:true,w:'ventricoli si accendono'},
+ {l:'ST',a:.36+BG.qrs,b:.36+BG.ts,v:0,up:false,w:'ventricoli spingono'},
+ {l:'T',a:.36+BG.ts,b:.36+BG.qt,v:.3,up:true,w:'ventricoli si ricaricano'}
+];
+const RT=.36+BG.rT;
+const st={hl:'all',ann:[],bann:[],sim:1};
+let mode='beat',tau=0,bppm=12,bpps=300,bbase=200,bv=null,bl=null,free=false;
+const beat={from:0,to:0,dur:0,el:0,done:null};
+
+function resizeMon(){
+  const w=Math.floor(mon.parentElement.getBoundingClientRect().width)||600;
+  dpr=window.devicePixelRatio||1;
+  if(mode==='beat'){
+    const h=Math.round(clamp(w*0.5,240,360));
+    bppm=Math.min(w/(1.42*25),(h-74)/20);bpps=25*bppm;bbase=Math.round(h-6.8*bppm-18);W=w;Hh=h;
+    bv=new Float32Array(w);bl=new Uint8Array(w);
+    for(let x=0;x<w;x++){const t=x/bpps;bv[x]=signal(t,BEAT.atr,BEAT.ven,'normal',false);bl[x]=label(t,BEAT.atr,BEAT.ven,'normal')}
+  }else{
+    ppm=clamp(w/130,3,6.5);const h=Math.max(185,Math.round(38*ppm));
+    W=w;Hh=h;pps=25*ppm;base=Math.round(h*0.64);
+    vals=new Float32Array(W);labs=new Uint8Array(W);valid=new Uint8Array(W);head=0;sampT=sim.t;gap=Math.round(pps*0.22);
+  }
+  mon.width=W*dpr;mon.height=Hh*dpr;mon.style.height=Hh+'px';
+}
+function setMode(m){
+  if(m===mode&&bv)return;mode=m;resizeMon();
+  $('#hudR').style.display=m==='beat'?'none':'';$('#hudL').style.display=m==='beat'?'none':'';
+  if(m==='beat'){$('#rhName').textContent='Un battito al rallentatore';$('#hudSub').textContent='derivazione DII'}
+  else onRhythm();
+}
+function tagBox(c,x,y,txt,col,big){
+  c.font=`900 ${big?16:13}px Nunito, sans-serif`;c.textAlign='center';
+  const tw=c.measureText(txt).width+14,h=big?24:19,cx=clamp(x,tw/2+2,W-tw/2-2);
+  c.fillStyle=col;c.beginPath();c.roundRect(cx-tw/2,y-h/2,tw,h,8);c.fill();
+  c.fillStyle='#fff';c.fillText(txt,cx,y+(big?6:5));
+}
+function drawBeat(){
+  const c=mctx;c.setTransform(dpr,0,0,dpr,0,0);
+  drawGrid(c,W,Hh,bppm,bbase);
+  const X=t=>t*bpps,Y=v=>bbase-v*10*bppm;
+  // fasce colorate dei pezzi già disegnati
+  for(const s of SEG){if(tau<=s.a+0.015)continue;const act=tau<s.b+0.002;c.fillStyle=COL[LI[s.l]]+(act?'2e':'14');c.fillRect(X(s.a),0,X(Math.min(s.b,tau))-X(s.a),Hh)}
+  drawBeatAnn(c,true);
+  drawTrace(c,bv,bl,x=>x/bpps<=tau,bppm,bbase,'all');
+  // penna
+  const px=Math.min(W-1,Math.round(X(tau)));
+  if(px>=0&&px<W&&tau<1.4){const y=Y(bv[px]);c.strokeStyle='rgba(42,29,31,.35)';c.setLineDash([3,4]);c.lineWidth=1;c.beginPath();c.moveTo(px,0);c.lineTo(px,Hh);c.stroke();c.setLineDash([]);
+    c.fillStyle='rgba(229,56,59,.25)';c.beginPath();c.arc(px,y,11,0,7);c.fill();c.fillStyle='#e5383b';c.beginPath();c.arc(px,y,4.5,0,7);c.fill();
+    c.font='900 11px Nunito';c.fillStyle='#2a1d1f';c.textAlign='center';c.fillText('ADESSO',clamp(px,24,W-24),Hh-6)}
+  // etichette
+  let cur=null;for(const s of SEG)if(tau>s.a+0.015&&tau<s.b+0.002)cur=s;
+  for(const s of SEG){
+    if(tau<=s.a+0.015||st.bann.includes(s.l)||(st.bann.includes('sec')&&!s.up))continue;const xm=X((s.a+s.b)/2),col=COL[LI[s.l]],big=s===cur;
+    const y=s.up?Y(s.v)-(big?42:30):Y(-0.32);
+    tagBox(c,xm,y,s.l,col,big);
+    if(big){c.font='900 13px Nunito';c.textAlign='center';const tw=c.measureText(s.w).width;const cx=clamp(xm,tw/2+4,W-tw/2-4),ty=s.up?y-20:y+28;c.fillStyle='rgba(255,255,255,.92)';c.fillRect(cx-tw/2-4,ty-13,tw+8,18);c.fillStyle=col;c.fillText(s.w,cx,ty)}
+  }
+  drawBeatAnn(c,false);
+}
+function drawBeatAnn(c,under){
+  const A=st.bann;if(!A.length)return;
+  const X=t=>t*bpps,Y=v=>bbase-v*10*bppm,s5=5*bppm;
+  if(under){
+    if(A.includes('sq')){const x0=X(.8),y0=Y(1.0);c.fillStyle='rgba(47,111,237,.12)';c.fillRect(x0,y0,s5,s5);c.fillStyle='rgba(229,56,59,.6)';c.fillRect(x0,y0+s5-bppm,bppm,bppm)}
+    return;
+  }
+  if(A.includes('sq')){
+    const x0=X(.8),y0=Y(1.0);c.strokeStyle='#2f6fed';c.lineWidth=3;c.strokeRect(x0,y0,s5,s5);
+    c.font='900 13px Nunito';c.textAlign='left';
+    const lines=[['#2f6fed','▢ quadratone = 0,20 s'],['#b91c1c','■ quadretto = 0,04 s']];
+    lines.forEach(([col,t],i)=>{const tw=c.measureText(t).width,tx=Math.min(x0,W-tw-6),ty=y0-30+i*16;c.fillStyle='rgba(255,255,255,.92)';c.fillRect(tx-3,ty-12,tw+6,16);c.fillStyle=col;c.fillText(t,tx,ty)});
+  }
+  if(A.includes('sec')){
+    const yb=bbase+3*bppm;c.font='900 12px Nunito';c.textAlign='center';
+    for(let k=0;k<5;k++){const x=X(.2+.2*k+.1);c.fillStyle='#2a1d1f';c.beginPath();c.arc(x,yb,Math.min(10,bppm*.8),0,7);c.fill();c.fillStyle='#fff';c.fillText(k+1,x,yb+4)}
+    bracket(c,X(.2),X(1.2),bbase+4.9*bppm,'#2a1d1f','5 quadratoni = 1 secondo → 60 battiti al minuto',false);
+  }
+  if(A.includes('P'))bracket(c,X(.2),X(.3),Y(.42),COL[1],'P: 2,5 quadretti (normale < 3)',true);
+  if(A.includes('PR'))bracket(c,X(.2),X(.36),Y(-.45),COL[2],'PR: 4 quadretti (normale 3–5)',false);
+  if(A.includes('QRS'))bracket(c,X(.36),X(.36+BG.qrs),Y(1.48),COL[3],`QRS: ${fmt(BG.qrs/.04,1)} quadretti (normale < 3)`,true);
+}
+
+/* ================= COPIONE ================= */
+const TABLE=[['P','Onda P','Gli atri si accendono'],['PR','Tratto PR','La corrente aspetta nel nodo AV; intanto gli atri si stringono'],['QRS','QRS','I ventricoli si accendono'],['ST','Tratto ST','I ventricoli si stringono e spingono il sangue'],['T','Onda T','I ventricoli si ricaricano']];
+const CH=[
+{title:'Un battito al rallentatore',short:'1 · Un battito',mode:'beat',set:{rh:'normal'},card:'table',steps:[
+ {beat:[0,.2,2.5],t:'Ecco un cuore e, accanto, il foglio dell\'elettrocardiogramma. Guarderemo un solo battito, al rallentatore, fermandoci a ogni pezzo. Per ora il cuore è a riposo: nessuna corrente si muove, e la penna disegna una linea piatta.',n:{h:'Tutto a riposo. Nessuna corrente si muove.',t:'Linea piatta.',d:'Linea di base (isoelettrica)'},b:['heart','Ciao! Io sono il cuore. Quello accanto è il mio elettrocardiogramma.']},
+ {beat:[.2,.212,2],t:'Tutto comincia qui, nel nodo seno-atriale: un gruppetto di cellule in alto nell\'atrio destro. È la candela d\'accensione del cuore: fa una scintilla elettrica, da solo, circa una volta al secondo.',n:{h:'Il nodo SA (il pallino giallo) fa la scintilla.',t:'Ancora niente: la scintilla è troppo piccola per vedersi.',d:'Nodo seno-atriale = il pacemaker naturale',c:'P'},b:['sa','Scintilla! Il ritmo lo decido io.']},
+ {beat:[.212,.3,4],t:'La scintilla si allarga su tutti e due gli atri, le camere in alto. Mentre gli atri si accendono, guarda il foglio: la penna sale e scende, e disegna una piccola gobba. Si chiama onda P.',n:{h:'Gli atri si accendono (blu).',t:'Una piccola gobba: l\'onda P.',d:'Onda P = depolarizzazione degli atri',c:'P'}},
+ {beat:[.3,.36,4],t:'Ora la linea torna piatta per un attimo. Il nodo atrio-ventricolare, il vigile tra atri e ventricoli, ferma la corrente per una frazione di secondo. Intanto gli atri si stringono e spingono il sangue giù, nei ventricoli.',n:{h:'Il nodo AV fa aspettare la corrente (viola). Gli atri si stringono.',t:'Un tratto piatto dopo la P.',d:'Tratto PR: il ritardo nel nodo AV',c:'PR'},b:['av','Alt! Prima si riempiono i ventricoli, poi passi.']},
+ {beat:[.36,.36+BG.qrs,5],t:'Il nodo AV lascia passare. La corrente scende velocissima lungo i fili del cuore, il fascio di His e le fibre di Purkinje, e accende i ventricoli quasi tutti insieme. Sul foglio la penna fa una punta alta: il QRS. È alto perché i ventricoli sono il muscolo più grosso.',n:{h:'I ventricoli si accendono (rosso).',t:'Una punta alta: il QRS.',d:'QRS = depolarizzazione dei ventricoli',c:'QRS'},b:['purk','Zzzap! Consegna espresso!']},
+ {beat:[.36+BG.qrs,.36+BG.ts,4],t:'Adesso i ventricoli sono tutti accesi e si stringono con forza: spingono il sangue nel corpo e nei polmoni. È il colpo che senti al polso. Ma la corrente è ferma, perché è già tutto acceso: la linea torna piatta.',n:{h:'I ventricoli si stringono e spingono il sangue (arancione).',t:'Di nuovo piatto.',d:'Tratto ST (intanto: sistole, la spinta)',c:'ST'},b:['vent','Spingiamo! Fuori il sangue!']},
+ {beat:[.36+BG.ts,.36+BG.qt,4.5],t:'Poi i ventricoli si ricaricano, come una batteria, per essere pronti al battito dopo. Questa ricarica disegna una gobba larga e morbida: l\'onda T.',n:{h:'I ventricoli si ricaricano (verde).',t:'Una gobba larga: l\'onda T.',d:'Onda T = ripolarizzazione dei ventricoli',c:'T'}},
+ {beat:[.36+BG.qt,1.2,3.5],t:'Fine del lavoro. Il cuore si rilassa e si riempie di sangue. La linea resta piatta finché il nodo seno-atriale non fa la prossima scintilla.',n:{h:'Tutto si rilassa e si riempie di sangue.',t:'Linea piatta fino al prossimo battito.',d:'Diastole (riposo e riempimento)'}},
+ {t:'Fatto! Un battito, sul foglio, è sempre fatto così: P, tratto piatto, QRS, tratto piatto, T. Il riassunto è qui sotto.',n:{h:'Atri → attesa → ventricoli → spinta → ricarica',t:'P → PR → QRS → ST → T',d:'Un battito completo (ciclo cardiaco)'},b:['heart','Tutto qui! Cinque pezzi, sempre in quest\'ordine.']}
+]},
+{title:'Rivediamolo tutto di fila',short:'2 · Di fila',mode:'beat',set:{rh:'normal'},card:'table',steps:[
+ {beat:[0,1.32,10],t:'Rivediamo il battito intero, senza fermarci, sempre al rallentatore. Segui i colori: sul cuore e sul foglio, lo stesso colore vuol dire la stessa cosa.',n:{h:'Guarda i colori sul cuore...',t:'...e gli stessi colori sul foglio.',d:'Stesso colore = stessa cosa'}},
+ {t:'Ora le due parole da dottore, e poi basta. Depolarizzazione vuol dire: si accende. Ripolarizzazione vuol dire: si ricarica.',n:{lh:'DEPOLARIZZAZIONE',h:'= si accende',lt:'RIPOLARIZZAZIONE',t:'= si ricarica',d:'Le uniche due parole difficili'}},
+ {t:'Quindi: onda P, gli atri si accendono. QRS, i ventricoli si accendono. Onda T, i ventricoli si ricaricano. E gli atri, quando si ricaricano? Durante il QRS: il loro segnale è piccolo e resta nascosto sotto la punta.',n:{h:'Gli atri si ricaricano durante il QRS.',t:'Non si vede: è nascosto sotto il QRS.',d:'Ripolarizzazione atriale'},b:['atri','Noi ci ricarichiamo di nascosto!']},
+ {t:'L\'errore più comune dei principianti: pensare che il tracciato mostri il cuore che si muove. No: mostra la corrente. Prima arriva la corrente, e solo dopo il muscolo si stringe.',n:{h:'Prima la corrente, poi il muscolo si stringe.',t:'Il tracciato mostra solo la corrente.',d:'Attività elettrica ≠ contrazione'}}
+]},
+{title:'Tanti battiti: il ritmo',short:'3 · Il ritmo',mode:'monitor',set:{rh:'normal',sim:.5,hl:'all',ann:[]},card:['Il battito si ripete: tanti battiti in fila = un ritmo','Ogni QRS fa bip: è il colpo che senti al polso','Una P davanti a ogni QRS = <b>ritmo sinusale</b>, il ritmo normale'],steps:[
+ {t:'Nella realtà il battito si ripete, uno dopo l\'altro. Questo è il monitor dell\'ospedale: il foglio scorre, e i battiti arrivano in fila.',n:{h:'Il cuore batte e ribatte.',t:'Tanti battiti in fila.',d:'Ritmo cardiaco'}},
+ {s:{sim:1},t:'Adesso a velocità vera. Ogni bip è un QRS, cioè un colpo dei ventricoli: lo stesso che senti al polso.',n:{h:'Ogni colpo dei ventricoli...',t:'...è un QRS, e fa bip.',d:'Frequenza cardiaca = colpi al minuto',c:'QRS'}},
+ {s:{ann:['P']},t:'Guarda: davanti a ogni QRS c\'è sempre la sua onda P. Vuol dire che il comando parte sempre dal nodo seno-atriale. È il ritmo normale, e si chiama ritmo sinusale.',n:{h:'Il nodo SA comanda ogni battito.',t:'Una P davanti a ogni QRS.',d:'Ritmo sinusale',c:'P'},b:['sa','Visto? Comando sempre io.']}
+]},
+{title:'I quadretti misurano il tempo',short:'4 · Quadretti',mode:'beat',set:{rh:'normal',bann:['sq']},card:['1 quadretto = <b>0,04 s</b> · 1 quadratone = <b>0,20 s</b>','5 quadratoni = <b>1 secondo</b>','P meno di 3 quadretti · PR da 3 a 5 · QRS meno di 3'],steps:[
+ {beat:[1.31,1.31,0],t:'Il foglio ha i quadretti, e i quadretti servono a misurare il tempo. Il foglio scorre sempre alla stessa velocità: venticinque millimetri al secondo.',n:{lh:'IN ORIZZONTALE',h:'Si misura il tempo.',lt:'VELOCITÀ DEL FOGLIO',t:'25 millimetri al secondo.',d:'Uguale in tutti gli ospedali'}},
+ {t:'Un quadretto piccolo vale quattro centesimi di secondo. Un quadratone, che contiene cinque quadretti per lato, vale due decimi di secondo.',n:{lh:'QUADRETTO PICCOLO',h:'0,04 secondi',lt:'QUADRATONE',t:'0,20 secondi',d:'In verticale: 10 quadretti = 1 millivolt'}},
+ {s:{bann:['sec']},t:'Quindi cinque quadratoni fanno un secondo. In questo battito, da una scintilla alla successiva passa proprio un secondo: un battito al secondo, cioè sessanta al minuto.',n:{lh:'5 QUADRATONI',h:'1 secondo',lt:'UN BATTITO AL SECONDO',t:'60 battiti al minuto',d:'Frequenza = battiti al minuto'}},
+ {s:{bann:['P','PR','QRS']},t:'Le misure normali, da ricordare. La P è corta: meno di tre quadretti. Dall\'inizio della P all\'inizio del QRS: da tre a cinque quadretti. Il QRS è stretto: meno di tre quadretti.',n:{lh:'P',h:'meno di 3 quadretti',lt:'PR · QRS',t:'PR 3–5 quadretti · QRS meno di 3',d:'PR lungo = nodo AV troppo lento · QRS largo = la corrente fa una strada lenta'}}
+]},
+{title:'Leggere un ECG in 4 domande',short:'5 · 4 domande',mode:'monitor',set:{rh:'normal',sim:.6,hl:'all',ann:['count']},card:['<b>1. Quanto va veloce?</b> 300 ÷ quadratoni tra due punte (1→300, 2→150, 3→100, 4→75, 5→60, 6→50)','<b>2. È regolare?</b> Punte tutte alla stessa distanza?','<b>3. Chi comanda?</b> Una P davanti a ogni QRS?','<b>4. Forme normali?</b> QRS stretto, ST piatto','Sotto 60 = lento (bradicardia) · sopra 100 = veloce (tachicardia)'],steps:[
+ {t:'Ora il metodo: quattro domande. Domanda uno: quanto va veloce? Il trucco: conta i quadratoni tra due punte, e dividi trecento per quel numero.',n:{lh:'DOMANDA 1',h:'Quanto va veloce?',lt:'IL TRUCCO',t:'300 ÷ quadratoni tra due punte',d:'Qui: circa 4 quadratoni → 300 ÷ 4 ≈ 75 al minuto'},b:['heart','300 diviso i quadratoni. Facile!']},
+ {t:'Un quadratone: trecento. Due: centocinquanta. Tre: cento. Quattro: settantacinque. Cinque: sessanta. Sei: cinquanta. Sotto sessanta il cuore è lento, sopra cento è veloce.',n:{lh:'QUADRATONI → BATTITI',h:'1→300 · 2→150 · 3→100',lt:'QUADRATONI → BATTITI',t:'4→75 · 5→60 · 6→50',d:'Sotto 60 = bradicardia (lento) · sopra 100 = tachicardia (veloce)'}},
+ {s:{ann:['RR']},t:'Domanda due: è regolare? Le punte sono tutte alla stessa distanza?',n:{lh:'DOMANDA 2',h:'È regolare?',lt:'COME',t:'Distanze tra le punte tutte uguali?',d:'Ritmo regolare'}},
+ {s:{ann:['P']},t:'Domanda tre: c\'è una P davanti a ogni QRS? Se sì, comanda il nodo seno-atriale.',n:{lh:'DOMANDA 3',h:'Chi comanda?',lt:'COME',t:'Una P davanti a ogni QRS?',d:'Sì = ritmo sinusale',c:'P'}},
+ {s:{ann:['QRS','ST']},t:'Domanda quattro: le forme sono normali? QRS stretto, e tratto ST piatto, alla stessa altezza della linea di base.',n:{lh:'DOMANDA 4',h:'Forme normali?',lt:'COME',t:'QRS stretto · ST piatto sulla linea di base',d:'ST sollevato = possibile infarto',c:'ST'}},
+ {s:{ann:[]},t:'Tra sessanta e cento, regolare, una P davanti a ogni QRS, forme normali? Allora è un ritmo sinusale normale. Complimenti: hai letto il tuo primo elettrocardiogramma.',n:{lh:'RISPOSTE',h:'75/min · regolare · P ok · forme ok',lt:'DIAGNOSI',t:'Ritmo sinusale normale ✅',d:'Hai letto il tuo primo ECG!'},b:['heart','Bravo! Mi hai letto!']}
+]},
+{title:'I guai più famosi',short:'6 · I guai',mode:'monitor',lab:true,set:{rh:'normal',sim:1,hl:'all',ann:[]},card:['<b>Bradicardia</b>: tutto normale ma sotto 60/min','<b>Tachicardia</b>: tutto normale ma sopra 100/min','<b>Fibrillazione atriale</b>: niente P, linea che trema, punte irregolari','<b>BAV 1° grado</b>: PR più lungo di 5 quadretti','<b>BAV 3° grado</b>: P e QRS scollegati, QRS lenti e larghi','<b>STEMI</b>: ST sollevato → 112 / 144','<b>Fibrillazione ventricolare</b>: niente QRS → massaggio cardiaco + defibrillatore'],steps:[
+ {s:{rh:'brady'},t:'Bradicardia: tutto normale, ma lento. Meno di sessanta battiti al minuto: le punte sono lontane. Negli sportivi e durante il sonno può essere normale.',n:{lh:'COSA VEDI',h:'Tutto normale, ma punte lontane.',lt:'COSA SUCCEDE',t:'Il nodo SA va piano.',ld:'NOME',d:'Bradicardia sinusale (sotto 60/min)'},b:['heart','Zzz... con calma.']},
+ {s:{rh:'tachy'},t:'Tachicardia: tutto normale, ma veloce. Più di cento al minuto: le punte sono vicine. Succede con la corsa, la febbre, la paura.',n:{lh:'COSA VEDI',h:'Tutto normale, ma punte vicine.',lt:'COSA SUCCEDE',t:'Il nodo SA va di fretta.',ld:'NOME',d:'Tachicardia sinusale (sopra 100/min)'},b:['heart','Ho visto il conto del dentista!']},
+ {s:{rh:'af'},t:'Fibrillazione atriale: gli atri non battono più, tremano nel caos. Sul foglio: niente onde P, una linea che trema, e punte a distanze tutte diverse.',n:{lh:'COSA VEDI',h:'Niente P, linea che trema, punte irregolari.',lt:'COSA SUCCEDE',t:'Gli atri tremano invece di battere.',ld:'NOME',d:'Fibrillazione atriale'},b:['atri','Bzzz! Ognuno fa quello che vuole!']},
+ {s:{rh:'bav1',ann:['PR']},t:'Blocco atrio-ventricolare di primo grado: il vigile è troppo lento. Ogni P ha il suo QRS, ma il tratto tra P e QRS è lungo, più di cinque quadretti.',n:{lh:'COSA VEDI',h:'PR lungo: più di 5 quadretti.',lt:'COSA SUCCEDE',t:'Il nodo AV fa aspettare troppo.',ld:'NOME',d:'Blocco AV di 1° grado',c:'PR'},b:['av','Prego, attendere in linea...']},
+ {s:{rh:'bav3',ann:[]},t:'Blocco completo: atri e ventricoli non si parlano più. Le P vanno per conto loro, i QRS per conto loro: lenti e larghi, perché li fa partire un pacemaker di riserva dentro i ventricoli.',n:{lh:'COSA VEDI',h:'P e QRS scollegati; QRS lenti e larghi.',lt:'COSA SUCCEDE',t:'Il nodo AV non lascia passare niente.',ld:'NOME',d:'Blocco AV di 3° grado (completo)'},b:['av','Chiuso per sciopero!']},
+ {s:{rh:'stemi',ann:['ST']},t:'Infarto: un pezzo di cuore resta senza sangue. Il segnale più famoso: il tratto ST si solleva sopra la linea di base. Si chiama subito il centododici; in Svizzera il centoquarantaquattro.',n:{lh:'COSA VEDI',h:'Tratto ST sollevato sopra la linea di base.',lt:'COSA SUCCEDE',t:'Un pezzo di muscolo soffre senza sangue.',ld:'NOME',d:'STEMI: infarto con ST sopraslivellato → 112 / 144',c:'ST'},b:['heart','Ahi! Mi manca il sangue!']},
+ {s:{rh:'vf',ann:[]},t:'Fibrillazione ventricolare: nessun QRS, solo onde caotiche. I ventricoli tremano e non pompano: è arresto cardiaco. Servono subito massaggio cardiaco e defibrillatore.',n:{lh:'COSA VEDI',h:'Nessun QRS, solo onde caotiche.',lt:'COSA SUCCEDE',t:'I ventricoli tremano e non pompano.',ld:'NOME',d:'Fibrillazione ventricolare = arresto cardiaco'},b:['vent','Aiuto! Non riusciamo a spingere!']},
+ {s:{rh:'normal'},t:'Qui vedi una sola derivazione. Una diagnosi vera la fa un medico, con dodici derivazioni e il paziente davanti. E adesso, il gioco!',n:{lh:'RICORDA',h:'Qui c\'è una sola derivazione.',lt:'NELLA REALTÀ',t:'12 derivazioni + il medico.',ld:'',d:'Usa i bottoni qui sopra per rivedere i ritmi'}}
+]},
+{title:'Il detective dell\'ECG',short:'🎮 Gioco',mode:'monitor',lab:true,set:{rh:'normal',sim:1,hl:'all',ann:[],game:true},card:['10 domande: onde, frequenza, ritmi','Usa le 4 domande e il trucco del 300','Puoi provare i ritmi con i bottoni sotto il monitor'],steps:[
+ {t:'Tocca a te: dieci domande. Usa le quattro domande e il trucco del trecento.',n:{lh:'IL GIOCO',h:'10 domande qui sotto.',lt:'AIUTO',t:'Puoi provare i ritmi sotto il monitor.',d:'Buona fortuna, detective!'},b:['heart','Fammi fare bella figura!']}
+]}
+];
+
+/* ================= PLAYER ================= */
+let ci=0,si=0,playing=false,runTok=0,visited=new Set();
+function curSimSpeed(){return st.sim}
+function apply(s){
+  if(!s)return;
+  if(s.rh)sim.set(s.rh);
+  if(s.sim!=null)st.sim=s.sim;
+  if(s.hl)st.hl=s.hl;
+  if(s.ann)st.ann=s.ann;
+  if(s.bann)st.bann=s.bann;
+  if(s.game)showGame();
+}
+const BPOS={sa:[150,80],av:[199,163],purk:[300,250],atri:[262,96],vent:[262,300],heart:[210,215]};
+const WHO={sa:'Nodo SA',av:'Nodo AV',purk:'Purkinje',atri:'Gli atri',vent:'I ventricoli',heart:'Il cuore'};
+function showBubble(b){
+  const el=$('#bubble');
+  if(!b){el.classList.remove('on');return}
+  el.querySelector('b').textContent='💬 '+WHO[b[0]]+':';el.querySelector('span').textContent=b[1];
+  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
+}
+function setNow(n){
+  n=n||{};
+  $('#lH').textContent=n.lh||'NEL CUORE';$('#lT').textContent=n.lt||'SUL TRACCIATO';$('#lD').textContent=n.ld!=null&&n.ld!==''?n.ld:'COME LO CHIAMA IL MEDICO';
+  $('#tH').textContent=n.h||'';$('#tT').textContent=n.t||'';$('#tD').textContent=n.d||'';
+  const c=n.c?COL[LI[n.c]]:'#cbd5e1';$('#nH').style.setProperty('--c',c);$('#nT').style.setProperty('--c',c);
+}
+let tableShown=-1;
+function renderCard(){
+  const ch=CH[ci];tableShown=-1;
+  if(ch.card==='table'){
+    $('#card').innerHTML=`<h3>📌 Il riassunto di un battito</h3><table class="rec">${TABLE.map((r,i)=>`<tr id="tr${i}"><td><span class="sw" style="background:${COL[LI[r[0]]]}"></span>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>`;
+    updCard();
+  }else $('#card').innerHTML=`<h3>📌 Da ricordare</h3><ul>${ch.card.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+function updCard(){
+  if(CH[ci].card!=='table')return;
+  const n=ci===0?SEG.filter(s=>tau>s.a+0.015).length:5;
+  if(n===tableShown)return;tableShown=n;
+  TABLE.forEach((r,i)=>{const tr=document.getElementById('tr'+i);if(tr)tr.classList.toggle('hide',i>=n)});
+}
+function renderDots(){
+  $('#dots').innerHTML=CH.map((c,i)=>`<button class="${i===ci?'on':visited.has(i)?'done':''}" data-i="${i}">${c.short}</button>`).join('');
+  $('#dots').querySelectorAll('button').forEach(b=>b.onclick=()=>{ensureAudio();$('#intro').classList.add('hidden');goChapter(+b.dataset.i,true)});
+}
+function enterChapter(){
+  const ch=CH[ci];visited.add(ci);
+  st.hl='all';st.ann=[];st.bann=[];st.sim=1;
+  setMode(ch.mode);
+  $('#labBox').classList.toggle('hidden',!ch.lab);
+  $('#chTitle').textContent=`${ci+1}/${CH.length} · ${ch.title}`;
+  renderCard();renderDots();
+}
+function goChapter(i,run){ci=clamp(i,0,CH.length-1);enterChapter();sfx('whoosh');if(run&&!playing){playing=true;$('#play').textContent='⏸'}goStep(0,playing)}
+function goStep(i,run){
+  runTok++;stopSpeech();beat.done=null;
+  const ch=CH[ci];si=clamp(i,0,ch.steps.length-1);
+  st.hl='all';st.ann=[];st.bann=[];st.sim=1;apply(ch.set);
+  let lastTo=0;
+  for(let k=0;k<si;k++){apply(ch.steps[k].s);if(ch.steps[k].beat)lastTo=ch.steps[k].beat[1]}
+  const s=ch.steps[si];apply(s.s);
+  setNow(s.n);$('#subs').textContent=s.t;showBubble(s.b);
+  $('#stepInfo').textContent=`passo ${si+1} di ${ch.steps.length}`;
+  if(s.beat){beat.from=s.beat[0];beat.to=s.beat[1];beat.dur=s.beat[2]||0;beat.el=0;tau=beat.from}
+  else if(ch.mode==='beat'){beat.from=beat.to=lastTo;beat.dur=0;beat.el=0;tau=lastTo}
+  if(run)runCurrent();else free=true;
+}
+function runCurrent(){
+  const my=runTok,s=CH[ci].steps[si];
+  let a=!s.beat||beat.el>=beat.dur,b=false;
+  const fin=()=>{if(!(a&&b)||my!==runTok||!playing)return;setTimeout(()=>{if(my!==runTok||!playing)return;advance()},700/speedMul())};
+  if(!a)beat.done=()=>{a=true;fin()};
+  speak(s.t,()=>{b=true;fin()});
+}
+function advance(){
+  const ch=CH[ci];
+  if(si<ch.steps.length-1)goStep(si+1,true);
+  else if(ci<CH.length-1){ci++;enterChapter();sfx('whoosh');goStep(0,true)}
+  else{setPlaying(false);free=true}
+}
+function setPlaying(p){
+  playing=p;$('#play').textContent=p?'⏸':'▶';
+  if(p){free=false;runCurrent()}else{runTok++;stopSpeech();beat.done=null;free=false}
+}
+$('#play').onclick=()=>{ensureAudio();$('#intro').classList.add('hidden');setPlaying(!playing)};
+$('#next').onclick=()=>{ensureAudio();const ch=CH[ci];if(si<ch.steps.length-1)goStep(si+1,playing);else if(ci<CH.length-1){ci++;enterChapter();sfx('whoosh');goStep(0,playing)}};
+$('#prev').onclick=()=>{ensureAudio();if(si>0)goStep(si-1,playing);else if(ci>0){ci--;enterChapter();goStep(0,playing)}};
+$('#snd').onclick=()=>{soundOn=!soundOn;$('#snd').textContent=soundOn?'🔊':'🔈';ensureAudio()};
+$('#start').onclick=()=>{ensureAudio();$('#intro').classList.add('hidden');ci=0;enterChapter();playing=true;$('#play').textContent='⏸';goStep(0,true)};
+['#voice','#tone'].forEach(s=>$(s).addEventListener('change',()=>{if(!playing&&$('#voice').value!=='subs')speak('Ciao! Ti piace questa voce?',null)}));
+$('#chips').innerHTML=Object.entries(RH).map(([k,v])=>`<button class="chip" data-k="${k}">${v.short}</button>`).join('');
+$('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ensureAudio();if(playing)setPlaying(false);free=true;showBubble(null);st.ann=[];st.hl='all';st.sim=1;sim.set(b.dataset.k);
+  const k=b.dataset.k;setNow({lh:'COSA VEDI',h:EXPL[k],lt:'RITMO',t:RH[k].name,ld:'',d:'Ritmo di prova: premi ▶ per riprendere la lezione'})});
+
+/* ================= LOOP ================= */
+let lastNow=performance.now()/1000,bpmShown='--';
+function frame(ms){
+  const now=ms/1000,dt=Math.min(0.05,now-lastNow);lastNow=now;
+  const anim=playing||free;
+  if(mode==='beat'){
+    if(anim&&beat.el<beat.dur)beat.el=Math.min(beat.dur,beat.el+dt);
+    const u=beat.dur>0?beat.el/beat.dur:1,nt=beat.from+(beat.to-beat.from)*u;
+    if(nt>tau&&anim){if(tau<.2&&nt>=.2)sfx('zap');if(tau<RT&&nt>=RT)sfx('beep')}
+    tau=nt;
+    if(u>=1&&beat.done){const f=beat.done;beat.done=null;f()}
+    updHeart(tau,now,BEAT.atr,BEAT.ven,'normal');drawBeat();updCard();
+  }else{
+    if(anim)sim.t+=dt*st.sim;
+    sim.schedule(sim.t+3);
+    const step=1/pps,prevT=sampT;let n=0;
+    while(sampT+step<=sim.t&&n<4000){sampT+=step;vals[head]=signal(sampT,sim.atr,sim.ven,sim.rh);labs[head]=label(sampT,sim.atr,sim.ven,sim.rh);valid[head]=1;head=(head+1)%W;n++}
+    if(n>=4000)sampT=sim.t;
+    for(let i=sim.ven.length-1;i>=0;i--){const e=sim.ven[i],r=e.q+geo(e).rT;if(r<=prevT)break;if(r<=sampT&&sim.rh!=='vf'){sfx('beep');$('#hb').style.transform='scale(1.45)';setTimeout(()=>$('#hb').style.transform='',120)}}
+    const vs=sim.ven.filter(e=>e.q<=sampT);let b='--';
+    if(sim.rh!=='vf'&&vs.length>=2)b=Math.round(60/(vs[vs.length-1].q-vs[vs.length-2].q));
+    if(b!==bpmShown){bpmShown=b;$('#bpm').textContent=b}
+    $('#hudSub').textContent=`DII · 25 mm/s${st.sim<1?' · 🐢 rallentato':''}${anim?'':' · ⏸ fermo'}`;
+    updHeart(sampT,now,sim.atr,sim.ven,sim.rh);drawMon();
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ================= GIOCO ================= */
+const WAVEM={P:'Gli atri si accendono',PR:'La corrente aspetta nel nodo AV',QRS:'I ventricoli si accendono',ST:'I ventricoli spingono il sangue',T:'I ventricoli si ricaricano'};
+const EXPL={normal:'P davanti a ogni QRS, regolare, forme normali, tra 60 e 100 al minuto.',brady:'Tutto normale ma lento: punte distanti più di 5 quadratoni, sotto 60 al minuto.',tachy:'Tutto normale ma veloce: punte a meno di 3 quadratoni, sopra 100 al minuto.',af:'Niente P, linea che trema, distanze tra le punte tutte diverse.',bav1:'Ogni P ha il suo QRS, ma il PR supera i 5 quadretti.',bav3:'Le P e i QRS vanno ognuno per conto suo; QRS lenti e larghi.',stemi:'Il tratto ST è sollevato sopra la linea di base: possibile infarto. 112 (Svizzera 144)!',vf:'Nessun QRS, solo onde caotiche: arresto cardiaco. Massaggio e defibrillatore!'};
+const WNAME={P:"l'onda P",PR:'il tratto PR',QRS:'il QRS',ST:'il tratto ST',T:"l'onda T"};
+let game=null;
+function buildEvents(rk,dur,opt={}){
+  const c=RH[rk],atr=[],ven=[];
+  if(c.type==='sinus'){const rr=opt.rr||c.rr;let p=opt.firstP??0.3;while(p<dur){const q=p+c.pr;atr.push({t:p,q});ven.push({q,rr,pOn:p,st:c.st||0,tAmp:c.tAmp??.3});p+=opt.rr?rr:rr*(1+(Math.random()-.5)*.04)}}
+  else if(c.type==='af'){let q=0.25;while(q<dur){ven.push({q,rr:.7,pOn:null,tAmp:.25});q+=.4+Math.random()*.65}}
+  else if(c.type==='bav3'){let p=0.15;while(p<dur){atr.push({t:p,q:null});p+=c.arr}let q=0.55;while(q<dur){ven.push({q,rr:c.vrr,wide:true,tAmp:-.35,pOn:null});q+=c.vrr}}
+  return {atr,ven};
+}
+function renderStrip(cv,r){
+  const w=Math.floor(cv.parentElement.getBoundingClientRect().width)||600,pm=clamp(w/150,3,6),h=Math.max(150,Math.round(33*pm)),d=window.devicePixelRatio||1;
+  cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';
+  const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);const b=Math.round(h*.62),ps=25*pm,dur=w/ps+0.5;
+  if(!r.ev||r.evDur<dur){r.ev=buildEvents(r.rk,dur,r.opt);r.evDur=dur}
+  const vs=new Float32Array(w),ls=new Uint8Array(w);
+  for(let x=0;x<w;x++){const t=x/ps;vs[x]=signal(t,r.ev.atr,r.ev.ven,r.rk);ls[x]=label(t,r.ev.atr,r.ev.ven,r.rk)}
+  drawGrid(c,w,h,pm,b);drawTrace(c,vs,ls,()=>true,pm,b,r.hl||'none');
+}
+function makeRounds(){
+  const types=['wave','wave','rate','diag','wave','rate','diag','diag','diag','diag'];
+  const dx=shuffle(Object.keys(RH)),wv=shuffle(['P','PR','QRS','ST','T']),rn=shuffle([2,3,4,5,6]);
+  let di=0,wi=0,ri=0;
+  return types.map(t=>{
+    if(t==='wave'){const k=wv[wi++];const opts=shuffle([k,...shuffle(Object.keys(WAVEM).filter(x=>x!==k)).slice(0,3)]);
+      return {q:'Il pezzo colorato: cosa sta succedendo nel cuore?',rk:'normal',hl:k,opts:opts.map(o=>WAVEM[o]),ans:opts.indexOf(k),ex:`È ${WNAME[k]}: ${WAVEM[k].toLowerCase()}.`}}
+    if(t==='rate'){const N=rn[ri++],bpm=300/N,all=[300,150,100,75,60,50];const opts=shuffle([bpm,...shuffle(all.filter(x=>x!==bpm)).slice(0,3)]);
+      return {q:'Quanti battiti al minuto? Conta i quadratoni tra due punte.',rk:'normal',opt:{rr:N*0.2,firstP:0.4-0.037-0.16},hl:'none',opts:opts.map(x=>x+' al minuto'),ans:opts.indexOf(bpm),ex:`Tra due punte ci sono ${N} quadratoni: 300 ÷ ${N} = ${bpm} battiti al minuto.`}}
+    const k=dx[di++];const opts=shuffle([k,...shuffle(Object.keys(RH).filter(x=>x!==k)).slice(0,3)]);
+    return {q:'Che ritmo è?',rk:k,hl:'none',opts:opts.map(o=>RH[o].name),ans:opts.indexOf(k),ex:`${RH[k].name}. ${EXPL[k]}`};
+  });
+}
+function showGame(){const s=$('#game');s.classList.remove('hidden');if(!game)startGame();setTimeout(()=>s.scrollIntoView({behavior:'smooth',block:'start'}),400)}
+function startGame(){game={i:0,score:0,rounds:makeRounds()};renderRound()}
+function renderRound(){
+  const s=$('#game'),G=game;
+  if(G.i>=G.rounds.length){
+    const sc=G.score,[ico,rank]=sc<=3?['🦠','Ameba elettrica: rivedi il capitolo 1 e riprova!']:sc<=6?['🔦','Tirocinante con la lucina: ci sei quasi!']:sc<=8?['🩺','Specializzando in cardiologia: bravo!']:['🏆','Cardiologo honoris causa!'];
+    s.innerHTML=`<div class="final"><div class="big">${ico}</div><h2>${sc} / ${G.rounds.length}</h2><p style="font-weight:900;font-size:1.2rem">${rank}</p><button class="btn" id="again">🔁 Rigioca</button></div>`;
+    $('#again').onclick=()=>startGame();sfx(sc>=7?'fanfare':'whoosh');speak(`Hai fatto ${sc} su dieci. ${rank}`);return;
+  }
+  const r=G.rounds[G.i];
+  s.innerHTML=`<div class="gbar"><h2>🕵️ Il detective dell'ECG</h2><span class="pill">Domanda ${G.i+1}/${G.rounds.length} · ⭐ ${G.score}</span></div>
+   <div class="gq">${r.q}</div><div class="gstrip"><canvas id="gcv"></canvas></div>
+   <div class="opts">${r.opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+   <div class="fb" id="fb"></div><div style="text-align:right;margin-top:8px"><button class="btn hidden" id="gnext">Avanti ➜</button></div>`;
+  renderStrip($('#gcv'),r);
+  s.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    ensureAudio();if(r.answered)return;r.answered=true;const i=+b.dataset.i,ok=i===r.ans;
+    s.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===r.ans)x.classList.add('ok');else if(j===i)x.classList.add('ko')});
+    if(ok)G.score++;sfx(ok?'ok':'ko');
+    const hd=ok?pick(['Esatto!','Colpito!','Perfetto, dottore!','Bravo!']):pick(['Eh no!','Quasi... ma no.','Ahi ahi!']);
+    $('#fb').innerHTML=`${ok?'✅':'❌'} <b>${hd}</b> ${r.ex}`;if(!playing)speak(`${hd} ${r.ex}`);
+    const n=$('#gnext');n.classList.remove('hidden');n.textContent=G.i===G.rounds.length-1?'Risultato 🏁':'Avanti ➜';n.onclick=()=>{G.i++;renderRound()};
+    s.querySelector('.pill').textContent=`Domanda ${G.i+1}/${G.rounds.length} · ⭐ ${G.score}`;
+  });
+}
+
+/* ================= AVVIO ================= */
+let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{resizeMon();const cv=$('#gcv');if(cv&&game&&game.rounds[game.i])renderStrip(cv,game.rounds[game.i])},150)});
+onRhythm();mode='';setMode('beat');
+ci=0;enterChapter();goStep(0,false);free=false;
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

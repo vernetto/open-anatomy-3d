@@ -1,0 +1,26 @@
+# Presentazione di circa due minuti sul cranio
+ripristina tutto
+ritmo 1
+scrivi: Il cranio
+inquadra il cranio
+di: Il cranio è formato da ventidue ossa, unite quasi tutte da suture immobili.
+colora di giallo l'osso frontale
+di: Davanti, l'osso frontale forma la fronte e il tetto delle orbite.
+colora di azzurro l'osso parietale destro
+colora di azzurro l'osso parietale sinistro
+di: Sopra e sui lati, le due ossa parietali.
+annulla
+annulla
+annulla
+apri il cranio
+attendi 1
+inquadra la sella turcica
+di: All'interno, al centro della base, la sella turcica accoglie l'ipofisi.
+inquadra la lamina cribrosa
+di: Davanti, la lamina cribrosa dell'etmoide, attraversata dai filamenti olfattivi.
+inquadra il forame magno
+di: Dietro, il forame magno, da cui il tronco encefalico continua nel midollo spinale.
+attendi
+chiudi il cranio
+togli sottotitolo
+ripristina tutto

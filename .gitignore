@@ -1,0 +1,4 @@
+# sito generato da build.py
+dist/
+.wrangler/
+node_modules/

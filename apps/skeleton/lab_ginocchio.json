@@ -1,0 +1,260 @@
+{
+"items": [
+{
+"node": "lab00",
+"n": "Muscolo retto femorale",
+"g": "quadricipite"
+},
+{
+"node": "lab01",
+"n": "Muscolo vasto laterale",
+"g": "quadricipite"
+},
+{
+"node": "lab02",
+"n": "Muscolo vasto mediale",
+"g": "quadricipite"
+},
+{
+"node": "lab03",
+"n": "Muscolo vasto intermedio",
+"g": "quadricipite"
+},
+{
+"node": "lab04",
+"n": "Capo lungo del bicipite femorale",
+"g": "ischiocrurali"
+},
+{
+"node": "lab05",
+"n": "Capo breve del bicipite femorale",
+"g": "ischiocrurali"
+},
+{
+"node": "lab06",
+"n": "Muscolo semitendinoso",
+"g": "zampa"
+},
+{
+"node": "lab07",
+"n": "Muscolo semimembranoso",
+"g": "ischiocrurali"
+},
+{
+"node": "lab08",
+"n": "Muscolo sartorio",
+"g": "zampa"
+},
+{
+"node": "lab09",
+"n": "Muscolo gracile",
+"g": "zampa"
+},
+{
+"node": "lab10",
+"n": "Capo mediale del gastrocnemio",
+"g": "polpaccio"
+},
+{
+"node": "lab11",
+"n": "Capo laterale del gastrocnemio",
+"g": "polpaccio"
+},
+{
+"node": "lab12",
+"n": "Muscolo plantare",
+"g": "polpaccio"
+},
+{
+"node": "lab13",
+"n": "Muscolo soleo",
+"g": "polpaccio"
+},
+{
+"node": "lab14",
+"n": "Muscolo popliteo",
+"g": "popliteo"
+},
+{
+"node": "lab15",
+"n": "Tratto ileotibiale",
+"g": "tratto"
+},
+{
+"node": "lab16",
+"n": "Muscolo tensore della fascia lata",
+"g": "tratto"
+},
+{
+"node": "lab17",
+"n": "Retinacolo laterale della rotula",
+"g": "retinacoli"
+},
+{
+"node": "lab18",
+"n": "Retinacolo mediale della rotula",
+"g": "retinacoli"
+},
+{
+"node": "lab19",
+"n": "Borsa sovrarotulea",
+"g": "borse"
+},
+{
+"node": "lab20",
+"n": "Borsa prerotulea sottocutanea",
+"g": "borse"
+},
+{
+"node": "lab21",
+"n": "Borsa infrarotulea profonda",
+"g": "borse"
+},
+{
+"node": "lab22",
+"n": "Borsa infrarotulea sottocutanea",
+"g": "borse"
+},
+{
+"node": "lab23",
+"n": "Borsa del semimembranoso",
+"g": "borse"
+},
+{
+"node": "lab24",
+"n": "Borsa della zampa d'oca (sottotendinea del sartorio)",
+"g": "borse"
+},
+{
+"node": "lab25",
+"n": "Menisco mediale",
+"g": "menischi"
+},
+{
+"node": "lab26",
+"n": "Menisco laterale",
+"g": "menischi"
+},
+{
+"node": "lab27",
+"n": "Legamento crociato anteriore",
+"g": "legamenti",
+"L": 0.0324824398714136,
+"lig": {
+"p0": [
+-0.08321999999999999,
+0.42672,
+-0.052899999999999996
+],
+"p1": [
+-0.06869,
+0.40406,
+-0.03472
+],
+"g0": 1,
+"g1": 2
+}
+},
+{
+"node": "lab28",
+"n": "Legamento crociato posteriore",
+"g": "legamenti",
+"L": 0.042767170820618934,
+"lig": {
+"p0": [
+-0.06722,
+0.42872,
+-0.042899999999999994
+],
+"p1": [
+-0.07169,
+0.38982,
+-0.0601
+],
+"g0": 1,
+"g1": 2
+}
+},
+{
+"node": "lab29",
+"n": "Legamento collaterale mediale (tibiale)",
+"g": "legamenti",
+"L": 0.08983968922878777,
+"lig": {
+"p0": [
+-0.03278,
+0.42421,
+-0.04568
+],
+"p1": [
+-0.06493070147705078,
+0.3405530090332031,
+-0.0394342
+],
+"g0": 1,
+"g1": 2
+}
+},
+{
+"node": "lab30",
+"n": "Legamento collaterale laterale (fibulare)",
+"g": "legamenti",
+"L": 0.04943812298851647,
+"lig": {
+"p0": [
+-0.11594,
+0.43178,
+-0.04041
+],
+"p1": [
+-0.1218441318181356,
+0.38361051262749574,
+-0.04984237607243857
+],
+"g0": 1,
+"g1": 2
+}
+},
+{
+"node": "lab31",
+"n": "Legamento rotuleo (tendine rotuleo)",
+"g": "legamenti",
+"L": 0.02391861625249946,
+"lig": {
+"p0": [
+-0.08635949633789061,
+0.400052001953125,
+-0.005110698413085942
+],
+"p1": [
+-0.08784,
+0.37618,
+-0.0053
+],
+"g0": 3,
+"g1": 2
+}
+}
+],
+"bones": {
+"groups": [
+"FMA16586",
+"FMA24474",
+"FMA24477",
+"FMA24486",
+"FMA24497"
+]
+},
+"plateau": {
+"med": [
+-0.05627901936191187,
+0.40067291099146807,
+-0.031030357303430085
+],
+"lat": [
+-0.09122702959492607,
+0.40253740813852745,
+-0.03715440874320299
+]
+}
+}

@@ -1,0 +1,451 @@
+# Il cuore che spinge → The heart that pushes
+@@
+<title>Il cuore che spinge</title>
+==
+<title>The heart that pushes</title>
+@@
+<h1>Il cuore che spinge</h1>
+==
+<h1>The heart that pushes</h1>
+@@
+<p class="lead">Il potenziale d'azione delle cellule contrattili dei ventricoli: Na⁺, K⁺ e Ca²⁺, fase per fase.</p>
+==
+<p class="lead">The action potential of the contractile cells of the ventricles: Na⁺, K⁺ and Ca²⁺, phase by phase.</p>
+@@
+aria-label="Membrana di una cellula contrattile ventricolare con cinque canali ionici e ioni che la attraversano"
+==
+aria-label="Membrane of a ventricular contractile cell with five ion channels and ions crossing it"
+@@
+>reticolo sarcoplasmatico</text>
+==
+>sarcoplasmic reticulum</text>
+@@
+>← dalla cellula vicina (gap junction)</text>
+==
+>← from the neighbouring cell (gap junction)</text>
+@@
+<p>Seguito della lezione sul pacemaker: 9 capitoli narrati + un gioco finale.</p>
+==
+<p>Follow-up to the pacemaker lesson: 9 narrated chapters + a final game.</p>
+@@
+<span class="meter">Ca²⁺ dentro<span class="bar">
+==
+<span class="meter">Ca²⁺ inside<span class="bar">
+@@
+<span class="meter">Contrazione<span class="bar">
+==
+<span class="meter">Contraction<span class="bar">
+@@
+aria-label="Grafico del potenziale d'azione nel tempo"
+==
+aria-label="Graph of the action potential over time"
+@@
+{k:'saetta',x:100,name:'Saetta',l1:'Na⁺ veloce',l2:'Nav1.5 · I Na',
+==
+{k:'saetta',x:100,name:'Flash',l1:'fast Na⁺',l2:'Nav1.5 · I Na',
+@@
+intro:'Sono Saetta, canale Na⁺ veloce: apro in un lampo nella fase 0… e poi mi blocco!'
+==
+intro:'I’m Flash, the fast Na⁺ channel: I open in a flash in phase 0… and then I lock up!'
+@@
+l1:'K⁺ transitorio',l2:'in uscita · I to',
+==
+l1:'transient K⁺',l2:'outward · I to',
+@@
+intro:'Sono Tito, corrente transitoria in uscita: nella fase 1 faccio la tacca.'
+==
+intro:'I’m Tito, the transient outward current: in phase 1 I make the notch.'
+@@
+name:'Lello',l1:'Ca²⁺ tipo L',
+==
+name:'Larry',l1:'L-type Ca²⁺',
+@@
+intro:'Sono Lello, Ca²⁺ di tipo L: tengo su il plateau e porto il calcio per la contrazione.'
+==
+intro:'I’m Larry, L-type Ca²⁺: I hold up the plateau and bring the calcium for contraction.'
+@@
+name:'Rino',l1:'K⁺ rettificante',l2:'in ingresso · I K1',
+==
+name:'Rhino',l1:'inward-rectifier',l2:'K⁺ · I K1',
+@@
+intro:'Sono Rino, rettificante in ingresso: tengo la cellula a −90 mV a riposo.'
+==
+intro:'I’m Rhino, the inward rectifier: I keep the cell at −90 mV at rest.'
+@@
+name:'Kappa',l1:'K⁺ rettificante',l2:'tardivo · I Kr, I Ks',
+==
+name:'Kappa',l1:'delayed-rectifier',l2:'K⁺ · I Kr, I Ks',
+@@
+intro:'Sono Kappa, rettificante tardivo: arrivo con calma e guido la fase 3.'
+==
+intro:'I’m Kappa, the delayed rectifier: I take my time and lead phase 3.'
+@@
+t.textContent='Soglia ≈ −70';
+==
+t.textContent='Threshold ≈ −70';
+@@
+const PHT={4:'4) Riposo',0:'0) Depolarizzazione',1:'1) Breve ripolarizzazione',2:'2) Plateau',3:'3) Ripolarizzazione'};
+==
+const PHT={4:'4) Rest',0:'0) Depolarization',1:'1) Early repolarization',2:'2) Plateau',3:'3) Repolarization'};
+@@
+{title:'Le cellule contrattili',
+==
+{title:'The contractile cells',
+@@
+Torniamo nel cuore, ma stavolta nel muscolo dei ventricoli: le cellule contrattili. Sono quelle che fanno il lavoro pesante: si contraggono e spingono il sangue.
+==
+Back to the heart, but this time to the muscle of the ventricles: the contractile cells. They do the heavy lifting: they contract and push the blood.
+@@
+A differenza delle cellule pacemaker, hanno un potenziale di riposo stabile, circa −90 mV. Da sole non partono: aspettano il segnale che arriva dal nodo seno-atriale.
+==
+Unlike pacemaker cells, they have a stable resting potential, about −90 mV. They don’t fire on their own: they wait for the signal from the sinoatrial node.
+@@
+Il loro potenziale d'azione è lungo, circa 250–300 millisecondi, e ha cinque fasi, numerate da 0 a 4, proprio come nella tua figura.
+==
+Their action potential is long, about 250–300 milliseconds, and has five phases, numbered 0 to 4, just like in your figure.
+@@
+Ecco la squadra: cinque canali. Due li conosci già!
+==
+Here’s the team: five channels. You already know two of them!
+@@
+Saetta, il canale veloce del sodio. È lui che fa la depolarizzazione.
+==
+Flash, the fast sodium channel. It’s the one that does the depolarization.
+@@
+'Sono Saetta, Na⁺ veloce. Apro in un lampo… e mi blocco subito!'
+==
+'I’m Flash, fast Na⁺. I open in a flash… and lock up straight away!'
+@@
+Tito, il canale del potassio della corrente transitoria in uscita.
+==
+Tito, the potassium channel of the transient outward current.
+@@
+'Tito, K⁺ transitorio in uscita. Un attimo e via!'
+==
+'Tito, transient outward K⁺. In and out in a moment!'
+@@
+Lello, il canale del calcio di tipo L: lo conosci dalle cellule pacemaker.
+==
+Larry, the L-type calcium channel: you know it from the pacemaker cells.
+@@
+'Di nuovo io, Lello! Qui faccio il plateau.'
+==
+'Me again, Larry! Here I make the plateau.'
+@@
+Rino, il canale del potassio rettificante in ingresso, la corrente I K1.
+==
+Rhino, the inward-rectifier potassium channel, the I K1 current.
+@@
+'Rino, rettificante in ingresso. Sono il custode del riposo.'
+==
+'Rhino, inward rectifier. I’m the guardian of rest.'
+@@
+E Kappa, il rettificante tardivo, parente dei canali del potassio dei neuroni. Lo conosci anche lui!
+==
+And Kappa, the delayed rectifier, a relative of the potassium channels in neurons. You know this one too!
+@@
+'Kappa! Arrivo con calma, ma chiudo io la partita.'
+==
+'Kappa! I take my time, but I finish the game.'
+@@
+{title:'4) Il riposo, −90 mV',
+==
+{title:'4) Rest, −90 mV',
+@@
+Partiamo dal riposo, la fase 4. Chi è aperto? Rino. Praticamente solo lui.
+==
+Let’s start from rest, phase 4. Who is open? Rhino. Practically only Rhino.
+@@
+A riposo la membrana è molto più permeabile al K⁺ che al Na⁺ e al Ca²⁺. Il potassio tende a uscire, seguendo il suo gradiente di concentrazione…
+==
+At rest the membrane is far more permeable to K⁺ than to Na⁺ and Ca²⁺. Potassium tends to leave, following its concentration gradient…
+@@
+…ma ogni K⁺ che esce lascia dentro una carica negativa in più. Verso −90 mV l'attrazione elettrica bilancia il gradiente: entrano quasi tanti K⁺ quanti ne escono.
+==
+…but every K⁺ that leaves leaves an extra negative charge behind. Near −90 mV the electrical pull balances the gradient: almost as many K⁺ come in as go out.
+@@
+'Uno esce, uno entra… equilibrio!'
+==
+'One out, one in… equilibrium!'
+@@
+È il potenziale di equilibrio del potassio, tra −90 e −95 mV. Il potenziale di riposo gli è vicinissimo, perché la permeabilità al potassio domina.
+==
+This is the potassium equilibrium potential, between −90 and −95 mV. The resting potential is very close to it, because potassium permeability dominates.
+@@
+Le pompe, come la sodio-potassio, mantengono i gradienti nel tempo. E senza uno stimolo non succede nulla: la curva resta piatta.
+==
+Pumps, such as the sodium-potassium pump, keep the gradients up over time. And without a stimulus nothing happens: the curve stays flat.
+@@
+{title:'0) Depolarizzazione',
+==
+{title:'0) Depolarization',
+@@
+Arriva il segnale! Attraverso le giunzioni comunicanti, le gap junction, entrano cariche positive dalla cellula vicina, e la membrana sale verso la soglia, circa −70 mV.
+==
+Here comes the signal! Through the gap junctions, positive charges flow in from the neighbouring cell, and the membrane rises towards threshold, about −70 mV.
+@@
+Alla soglia Saetta si apre: in meno di un millisecondo il Na⁺ entra in massa e il potenziale schizza fino a circa +20 mV. È la fase 0.
+==
+At threshold Flash opens: in less than a millisecond Na⁺ rushes in and the potential shoots up to about +20 mV. This is phase 0.
+@@
+'Soglia! VIA!'
+==
+'Threshold! GO!'
+@@
+Intanto Rino si chiude: con la depolarizzazione, i rettificanti in ingresso lasciano uscire pochissimo K⁺.
+==
+Meanwhile Rhino closes: with depolarization, the inward rectifiers let very little K⁺ out.
+@@
+'Troppo positivo per me… chiudo.'
+==
+'Too positive for me… closing.'
+@@
+E Saetta? Si inattiva quasi subito: una seconda porta, la porta di inattivazione, tappa il canale dall'interno.
+==
+And Flash? It inactivates almost at once: a second gate, the inactivation gate, plugs the channel from the inside.
+@@
+'Ops… porta bloccata!'
+==
+'Oops… gate locked!'
+@@
+Nel frattempo la depolarizzazione ha dato il via anche a Lello: i canali del calcio di tipo L cominciano ad aprirsi, più lentamente.
+==
+Meanwhile depolarization has also set Larry going: the L-type calcium channels start to open, more slowly.
+@@
+{title:'1) Breve ripolarizzazione',
+==
+{title:'1) Early repolarization',
+@@
+Fase 1, la ripolarizzazione iniziale. I canali del sodio aperti nella fase 0 si inattivano: la permeabilità al Na⁺ cala, entra meno sodio e il potenziale scende verso valori meno positivi.
+==
+Phase 1, early repolarization. The sodium channels opened in phase 0 inactivate: Na⁺ permeability falls, less sodium comes in and the potential drops to less positive values.
+@@
+Inoltre si apre brevemente Tito, la corrente transitoria in uscita. Esce un po' di K⁺, e il potenziale fa una piccola discesa: è la tacca del grafico.
+==
+Tito, the transient outward current, also opens briefly. A little K⁺ leaves and the potential dips slightly: that’s the notch on the graph.
+@@
+'Tocca a me! Un attimo e via.'
+==
+'My turn! In and out in a moment.'
+@@
+La discesa però resta piccola e lenta, per due eventi partiti già nella fase 0. Primo: Rino, il rettificante in ingresso, è in gran parte chiuso, quindi esce poco potassio.
+==
+But the dip stays small and slow, because of two events that already began in phase 0. First: Rhino, the inward rectifier, is mostly closed, so little potassium leaves.
+@@
+Secondo: Lello è aperto e fa entrare Ca²⁺. Così il potenziale non torna giù, ma si ferma: siamo pronti per il plateau.
+==
+Second: Larry is open and lets Ca²⁺ in. So the potential doesn’t fall back but holds: we’re ready for the plateau.
+@@
+'Calcio, avanti! Qui non si scende.'
+==
+'Calcium, come on in! No going down here.'
+@@
+{title:'2) Il plateau',
+==
+{title:'2) The plateau',
+@@
+Fase 2, il plateau. La maggior parte dei canali del potassio chiusi nella fase 1 resta chiusa: la permeabilità al K⁺ rimane bassa.
+==
+Phase 2, the plateau. Most of the potassium channels that closed in phase 1 stay closed: K⁺ permeability stays low.
+@@
+Intanto quasi tutti i Lello restano aperti, e la permeabilità al Ca²⁺ resta alta. Il calcio che entra bilancia più o meno il potassio che esce.
+==
+Meanwhile almost all the Larrys stay open, and Ca²⁺ permeability stays high. The calcium coming in roughly balances the potassium going out.
+@@
+Per questo la membrana resta depolarizzata, quasi ferma, per molti millisecondi. Guarda Kappa: si sta svegliando piano piano. Ci servirà tra poco.
+==
+That’s why the membrane stays depolarized, almost still, for many milliseconds. Look at Kappa: it’s slowly waking up. We’ll need it soon.
+@@
+A cosa serve il plateau? Primo: il Ca²⁺ che entra apre i recettori rianodinici del reticolo sarcoplasmatico, che liberano molto altro calcio. È questo calcio ad attivare la contrazione.
+==
+What is the plateau for? First: the Ca²⁺ coming in opens the ryanodine receptors of the sarcoplasmic reticulum, which release much more calcium. It’s this calcium that triggers contraction.
+@@
+'Io do la scintilla, il reticolo fa il resto!'
+==
+'I strike the spark, the reticulum does the rest!'
+@@
+Secondo: dà al ventricolo il tempo di contrarsi del tutto. E finché dura, Saetta resta inattivato: la cellula non si può rieccitare. È il periodo refrattario, che impedisce al cuore di andare in tetano.
+==
+Second: it gives the ventricle time to contract fully. And while it lasts, Flash stays inactivated: the cell cannot be re-excited. This is the refractory period, which stops the heart from going into tetanus.
+@@
+{title:'3) Ripolarizzazione',tau:150,
+==
+{title:'3) Repolarization',tau:150,
+@@
+Fase 3, la ripolarizzazione. La permeabilità al K⁺ aumenta: si aprono i Kappa, i rettificanti tardivi, simili ai canali dei neuroni. Si aprono in risposta alla depolarizzazione, ma in ritardo.
+==
+Phase 3, repolarization. K⁺ permeability rises: the Kappas open, the delayed rectifiers, similar to the channels in neurons. They open in response to depolarization, but with a delay.
+@@
+'Eccomi! Ora comando io.'
+==
+'Here I am! I’m in charge now.'
+@@
+Intanto Lello si inattiva e l'ingresso di Ca²⁺ si riduce.
+==
+Meanwhile Larry inactivates and Ca²⁺ entry drops.
+@@
+'Uff… sono stanco.'
+==
+'Phew… I’m tired.'
+@@
+La discesa del potenziale toglie lo stimolo che teneva chiusi i Rino: si riaprono, e aumentano ancora l'uscita di potassio.
+==
+The falling potential removes what was keeping the Rhinos closed: they reopen and increase potassium exit even more.
+@@
+"Si torna giù? Riapro anch'io!"
+==
+"Going back down? I’m reopening too!"
+@@
+Il K⁺ esce in massa e il potenziale torna a −90 mV.
+==
+K⁺ floods out and the potential returns to −90 mV.
+@@
+Un dettaglio clinico: alcuni farmaci rallentano questa fase, di solito bloccando proprio i canali di Kappa della corrente I Kr, detti hERG. Il potenziale d'azione si allunga.
+==
+A clinical detail: some drugs slow this phase, usually by blocking Kappa’s own channels for the I Kr current, called hERG. The action potential gets longer.
+@@
+'Se mi bloccano, la fase 3 si allunga…'
+==
+'If they block me, phase 3 gets longer…'
+@@
+All'ECG si vede un intervallo QT più lungo, che può favorire aritmie pericolose, come le torsioni di punta. Alcuni antibiotici, antipsicotici e antiemetici hanno questo effetto: per questo, prima di certe terapie, il medico chiede un ECG.
+==
+On the ECG this shows as a longer QT interval, which can trigger dangerous arrhythmias such as torsades de pointes. Some antibiotics, antipsychotics and antiemetics have this effect: that’s why, before certain treatments, the doctor asks for an ECG.
+@@
+{title:'4) Di nuovo a riposo',
+==
+{title:'4) Back to rest',
+@@
+Fase 4, il riposo. Le permeabilità al K⁺, al Na⁺ e al Ca²⁺ tornano ai loro valori di riposo.
+==
+Phase 4, rest. Permeabilities to K⁺, Na⁺ and Ca²⁺ return to their resting values.
+@@
+Poiché la membrana è molto più permeabile al potassio che al sodio e al calcio, il potenziale è circa −90 mV, vicino al potenziale di equilibrio del potassio.
+==
+Because the membrane is far more permeable to potassium than to sodium and calcium, the potential is about −90 mV, close to the potassium equilibrium potential.
+@@
+E Saetta? Tornato il negativo, la porta di inattivazione si è staccata: il canale è di nuovo pronto ad aprirsi. Fine del periodo refrattario.
+==
+And Flash? With the inside negative again, the inactivation gate has come off: the channel is ready to open again. End of the refractory period.
+@@
+'Ricaricato! Pronto per il prossimo battito.'
+==
+'Recharged! Ready for the next beat.'
+@@
+Intanto lo scambiatore sodio-calcio e le pompe riportano il calcio fuori dal citoplasma e dentro il reticolo. Il calcio cala e il muscolo si rilassa.
+==
+Meanwhile the sodium-calcium exchanger and the pumps move calcium out of the cytoplasm and back into the reticulum. Calcium falls and the muscle relaxes.
+@@
+{title:'Il ciclo completo',
+==
+{title:'The whole cycle',
+@@
+Ora il ciclo completo, al rallentatore. Segui i canali, la curva e i misuratori di calcio e contrazione.
+==
+Now the whole cycle, in slow motion. Follow the channels, the curve and the calcium and contraction meters.
+@@
+Fase 0: Saetta, entra Na⁺. Fase 1: Saetta si inattiva, Tito fa uscire un po' di K⁺: la tacca.
+==
+Phase 0: Flash, Na⁺ comes in. Phase 1: Flash inactivates, Tito lets a little K⁺ out: the notch.
+@@
+Fase 2: Lello fa entrare Ca²⁺ mentre il potassio esce poco: il plateau. E il calcio fa partire la contrazione.
+==
+Phase 2: Larry lets Ca²⁺ in while little potassium leaves: the plateau. And the calcium starts the contraction.
+@@
+Fase 3: Kappa e poi Rino fanno uscire K⁺, Lello si spegne. Fase 4: Rino tiene la cellula a −90 mV, in attesa del prossimo segnale.
+==
+Phase 3: Kappa and then Rhino let K⁺ out, Larry switches off. Phase 4: Rhino keeps the cell at −90 mV, waiting for the next signal.
+@@
+{title:'Pacemaker e contrattili a confronto',
+==
+{title:'Pacemaker and contractile cells compared',
+@@
+Confrontiamo con le cellule pacemaker della lezione precedente.
+==
+Let’s compare with the pacemaker cells from the previous lesson.
+@@
+Riposo: qui è stabile a −90 mV grazie a Rino. Nel pacemaker non c'è un vero riposo: Funny fa salire il potenziale da solo.
+==
+Rest: here it’s stable at −90 mV thanks to Rhino. In the pacemaker there is no true rest: Funny makes the potential rise on its own.
+@@
+Salita: qui la fa il Na⁺ con Saetta, ripidissima. Nel pacemaker la fa il Ca²⁺ con Lello, più lenta.
+==
+Upstroke: here it’s made by Na⁺ through Flash, very steep. In the pacemaker it’s made by Ca²⁺ through Larry, slower.
+@@
+Plateau: qui c'è, lungo, grazie al Ca²⁺. Nel pacemaker no. La discesa invece, in entrambi, la fa il K⁺.
+==
+Plateau: here there is one, a long one, thanks to Ca²⁺. Not in the pacemaker. The way down, though, is made by K⁺ in both.
+@@
+Stesso cuore, due caratteri: il pacemaker dà il ritmo, le cellule contrattili lo trasformano in forza. Ora, al gioco!
+==
+Same heart, two personalities: the pacemaker sets the rhythm, the contractile cells turn it into force. Now, on to the game!
+@@
+Fase 0: il potenziale schizza in su in meno di un millisecondo. Chi è il responsabile?
+==
+Phase 0: the potential shoots up in less than a millisecond. Who is responsible?
+@@
+Saetta, il canale Na⁺ veloce: alla soglia si apre e il sodio entra in massa.
+==
+Flash, the fast Na⁺ channel: at threshold it opens and sodium rushes in.
+@@
+Fase 1: la piccola tacca dopo il picco. Chi fa uscire K⁺ per un attimo?
+==
+Phase 1: the small notch after the peak. Who lets K⁺ out for a moment?
+@@
+Tito, la corrente transitoria in uscita (I to). Intanto Saetta si è inattivato.
+==
+Tito, the transient outward current (I to). Meanwhile Flash has inactivated.
+@@
+Fase 2, il plateau: chi fa entrare cariche positive che bilanciano il K⁺ in uscita?
+==
+Phase 2, the plateau: who lets in positive charges that balance the outgoing K⁺?
+@@
+Lello, il canale Ca²⁺ di tipo L. E quel calcio fa partire anche la contrazione.
+==
+Larry, the L-type Ca²⁺ channel. And that calcium also starts the contraction.
+@@
+Fase 3: chi si apre in ritardo in risposta alla depolarizzazione e guida la ripolarizzazione?
+==
+Phase 3: who opens late in response to depolarization and leads repolarization?
+@@
+Kappa, il rettificante tardivo (I Kr, I Ks). Poi lo aiuta Rino, che si riapre.
+==
+Kappa, the delayed rectifier (I Kr, I Ks). Then Rhino helps, reopening.
+@@
+Fase 4: chi tiene la membrana a −90 mV, vicino al potenziale di equilibrio del potassio?
+==
+Phase 4: who keeps the membrane at −90 mV, close to the potassium equilibrium potential?
+@@
+Rino, il rettificante in ingresso (I K1): a riposo domina la permeabilità.
+==
+Rhino, the inward rectifier (I K1): at rest it dominates the permeability.
+@@
+Molti farmaci che allungano il QT bloccano soprattutto i canali di…
+==
+Many drugs that prolong the QT mainly block the channels of…
+@@
+…Kappa: in particolare la corrente I Kr, i canali hERG. La fase 3 rallenta e il potenziale d'azione si allunga.
+==
+…Kappa: in particular the I Kr current, the hERG channels. Phase 3 slows down and the action potential gets longer.
+@@
+Durante il plateau la cellula non si può rieccitare: niente tetano. Chi resta inattivato?
+==
+During the plateau the cell cannot be re-excited: no tetanus. Who stays inactivated?
+@@
+Saetta: la porta di inattivazione si stacca solo quando la membrana torna negativa. È il periodo refrattario.
+==
+Flash: the inactivation gate only comes off when the membrane is negative again. This is the refractory period.
+@@
+const msg=s===n?'Perfetto! Conosci il potenziale d\'azione ventricolare come le tue tasche.':
+==
+const msg=s===n?'Perfect! You know the ventricular action potential like the back of your hand.':
+@@
+function speechText(s){return s.replace(/I K1/g,'i kappa uno').replace(/I Kr/g,'i kappa erre').replace(/I Ks/g,'i kappa esse').replace(/I to\b/g,'i ti o').replace(/I Ca,L/g,'i calcio elle')
+  .replace(/hERG/g,'erg').replace(/Nav1\.5/g,'na vu uno punto cinque').replace(/ECG/g,'elettrocardiogramma').replace(/QT/g,'cu ti')
+  .replace(/Na⁺/g,'sodio').replace(/K⁺/g,'potassio').replace(/Ca²⁺/g,'calcio')
+  .replace(/(\d)–(\d)/g,'$1 a $2').replace(/−\s?(\d)/g,'meno $1').replace(/\+(\d)/g,'più $1').replace(/mV/g,'millivolt');}
+==
+function speechText(s){return s.replace(/I K1/g,'I K 1').replace(/I Kr/g,'I K R').replace(/I Ks/g,'I K S').replace(/I to\b/g,'I T O').replace(/I Ca,L/g,'I calcium L')
+  .replace(/hERG/g,'herg').replace(/Nav1\.5/g,'N A V 1 point 5').replace(/ECG/g,'E C G').replace(/QT/g,'Q T')
+  .replace(/Na⁺/g,'sodium').replace(/K⁺/g,'potassium').replace(/Ca²⁺/g,'calcium')
+  .replace(/(\d)–(\d)/g,'$1 to $2').replace(/−\s?(\d)/g,'minus $1').replace(/\+(\d)/g,'plus $1').replace(/mV/g,'millivolts');}
