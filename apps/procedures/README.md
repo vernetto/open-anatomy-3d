@@ -35,6 +35,10 @@ Per i test: `?proc=venipuncture|abg|imvg|ngt&step=1..4&skip=1`.
 - `tools/build-photos.py` foto → `js/photos.js`; `tools/build-single.py <file>` pagina unica (CSS e JS incorporati)
 - `tests/run.mjs <script>` banco di prova con Chrome headless (CDP); `tests/t*.mjs` percorsi delle procedure
 
+## Pubblicazione
+Fa parte di [Open Anatomy 3D](../../README.md): dalla radice del repo `python3 build.py procedures` crea
+`dist/procedures/index.html` (pagina unica con `tools/build-single.py`), poi deploy come nel README principale.
+
 ## Avvertenza
 Strumento didattico: anatomia reale, ma cute e sottocute ricostruiti e forze e tempi semplificati. Non sostituisce
 l'esercitazione su manichino né la supervisione in tirocinio; seguire i protocolli della propria sede.

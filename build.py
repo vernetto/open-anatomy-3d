@@ -9,8 +9,9 @@ Poi:  npx wrangler pages deploy dist --project-name open-anatomy-3d --branch mai
   Le app con copia=True portano con sé gli altri file della cartella (modelli, foto).
 - apps/skeleton e apps/body: sorgenti veri (index.html, modelli .glb, lezioni, i18n): build-sito.py li
   incorpora in una pagina unica.
-- apps/catheter e apps/procedures: pagine uniche generate nei loro repository (vernetto/simulatorecateterismo,
-  vernetto/accessieprocedure) con tools/build-single.py, copiate qui.
+- apps/catheter e apps/procedures: sorgenti veri (index.html, css/, js/, img/, tools/, tests/; erano i repository
+  vernetto/simulatorecateterismo e vernetto/accessieprocedure, uniti qui con la loro storia): il loro
+  tools/build-single.py li incorpora in una pagina unica.
 - apps/physiology/<app>.it.html: le 5 animazioni di Fisiologia in italiano; build applica le traduzioni di
   <app>.en.txt + comune.en.txt: inglese in /<app>/, italiano in /<app>/it.html.
 
@@ -100,13 +101,13 @@ APPS = {
                    subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
                          ('<html lang="it">', '<html lang="en">'),
                          ('<title>Rene e liquidi – dal rene al nefrone</title>', '<title>Kidney &amp; fluids – from the kidney to the nephron</title>')]),
-    'catheter': dict(copia=True, img='catheter.jpg',
+    'catheter': dict(single='tools/build-single.py', img='catheter.jpg',
                      title='Virtual Catheter Trainer – urinary catheterisation simulator',
                      desc='Practise urinary catheter insertion in men and women: equipment, catheter choice, patient preparation and asepsis, anatomy, then advance the catheter with a live resistance gauge (penoscrotal and bulbar curves, sphincter, prostate). Four clinical scenarios, scored assessment. English and Italian.',
                      subs=[("(navigator.language||'it').toLowerCase().startsWith('it')?'it':'en'", "'en'"),
                            ('<html lang="it">', '<html lang="en">'),
                            ('<title>Virtual Catheter Trainer – Simulatore di cateterismo vescicale</title>', '<title>Virtual Catheter Trainer – Urinary catheterisation simulator</title>')]),
-    'procedures': dict(copia=True, img='procedures.jpg',
+    'procedures': dict(single='tools/build-single.py', img='procedures.jpg',
                        title='Access & procedures – nursing procedures on 3D anatomy',
                        desc='Venepuncture, radial arterial blood gas, ventrogluteal intramuscular injection and nasogastric tube on real 3D anatomy with transparent skin: move the needle or the tube and see every layer you cross. Wrong site or angle and you hit the artery or the nerve. Equipment with photos, sequences, scored assessment. English and Italian.',
                        subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
@@ -208,10 +209,11 @@ def build(key):
     src = os.path.join(APPS_DIR, key)
     out = os.path.join(DIST, key, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    if 'build' in a:
+    if 'build' in a or 'single' in a:
         with tempfile.TemporaryDirectory() as tmp:
             pagina = os.path.join(tmp, 'index.html')
-            subprocess.run([sys.executable, os.path.join(src, a['build']), src, pagina], check=True, stdout=subprocess.DEVNULL)
+            cmd = [os.path.join(src, a['build']), src, pagina] if 'build' in a else [os.path.join(src, a['single']), pagina]
+            subprocess.run([sys.executable, *cmd], check=True, stdout=subprocess.DEVNULL)
             s = open(pagina, encoding='utf8').read()
     else:
         if a.get('copia'):

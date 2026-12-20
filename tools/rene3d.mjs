@@ -3,11 +3,11 @@
 // qui sono solo selezionate, semplificate e quantizzate. Nessuna anatomia inventata.
 //
 // Uso:  node tools/rene3d.mjs [cartella corpo-umano-3d]   (predefinita: apps/body)
-// Usa le librerie (gltf-transform, meshoptimizer) installate nel repo accessieprocedure (accanto a questo, o $ACCESSI_MODEL).
+// Usa le librerie (gltf-transform, meshoptimizer) di apps/procedures/tools/model (npm ci lì; o $ACCESSI_MODEL).
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 
-const TM = process.env.ACCESSI_MODEL || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'accessieprocedure', 'tools', 'model');
+const TM = process.env.ACCESSI_MODEL || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'apps', 'procedures', 'tools', 'model');
 const req = createRequire(path.join(TM, 'package.json'));
 const { MeshoptSimplifier } = await import(pathToFileURL(req.resolve('meshoptimizer')).href);
 const { readParts } = await import(pathToFileURL(path.join(TM, 'glbparts.mjs')).href);

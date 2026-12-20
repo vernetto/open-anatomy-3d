@@ -19,8 +19,8 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Name that vertebra | `/vertebrae/` | `apps/vertebrae/` |
 | Rebuild the skull | `/skull/` | `apps/skull/index.html` |
 | Mystery patient | `/patient/` | `apps/patient/index.html` |
-| Virtual Catheter Trainer | `/catheter/` | built in [vernetto/simulatorecateterismo](https://github.com/vernetto/simulatorecateterismo) |
-| Access & procedures | `/procedures/` | built in [vernetto/accessieprocedure](https://github.com/vernetto/accessieprocedure) |
+| Virtual Catheter Trainer | `/catheter/` | `apps/catheter/` (sources, with haptic bridge; see its README) |
+| Access & procedures | `/procedures/` | `apps/procedures/` (sources, with syringe firmware; see its README) |
 
 ## Build e deploy
 

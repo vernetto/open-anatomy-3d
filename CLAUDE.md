@@ -9,6 +9,11 @@ Struttura, build e deploy: README.md.
   materiale del sito del corso (repo privato `infermieristica-aosta`).
 - Gli originali di Scheletro e Corpo arrivano come zip (`scheletro-3d.zip`, `corpo-umano-3d.zip`): si scompattano
   in `apps/skeleton/` e `apps/body/`, togliendo `_worker.js` (qui non serve). Ginocchio: `index.html` dello zip.
+- `apps/procedures` (Accessi e procedure) e `apps/catheter` (Simulatore di cateterismo) sono i sorgenti veri, ex repo
+  `accessieprocedure` e `simulatorecateterismo` uniti qui con la storia: si modificano lì (index.html, css/, js/) e
+  `python3 build.py procedures|catheter` li incorpora in una pagina con il loro `tools/build-single.py`. Le librerie
+  per i modelli (gltf-transform, meshoptimizer) stanno in `apps/procedures/tools/model` e `apps/catheter/tools/model`
+  (`npm ci` lì; le usa anche `tools/rene3d.mjs`).
 - Il sito del corso (`infermieristica-aosta`) non ospita più queste app: le linka qui con `?lang=it`.
   Le versioni nuove si pubblicano solo qui.
 - Prova in Chrome headless: `python3 -m http.server 8812 -d dist` e

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Crea una pagina HTML unica (CSS e JS incorporati) del simulatore, per pubblicarla come file singolo
-(es. Open Anatomy 3D: open-anatomy-3d/apps/catheter/index.html (repo vernetto/open-anatomy-3d)).
+(lo chiama build.py di open-anatomy-3d per /catheter/).
 Uso: python3 tools/build-single.py <file di uscita>"""
 import os, re, sys
 
