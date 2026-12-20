@@ -99,9 +99,8 @@ tools/build-photos.py  rigenera js/photos.js (immagini incorporate) da img/mater
 
 ## Pubblicazione su Open Anatomy 3D
 ```
-python3 tools/build-single.py ../infermieristica-aosta/siti/open-anatomy-3d/src/catheter/index.html
-cd ../infermieristica-aosta && python3 siti/open-anatomy-3d/build.py catheter
-cd siti/open-anatomy-3d && npx wrangler pages deploy public --project-name open-anatomy-3d --branch main --commit-dirty=true
+python3 tools/build-single.py ../open-anatomy-3d/apps/catheter/index.html
+cd ../open-anatomy-3d && python3 build.py && npx wrangler pages deploy dist --project-name open-anatomy-3d --branch main --commit-dirty=true
 ```
 `build.py` imposta l'inglese come lingua predefinita e aggiunge i meta per le anteprime nei social.
 
