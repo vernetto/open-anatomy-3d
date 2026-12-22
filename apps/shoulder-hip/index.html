@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spalla e anca 3D</title>
+<style>
+:root{--bg:#0f1820;--pn:#17222bcc;--pn2:#1d2a34;--ln:#2c3b47;--tx:#e9eef2;--mu:#9fb0bd;--ac:#ff7a5c;--ok:#4cc38a;--wa:#f4b740;--bad:#ef5350;--gold:#f0c060}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#22323e,#0d151c 75%);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--pn2);border:1px solid var(--ln);border-radius:9px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:#4b6475}button.on{background:var(--ac);border-color:var(--ac);color:#1b0f0b;font-weight:600}
+#cv{position:fixed;inset:0;display:block}
+#top{position:fixed;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:10px 12px;flex-wrap:wrap;pointer-events:none;z-index:5}
+#top>*{pointer-events:auto}
+#brand{line-height:1.05;margin-right:6px}#brand b{font-size:1.2rem;display:block}#brand i{font-family:Georgia,serif;color:var(--mu);font-size:.85rem}
+.seg{display:flex;border:1px solid var(--ln);border-radius:9px;overflow:hidden}.seg button{border:0;border-radius:0}
+#cmd{background:#0e171ecc;border:1px solid var(--ln);border-radius:9px;padding:7px 11px;width:min(330px,40vw)}
+.panel{position:fixed;background:var(--pn);backdrop-filter:blur(8px);border:1px solid var(--ln);border-radius:14px;z-index:4;display:flex;flex-direction:column}
+#left{left:12px;top:64px;bottom:76px;width:min(360px,calc(100vw - 24px))}
+#left.min{bottom:auto}#left.min .body,#left.min .tabs{display:none}
+.ph{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln);font-weight:600}.ph span{flex:1}.ph button{padding:1px 8px;border:0;background:none}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ln)}
+.tabs button{border:0;border-radius:0;background:none;padding:9px 2px;font-size:.86rem;color:var(--mu);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--tx);border-bottom-color:var(--ac);background:none;font-weight:600}
+.body{overflow:auto;padding:12px 14px;flex:1}
+.body h4{color:var(--gold);margin:14px 0 6px;font-size:.92rem}
+.item{display:flex;width:100%;text-align:left;margin:5px 0;padding:9px 11px;border-radius:9px;background:#1e2b35;border:1px solid transparent;gap:8px}
+.item:hover{border-color:#4b6475}.item.on{border-color:var(--ac);background:#2a2420}.item small{margin-left:auto;color:var(--mu);white-space:nowrap}
+.card{background:#14202a;border:1px solid var(--ln);border-radius:11px;padding:11px 12px;margin:8px 0}
+.card h3{margin:0 0 6px;font-size:1rem}.card p{margin:6px 0}.lab{color:var(--gold);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.muted{color:var(--mu)}.small{font-size:.85rem}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sl{margin:9px 0}.sl label{display:flex;justify-content:space-between;font-size:.88rem}.sl input{width:100%}
+#right{right:12px;top:64px;width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 150px)}
+#right .body{padding:10px 14px}
+.meter{margin:7px 0}.meter .n{display:flex;justify-content:space-between;font-size:.86rem}.bar{height:6px;background:#2a3741;border-radius:4px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:var(--ac);transition:width .15s}
+.big{font-size:1.35rem;font-weight:700;color:var(--gold)}
+#info{margin-top:8px}
+#cap{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(860px,calc(100vw - 24px));background:#0c141bee;border:1px solid var(--ln);border-radius:14px;padding:10px 14px;z-index:6;display:none}
+#cap.show{display:block}#capT{color:var(--gold);font-size:.8rem}#capTxt{font-size:1.06rem;margin:3px 0 6px}#capTxt .hl{color:#ffd27a;font-weight:600}
+#cap .row button{padding:3px 10px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 11px;border-radius:9px;background:#1e2b35}
+.opt.good{background:#1f4b37;border-color:var(--ok)}.opt.bad{background:#4d2223;border-color:var(--bad)}
+.fb{background:#1b2832;border-left:3px solid var(--gold);padding:8px 10px;border-radius:6px;margin:8px 0}
+.chk{display:flex;align-items:center;gap:8px;margin:4px 0}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;background:#2a3741;font-size:.78rem}
+.risk0{color:var(--ok)}.risk1{color:var(--wa)}.risk2{color:var(--bad)}
+#ld{position:fixed;inset:0;display:grid;place-items:center;font-size:1.1rem;color:var(--mu);z-index:9}
+#lbl{position:fixed;pointer-events:none;background:#0c141bee;border:1px solid var(--ln);border-radius:8px;padding:3px 8px;font-size:.82rem;z-index:7;display:none}
+details summary{cursor:pointer;font-weight:600;margin:6px 0}
+@media (max-width:760px){#right{display:none}#left{bottom:120px}#cmd{width:100%}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="ld">Sto montando spalla e anca…</div>
+<div id="top">
+  <div id="brand"><b id="ttl">Spalla e anca 3D</b><i id="sub">articulatio humeri · articulatio coxae</i></div>
+  <div class="seg" id="jseg"><button data-j="sh">Spalla</button><button data-j="hip">Anca</button></div>
+  <div class="seg"><button id="bIT">IT</button><button id="bEN">EN</button></div>
+  <div class="seg" id="views"></div>
+  <input id="cmd" autocomplete="off">
+  <button id="bTalk" style="display:none"></button>
+</div>
+<div class="panel" id="left">
+  <div class="ph"><span id="lTitle">Comandi</span><button id="lMin">–</button></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="body" id="lBody"></div>
+</div>
+<div class="panel" id="right">
+  <div class="ph"><span id="rTitle">Misure</span><button id="rMin">–</button></div>
+  <div class="body" id="rBody"><div id="meas"></div><div id="info"></div></div>
+</div>
+<div id="cap"><div id="capT"></div><div id="capTxt"></div>
+  <div class="row"><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">⏹</button></div></div>
+<div id="lbl"></div>
+<script src="content.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ================= lingua e utilità ================= */
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('shoulderhip-lang', urlLang); } catch (e) {}
+let lang = localStorage.getItem('shoulderhip-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+if (location.hash === '#en' || location.hash === '#it') lang = location.hash.slice(1);
+const IT = () => lang === 'it';
+const t = x => Array.isArray(x) ? x[IT() ? 0 : 1] : x;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const D2R = Math.PI / 180;
+const store = { get(k, d) { try { const v = localStorage.getItem('shoulderhip-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('shoulderhip-' + k, JSON.stringify(v)); } catch (e) {} } };
+const UI = {
+  sh: ['Spalla', 'Shoulder'], hip: ['Anca', 'Hip'], cmds: ['Comandi', 'Controls'], meas: ['Misure', 'Measures'],
+  tabs: { les: ['Lezioni', 'Lessons'], mov: ['Movimento', 'Movement'], inj: ['Lesioni', 'Injuries'], impl: ['Protesi', 'Implants'], test: ['Test clinici', 'Clinical tests'], care: ['Assistenza', 'Nursing'], str: ['Strutture', 'Structures'], quiz: ['Quiz', 'Quiz'] },
+  views: { front: ['Davanti', 'Front'], back: ['Dietro', 'Back'], lat: ['Laterale', 'Lateral'], med: ['Mediale', 'Medial'], top: ['Dall\'alto', 'Top'] },
+  cmd: ['Scrivi: abduci 90, garden 4, protesi totale…', 'Type: abduct 90, garden 4, total hip…'],
+  talk: ['Parla', 'Speak'], load: ['Sto montando spalla e anca…', 'Assembling shoulder and hip…']
+};
+const CATS = { ossa: ['Ossa', 'Bones'], cart: ['Cartilagini', 'Cartilage'], labbro: ['Cercine', 'Labrum'], capsula: ['Capsula', 'Capsule'], leg: ['Legamenti', 'Ligaments'], cuffia: ['Cuffia dei rotatori', 'Rotator cuff'], muscoli: ['Altri muscoli', 'Other muscles'], vasi: ['Vasi', 'Vessels'], nervi: ['Nervi', 'Nerves'], impianti: ['Impianti', 'Implants'] };
+
+/* ================= scena ================= */
+const cv = $('cv');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = .55;
+scene.add(new THREE.HemisphereLight(0xe8efff, 0x30261e, 1.0));
+const sun = new THREE.DirectionalLight(0xffffff, 1.7); sun.position.set(1.5, 2.5, 2); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xbcd2ff, .6); fill.position.set(-2, .5, -1.5); scene.add(fill);
+const camera = new THREE.PerspectiveCamera(32, 1, .01, 20);
+const controls = new OrbitControls(camera, cv); controls.enableDamping = true; controls.minDistance = .12; controls.maxDistance = 3;
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+/* ================= ossa ================= */
+let meta, LM = {};
+try {
+  const get = (u, type) => new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('GET', u); x.responseType = type; x.onload = () => (x.status === 200 || x.status === 0) && x.response ? res(x.response) : rej(new Error(u + ' ' + x.status)); x.onerror = () => rej(new Error(u)); x.send(); });
+  const [j, b] = await Promise.all([get('bones.json', 'json'), get('bones.bin', 'arraybuffer')]);
+  meta = j; meta.buf = b;
+} catch (e) { $('ld').textContent = (IT() ? 'Il modello non si è caricato: ' : 'The model did not load: ') + e.message; throw e; }
+const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+for (const [k, v] of Object.entries(meta.lm)) LM[k] = v.length === 1 ? v[0] : V3(v);
+const GEO = {};
+for (const p of meta.parts) {
+  const q = new Uint16Array(meta.buf, p.off, p.v * 3), ix = new Uint16Array(meta.buf, p.off + p.v * 6, p.i);
+  const pos = new Float32Array(p.v * 3); for (let i = 0; i < q.length; i++) pos[i] = meta.min[i % 3] + q[i] * meta.scale[i % 3];
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(ix), 1)); g.computeVertexNormals(); g.computeBoundingBox();
+  GEO[p.key] = g;
+}
+const vertsOf = k => { const a = GEO[k].attributes.position, L = []; for (let i = 0; i < a.count; i++) L.push(new THREE.Vector3(a.getX(i), a.getY(i), a.getZ(i))); return L; };
+const VERT = {}; for (const k of ['clavicle', 'femurR', 'humerus', 'scapula']) VERT[k] = vertsOf(k);
+const bestOf = (L, f) => L.reduce((b, p) => f(p) > f(b) ? p : b, L[0]);
+LM.SC = bestOf(VERT.clavicle, p => p.x).clone(); LM.ACj = bestOf(VERT.clavicle, p => -p.x).clone();
+LM.n = LM.S.clone().sub(LM.G).normalize();          // dalla glenoide verso il centro della testa (laterale)
+const UP = new THREE.Vector3(0, 1, 0);
+// sezione di un osso: baricentro e raggio mediano dei vertici in una fetta perpendicolare a un asse
+function slab(L, c0, ax, tt, w = .0022, maxR = 1) {
+  const P = []; for (const p of L) { const v = p.clone().sub(c0), d = v.dot(ax); if (Math.abs(d - tt) >= w) continue; if (maxR < 1 && v.addScaledVector(ax, -d).length() > maxR) continue; P.push(p); }
+  if (!P.length) return { c: c0.clone().addScaledVector(ax, tt), r: .01 };
+  const c = P.reduce((s, p) => s.add(p), new THREE.Vector3()).multiplyScalar(1 / P.length);
+  const R = P.map(p => { const v = p.clone().sub(c); v.addScaledVector(ax, -v.dot(ax)); return v.length(); }).sort((a, b) => a - b);
+  return { c, r: R[Math.floor(R.length * .5)] };
+}
+const NA = LM.neckDir.clone().normalize();               // asse del collo: dalla testa verso il trocantere
+const nU = UP.clone().addScaledVector(NA, -UP.dot(NA)).normalize();
+const nP = new THREE.Vector3(0, 0, -1); nP.addScaledVector(NA, -nP.dot(NA)).addScaledVector(nU, -nP.dot(nU)).normalize();
+const neckRing = tt => { const c = LM.H.clone().addScaledVector(NA, tt), R = [];   // sezione del collo: centro sull'asse, raggio mediano
+  for (const p of VERT.femurR) { const v = p.clone().sub(LM.H), d = v.dot(NA); if (Math.abs(d - tt) > .003) continue; const r = v.addScaledVector(NA, -d).length(); if (r < .026) R.push(r); }
+  R.sort((a, b) => a - b); return { c, r: R.length ? R[Math.floor(R.length / 2)] : .015 }; };
+function ringPt(tt, phi, extra = .0015) { const s = neckRing(tt); return s.c.clone().addScaledVector(nU, Math.cos(phi * D2R) * (s.r + extra)).addScaledVector(nP, Math.sin(phi * D2R) * (s.r + extra)); }
+const shaftC = y => slab(VERT.femurR, new THREE.Vector3(LM.H.x, 0, LM.H.z), UP, y, .004).c;
+const humC = y => slab(VERT.humerus, new THREE.Vector3(LM.S.x, 0, LM.S.z), UP, y, .004);
+const femLat = y => { const P = VERT.femurR.filter(p => Math.abs(p.y - y) < .003); return bestOf(P, p => -p.x).clone(); };
+const MAX = { mUp: LM.H.clone().sub(LM.K).normalize(), hUp: LM.S.clone().sub(LM.E).normalize() };
+
+/* ================= gerarchia ================= */
+const G = {}, PIV = {};
+const ROOT = { sh: new THREE.Group(), hip: new THREE.Group() }; scene.add(ROOT.sh, ROOT.hip);
+function mk(name, parent, pv) { const g = new THREE.Group(); PIV[name] = pv.clone(); g.userData.rest = parent ? pv.clone().sub(PIV[parent]) : pv.clone(); g.position.copy(g.userData.rest);
+  (parent ? G[parent] : ROOT[name === 'thx' ? 'sh' : 'hip']).add(g); G[name] = g; return g; }
+mk('thx', null, new THREE.Vector3()); mk('clav', 'thx', LM.SC); mk('scap', 'clav', LM.ACj); mk('hum', 'scap', LM.S); mk('humShaft', 'hum', LM.S); mk('fore', 'humShaft', LM.E);
+mk('clavLat', 'scap', LM.ACj);
+mk('pelvis', null, LM.H); mk('femR', 'pelvis', LM.H); mk('femShaft', 'femR', LM.H); mk('tibR', 'femShaft', LM.K); mk('femL', 'pelvis', LM.HL); mk('tibL', 'femL', LM.KL);
+const MESH = [];   // {m, key, cat}
+const MATS = {};
+function mat(key, o) { if (!MATS[key]) MATS[key] = new THREE.MeshStandardMaterial(Object.assign({ color: 0xe8dcc2, roughness: .62, metalness: 0 }, o)); return MATS[key]; }
+function addMesh(geo, grp, key, cat, material) { const m = new THREE.Mesh(geo, material || mat(key)); m.position.copy(PIV[grp]).negate(); m.userData = { key, cat }; G[grp].add(m); MESH.push(m); return m; }
+const BONE = { clavicle: ['clav', 'clavicle'], scapula: ['scap', 'scapula'], humerus: ['hum', 'humerus'], radius: ['fore', 'radius'], ulna: ['fore', 'ulna'],
+  manubrium: ['thx', 'thorax'], sternum: ['thx', 'thorax'], rib1: ['thx', 'thorax'], rib2: ['thx', 'thorax'], rib3: ['thx', 'thorax'], rib4: ['thx', 'thorax'], rib5: ['thx', 'thorax'], rib6: ['thx', 'thorax'],
+  t1: ['thx', 'thorax'], t2: ['thx', 'thorax'], t3: ['thx', 'thorax'], t4: ['thx', 'thorax'], t5: ['thx', 'thorax'], t6: ['thx', 'thorax'],
+  hipR: ['pelvis', 'hipR'], hipL: ['pelvis', 'pelvis'], sacrum: ['pelvis', 'pelvis'], coccyx: ['pelvis', 'pelvis'], l4: ['pelvis', 'pelvis'], l5: ['pelvis', 'pelvis'],
+  femurR: ['femR', 'femurR'], femurL: ['femL', 'femurL'], patellaR: ['tibR', 'leg'], tibiaR: ['tibR', 'leg'], fibulaR: ['tibR', 'leg'], patellaL: ['tibL', 'leg'], tibiaL: ['tibL', 'leg'], fibulaL: ['tibL', 'leg'] };
+const BM = {};
+for (const [k, [g, key]] of Object.entries(BONE)) BM[k] = addMesh(GEO[k], g, key, 'ossa');
+for (const k of ['thorax', 'pelvis', 'leg', 'femurL']) MATS[k].color.set(0xd9cfb8);
+
+/* ---------- tagli (fratture, protesi) ---------- */
+function split(geo, pt, n) {
+  const P = geo.attributes.position, I = geo.index.array, A = [], B = [], v = new THREE.Vector3();
+  for (let i = 0; i < I.length; i += 3) { v.set(0, 0, 0); for (let k = 0; k < 3; k++) v.x += P.getX(I[i + k]) / 3, v.y += P.getY(I[i + k]) / 3, v.z += P.getZ(I[i + k]) / 3;
+    (v.sub(pt).dot(n) > 0 ? A : B).push(I[i], I[i + 1], I[i + 2]); }
+  const mkg = L => { const g = new THREE.BufferGeometry(); g.setAttribute('position', P); g.setAttribute('normal', geo.attributes.normal); g.setIndex(L); return g; };
+  return [mkg(A), mkg(B)];
+}
+function outline(geo, pt, n, filter) {
+  const P = geo.attributes.position, I = geo.index.array, out = [], a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let i = 0; i < I.length; i += 3) {
+    a.fromBufferAttribute(P, I[i]); b.fromBufferAttribute(P, I[i + 1]); c.fromBufferAttribute(P, I[i + 2]);
+    const da = a.clone().sub(pt).dot(n), db = b.clone().sub(pt).dot(n), dc = c.clone().sub(pt).dot(n), Q = [];
+    for (const [p, q, dp, dq] of [[a, b, da, db], [b, c, db, dc], [c, a, dc, da]]) if ((dp > 0) !== (dq > 0)) Q.push(p.clone().lerp(q, dp / (dp - dq)));
+    if (Q.length === 2 && (!filter || filter(Q[0]))) out.push(Q[0], Q[1]);
+  }
+  return new THREE.BufferGeometry().setFromPoints(out);
+}
+const CUTS = {
+  garden: () => ({ bone: 'femurR', pt: LM.H.clone().addScaledVector(NA, LM.Hr * 1.2), n: NA.clone().negate() }),
+  neck: () => ({ bone: 'femurR', pt: LM.H.clone().addScaledVector(NA, LM.Hr * 1.75), n: NA.clone().negate() }),
+  pertroc: () => { const pt = LM.gTro.clone().lerp(LM.lTro, .5), d = LM.lTro.clone().sub(LM.gTro).normalize(); const n = d.clone().cross(new THREE.Vector3(0, 0, 1)).normalize(); if (n.dot(LM.H.clone().sub(pt)) < 0) n.negate(); return { bone: 'femurR', pt: pt.addScaledVector(n, -.004), n }; },
+  subtroc: () => ({ bone: 'femurR', pt: LM.lTro.clone().add(new THREE.Vector3(0, -.03, 0)), n: new THREE.Vector3(.12, 1, 0).normalize() }),
+  surg: () => ({ bone: 'humerus', pt: LM.surgNeck.clone(), n: new THREE.Vector3(-.15, 1, 0).normalize() }),
+  anat: () => ({ bone: 'humerus', pt: LM.S.clone().addScaledVector(LM.n, Sr() * .3), n: LM.n.clone().negate() }),
+  clav: () => ({ bone: 'clavicle', pt: LM.SC.clone().lerp(LM.ACj, .55), n: LM.SC.clone().sub(LM.ACj).normalize() })
+};
+function Sr() { return LM.Sr; }
+const PIECE = {};   // pezzi visibili del taglio corrente
+const fracMat = new THREE.LineBasicMaterial({ color: 0xff3b30, depthTest: false, transparent: true });
+let cut = { femurR: null, humerus: null, clavicle: null };
+function clearCut(bone) {
+  const p = PIECE[bone]; if (p) { for (const m of p) { m.parent && m.parent.remove(m); const i = MESH.indexOf(m); if (i >= 0) MESH.splice(i, 1); } delete PIECE[bone]; }
+  BM[bone].visible = true; BM[bone].userData.hidden = false; cut[bone] = null;
+}
+function setCut(bone, id, { removeHead = false, partial = false, lines = true } = {}) {
+  clearCut(bone); if (!id) return;
+  const c = CUTS[id](); cut[bone] = { id, ...c, removeHead };
+  const [A, B] = split(GEO[bone], c.pt, c.n);
+  const grp = { femurR: ['femR', 'femShaft'], humerus: ['hum', 'humShaft'], clavicle: ['clav', 'clavLat'] }[bone];
+  const key = BM[bone].userData.key, L = [];
+  BM[bone].visible = false; BM[bone].userData.hidden = true;
+  const pa = addMesh(A, grp[0], key, 'ossa'), pb = addMesh(B, grp[1], key, 'ossa'); L.push(pa, pb);
+  if (removeHead) { pa.visible = false; pa.userData.hidden = true; }
+  if (lines) {
+    const f = partial ? (q => q.y > c.pt.y - .002) : null, og = outline(GEO[bone], c.pt, c.n, f);
+    for (const g of (removeHead ? [grp[1]] : grp)) { const l = new THREE.LineSegments(og, fracMat); l.position.copy(PIV[g]).negate(); l.renderOrder = 5; l.userData = { key, cat: 'ossa' }; G[g].add(l); MESH.push(l); L.push(l); }
+  }
+  PIECE[bone] = L;
+}
+
+/* ================= tessuti molli (ricalcolati a ogni fotogramma) ================= */
+// punto ancorato: {g, p} con p nella posizione di riposo (coordinate del modello)
+const tmpV = new THREE.Vector3();
+function wpos(a, out = new THREE.Vector3()) { return G[a.g].localToWorld(out.copy(a.p).sub(PIV[a.g])); }
+const SOFT = [];
+const softMat = {};
+function smat(key, color, op = 1, extra = {}) { if (!MATS[key]) MATS[key] = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: .5, transparent: op < 1, opacity: op, depthWrite: op >= 1 }, extra)); return MATS[key]; }
+class Tube {
+  constructor(n, rad, key, cat, material, { r = .003, wrap = null, closed = false, flat = 1 } = {}) {
+    this.n = n; this.rad = rad; this.r = r; this.wrap = wrap; this.closed = closed; this.flat = flat;
+    const N = n * rad; this.geo = new THREE.BufferGeometry();
+    this.geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+    const idx = []; for (let i = 0; i < n - 1; i++) for (let j = 0; j < rad; j++) { const a = i * rad + j, b = i * rad + (j + 1) % rad, c = a + rad, d = b + rad; idx.push(a, c, b, b, c, d); }
+    this.geo.setIndex(idx); this.m = new THREE.Mesh(this.geo, material); this.m.frustumCulled = false; this.m.userData = { key, cat }; scene.add(this.m); MESH.push(this.m);
+  }
+  set(pts) {   // pts: array di Vector3 nel mondo
+    let P = pts;
+    if (this.wrap) { const { c, R } = this.wrap(); const Q = [P[0]]; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; for (const f of [.25, .5, .75]) { const q = a.clone().lerp(b, f), d = q.clone().sub(c); if (d.length() < R) q.copy(c).addScaledVector(d.normalize(), R); Q.push(q); } Q.push(b); } P = Q; }
+    const curve = new THREE.CatmullRomCurve3(P, this.closed, 'centripetal'); const pos = this.geo.attributes.position.array;
+    const fr = curve.computeFrenetFrames(this.n - 1, this.closed);
+    for (let i = 0; i < this.n; i++) { const u = i / (this.n - 1), p = curve.getPointAt(this.closed ? u % 1 : u), N = fr.normals[i], B = fr.binormals[i];
+      const rr = typeof this.r === 'function' ? this.r(u) : this.r;
+      for (let j = 0; j < this.rad; j++) { const a = j / this.rad * Math.PI * 2, cx = Math.cos(a) * rr, cy = Math.sin(a) * rr * this.flat, k = (i * this.rad + j) * 3;
+        pos[k] = p.x + N.x * cx + B.x * cy; pos[k + 1] = p.y + N.y * cx + B.y * cy; pos[k + 2] = p.z + N.z * cx + B.z * cy; } }
+    this.geo.attributes.position.needsUpdate = true; this.geo.computeVertexNormals(); this.geo.computeBoundingSphere();
+  }
+  dispose() { scene.remove(this.m); this.geo.dispose(); const i = MESH.indexOf(this.m); if (i >= 0) MESH.splice(i, 1); }
+}
+class Loft {   // capsula: superficie tra due anelli
+  constructor(rad, key, cat, material) { this.rad = rad; this.rows = 4; const N = rad * this.rows; this.geo = new THREE.BufferGeometry();
+    this.geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3)); const idx = [];
+    for (let i = 0; i < this.rows - 1; i++) for (let j = 0; j < rad; j++) { const a = i * rad + j, b = i * rad + (j + 1) % rad, c = a + rad, d = b + rad; idx.push(a, c, b, b, c, d); }
+    this.geo.setIndex(idx); this.m = new THREE.Mesh(this.geo, material); this.m.frustumCulled = false; this.m.userData = { key, cat }; scene.add(this.m); MESH.push(this.m); }
+  set(A, B, bulge, sag = null) { const pos = this.geo.attributes.position.array, ca = A.reduce((s, p) => s.add(p), new THREE.Vector3()).multiplyScalar(1 / A.length), cb = B.reduce((s, p) => s.add(p), new THREE.Vector3()).multiplyScalar(1 / B.length);
+    for (let j = 0; j < this.rad; j++) for (let i = 0; i < this.rows; i++) { const f = i / (this.rows - 1), p = A[j].clone().lerp(B[j], f), c = ca.clone().lerp(cb, f), d = p.clone().sub(c);
+      const b = Math.sin(f * Math.PI) * (bulge + (sag ? sag(j) : 0)); p.addScaledVector(d.normalize(), b); const k = (i * this.rad + j) * 3; pos[k] = p.x; pos[k + 1] = p.y; pos[k + 2] = p.z; }
+    this.geo.attributes.position.needsUpdate = true; this.geo.computeVertexNormals(); this.geo.computeBoundingSphere(); }
+  dispose() { scene.remove(this.m); this.geo.dispose(); const i = MESH.indexOf(this.m); if (i >= 0) MESH.splice(i, 1); }
+}
+const A = (g, p) => ({ g, p: p.clone() });
+function grpFor(g, p) {   // un punto del femore o dell'omero va nel frammento giusto se c'è un taglio
+  const b = g === 'femR' ? 'femurR' : g === 'hum' ? 'humerus' : null; const c = b && cut[b];
+  if (c && p.clone().sub(c.pt).dot(c.n) < 0) return g === 'femR' ? 'femShaft' : 'humShaft';
+  return g;
+}
+const anc = (g, p) => A(grpFor(g, p), p);
+function frame(n) { const u = Math.abs(n.y) < .9 ? UP.clone() : new THREE.Vector3(0, 0, 1); u.addScaledVector(n, -u.dot(n)).normalize(); const w = n.clone().cross(u).normalize(); return [u, w]; }
+function ellipse(c, n, ru, rw, N, phase = 0, ref = null) { const [u0, w0] = frame(n); let u = u0, w = w0;
+  if (ref) { u = ref.clone().addScaledVector(n, -ref.dot(n)).normalize(); w = n.clone().cross(u).normalize(); }
+  const L = []; for (let i = 0; i < N; i++) { const a = phase + i / N * Math.PI * 2; L.push(c.clone().addScaledVector(u, Math.cos(a) * ru).addScaledVector(w, Math.sin(a) * rw)); } return L; }
+
+// ---- strutture fisse (mesh statiche figlie di un gruppo) ----
+function addStatic(geo, grp, key, cat, material, at, quat) { const m = new THREE.Mesh(geo, material); m.position.copy(at).sub(PIV[grp]); if (quat) m.quaternion.copy(quat); m.userData = { key, cat }; G[grp].add(m); MESH.push(m); return m; }
+const qFromY = v => new THREE.Quaternion().setFromUnitVectors(UP, v.clone().normalize());
+const cartMat = smat('cartSh', 0x9fd6ea, .55, { roughness: .25 });
+const cartHipMat = smat('cartHip', 0x9fd6ea, .55, { roughness: .25, side: THREE.DoubleSide });
+// spalla
+addStatic(new THREE.SphereGeometry(LM.Sr * 1.012, 40, 20, 0, Math.PI * 2, 0, 1.25), 'hum', 'cartSh', 'cart', cartMat, LM.S, qFromY(LM.n.clone().negate()));
+{ const g = new THREE.CircleGeometry(1, 36); g.scale(.0165, .0125, 1); const m = addStatic(g, 'scap', 'cartSh', 'cart', cartMat, LM.G.clone().addScaledVector(LM.n, .0012));
+  m.quaternion.setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), LM.n.clone().negate(), UP)); }
+const bursa = addStatic(new THREE.SphereGeometry(1, 20, 12), 'scap', 'bursa', 'cuffia', smat('bursa', 0xf6c7a8, .6), LM.acrUnder.clone().lerp(LM.supraI, .45));
+bursa.scale.set(.013, .0035, .012);
+const hillSachs = addStatic(new THREE.SphereGeometry(.0045, 14, 10), 'hum', 'humerus', 'ossa', smat('hs', 0x8a2b2b), LM.S.clone().add(new THREE.Vector3(-.55, .35, -.75).normalize().multiplyScalar(LM.Sr * .97)));
+hillSachs.visible = false;
+// anca
+const acetCup = addStatic(new THREE.SphereGeometry(LM.Hr * 1.03, 40, 20, 0, Math.PI * 2, 0, Math.PI * .5), 'pelvis', 'cartHip', 'cart', cartHipMat, LM.H, qFromY(LM.acDir.clone().negate()));
+const headCart = addStatic(new THREE.SphereGeometry(LM.Hr * 1.008, 40, 20, 0, Math.PI * 2, 0, 1.75), 'femR', 'cartHip', 'cart', smat('cartHipHead', 0x9fd6ea, .5, { roughness: .25 }), LM.H, qFromY(NA.clone().negate()));
+MATS.cartHipHead.userData = {};
+const avn = addStatic(new THREE.SphereGeometry(LM.Hr * 1.02, 30, 14, 0, Math.PI * 2, 0, .8), 'femR', 'femurR', 'ossa', smat('avn', 0x5b3a6e, .85), LM.H, qFromY(new THREE.Vector3(-.2, 1, .25)));
+avn.visible = false;
+const osteo = addStatic(new THREE.TorusGeometry(neckRing(LM.Hr * 1.05).r + .002, .0022, 8, 30), 'femR', 'femurR', 'ossa', smat('osteo', 0xcab98f), neckRing(LM.Hr * 1.05).c);
+osteo.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), NA); osteo.visible = false;
+
+/* ---------- definizione dei tessuti dinamici per articolazione e stato ---------- */
+let TUBES = [], LOFTS = [];
+const S = { j: 'sh', inj: null, impl: null };
+function wrapSh(R) { return () => ({ c: wpos({ g: 'hum', p: LM.S }), R }); }
+function wrapHip(R) { return () => ({ c: wpos({ g: 'femR', p: LM.H }), R }); }
+function tube(key, cat, color, op, pts, o = {}) { const t = new Tube(o.n || 24, o.rad || 8, key, cat, o.mat || smat(key, color, op), o); t.pts = pts; TUBES.push(t); return t; }
+function buildSoft() {
+  TUBES.forEach(x => x.dispose()); LOFTS.forEach(x => x.dispose()); TUBES = []; LOFTS = [];
+  const inj = S.inj, impl = S.impl;
+  // ---- spalla ----
+  const R = LM.Sr + .0035;
+  const torn = inj === 'cuffia' || inj === 'artrosi_sp';
+  if (!torn) tube('supra', 'cuffia', 0xc8574d, 1, [A('scap', LM.supraO), A('scap', LM.acrUnder.clone().add(new THREE.Vector3(.012, -.003, -.004))), anc('hum', LM.supraI)], { r: u => .0055 - .002 * u, wrap: wrapSh(R) });
+  else { tube('supra', 'cuffia', 0xc8574d, 1, [A('scap', LM.supraO), A('scap', LM.supraO.clone().lerp(LM.acrUnder, .55))], { r: .0045, n: 12 });
+    tube('supraTorn', 'cuffia', 0xe53935, 1, [anc('hum', LM.supraI.clone().add(new THREE.Vector3(.005, .006, 0))), anc('hum', LM.supraI)], { r: .002, n: 6, mat: smat('supraTorn', 0xe53935, 1) }); }
+  tube('infra', 'cuffia', 0xb44c46, 1, [A('scap', LM.infraO), A('scap', LM.infraO.clone().lerp(LM.infraI, .5).add(new THREE.Vector3(0, 0, -.012))), anc('hum', LM.infraI)], { r: u => .007 - .003 * u, wrap: wrapSh(R) });
+  tube('tmin', 'cuffia', 0xa8453f, 1, [A('scap', LM.tminO), anc('hum', LM.infraI.clone().add(new THREE.Vector3(.002, -.012, .002)))], { r: .0042, wrap: wrapSh(R) });
+  tube('subsc', 'cuffia', 0xbf5a50, 1, [A('scap', LM.subscO), A('scap', LM.subscO.clone().lerp(LM.lTub, .55).add(new THREE.Vector3(0, 0, .01))), anc('hum', LM.lTub)], { r: u => .0075 - .0035 * u, wrap: wrapSh(R) });
+  const dW = wrapSh(LM.Sr + .012), dT = LM.deltT;
+  tube('delt', 'muscoli', 0xd06a5a, .45, [A('clav', LM.ACj.clone().lerp(LM.SC, .25).add(new THREE.Vector3(0, -.004, .006))), anc('hum', dT.clone().add(new THREE.Vector3(0, .01, .006)))], { r: u => .009 * Math.sin(.3 + u * 2.6), wrap: dW });
+  tube('delt', 'muscoli', 0xd06a5a, .45, [A('scap', LM.deltO), anc('hum', dT)], { r: u => .01 * Math.sin(.3 + u * 2.6), wrap: dW });
+  tube('delt', 'muscoli', 0xd06a5a, .45, [A('scap', LM.acromion.clone().lerp(LM.medBorder, .3).add(new THREE.Vector3(0, -.006, -.004))), anc('hum', dT.clone().add(new THREE.Vector3(0, .01, -.006)))], { r: u => .009 * Math.sin(.3 + u * 2.6), wrap: dW });
+  const sgt = LM.G.clone().add(new THREE.Vector3(0, .016, 0)), groove = LM.gTub.clone().lerp(LM.lTub, .5).add(new THREE.Vector3(0, .004, .004));
+  tube('biceps', 'muscoli', 0xe8e0d0, 1, [A('scap', sgt), anc('hum', groove), anc('hum', humC(LM.S.y - .09).c.add(new THREE.Vector3(0, 0, .014))), A('fore', LM.E.clone().add(new THREE.Vector3(.004, -.03, .012)))], { r: .0022, wrap: wrapSh(LM.Sr + .0015), n: 30 });
+  const nC = humC(LM.surgNeck.y - .004);
+  tube('axn', 'nervi', 0xf2d14b, 1, [A('scap', LM.coracoid.clone().add(new THREE.Vector3(.004, -.035, -.012))), anc('hum', nC.c.clone().add(new THREE.Vector3(.004, -.002, -nC.r - .004))),
+    anc('hum', nC.c.clone().add(new THREE.Vector3(-nC.r * .8, 0, -nC.r * .8))), anc('hum', nC.c.clone().add(new THREE.Vector3(-nC.r - .003, .004, .003))), anc('hum', LM.deltT.clone().add(new THREE.Vector3(.001, .05, .006)))], { r: .0016, n: 30 });
+  // cercine e capsula della spalla (anelli sulla glenoide e sul collo anatomico)
+  const gRef = UP, gc = LM.G.clone().addScaledVector(LM.n, .002);
+  const lab = ellipse(gc, LM.n, .0172, .0128, 24, 0, gRef);
+  const labIdx = [...Array(24).keys()], bank = labIdx.filter(i => { const a = i / 24 * 360; return a > 95 && a < 185; });
+  // con il riferimento UP: angolo 0 = in alto, 90° = w = n×u. Determina se w è anteriore
+  const [, wv] = (() => { const u = UP.clone().addScaledVector(LM.n, -UP.dot(LM.n)).normalize(); return [u, LM.n.clone().cross(u)]; })();
+  const antSign = wv.z > 0 ? 1 : -1;
+  const bankSet = labIdx.filter(i => { let a = i / 24 * 360; if (antSign < 0) a = 360 - a; return a > 95 && a < 185; });
+  tube('labrumSh', 'labbro', 0x7fb8c9, 1, labIdx.map(i => A('scap', lab[i])), { r: .0026, closed: true, n: 48, rad: 6 });
+  if (inj === 'luss_ant') tube('labrumSh', 'labbro', 0xe53935, 1, bankSet.map(i => A('scap', lab[i].clone().addScaledVector(LM.n, .004))), { r: .003, n: 16, rad: 6, mat: smat('bankart', 0xe53935, 1) });
+  const capA = ellipse(gc.clone().addScaledVector(LM.n, -.001), LM.n, .0195, .0155, 20, 0, gRef).map(p => A('scap', p));
+  const neckC = LM.S.clone().addScaledVector(LM.n, LM.Sr * .38), capB = ellipse(neckC, LM.n, LM.Sr * .98, LM.Sr * .98, 20, 0, gRef).map(p => anc('hum', p));
+  const lo = new Loft(20, 'capsSh', 'capsula', smat(inj === 'frozen' ? 'capsShF' : 'capsSh', inj === 'frozen' ? 0xd9534f : 0xe9dcc8, inj === 'frozen' ? .55 : .28, { side: THREE.DoubleSide }));
+  lo.A = capA; lo.B = capB; lo.bulge = inj === 'frozen' ? .0005 : .004; lo.sag = j => { const a = j / 20 * Math.PI * 2; return Math.max(0, -Math.cos(a)) * (inj === 'frozen' ? 0 : .006); }; lo.j = 'sh'; LOFTS.push(lo);
+  // ---- anca ----
+  const Rh = LM.Hr + .003;
+  // labbro e capsula
+  const rimC = LM.H.clone().addScaledVector(LM.acDir, .004), rim = ellipse(rimC, LM.acDir, LM.Hr * 1.1, LM.Hr * 1.1, 24, 0, UP);
+  tube('labrumHip', 'labbro', 0x7fb8c9, 1, rim.map(p => A('pelvis', p)), { r: .0028, closed: true, n: 48, rad: 6 });
+  const capH = new Loft(24, 'capsHip', 'capsula', smat('capsHip', 0xe9dcc8, .26, { side: THREE.DoubleSide }));
+  capH.A = ellipse(rimC.clone().addScaledVector(LM.acDir, -.002), LM.acDir, LM.Hr * 1.22, LM.Hr * 1.22, 24, 0, UP).map(p => A('pelvis', p));
+  const tb = LM.Hr * 1.85, nr = neckRing(tb);
+  capH.B = ellipse(nr.c, NA, nr.r + .004, nr.r + .004, 24, 0, UP).map(p => anc('femR', p)); capH.bulge = .005; capH.j = 'hip'; LOFTS.push(capH);
+  // legamenti
+  const ligM = smat('lig', 0xf1ece0, .8);
+  const pubR = LM.AC.clone().lerp(LM.pubis, .55).add(new THREE.Vector3(0, -.004, .01)), ischR = LM.AC.clone().lerp(LM.ischT, .5).add(new THREE.Vector3(-.004, 0, -.012));
+  tube('ilfem', 'leg', 0, 1, [A('pelvis', LM.aiis), anc('femR', ringPt(LM.Hr * 1.95, -55, .004))], { r: .0055, flat: .3, wrap: wrapHip(LM.Hr + .007), mat: MATS.ilfem || (MATS.ilfem = ligM.clone()) });
+  tube('ilfem', 'leg', 0, 1, [A('pelvis', LM.aiis.clone().add(new THREE.Vector3(.003, -.003, 0))), anc('femR', ringPt(LM.Hr * 2.0, -140, .004))], { r: .0055, flat: .3, wrap: wrapHip(LM.Hr + .007), mat: MATS.ilfem });
+  tube('pubfem', 'leg', 0, 1, [A('pelvis', pubR), anc('femR', ringPt(LM.Hr * 1.8, -175, .004))], { r: .0045, flat: .3, wrap: wrapHip(LM.Hr + .007), mat: MATS.pubfem || (MATS.pubfem = ligM.clone()) });
+  tube('ischfem', 'leg', 0, 1, [A('pelvis', ischR), anc('femR', ringPt(LM.Hr * 1.75, 55, .004))], { r: .0048, flat: .3, wrap: wrapHip(LM.Hr + .007), mat: MATS.ischfem || (MATS.ischfem = ligM.clone()) });
+  const fovea = LM.H.clone().addScaledVector(LM.AC.clone().sub(LM.H).normalize(), LM.Hr * .9);
+  if (!impl) tube('teres', 'leg', 0xf3efe6, 1, [A('pelvis', LM.AC.clone().lerp(LM.H, .1)), anc('femR', fovea)], { r: .0018, n: 8 });
+  // vasi: circonflessa mediale e retinacolari
+  const vasM = smat('mcfa', 0xd32f2f, 1, { roughness: .35 }), dead = smat('mcfaDead', 0x6b4b4b, 1);
+  const tornV = ['garden3', 'garden4'].includes(inj) || (impl && ['hemi', 'tha_post', 'tha_ant'].includes(impl));
+  const ringT = LM.Hr * 1.9, ring = [];
+  for (let ph = 215; ph >= -5; ph -= 20) ring.push(anc('femR', ringPt(ringT, ph, .003)));
+  tube('mcfa', 'vasi', 0, 1, [anc('femR', LM.lTro.clone().add(new THREE.Vector3(.004, .008, -.004))), ...ring], { r: .0015, n: 40, mat: vasM });
+  if (!impl || !['hemi', 'tha_post', 'tha_ant'].includes(impl)) for (const ph of [25, 55, 85, 115]) {
+    const P = [ringT, LM.Hr * 1.6, LM.Hr * 1.3, LM.Hr * 1.0].map(tt => ringPt(tt, ph, .0014));
+    const c = cut.femurR;
+    const kk = c ? P.map(p => p.clone().sub(c.pt).dot(c.n) > 0).indexOf(true) : -1;
+    if (tornV && c && kk >= 1) { const k = kk;
+      const dist = P.slice(0, k).map(p => anc('femR', p)), prox = P.slice(k).map(p => anc('femR', p));
+      if (dist.length) tube('mcfa', 'vasi', 0, 1, [...dist, anc('femR', P[k - 1].clone().lerp(P[k], .35))], { r: .001, n: 10, mat: dead });
+      if (prox.length) tube('mcfa', 'vasi', 0, 1, [anc('femR', P[k].clone().lerp(P[k - 1], .35)), ...prox], { r: .001, n: 10, mat: dead });
+    } else tube('mcfa', 'vasi', 0, 1, P.map(p => anc('femR', p)), { r: .0011, n: 16, mat: vasM });
+  }
+  // muscoli
+  tube('gmed', 'muscoli', 0xd06a5a, .5, [A('pelvis', LM.crest.clone().lerp(LM.asis, .45).add(new THREE.Vector3(-.012, -.012, -.01))), A('pelvis', LM.H.clone().add(new THREE.Vector3(-.045, .045, -.012))), anc('femR', LM.gTro.clone().add(new THREE.Vector3(-.002, .004, 0)))], { r: u => .004 + .011 * Math.sin(.2 + u * 2.2), wrap: wrapHip(LM.Hr + .02) });
+  tube('psoas', 'muscoli', 0xd06a5a, .5, [A('pelvis', new THREE.Vector3(-.025, .93, -.045)), A('pelvis', LM.crest.clone().lerp(LM.AC, .55).add(new THREE.Vector3(.02, 0, .03))), A('pelvis', LM.aiis.clone().lerp(LM.pubis, .4).add(new THREE.Vector3(0, -.006, .012))), anc('femR', LM.lTro)], { r: u => .009 - .005 * u, wrap: wrapHip(LM.Hr + .012), n: 30 });
+  tube('piri', 'muscoli', 0xd06a5a, .55, [A('pelvis', new THREE.Vector3(-.03, .875, -.055)), A('pelvis', new THREE.Vector3(-.062, .85, -.062)), anc('femR', LM.gTro.clone().add(new THREE.Vector3(.008, .006, -.004)))], { r: .0045, wrap: wrapHip(LM.Hr + .009) });
+  tube('sciatic', 'nervi', 0xf2d14b, 1, [A('pelvis', new THREE.Vector3(-.045, .86, -.07)), A('pelvis', LM.H.clone().add(new THREE.Vector3(.002, -.012, -.05))),
+    A('femShaft', shaftC(LM.H.y - .1).add(new THREE.Vector3(.008, 0, -.032))), A('femShaft', shaftC(LM.H.y - .25).add(new THREE.Vector3(.004, 0, -.03)))], { r: .0032, n: 30 });
+  for (const tb of TUBES) tb.j = ['supra', 'supraTorn', 'infra', 'tmin', 'subsc', 'delt', 'biceps', 'axn', 'labrumSh'].includes(tb.m.userData.key) ? 'sh' : 'hip';
+  for (const l of LOFTS) l.m.userData.j = l.j;
+  applyVis();
+}
+function updateSoft() {
+  for (const tb of TUBES) { if (tb.j !== S.j || !tb.m.visible) continue; tb.set(tb.pts.map(a => wpos(a))); }
+  for (const l of LOFTS) { if (l.j !== S.j || !l.m.visible) continue; l.set(l.A.map(a => wpos(a)), l.B.map(a => wpos(a)), l.bulge, l.sag); }
+}
+
+/* ================= impianti ================= */
+const metal = smat('metal', 0xc9ced6, 1, { metalness: .95, roughness: .22 }), poly = smat('poly', 0xf4f4ee, 1, { roughness: .45 }), cement = smat('cement', 0xe8e4cf, .55);
+let IMPL = [];
+function im(geo, grp, at, quat, m = metal) { const x = addStatic(geo, grp, 'implant', 'impianti', m, at, quat); IMPL.push(x); return x; }
+function rod(a, b, r, grp, m = metal, r2 = r) { const d = b.clone().sub(a), L = d.length(); const g = new THREE.CylinderGeometry(r2, r, L, 20); return im(g, grp, a.clone().lerp(b, .5), qFromY(d), m); }
+function tubeImpl(pts, r, grp, m = metal) { const c = new THREE.CatmullRomCurve3(pts); const g = new THREE.TubeGeometry(c, 40, 1, 14, false);
+  const P = g.attributes.position, N = g.attributes.normal; // raggio che si assottiglia
+  for (let i = 0; i < P.count; i++) { const seg = Math.floor(i / 15) / 40, rr = typeof r === 'function' ? r(seg) : r, cp = c.getPointAt(Math.min(1, seg)); P.setXYZ(i, cp.x + N.getX(i) * rr, cp.y + N.getY(i) * rr, cp.z + N.getZ(i) * rr); }
+  g.computeVertexNormals(); return im(g, grp, new THREE.Vector3(), null, m).position.copy(PIV[grp]).negate(); }
+function clearImpl() { for (const x of IMPL) { x.parent && x.parent.remove(x); const i = MESH.indexOf(x); if (i >= 0) MESH.splice(i, 1); } IMPL = []; }
+function buildImpl(id) {
+  clearImpl(); if (!id) return;
+  const H = LM.H, nc = LM.H.clone().addScaledVector(NA, LM.Hr * 1.75);
+  const stemPts = () => [nc.clone().addScaledVector(NA, -.002), shaftC(LM.lTro.y + .012), shaftC(LM.lTro.y - .03), shaftC(LM.lTro.y - .075), shaftC(LM.lTro.y - .115)];
+  if (['hemi', 'tha_post', 'tha_ant'].includes(id)) {
+    if (id === 'hemi' || id === 'tha_post') tubeImpl(stemPts(), u => .0095 - .004 * u, 'femShaft', cement);
+    tubeImpl(stemPts(), u => .0075 - .0042 * u, 'femShaft');
+    rod(nc, H, .0045, 'femShaft', metal, .0035);
+    if (id === 'hemi') { im(new THREE.SphereGeometry(LM.Hr * .99, 40, 24), 'femShaft', H); }
+    else { im(new THREE.SphereGeometry(.0158, 36, 22), 'femShaft', H, null, smat('ceramic', 0xe9edf2, 1, { roughness: .15, metalness: .1 }));
+      im(new THREE.SphereGeometry(LM.Hr * 1.1, 40, 20, 0, Math.PI * 2, 0, Math.PI * .5), 'pelvis', H, qFromY(LM.acDir.clone().negate()), smat('cup', 0xaeb6c0, 1, { metalness: .9, roughness: .45, side: THREE.DoubleSide }));
+      im(new THREE.SphereGeometry(.0162, 36, 18, 0, Math.PI * 2, 0, Math.PI * .5), 'pelvis', H, qFromY(LM.acDir.clone().negate()), smat('liner', 0xf6f6ef, 1, { side: THREE.DoubleSide })); }
+  }
+  if (id === 'screws') { const [u, w] = frame(NA); for (const [a, b] of [[.006, 0], [-.004, .005], [-.004, -.005]]) { const off = u.clone().multiplyScalar(a).addScaledVector(w, b);
+      rod(H.clone().addScaledVector(NA, LM.Hr * 3.4).add(off).add(new THREE.Vector3(0, -.008, 0)), H.clone().addScaledVector(NA, -LM.Hr * .45).add(off), .0021, 'femR'); } }
+  if (id === 'nail' || id === 'dhs') {
+    const lagA = H.clone().addScaledVector(NA, -LM.Hr * .55), dir = NA.clone().add(new THREE.Vector3(0, -.12, 0)).normalize(), lagB = H.clone().addScaledVector(dir, LM.Hr * 4.2);
+    rod(lagB, lagA, .0042, 'femR');
+    if (id === 'nail') { const top = LM.gTro.clone().add(new THREE.Vector3(.004, .012, 0)); tubeImpl([top, shaftC(LM.lTro.y + .01), shaftC(LM.lTro.y - .06), shaftC(LM.lTro.y - .16)], u => .0068 - .002 * u, 'femShaft');
+      const d = shaftC(LM.lTro.y - .14); rod(d.clone().add(new THREE.Vector3(-.02, 0, 0)), d.clone().add(new THREE.Vector3(.016, 0, 0)), .0022, 'femShaft'); }
+    else { const y0 = lagB.y, P = [0, -.03, -.06, -.09].map(dy => femLat(y0 + dy - .004).add(new THREE.Vector3(-.003, 0, 0)));
+      tubeImpl(P, .0042, 'femShaft'); for (const p of P.slice(1)) rod(p.clone().add(new THREE.Vector3(-.004, 0, 0)), p.clone().add(new THREE.Vector3(.024, 0, 0)), .0019, 'femShaft'); }
+  }
+  // spalla
+  const hs = humC(LM.surgNeck.y - .01);
+  const hStem = () => [LM.S.clone().addScaledVector(LM.n, LM.Sr * .35), hs.c, humC(LM.S.y - .09).c, humC(LM.S.y - .13).c];
+  if (id === 'anatomic') { tubeImpl(hStem(), u => .006 - .003 * u, 'humShaft');
+    im(new THREE.SphereGeometry(LM.Sr * 1.0, 40, 20, 0, Math.PI * 2, 0, 1.25), 'humShaft', LM.S, qFromY(LM.n.clone().negate()));
+    const g = new THREE.CylinderGeometry(1, 1, .003, 32); g.scale(.0155, 1, .012); im(g, 'scap', LM.G.clone().addScaledVector(LM.n, .002), qFromY(LM.n), poly); }
+  if (id === 'reverse') { const C = revC();
+    im(new THREE.SphereGeometry(.018, 36, 20, 0, Math.PI * 2, 0, Math.PI * .5), 'scap', C, qFromY(LM.n));
+    tubeImpl(hStem(), u => .006 - .003 * u, 'humShaft');
+    im(new THREE.SphereGeometry(.0186, 36, 18, 0, Math.PI * 2, 0, Math.PI * .42), 'humShaft', LM.S, qFromY(LM.n), smat('liner2', 0xf6f6ef, 1, { side: THREE.DoubleSide }));
+    rod(LM.S.clone().addScaledVector(LM.n, .016), hs.c, .007, 'humShaft', metal, .009); }
+  if (id === 'plate') { const P = [LM.supraI.clone().add(new THREE.Vector3(-.003, -.004, .004)), LM.gTub.clone().add(new THREE.Vector3(-.004, -.006, .005)), humC(LM.S.y - .07).c.add(new THREE.Vector3(-humC(LM.S.y - .07).r - .003, 0, .005)), humC(LM.S.y - .11).c.add(new THREE.Vector3(-humC(LM.S.y - .11).r - .003, 0, .005))];
+    tubeImpl(P, .0035, 'humShaft'); for (const p of P.slice(0, 2)) rod(p, LM.S.clone().add(new THREE.Vector3(.004, (p.y - LM.S.y) * .3, 0)), .0016, 'hum'); for (const p of P.slice(2)) rod(p, p.clone().add(new THREE.Vector3(.02, 0, 0)), .0016, 'humShaft'); }
+}
+const revC = () => LM.G.clone().addScaledVector(LM.n, .004).add(new THREE.Vector3(0, -.004, 0));
+
+/* ================= posa e animazione ================= */
+const P = { shF: 0, shA: 0, shR: 0, el: 0, hF: 0, hA: 0, hR: 0, kn: 0, lF: 0, lK: 0, tilt: 0 };
+const DISP0 = () => ({ humT: new THREE.Vector3(), shaftT: new THREE.Vector3(), shaftQ: new THREE.Quaternion(), femRT: new THREE.Vector3(), femT: new THREE.Vector3(), femQ: new THREE.Quaternion(), headQ: new THREE.Quaternion(), scapT: new THREE.Vector3(), clavQ: new THREE.Quaternion(), clavLatQ: new THREE.Quaternion(), humHeadT: new THREE.Vector3() });
+let DISP = DISP0(), DISPT = DISP0(), dispK = 1;
+let lim = null;   // limiti di movimento (spalla congelata)
+const tw = []; let animLoop = null;
+const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+function tween(target, ms = 1200) { for (const o of tw) for (const k in target) delete o.to[k]; return new Promise(res => { const from = {}; for (const k in target) from[k] = P[k]; tw.push({ from, to: target, t0: performance.now(), ms: Math.max(1, ms), res }); }); }
+function poseSet(j, a, ms) { const [f, b, r, x] = a.map(z => z === '' || z == null ? NaN : Number(z)); const o = j === 'sh' ? { shF: f, shA: b, shR: r, el: x } : j === 'L' ? { lF: f, lK: b } : { hF: f, hA: b, hR: r, kn: x };
+  for (const k in o) if (isNaN(o[k])) delete o[k]; return tween(o, ms); }
+const qAx = (ax, deg) => new THREE.Quaternion().setFromAxisAngle(ax, deg * D2R);
+const X = new THREE.Vector3(1, 0, 0), Z = new THREE.Vector3(0, 0, 1);
+const SCN = new THREE.Vector3(-.5, 0, .866).normalize();
+const M = { elev: 0, gh: 0, st: 0, sub: 0, len: 0, rot: 0, risk: 0 };
+let luxK = 0, luxOn = false;
+function applyPose() {
+  let { shF, shA, shR } = P;
+  if (lim) { shA = Math.min(shA, lim.abd); shF = Math.min(shF, lim.flex); shR = Math.min(shR, lim.ext); }
+  // spalla: orientamento del braccio nel torace, poi ritmo scapolo-omerale
+  const qArm = qAx(Z, -shA).multiply(qAx(X, -shF)).multiply(qAx(MAX.hUp, -shR));
+  const dir = new THREE.Vector3(0, -1, 0).applyQuaternion(qArm); const elev = Math.acos(clamp(-dir.y, -1, 1)) / D2R;
+  const st = Math.max(0, elev - 30) * .4;
+  G.clav.quaternion.copy(qAx(Z, -st * .28)).multiply(DISP.clavQ);
+  G.scap.quaternion.copy(qAx(SCN, -st)); G.scap.position.copy(G.scap.userData.rest).add(DISP.scapT);
+  G.clavLat.quaternion.copy(DISP.clavLatQ);
+  G.scap.updateMatrixWorld(true);
+  const qs = new THREE.Quaternion(); G.scap.getWorldQuaternion(qs);
+  G.hum.quaternion.copy(qs.clone().invert().multiply(qArm));
+  G.hum.position.copy(G.hum.userData.rest).add(DISP.humT);
+  G.humShaft.quaternion.copy(DISP.shaftQ); G.humShaft.position.copy(G.humShaft.userData.rest).add(DISP.shaftT);
+  G.fore.quaternion.copy(qAx(X, -P.el));
+  M.elev = elev; M.st = st; M.gh = elev - st;
+  // anca
+  const qp = qAx(Z, P.tilt); G.pelvis.quaternion.copy(qp);
+  const qLeg = qAx(Z, -P.hA).multiply(qAx(X, -P.hF)).multiply(qAx(MAX.mUp, -P.hR));
+  G.femR.quaternion.copy(qp.clone().invert().multiply(qLeg)).multiply(DISP.headQ);
+  const luxT = luxDir().multiplyScalar(luxK);
+  G.femR.position.copy(G.femR.userData.rest).add(DISP.femRT).add(luxT);
+  G.femShaft.quaternion.copy(DISP.headQ.clone().invert().multiply(DISP.femQ)); G.femShaft.position.copy(G.femShaft.userData.rest).add(DISP.femT);
+  G.tibR.quaternion.copy(qAx(X, P.kn));
+  G.femL.quaternion.copy(qp.clone().invert().multiply(qAx(X, -P.lF))); G.tibL.quaternion.copy(qAx(X, P.lK));
+}
+function luxDir() { const ip = IMPLANTS.find(x => x.id === S.impl); return ip && ip.risk === 'ant' ? new THREE.Vector3(-.004, .006, .03) : new THREE.Vector3(.004, .012, -.03); }
+function lerpDisp(k) { const o = DISP0(); for (const key in o) { if (o[key].isVector3) o[key].copy(DISP[key]).lerp(DISPT[key], k); else o[key].copy(DISP[key]).slerp(DISPT[key], k); } return o; }
+let dispAnim = null;
+function setDisp(d, ms = 900) { const from = DISP, to = Object.assign(DISP0(), d); dispAnim = { from, to, t0: performance.now(), ms }; }
+function stepDisp(now) { if (!dispAnim) return; const k = ease(clamp((now - dispAnim.t0) / dispAnim.ms, 0, 1)); const o = DISP0();
+  for (const key in o) { if (o[key].isVector3) o[key].copy(dispAnim.from[key]).lerp(dispAnim.to[key], k); else o[key].copy(dispAnim.from[key]).slerp(dispAnim.to[key], k); }
+  DISP = o; if (k >= 1) { DISP = dispAnim.to; dispAnim = null; } }
+
+/* ================= lesioni in 3D ================= */
+const INJ3D = {
+  luss_ant: () => ({ pose: 'sh 10,25,35,70', disp: { humT: LM.coracoid.clone().sub(LM.S).multiplyScalar(.75).add(new THREE.Vector3(.004, -.03, .006)) }, hs: true }),
+  luss_post: () => ({ pose: 'sh 0,5,-60,90', disp: { humT: new THREE.Vector3(.008, -.004, -.03) } }),
+  acrom: () => ({ disp: { scapT: new THREE.Vector3(.002, -.013, 0) } }),
+  impingement: () => ({ pose: 'sh 0,90,0,0', red: ['bursa', 'supra'] }),
+  cuffia: () => ({ disp: { humT: new THREE.Vector3(0, .004, 0) } }),
+  frozen: () => ({ lim: { abd: 75, flex: 95, ext: 8 } }),
+  frac_neck: () => ({ cut: ['humerus', 'surg'], disp: { shaftT: new THREE.Vector3(.008, .004, .005), shaftQ: qAx(Z, 7).multiply(qAx(X, -5)) }, red: [] }),
+  frac_clav: () => ({ cut: ['clavicle', 'clav'], disp: { clavQ: qAx(Z, -6), scapT: new THREE.Vector3(.003, -.01, .004), clavLatQ: qAx(Z, 4) } }),
+  artrosi_sp: () => ({ disp: { humT: new THREE.Vector3(.001, .005, 0) }, cartRed: 'sh' }),
+  garden1: () => ({ cut: ['femurR', 'garden', { partial: true }], disp: { headQ: qAx(Z, -4) } }),
+  garden2: () => ({ cut: ['femurR', 'garden'] }),
+  garden3: () => ({ cut: ['femurR', 'garden'], disp: { headQ: qAx(Z, 10), femQ: qAx(MAX.mUp, -22), femT: MAX.mUp.clone().multiplyScalar(.006) } }),
+  garden4: () => ({ cut: ['femurR', 'garden'], disp: { femQ: qAx(MAX.mUp, -42).multiply(qAx(Z, -4)), femT: MAX.mUp.clone().multiplyScalar(.016).add(new THREE.Vector3(-.006, 0, 0)) } }),
+  pertroc: () => ({ cut: ['femurR', 'pertroc'], disp: { femQ: qAx(MAX.mUp, -50), femT: MAX.mUp.clone().multiplyScalar(.017).add(new THREE.Vector3(-.004, 0, -.003)) } }),
+  subtroc: () => ({ cut: ['femurR', 'subtroc'], disp: { headQ: qAx(X, -22).multiply(qAx(Z, -14)).multiply(qAx(MAX.mUp, -18)), femQ: qAx(MAX.mUp, -12).multiply(qAx(Z, 4)), femT: MAX.mUp.clone().multiplyScalar(.02).add(new THREE.Vector3(.01, 0, .004)) } }),
+  luss_post_hip: () => ({ pose: 'hip 35,-25,-35,40', disp: { femRT: new THREE.Vector3(.006, .02, -.036) } }),
+  coxartrosi: () => ({ disp: { femRT: LM.acDir.clone().multiplyScalar(-.0025) }, cartRed: 'hip', osteo: true }),
+  necrosi: () => ({ avn: true })
+};
+function resetState(keepPose) {
+  luxOn = false; luxK = 0; lim = null; hillSachs.visible = false; avn.visible = false; osteo.visible = false;
+  for (const b of ['femurR', 'humerus', 'clavicle']) clearCut(b);
+  clearImpl(); S.inj = null; S.impl = null; DISPT = DISP0(); setDisp({}, 700);
+  for (const k of ['cartSh', 'cartHip', 'cartHipHead']) { MATS[k].color.set(0x9fd6ea); MATS[k].opacity = k === 'cartHipHead' ? .5 : .55; }
+  headCart.visible = true; acetCup.visible = true;
+}
+function setInjury(id) {
+  const inj = INJURIES.find(x => x.id === id); if (!inj) return;
+  if (inj.j !== S.j) setJoint(inj.j, true);
+  resetState(); S.inj = id; const d = INJ3D[id] ? INJ3D[id]() : {};
+  if (d.cut) setCut(d.cut[0], d.cut[1], d.cut[2] || {});
+  if (d.disp) setDisp(d.disp, 1200);
+  if (d.pose) { const [j, a] = d.pose.split(' '); poseSet(j, a.split(','), 1400); } else neutral(1000);
+  if (d.lim) lim = d.lim; hillSachs.visible = !!d.hs; avn.visible = !!d.avn; osteo.visible = !!d.osteo;
+  if (d.cartRed) for (const k of d.cartRed === 'sh' ? ['cartSh'] : ['cartHip', 'cartHipHead']) { MATS[k].color.set(0xd9614f); MATS[k].opacity = .8; }
+  buildSoft(); flashRed(d.red || []);
+  showCard('inj', inj); refreshLeft();
+}
+function setImplant(id) {
+  const ip = IMPLANTS.find(x => x.id === id); if (!ip) return;
+  if (ip.j !== S.j) setJoint(ip.j, true);
+  const keepInj = id === 'nail' || id === 'dhs' ? 'pertroc' : id === 'screws' ? 'garden2' : null;
+  resetState(); S.impl = id;
+  if (['hemi', 'tha_post', 'tha_ant'].includes(id)) { setCut('femurR', 'neck', { removeHead: true, lines: false }); headCart.visible = false; if (id !== 'hemi') acetCup.visible = false; }
+  if (keepInj === 'pertroc') setCut('femurR', 'pertroc', {});
+  if (keepInj === 'garden2') setCut('femurR', 'garden', {});
+  if (['anatomic', 'reverse'].includes(id)) { setCut('humerus', 'anat', { removeHead: true, lines: false }); }
+  if (id === 'reverse') { setDisp({ humT: revC().sub(LM.S) }, 900); }
+  if (id === 'plate') setCut('humerus', 'surg', {});
+  buildImpl(id); buildSoft(); neutral(1000);
+  trasp(['hemi', 'tha_post', 'tha_ant', 'nail', 'dhs', 'screws', 'anatomic', 'reverse', 'plate'].includes(id) ? .5 : 1);
+  showCard('impl', ip); refreshLeft();
+}
+function neutral(ms = 900) { return tween(S.j === 'sh' ? { shF: 0, shA: 0, shR: 0, el: 0 } : { hF: 0, hA: 0, hR: 0, kn: 0, lF: 0, lK: 0, tilt: 0 }, ms); }
+function heal() { resetState(); buildSoft(); trasp(1); $('info').innerHTML = ''; refreshLeft(); }
+let redT = [];
+function flashRed(keys) { for (const k of redT) if (MATS[k]) MATS[k].emissive.set(0); redT = keys.filter(k => MATS[k]); for (const k of redT) MATS[k].emissive.set(0x661010); }
+
+/* ================= visibilità, evidenziazione, trasparenza ================= */
+const VIS = Object.fromEntries(Object.keys(CATS).map(k => [k, true]));
+VIS.muscoli = false; VIS.nervi = false; VIS.capsula = false; VIS.vasi = true;
+function applyVis() {
+  ROOT.sh.visible = S.j === 'sh'; ROOT.hip.visible = S.j === 'hip';
+  for (const m of MESH) { const ud = m.userData; let v = VIS[ud.cat] !== false && !ud.hidden;
+    if (m.parent === scene) v = v && (ud.j || (TUBES.find(x => x.m === m) || {}).j) === S.j; m.visible = v; }
+  hillSachs.visible = hillSachs.visible && S.inj === 'luss_ant'; avn.visible = S.inj === 'necrosi'; osteo.visible = S.inj === 'coxartrosi';
+  if (S.impl && ['hemi', 'tha_post', 'tha_ant'].includes(S.impl)) headCart.visible = false;
+  if (S.impl && ['tha_post', 'tha_ant'].includes(S.impl)) acetCup.visible = false;
+}
+let boneOp = 1;
+function trasp(v) { boneOp = clamp(+v, .08, 1); for (const k of ['clavicle', 'scapula', 'humerus', 'radius', 'ulna', 'thorax', 'hipR', 'pelvis', 'femurR', 'femurL', 'leg']) { const m = MATS[k]; m.transparent = boneOp < 1; m.opacity = boneOp; m.depthWrite = boneOp >= .99; m.needsUpdate = true; } }
+let hlKeys = [], hlT0 = 0;
+function hl(keys) { for (const k of hlKeys) if (MATS[k] && !redT.includes(k)) MATS[k].emissive.set(0); hlKeys = keys.filter(k => MATS[k] || STRUCT[k]); hlT0 = performance.now();
+  const cats = { supra: 'cuffia', infra: 'cuffia', tmin: 'cuffia', subsc: 'cuffia', bursa: 'cuffia', delt: 'muscoli', biceps: 'muscoli', gmed: 'muscoli', psoas: 'muscoli', piri: 'muscoli', axn: 'nervi', sciatic: 'nervi', mcfa: 'vasi', capsSh: 'capsula', capsHip: 'capsula', ilfem: 'leg', pubfem: 'leg', ischfem: 'leg', teres: 'leg', labrumSh: 'labbro', labrumHip: 'labbro', cartSh: 'cart', cartHip: 'cart' };
+  let ch = false; for (const k of hlKeys) { const c = cats[k]; if (c && !VIS[c]) { VIS[c] = true; ch = true; } } if (ch) applyVis();
+  if (hlKeys[0] && STRUCT[hlKeys[0]]) showStruct(hlKeys[0]); }
+function pulse(now) { const s = (Math.sin((now - hlT0) / 260) + 1) / 2; for (const k of hlKeys) { const m = MATS[k]; if (!m) continue; m.emissive.setRGB(.35 * s + .05, .22 * s + .03, .02); }
+  if (hlKeys.includes('cartHip') && MATS.cartHipHead) MATS.cartHipHead.emissive.setRGB(.35 * s, .22 * s, .02); }
+
+/* ================= camera ================= */
+const CAM = {
+  sh: { tgt: () => LM.S.clone().add(new THREE.Vector3(.005, -.04, 0)), d: .6 },
+  hip: { tgt: () => LM.H.clone().add(new THREE.Vector3(.025, -.09, 0)), d: .85 }
+};
+const VDIR = { front: [0, .08, 1], back: [0, .1, -1], lat: [-1, .08, .05], med: [1, .1, .3], top: [.0, 1, .25] };
+let camAnim = null, curView = 'front';
+function view(v, ms = 1000, zoom = 0) { if (!VDIR[v]) return; curView = v; const c = CAM[S.j], d = new THREE.Vector3(...VDIR[v]).normalize();
+  let dist = c.d, tg = c.tgt(); if (zoom) { dist = zoom; tg = S.j === 'sh' ? LM.S.clone() : LM.H.clone().addScaledVector(NA, LM.Hr * 1.5); }
+  if (!zoom && S.j === 'hip' && v === 'top') dist = .75;
+  camAnim = { p0: camera.position.clone(), t0v: controls.target.clone(), p1: tg.clone().addScaledVector(d, dist), t1: tg, s: performance.now(), ms }; renderViews(); }
+function stepCam(now) { if (!camAnim) return; const k = ease(clamp((now - camAnim.s) / camAnim.ms, 0, 1)); camera.position.lerpVectors(camAnim.p0, camAnim.p1, k); controls.target.lerpVectors(camAnim.t0v, camAnim.t1, k); if (k >= 1) camAnim = null; }
+
+/* ================= misure ================= */
+const _a = new THREE.Vector3(), _b = new THREE.Vector3();
+function measure() {
+  if (S.j === 'sh') { wpos(anc('hum', LM.supraI), _a); wpos({ g: 'scap', p: LM.acrUnder }, _b); M.sub = Math.max(0, (_a.distanceTo(_b) - .0045) * 1000); }
+  else {
+    wpos({ g: 'tibR', p: LM.K.clone().add(new THREE.Vector3(0, -.3, 0)) }, _a); wpos({ g: 'tibL', p: LM.KL.clone().add(new THREE.Vector3(0, -.3, 0)) }, _b);
+    M.len = (_a.y - _b.y) * 1000;
+    const q = new THREE.Quaternion(); G.femShaft.getWorldQuaternion(q); const f = new THREE.Vector3(0, 0, 1).applyQuaternion(q); M.rot = Math.atan2(-f.x, f.z) / D2R;
+    const ip = IMPLANTS.find(x => x.id === S.impl);
+    if (ip && (ip.risk || ip.id === 'hemi')) {
+      if (ip.risk === 'ant') { const e = clamp(-P.hF / 15, 0, 1.5), x = clamp(P.hR / 30, 0, 1.5); M.risk = e * .5 + x * .4 + e * x * 1.2; }
+      else { const f2 = clamp((P.hF - 75) / 25, 0, 1.5), a = clamp(-P.hA / 20, 0, 1.5), i = clamp(-P.hR / 30, 0, 1.5); M.risk = f2 * .6 + a * .5 + i * .5 + f2 * a * .6 + f2 * i * .6; }
+      if (M.risk >= 1.2 && !luxOn) { luxOn = true; toastLux(); } else if (M.risk < .2 && luxOn) luxOn = false;
+    } else { M.risk = 0; luxOn = false; }
+  }
+}
+function toastLux() { if (L.on) return; say(IT() ? 'La protesi si è lussata: la testina è uscita dalla coppa. Torna in posizione neutra per ridurla.' : 'The prosthesis has dislocated: the head has come out of the cup. Go back to neutral to reduce it.', { keepLesson: true }); }
+function meter(label, val, max, txt, cls = '') { return `<div class="meter"><div class="n"><span>${label}</span><b class="${cls}">${txt}</b></div><div class="bar"><i style="width:${clamp(val / max * 100, 0, 100)}%;${cls === 'risk2' ? 'background:var(--bad)' : cls === 'risk1' ? 'background:var(--wa)' : cls === 'risk0' ? 'background:var(--ok)' : ''}"></i></div></div>`; }
+let measT = 0;
+function drawMeas() {
+  let h = '';
+  if (S.j === 'sh') {
+    h += `<div class="row" style="justify-content:space-between"><span>${IT() ? 'Elevazione del braccio' : 'Arm elevation'}</span><span class="big">${Math.round(M.elev)}°</span></div>`;
+    h += meter(IT() ? 'Gleno-omerale' : 'Glenohumeral', M.gh, 130, Math.round(M.gh) + '°');
+    h += meter(IT() ? 'Scapolo-toracica' : 'Scapulothoracic', M.st, 65, Math.round(M.st) + '°');
+    const cl = M.sub < 6 ? 'risk2' : M.sub < 9 ? 'risk1' : 'risk0';
+    h += meter(IT() ? 'Tubercolo maggiore – acromion' : 'Greater tubercle – acromion', M.sub, 40, M.sub.toFixed(1) + ' mm', cl);
+    const arc = M.elev > 60 && M.elev < 120 && (P.shA > P.shF * .6);
+    h += `<p class="small muted">${arc ? (IT() ? '<b class="risk1">Arco doloroso</b>: il tubercolo maggiore passa sotto l\'acromion.' : '<b class="risk1">Painful arc</b>: the greater tubercle passes under the acromion.') : M.elev < 30 ? (IT() ? 'Primi 30°: si muove quasi solo l\'omero.' : 'First 30°: almost only the humerus moves.') : (IT() ? 'Per ogni 2° dell\'omero la scapola ne aggiunge circa 1.' : 'For every 2° of the humerus the scapula adds about 1.')}</p>`;
+    h += `<p class="small muted">${IT() ? 'Rotazione' : 'Rotation'}: ${P.shR >= 0 ? (IT() ? 'esterna ' : 'external ') : (IT() ? 'interna ' : 'internal ')}${Math.abs(Math.round(P.shR))}° · ${IT() ? 'gomito' : 'elbow'} ${Math.round(P.el)}°${lim ? ' · <b class="risk2">' + (IT() ? 'movimento limitato dalla capsula' : 'movement limited by the capsule') + '</b>' : ''}</p>`;
+  } else {
+    h += `<div class="row" style="justify-content:space-between"><span>${IT() ? 'Flessione dell\'anca' : 'Hip flexion'}</span><span class="big">${Math.round(P.hF)}°</span></div>`;
+    h += `<p class="small" style="margin:4px 0">${P.hA >= 0 ? (IT() ? 'Abduzione' : 'Abduction') : (IT() ? 'Adduzione' : 'Adduction')} ${Math.abs(Math.round(P.hA))}° · ${P.hR >= 0 ? (IT() ? 'rotazione esterna' : 'external rotation') : (IT() ? 'rotazione interna' : 'internal rotation')} ${Math.abs(Math.round(P.hR))}° · ${IT() ? 'ginocchio' : 'knee'} ${Math.round(P.kn)}°</p>`;
+    const sh = Math.abs(P.hF) < 5 && Math.abs(P.hA) < 5 && Math.abs(P.kn) < 5 && Math.abs(P.lF) < 3;
+    if (sh) { h += meter(IT() ? 'Accorciamento (rispetto alla sinistra)' : 'Shortening (vs left)', Math.max(0, M.len), 25, Math.max(0, M.len).toFixed(0) + ' mm', M.len > 8 ? 'risk2' : M.len > 3 ? 'risk1' : 'risk0');
+      h += meter(IT() ? 'Rotazione del piede' : 'Foot rotation', Math.abs(M.rot), 60, (M.rot > 2 ? (IT() ? 'in fuori ' : 'out ') : M.rot < -2 ? (IT() ? 'in dentro ' : 'in ') : '') + Math.abs(Math.round(M.rot)) + '°', Math.abs(M.rot) > 25 ? 'risk2' : Math.abs(M.rot) > 10 ? 'risk1' : 'risk0'); }
+    else h += `<p class="small muted">${IT() ? 'Lunghezza e rotazione si confrontano a gamba distesa (Ripristina).' : 'Length and rotation are compared with the leg straight (Reset).'}</p>`;
+    const ip = IMPLANTS.find(x => x.id === S.impl);
+    if (ip && (ip.risk || ip.id === 'hemi')) { const c = luxOn ? 'risk2' : M.risk > .35 ? 'risk1' : 'risk0';
+      h += meter(IT() ? 'Rischio di lussazione della protesi' : 'Prosthesis dislocation risk', M.risk, 1.2, luxOn ? (IT() ? 'LUSSATA' : 'DISLOCATED') : M.risk > .35 ? (IT() ? 'attenzione' : 'caution') : (IT() ? 'sicuro' : 'safe'), c);
+      h += `<p class="small muted">${ip.risk === 'ant' ? (IT() ? 'Via anteriore: evitare estensione + rotazione esterna.' : 'Anterior approach: avoid extension + external rotation.') : (IT() ? 'Via posteriore: niente flessione > 90°, adduzione, rotazione interna.' : 'Posterior approach: no flexion > 90°, adduction, internal rotation.')}</p>`; }
+  }
+  $('meas').innerHTML = h;
+}
+
+/* ================= interazione con il modello ================= */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let downXY = null;
+cv.addEventListener('pointerdown', e => downXY = [e.clientX, e.clientY]);
+cv.addEventListener('pointerup', e => { if (!downXY || Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) > 5) return; pick(e, true); });
+cv.addEventListener('pointermove', e => { if (e.buttons) return; pick(e, false); });
+function pick(e, click) {
+  mouse.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(MESH.filter(m => m.visible && m.isMesh && m.parent && isShown(m)), false);
+  const lb = $('lbl'); if (!hits.length) { lb.style.display = 'none'; return; }
+  const k = hits[0].object.userData.key, s = STRUCT[k]; if (!s) { lb.style.display = 'none'; return; }
+  lb.textContent = t(s)[0]; lb.style.display = 'block'; lb.style.left = e.clientX + 14 + 'px'; lb.style.top = e.clientY + 10 + 'px';
+  if (click) { hl([k]); }
+}
+function isShown(m) { let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; }
+function showStruct(k) { const s = STRUCT[k]; if (!s) return; $('info').innerHTML = `<div class="card"><h3>${esc(t(s)[0])}</h3><p class="small">${esc(t(s)[1])}</p><button id="iSay">🔊</button></div>`; $('iSay').onclick = () => say(t(s)[0] + '. ' + t(s)[1]); }
+function showCard(kind, x) {
+  const h = kind === 'inj' ? `<div class="card"><span class="lab">${esc(t(x.g))}</span><h3>${esc(t(x.t))}</h3><p class="small">${esc(t(x.d))}</p><p class="small"><span class="lab">${IT() ? 'Segni' : 'Signs'}</span><br>${esc(t(x.s))}</p><p class="small"><span class="lab">${IT() ? 'Infermiere' : 'Nurse'}</span><br>${esc(t(x.n))}</p><button id="iSay">🔊 ${IT() ? 'Ascolta' : 'Listen'}</button></div>`
+    : `<div class="card"><span class="lab">${IT() ? 'Impianto' : 'Implant'}</span><h3>${esc(t(x.t))}</h3><p class="small">${esc(t(x.d))}</p><p class="small"><span class="lab">${IT() ? 'Infermiere' : 'Nurse'}</span><br>${esc(t(x.n))}</p><button id="iSay">🔊 ${IT() ? 'Ascolta' : 'Listen'}</button></div>`;
+  $('info').innerHTML = h; $('iSay').onclick = () => say(t(x.t) + '. ' + t(x.d) + ' ' + (x.s ? t(x.s) + ' ' : '') + t(x.n));
+}
+
+/* ================= articolazione ================= */
+function setJoint(j, keep) { if (S.j === j && keep) return; stopTest(); mov.anim = false; S.j = j; if (!keep) { resetState(); buildSoft(); trasp(1); hl([]); } applyVis(); view('front', 900); renderTop(); refreshLeft(); $('info').innerHTML = ''; }
+
+/* ================= test clinici ================= */
+let testGen = 0;
+function stopTest() { testGen++; }
+async function playTest(id, speak = true) {
+  const x = TESTS.find(z => z.id === id); if (!x) return; if (x.j !== S.j) setJoint(x.j, true);
+  const g = ++testGen; P.tilt = P.tilt || 0;
+  if (x.hl) hl(x.hl.split(',')); else hl([]);
+  $('info').innerHTML = `<div class="card"><span class="lab">${IT() ? 'Test clinico' : 'Clinical test'}</span><h3>${esc(t(x.t))}</h3><p class="small">${esc(t(x.how))}</p><p class="small"><span class="lab">${IT() ? 'Positivo se' : 'Positive if'}</span><br>${esc(t(x.pos))}</p><button id="iSay">🔊</button> <button id="iRe">↻</button></div>`;
+  $('iSay').onclick = () => say(t(x.t) + '. ' + t(x.how) + ' ' + t(x.pos)); $('iRe').onclick = () => playTest(id, false);
+  if (speak && !L.on) say(t(x.how) + ' ' + t(x.pos));
+  const lPose = id === 'thomas' ? [120, 120] : id === 'trendelenburg' ? [35, 70] : [0, 0];
+  if (x.j === 'hip') tween({ lF: lPose[0], lK: lPose[1] }, 900);
+  for (const [p, ms] of x.seq) { if (g !== testGen) return; const [k, v] = p.split(' ');
+    if (k === 'tilt') await tween({ tilt: +v }, ms); else await poseSet(k, v.split(','), ms); }
+  if (id === 'trendelenburg' || id === 'thomas') { await new Promise(r => setTimeout(r, 600)); if (g === testGen) tween({ lF: 0, lK: 0, tilt: 0 }, 900); }
+}
+
+/* ================= voce ================= */
+const synth = window.speechSynthesis || null;
+let rate = clamp(store.get('rate', 1), .6, 1.6), pitch = store.get('pitch', 1);
+const voices = () => synth ? synth.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith(lang)) : [];
+function pickVoice() { const vs = voices(); if (!vs.length) return null; const ch = store.get('voice-' + lang, ''); const v0 = vs.find(v => v.name === ch); if (v0) return v0;
+  for (const p of IT() ? ['Isabella', 'Elsa', 'Google italiano', 'Alice'] : ['Libby', 'Sonia', 'Google UK English Female', 'Samantha']) { const v = vs.find(x => x.name.includes(p)); if (v) return v; } return vs[0]; }
+let sayGen = 0, capTimer = 0;
+function caption(s, head = '') { $('capTxt').innerHTML = s ? esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>') : ''; $('capT').textContent = head; $('cap').classList.toggle('show', !!s); }
+function say(text, { cb = null, head = '', keepLesson = false } = {}) {
+  if (!keepLesson && L.on && !cb) stopLesson(true);
+  const g = ++sayGen, clean = String(text).replace(/\*/g, ''); caption(text, head); clearTimeout(capTimer); try { synth && synth.cancel(); } catch (e) {}
+  const done = () => { if (g !== sayGen) return; if (cb) cb(); else capTimer = setTimeout(() => { if (g === sayGen && !L.on) caption(''); }, 1800); };
+  const v = pickVoice();
+  if (!synth || !v) { capTimer = setTimeout(done, Math.max(2600, clean.length * 62) / rate); return; }
+  const u = new SpeechSynthesisUtterance(clean); u.voice = v; u.lang = v.lang; u.rate = rate; u.pitch = pitch;
+  let fired = false; const end = () => { if (fired) return; fired = true; done(); }; u.onend = end; u.onerror = end;
+  // alcuni browser perdono onend sulle frasi lunghe: rete di sicurezza
+  setTimeout(() => { if (!fired && g === sayGen && !synth.speaking) end(); }, clean.length * 110 / rate + 4000);
+  synth.speak(u);
+}
+function shutUp() { sayGen++; clearTimeout(capTimer); try { synth && synth.cancel(); } catch (e) {} }
+if (synth) synth.onvoiceschanged = () => { if (tab === 'les') refreshLeft(); };
+
+/* ================= lezioni ================= */
+const L = { on: false, li: 0, si: 0, paused: false, gen: 0 };
+function startLesson(id) { const i = LESSONS.findIndex(l => l.id === id); if (i < 0) return; stopLesson(true); Object.assign(L, { on: true, li: i, si: 0, paused: false }); runStep(); }
+function runStep() {
+  const les = LESSONS[L.li], st = les.steps[L.si]; if (!st) return finishLesson();
+  const g = ++L.gen; if (st.do) esegui(st.do, true);
+  $('cPause').textContent = '⏸';
+  say(t(st.s), { head: `${IT() ? 'Lezione' : 'Lesson'} · ${t(les.t)} · ${L.si + 1}/${les.steps.length}`, cb: () => {
+    if (g !== L.gen || L.paused || !L.on) return; const wait = () => { if (g !== L.gen || L.paused || !L.on) return; if (tw.length) return setTimeout(wait, 200); setTimeout(() => { if (g !== L.gen || L.paused || !L.on) return; L.si++; runStep(); }, 700); }; wait(); } });
+}
+function finishLesson() { const d = store.get('lessons', []); if (!d.includes(LESSONS[L.li].id)) { d.push(LESSONS[L.li].id); store.set('lessons', d); } L.on = false; L.gen++; caption(''); hl([]); if (tab === 'les') refreshLeft(); }
+function stopLesson(silent) { L.on = false; L.gen++; shutUp(); if (!silent) caption(''); }
+$('cPrev').onclick = () => { if (!L.on) return; L.si = Math.max(0, L.si - 1); L.paused = false; runStep(); };
+$('cNext').onclick = () => { if (!L.on) { shutUp(); caption(''); return; } L.si++; L.paused = false; runStep(); };
+$('cPause').onclick = () => { if (!L.on) { shutUp(); caption(''); return; } if (L.paused) { L.paused = false; runStep(); } else { L.paused = true; L.gen++; shutUp(); $('cPause').textContent = '▶'; } };
+$('cStop').onclick = () => { stopLesson(); hl([]); };
+
+/* ================= comandi ================= */
+function esegui(s, fromLesson) {
+  for (const raw of String(s).split(';')) { const a = raw.trim(); if (!a) continue; const sp = a.indexOf(' '), k = sp < 0 ? a : a.slice(0, sp), v = sp < 0 ? '' : a.slice(sp + 1).trim();
+    switch (k) {
+      case 'j': setJoint(v, false); break;
+      case 'reset': resetState(); buildSoft(); tween({ shF: 0, shA: 0, shR: 0, el: 0, hF: 0, hA: 0, hR: 0, kn: 0, lF: 0, lK: 0, tilt: 0 }, 900); trasp(1); hl([]); for (const c in VIS) VIS[c] = !['muscoli', 'nervi', 'capsula'].includes(c); applyVis(); break;
+      case 'pose': { const [j, vals, ms] = v.split(' '); poseSet(j, vals.split(','), +ms || 1200); break; }
+      case 'view': { const [a, z] = v.split(' '); view(a, 1000, +z || 0); break; }
+      case 'inj': setInjury(v); break;
+      case 'impl': setImplant(v); break;
+      case 'heal': heal(); break;
+      case 'show': for (const c of v.split(',')) VIS[c] = true; applyVis(); break;
+      case 'only': for (const c in VIS) VIS[c] = v.split(',').includes(c); applyVis(); break;
+      case 'all': for (const c in VIS) VIS[c] = true; applyVis(); break;
+      case 'hl': hl(v === '-' ? [] : v.split(',')); break;
+      case 'trasp': trasp(v); break;
+      case 'test': playTest(v, !fromLesson); break;
+      case 'tilt': tween({ tilt: +v }, 1200); break;
+    }
+  }
+  if (!fromLesson) refreshLeft();
+}
+function parla(txt) {
+  const s = txt.toLowerCase().trim(); if (!s) return; const num = (s.match(/-?\d+/) || [])[0];
+  const go = c => { esegui(c); return true; };
+  if (/^(spalla|shoulder)$/.test(s)) return go('j sh'); if (/^(anca|hip)$/.test(s)) return go('j hip');
+  if (/ripristina|reset|da capo/.test(s)) return go('reset'); if (/guarisci|heal|ripara|cura/.test(s)) return go('heal');
+  const v = s.match(/(davanti|front|dietro|back|later|lato|side|medial|alto|top)/); if (/vista|view|da |from/.test(s) && v) return go('view ' + ({ davanti: 'front', front: 'front', dietro: 'back', back: 'back', later: 'lat', lato: 'lat', side: 'lat', medial: 'med', alto: 'top', top: 'top' })[v[1]]);
+  const gd = s.match(/garden\s*(iv|iii|ii|i|[1-4])/); if (gd) return go('inj garden' + ({ i: 1, ii: 2, iii: 3, iv: 4 }[gd[1]] || gd[1]));
+  if (/lezion|lesson/.test(s)) { const w = s.replace(/lezione|lesson|sulla|sul|sui|on|the|la|il|lo|di|on/g, ' ').split(/\s+/).filter(x => x.length > 3); const l = LESSONS.find(l => w.some(x => t(l.t).toLowerCase().includes(x))) || LESSONS.find(l => l.j === S.j); startLesson(l.id); return true; }
+  if (/quiz/.test(s)) { setTab('quiz'); return true; }
+  if (/trasparen|transparent/.test(s)) return go('trasp .35'); if (/solid|opach/.test(s)) return go('trasp 1');
+  if (/protesi|prosthes|replacement|arthroplast/.test(s)) { if (S.j === 'sh' || /spalla|shoulder/.test(s)) return go(/anatom/.test(s) ? 'impl anatomic' : 'impl reverse'); return go(/endo|hemi|parzial/.test(s) ? 'impl hemi' : /anterior/.test(s) ? 'impl tha_ant' : 'impl tha_post'); }
+  if (/chiodo|nail/.test(s)) return go('impl nail'); if (/dhs|vite.placca|sliding/.test(s)) return go('impl dhs'); if (/viti|screws/.test(s)) return go('impl screws'); if (/placca|plate/.test(s)) return go('impl plate');
+  if (/lussa|disloc/.test(s)) return go(S.j === 'sh' ? (/poster/.test(s) ? 'inj luss_post' : 'inj luss_ant') : 'inj luss_post_hip');
+  if (/pertroc|trochant/.test(s)) return go('inj pertroc'); if (/sottotroc|subtroc/.test(s)) return go('inj subtroc');
+  if (/frattura|fracture/.test(s)) return go(S.j === 'sh' ? (/clavic/.test(s) ? 'inj frac_clav' : 'inj frac_neck') : 'inj garden4');
+  const j = S.j === 'sh' ? 'sh' : 'hip', n = num != null ? +num : null;
+  if (/abdu|alza di lato|raise sideways/.test(s)) return go(`pose ${j} ,${n ?? 90},,`);
+  if (/addu/.test(s)) return go(`pose ${j} ,${-(n ?? 20)},,`);
+  if (/fletti|flex|piega|alza|raise|bend/.test(s)) return go(`pose ${j} ${n ?? 90},,,`);
+  if (/estendi|extend/.test(s)) return go(`pose ${j} ${-(n ?? 20)},0,,`);
+  if (/ruota|rotat|turn/.test(s)) { const ext = /est|fuori|out|ext/.test(s); return go(`pose ${j} ,,${(ext ? 1 : -1) * (n ?? 40)},`); }
+  if (/gomito|elbow|ginocchio|knee/.test(s)) return go(`pose ${j} ,,,${n ?? 90}`);
+  const all = [...INJURIES.map(x => ['inj', x]), ...IMPLANTS.map(x => ['impl', x]), ...TESTS.map(x => ['test', x])];
+  const w = s.split(/\s+/).filter(x => x.length > 3);
+  const hit = all.find(([, x]) => w.some(y => t(x.t).toLowerCase().includes(y)) && x.j === S.j) || all.find(([, x]) => w.some(y => t(x.t).toLowerCase().includes(y)));
+  if (hit) return go(hit[0] + ' ' + hit[1].id);
+  const sk = Object.keys(STRUCT).find(k => w.some(y => t(STRUCT[k])[0].toLowerCase().includes(y))); if (sk) return go('hl ' + sk);
+  toast(IT() ? 'Comando non capito' : 'Command not understood'); return false;
+}
+function toast(m) { caption(m); clearTimeout(capTimer); capTimer = setTimeout(() => caption(''), 2200); }
+$('cmd').addEventListener('keydown', e => { if (e.key === 'Enter') { parla(e.target.value); e.target.value = ''; } });
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) { $('bTalk').style.display = ''; $('bTalk').onclick = () => { const r = new SR(); r.lang = IT() ? 'it-IT' : 'en-GB'; r.onresult = e => parla(e.results[0][0].transcript); r.start(); $('bTalk').classList.add('on'); r.onend = () => $('bTalk').classList.remove('on'); }; }
+
+/* ================= pannello sinistro ================= */
+const TABS = ['les', 'mov', 'inj', 'impl', 'test', 'care', 'str', 'quiz'];
+let tab = store.get('tab', 'les'); if (!TABS.includes(tab)) tab = 'les';
+function setTab(k) { tab = k; store.set('tab', k); refreshLeft(); }
+function renderTop() {
+  document.documentElement.lang = lang; document.title = IT() ? 'Spalla e anca 3D' : 'Shoulder and hip 3D';
+  $('ttl').textContent = document.title; $('lTitle').textContent = t(UI.cmds); $('rTitle').textContent = t(UI.meas);
+  $('bIT').classList.toggle('on', IT()); $('bEN').classList.toggle('on', !IT());
+  $('jseg').querySelectorAll('button').forEach(b => { b.textContent = t(UI[b.dataset.j]); b.classList.toggle('on', b.dataset.j === S.j); });
+  $('cmd').placeholder = t(UI.cmd); $('bTalk').textContent = t(UI.talk); renderViews();
+}
+function renderViews() { $('views').innerHTML = Object.keys(VDIR).map(v => `<button data-v="${v}" class="${v === curView ? 'on' : ''}">${t(UI.views[v])}</button>`).join(''); $('views').querySelectorAll('button').forEach(b => b.onclick = () => view(b.dataset.v)); }
+$('jseg').querySelectorAll('button').forEach(b => b.onclick = () => { stopLesson(); setJoint(b.dataset.j); });
+$('bIT').onclick = () => setLang('it'); $('bEN').onclick = () => setLang('en');
+function setLang(l) { lang = l; try { localStorage.setItem('shoulderhip-lang', l); } catch (e) {} stopLesson(); renderTop(); refreshLeft(); $('info').innerHTML = ''; }
+$('lMin').onclick = () => $('left').classList.toggle('min'); $('rMin').onclick = () => $('right').classList.toggle('min');
+const sh = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+let quiz = null, caseS = null, mov = { anim: false };
+function refreshLeft() {
+  $('tabs').innerHTML = TABS.map(k => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t(UI.tabs[k])}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
+  const B = $('lBody'), j = S.j; let h = '';
+  if (tab === 'les') {
+    const done = store.get('lessons', []), vs = voices(), cur = pickVoice();
+    h += `<p class="small muted">${IT() ? 'Lezioni parlate: il modello si muove mentre la voce spiega. Puoi girarlo quando vuoi.' : 'Spoken lessons: the model moves while the voice explains. You can turn it at any time.'}</p>
+      <details><summary>${IT() ? 'Voce' : 'Voice'}</summary>${vs.length ? `<select id="vSel" style="width:100%">${vs.map(v => `<option ${cur && cur.name === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>` : `<p class="small muted">${IT() ? 'Nessuna voce italiana installata: i sottotitoli scorrono a tempo.' : 'No English voice installed: subtitles run on a timer.'}</p>`}
+      <div class="sl"><label>${IT() ? 'Velocità' : 'Speed'} <b id="rv">${rate.toFixed(1)}</b></label><input id="rSel" type="range" min=".6" max="1.6" step=".1" value="${rate}"></div><button id="vTest">${IT() ? 'Prova' : 'Test'}</button></details>`;
+    for (const jj of j === 'sh' ? ['sh', 'hip'] : ['hip', 'sh']) { h += `<h4>${t(UI[jj])}</h4>`; for (const l of LESSONS.filter(x => x.j === jj)) h += `<button class="item" data-les="${l.id}">${done.includes(l.id) ? '✓ ' : ''}${esc(t(l.t))}<small>${l.min} min</small></button>`; }
+  }
+  if (tab === 'mov') {
+    const sl = (k, lab, a, b) => `<div class="sl"><label>${lab}<b>${Math.round(P[k])}°</b></label><input type="range" data-k="${k}" min="${a}" max="${b}" value="${P[k]}"></div>`;
+    if (j === 'sh') h += sl('shF', IT() ? 'Flessione (avanti) / estensione' : 'Flexion (forward) / extension', -50, 180) + sl('shA', IT() ? 'Abduzione (di lato) / adduzione' : 'Abduction (sideways) / adduction', -20, 180) + sl('shR', IT() ? 'Rotazione esterna (+) / interna (−)' : 'External (+) / internal (−) rotation', -90, 90) + sl('el', IT() ? 'Gomito' : 'Elbow', 0, 140);
+    else h += sl('hF', IT() ? 'Flessione / estensione' : 'Flexion / extension', -25, 130) + sl('hA', IT() ? 'Abduzione (+) / adduzione (−)' : 'Abduction (+) / adduction (−)', -30, 50) + sl('hR', IT() ? 'Rotazione esterna (+) / interna (−)' : 'External (+) / internal (−) rotation', -45, 60) + sl('kn', IT() ? 'Ginocchio' : 'Knee', 0, 140);
+    h += `<div class="row" style="margin-top:8px"><button id="mAnim">${mov.anim ? '⏸' : '▶'} ${IT() ? 'Anima' : 'Animate'}</button><button id="mZero">${IT() ? 'Posizione neutra' : 'Neutral'}</button></div>`;
+    h += `<h4>${IT() ? 'Posizioni' : 'Positions'}</h4><div class="row">` + (j === 'sh'
+      ? [['Braccio in alto', 'Arm overhead', '0,175,30,0'], ['Abduzione 90°', 'Abduction 90°', '0,90,0,0'], ['Mano sulla pancia', 'Hand on belly', '10,10,-70,90'], ['Lancio', 'Throwing', '0,90,85,90'], ['Mano dietro la schiena', 'Hand behind back', '-40,-10,-80,90'], ['Mano alla bocca', 'Hand to mouth', '40,20,-20,135']]
+      : [['Seduto', 'Sitting', '90,5,0,90'], ['Accovacciato', 'Squatting', '125,15,10,135'], ['Passo indietro', 'Step back', '-20,0,0,10'], ['A «4»', 'Figure of 4', '50,40,50,100'], ['Gambe accavallate', 'Legs crossed', '70,-25,-10,90']]).map(([a, b, p]) => `<button data-pose="${p}">${IT() ? a : b}</button>`).join('') + '</div>';
+    h += `<p class="small muted" style="margin-top:10px">${j === 'sh' ? (IT() ? 'Guarda il pannello Misure: elevazione totale, quota della scapola e spazio sotto l\'acromion.' : 'Watch the Measures panel: total elevation, scapular share and the space under the acromion.') : (IT() ? 'Con una protesi attiva (scheda Protesi) il pannello Misure calcola il rischio di lussazione.' : 'With an implant active (Implants tab) the Measures panel computes the dislocation risk.')}</p>`;
+  }
+  if (tab === 'inj') { let g0 = ''; for (const x of INJURIES.filter(z => z.j === j)) { if (t(x.g) !== g0) { g0 = t(x.g); h += `<h4>${esc(g0)}</h4>`; } h += `<button class="item ${S.inj === x.id ? 'on' : ''}" data-inj="${x.id}">${esc(t(x.t))}</button>`; }
+    h += `<div class="row" style="margin-top:10px"><button id="bHeal">${IT() ? 'Guarisci' : 'Heal'}</button></div>`; }
+  if (tab === 'impl') { for (const x of IMPLANTS.filter(z => z.j === j)) h += `<button class="item ${S.impl === x.id ? 'on' : ''}" data-impl="${x.id}">${esc(t(x.t))}</button>`;
+    h += `<div class="row" style="margin-top:8px"><button id="bHeal">${IT() ? 'Togli l\'impianto' : 'Remove implant'}</button><button id="bTr">${IT() ? 'Ossa trasparenti' : 'See-through bones'}</button></div>`;
+    if (j === 'hip') { h += `<h4>${IT() ? 'Gioco: i gesti di ogni giorno dopo la protesi' : 'Game: everyday moves after hip replacement'}</h4><p class="small muted">${IT() ? 'Scegli prima una protesi totale o un\'endoprotesi, poi prova un gesto e guarda il rischio.' : 'First choose a total hip or a hemiarthroplasty, then try a move and watch the risk.'}</p>`;
+      DAILY.forEach((d, i) => h += `<button class="item" data-daily="${i}">${esc(t(d.t))}</button>`); } }
+  if (tab === 'test') for (const x of TESTS.filter(z => z.j === j)) h += `<button class="item" data-test="${x.id}">${esc(t(x.t))}</button>`;
+  if (tab === 'care') {
+    if (caseS) h += renderCase();
+    else { h += NURSING[j].map(([a, b, p]) => `<details><summary>${esc(IT() ? a : b)}</summary><p class="small">${esc(t(p))}</p></details>`).join('');
+      h += `<button id="bNurse" style="margin:6px 0">🔊 ${IT() ? 'Ascolta tutto' : 'Listen to all'}</button><h4>${IT() ? 'Casi clinici' : 'Clinical cases'}</h4>`;
+      const dn = store.get('cases', {}); for (const c of CASES) h += `<button class="item" data-case="${c.id}">${esc(t(c.t))}<small>${dn[c.id] != null ? '✓ ' + dn[c.id] + '/' + c.steps.length : t(UI[c.j])}</small></button>`; }
+  }
+  if (tab === 'str') {
+    h += Object.entries(CATS).map(([k, v]) => `<label class="chk"><input type="checkbox" data-cat="${k}" ${VIS[k] ? 'checked' : ''}> ${t(v)}</label>`).join('');
+    h += `<div class="sl"><label>${IT() ? 'Opacità delle ossa' : 'Bone opacity'}<b>${Math.round(boneOp * 100)} %</b></label><input id="opS" type="range" min=".08" max="1" step=".02" value="${boneOp}"></div>`;
+    const keys = j === 'sh' ? ['scapula', 'clavicle', 'humerus', 'thorax', 'cartSh', 'labrumSh', 'capsSh', 'supra', 'infra', 'tmin', 'subsc', 'delt', 'biceps', 'bursa', 'axn'] : ['hipR', 'pelvis', 'femurR', 'femurL', 'leg', 'cartHip', 'labrumHip', 'capsHip', 'ilfem', 'pubfem', 'ischfem', 'teres', 'mcfa', 'gmed', 'psoas', 'piri', 'sciatic'];
+    h += `<h4>${IT() ? 'Clicca per evidenziare' : 'Click to highlight'}</h4>` + keys.map(k => `<button class="item ${hlKeys.includes(k) ? 'on' : ''}" data-str="${k}">${esc(t(STRUCT[k])[0])}</button>`).join('');
+    h += `<p class="small muted" style="margin-top:12px">${IT() ? 'Ossa: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan (via Z-Anatomy, CC BY-SA 4.0), semplificate. Tessuti molli ricostruiti. Materiale di studio: non sostituisce le indicazioni dell\'équipe.' : 'Bones: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan (via Z-Anatomy, CC BY-SA 4.0), simplified. Soft tissues reconstructed. Study material: it does not replace the care team\'s instructions.'}</p>`;
+  }
+  if (tab === 'quiz') h += renderQuiz();
+  B.innerHTML = h; bindLeft();
+}
+function bindLeft() {
+  const B = $('lBody'), q = s => B.querySelectorAll(s);
+  q('[data-les]').forEach(b => b.onclick = () => startLesson(b.dataset.les));
+  const vs = $('vSel'); if (vs) vs.onchange = () => store.set('voice-' + lang, vs.value);
+  const rs = $('rSel'); if (rs) rs.oninput = () => { rate = +rs.value; store.set('rate', rate); $('rv').textContent = rate.toFixed(1); };
+  const vt = $('vTest'); if (vt) vt.onclick = () => say(IT() ? 'Ciao, ti accompagno nella spalla e nell\'anca.' : 'Hi, I will guide you through the shoulder and the hip.');
+  q('input[data-k]').forEach(i => i.oninput = () => { P[i.dataset.k] = +i.value; i.previousElementSibling.querySelector('b').textContent = i.value + '°'; mov.anim = false; });
+  const ma = $('mAnim'); if (ma) ma.onclick = () => { mov.anim = !mov.anim; if (mov.anim) animate(); refreshLeft(); };
+  const mz = $('mZero'); if (mz) mz.onclick = () => { mov.anim = false; tween(S.j === 'sh' ? { shF: 0, shA: 0, shR: 0, el: 0 } : { hF: 0, hA: 0, hR: 0, kn: 0 }, 900).then(refreshLeft); };
+  q('[data-pose]').forEach(b => b.onclick = () => { mov.anim = false; poseSet(S.j, b.dataset.pose.split(','), 1300).then(() => { if (tab === 'mov') refreshLeft(); }); });
+  q('[data-inj]').forEach(b => b.onclick = () => setInjury(b.dataset.inj));
+  q('[data-impl]').forEach(b => b.onclick = () => setImplant(b.dataset.impl));
+  q('#bHeal').forEach(b => b.onclick = () => heal());
+  const tr = $('bTr'); if (tr) tr.onclick = () => trasp(boneOp < 1 ? 1 : .35);
+  q('[data-daily]').forEach(b => b.onclick = () => { if (!S.impl || !['hemi', 'tha_post', 'tha_ant'].includes(S.impl)) setImplant('tha_post'); const d = DAILY[+b.dataset.daily]; view('lat'); poseSet('hip', d.p, 1500); });
+  q('[data-test]').forEach(b => b.onclick = () => playTest(b.dataset.test));
+  q('[data-cat]').forEach(c => c.onchange = () => { VIS[c.dataset.cat] = c.checked; applyVis(); });
+  const op = $('opS'); if (op) op.oninput = () => { trasp(op.value); op.previousElementSibling.querySelector('b').textContent = Math.round(boneOp * 100) + ' %'; };
+  q('[data-str]').forEach(b => b.onclick = () => { hl([b.dataset.str]); refreshLeft(); });
+  const bn = $('bNurse'); if (bn) bn.onclick = () => { const L2 = NURSING[S.j].map(([a, b, p]) => (IT() ? a : b) + '. ' + t(p)); let k = 0; const nx = () => { if (k >= L2.length) return caption(''); say(L2[k], { head: t(UI.tabs.care) + ` · ${k + 1}/${L2.length}`, cb: () => { k++; setTimeout(nx, 400); } }); }; nx(); };
+  q('[data-case]').forEach(b => b.onclick = () => { const c = CASES.find(x => x.id === b.dataset.case); caseS = { c, s: 0, a: null, score: 0, ord: c.steps.map(st => sh(st.o.map((_, i) => i))) }; esegui(c.do, true); say(t(c.intro)); refreshLeft(); });
+  bindCase(); bindQuiz();
+}
+let animT = null;
+async function animate() { const j = S.j; while (mov.anim && S.j === j) { if (j === 'sh') { await tween({ shA: 170, shR: 30 }, 2600); if (!mov.anim) break; await tween({ shA: 0, shR: 0 }, 2200); if (!mov.anim) break; await tween({ shF: 165 }, 2400); if (!mov.anim) break; await tween({ shF: 0 }, 2000); }
+  else { await tween({ hF: 100, kn: 100 }, 2200); if (!mov.anim) break; await tween({ hF: -15, kn: 5 }, 2000); if (!mov.anim) break; await tween({ hF: 0, hA: 40 }, 1600); if (!mov.anim) break; await tween({ hA: -20 }, 1600); if (!mov.anim) break; await tween({ hA: 0, kn: 0 }, 1200); } } }
+function renderCase() {
+  const { c, s } = caseS, st = c.steps[s];
+  if (!st) { const d = store.get('cases', {}); d[c.id] = caseS.score; store.set('cases', d); return `<div class="card"><h3>${esc(t(c.t))}</h3><p>${IT() ? 'Giuste al primo colpo' : 'Right first time'}: <b>${caseS.score}/${c.steps.length}</b></p><button id="caBack">${IT() ? '← Tutti i casi' : '← All cases'}</button></div>`; }
+  const ord = caseS.ord[s];
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(t(c.t))}</h3><button id="caBack">✕</button></div><p class="small muted">${esc(t(c.intro))}</p>
+    <p><b>${s + 1}/${c.steps.length}. ${esc(t(st.q))}</b></p>${ord.map(i => `<button class="opt ${caseS.a != null ? (i === st.c ? 'good' : i === caseS.a ? 'bad' : '') : ''}" data-ca="${i}">${esc(t(st.o[i]))}</button>`).join('')}
+    ${caseS.a != null ? `<div class="fb small">${esc(t(st.f))}</div><div class="row"><button id="caNext" class="on">${IT() ? 'Avanti →' : 'Next →'}</button>${st.go ? `<button id="caShow">${IT() ? 'Mostramelo' : 'Show me'}</button>` : ''}</div>` : ''}</div>`;
+}
+function bindCase() {
+  if (!caseS) return; const b = $('caBack'); if (b) b.onclick = () => { caseS = null; refreshLeft(); };
+  $('lBody').querySelectorAll('[data-ca]').forEach(x => x.onclick = () => { if (caseS.a != null) return; caseS.a = +x.dataset.ca; const st = caseS.c.steps[caseS.s]; if (caseS.a === st.c) caseS.score++; say(t(st.f)); refreshLeft(); });
+  const n = $('caNext'); if (n) n.onclick = () => { caseS.s++; caseS.a = null; const st = caseS.c.steps[caseS.s]; if (st) say(t(st.q)); refreshLeft(); };
+  const sw = $('caShow'); if (sw) sw.onclick = () => esegui(caseS.c.steps[caseS.s].go, true);
+}
+function renderQuiz() {
+  const best = store.get('quizBest', null);
+  if (!quiz) return `<div class="card"><h3>Quiz</h3><p class="small">${QUIZ.length} ${IT() ? 'domande su spalla e anca, in ordine casuale.' : 'questions on shoulder and hip, in random order.'} ${best != null ? `${IT() ? 'Miglior risultato' : 'Best'}: <b>${best}/${QUIZ.length}</b>` : ''}</p><button id="qStart" class="on">${IT() ? 'Inizia' : 'Start'}</button></div>`;
+  if (quiz.k >= quiz.order.length) { store.set('quizBest', Math.max(best || 0, quiz.score));
+    return `<div class="card"><h3>${IT() ? 'Risultato' : 'Result'}: ${quiz.score}/${QUIZ.length}</h3>${quiz.wrong.length ? `<p class="lab">${IT() ? 'Da rivedere' : 'To review'}</p><ul class="small">${quiz.wrong.map(i => `<li>${esc(t(QUIZ[i].q))} <b>${esc(t(QUIZ[i].o[QUIZ[i].c]))}</b></li>`).join('')}</ul>` : `<p>${IT() ? 'Tutto giusto!' : 'All correct!'}</p>`}<button id="qStart" class="on">${IT() ? 'Ricomincia' : 'Again'}</button></div>`; }
+  const qi = quiz.order[quiz.k], qq = QUIZ[qi], ord = quiz.opt[quiz.k];
+  return `<div class="card"><div class="row" style="justify-content:space-between"><span class="muted small">${quiz.k + 1}/${QUIZ.length}</span><span class="pill">${quiz.score} ✓</span></div><p><b>${esc(t(qq.q))}</b></p>
+    ${ord.map(i => `<button class="opt ${quiz.a != null ? (i === qq.c ? 'good' : i === quiz.a ? 'bad' : '') : ''}" data-qo="${i}">${esc(t(qq.o[i]))}</button>`).join('')}${quiz.a != null ? `<button id="qNext" class="on">${IT() ? 'Avanti →' : 'Next →'}</button>` : ''}</div>`;
+}
+function bindQuiz() {
+  const s = $('qStart'); if (s) s.onclick = () => { const order = sh(QUIZ.map((_, i) => i)); quiz = { order, opt: order.map(i => sh(QUIZ[i].o.map((_, k) => k))), k: 0, a: null, score: 0, wrong: [] }; refreshLeft(); };
+  $('lBody').querySelectorAll('[data-qo]').forEach(b => b.onclick = () => { if (quiz.a != null) return; quiz.a = +b.dataset.qo; const i = quiz.order[quiz.k]; if (quiz.a === QUIZ[i].c) quiz.score++; else quiz.wrong.push(i); refreshLeft(); });
+  const n = $('qNext'); if (n) n.onclick = () => { quiz.k++; quiz.a = null; refreshLeft(); };
+}
+
+/* ================= ciclo ================= */
+function tick(now) {
+  for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i], k = ease(clamp((now - a.t0) / a.ms, 0, 1)); for (const key in a.to) P[key] = a.from[key] + (a.to[key] - a.from[key]) * k; if (k >= 1) { tw.splice(i, 1); a.res(); } }
+  stepDisp(now); stepCam(now);
+  luxK += ((luxOn ? 1 : 0) - luxK) * .12;
+  applyPose(); scene.updateMatrixWorld(true); updateSoft(); pulse(now); controls.update();
+  if (now - measT > 120) { measT = now; measure(); drawMeas(); if (tab === 'mov' && tw.length) syncSliders(); }
+  renderer.render(scene, camera); requestAnimationFrame(tick);
+}
+function syncSliders() { $('lBody').querySelectorAll('input[data-k]').forEach(i => { i.value = P[i.dataset.k]; i.previousElementSibling.querySelector('b').textContent = Math.round(P[i.dataset.k]) + '°'; }); }
+
+/* ================= avvio ================= */
+const startJ = new URLSearchParams(location.search).get('j') === 'hip' || location.hash.includes('hip') ? 'hip' : 'sh';
+S.j = startJ; buildSoft(); renderTop(); refreshLeft();
+const c0 = CAM[S.j]; controls.target.copy(c0.tgt()); camera.position.copy(c0.tgt()).add(new THREE.Vector3(0, .08, 1).normalize().multiplyScalar(c0.d));
+$('ld').remove(); requestAnimationFrame(tick);
+window.spallaAnca = { esegui, parla, lezione: startLesson, L, playTest, elenco: () => ({ lezioni: LESSONS.map(l => l.id), lesioni: INJURIES.map(x => x.id), impianti: IMPLANTS.map(x => x.id), test: TESTS.map(x => x.id), strutture: Object.keys(STRUCT) }), P, M, S, LM };
+window.__ready = true;
+</script>
+</body>
+</html>
