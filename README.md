@@ -28,6 +28,8 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Childbirth | `/birth/` | `apps/birth/` (`index.html` + `content.js` + `kit.js`/`kit.css`; `pelvis.glb` from TotalSegmentator CT, CC BY 4.0, rebuilt by `model/build_pelvis.py`, see `ATTRIBUTION-modello.md`; test: `apps/birth/tests/t1.mjs`) |
 | Digestion | `/digestion/` | `apps/digestion/` (`index.html` + `content.js` + `kit.js`/`kit.css`, SVG only; test: `apps/digestion/tests/t1.mjs`) |
 | Blood and urine tests | `/labs/` | `apps/labs/` (`index.html` + `content.js` tests and tubes, `panels.js` reports, `trends.js` repeated tests and ordering, `teach.js` lessons/cases/quiz/manual + `kit.js`/`kit.css`; test: `apps/labs/tests/t1.mjs`) |
+| Diagnostic imaging | `/imaging/` | `apps/imaging/` (`engine.js` + `mods.js` techniques, `img1.js`/`img2.js` computer-drawn images, `cases.js`, `teach.js` + `kit.js`/`kit.css`; test: `apps/imaging/tests/t1.mjs`) |
+| Histology for nurses | `/histology/` | `apps/histology/` (`slides.js` atlas texts and labels, `data.js` label positions and Wikimedia Commons credits, `teach.js` lessons/cases/quiz/manual, views in `index.html` + `kit.js`/`kit.css`; 94 freely licensed micrographs in `img/` with author and licence in each card and in the Atlas credits list; test: `apps/histology/tests/t1.mjs`) |
 
 ## Build e deploy
 

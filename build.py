@@ -7,7 +7,8 @@ Poi:  npx wrangler pages deploy dist --project-name open-anatomy-3d --branch mai
 - site/: home, immagini, favicon, _headers → copiati in dist/.
 - apps/<app>/index.html: una pagina per app (Piede, Ginocchio, Cuore, Polmone, Paziente misterioso, Krebs, Cranio...).
   Le app con copia=True portano con sé gli altri file della cartella (modelli, foto);
-  extra=[...] aggiunge file di altre app (handling usa skeleton.glb e rig.json dello Scheletro).
+  extra=[...] aggiunge file di altre app (handling usa skeleton.glb e rig.json dello Scheletro);
+  dirs=[...] copia sottocartelle intere (histology: img/ con le micrografie).
 - apps/skeleton e apps/body: sorgenti veri (index.html, modelli .glb, lezioni, i18n): build-sito.py li
   incorpora in una pagina unica.
 - apps/catheter e apps/procedures: sorgenti veri (index.html, css/, js/, img/, tools/, tests/; erano i repository
@@ -152,6 +153,12 @@ APPS = {
                  subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
                        ('<html lang="it">', '<html lang="en">'),
                        ('<title>Diagnostica per immagini – leggere le immagini</title>', '<title>Diagnostic imaging – reading the images</title>')]),
+    'histology': dict(lang_ls="('histology-lang', l)", copia=True, dirs=['img'], img='histology.jpg',
+                 title='Histology for nurses – tissues under the microscope',
+                 desc='The four basic tissues and the organs they build, on 94 real freely licensed micrographs from Wikimedia Commons with about 200 labelled structures: a virtual microscope with zoom and pan, "find the structure" exercises and an identification game; build and classify epithelia; a differential white-cell count on real blood-smear cells with interpretation; skin layers and where the needle ends for intradermal, subcutaneous and intramuscular injections; wound healing. Eleven voice-narrated lessons, clinical cases (biopsy handling, febrile neutropenia, injections, pressure wounds, Barrett\'s, coeliac disease, intubation), a quiz with explanations and a manual. English and Italian.',
+                 subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
+                       ('<html lang="it">', '<html lang="en">'),
+                       ('<title>Istologia per infermieri – i tessuti al microscopio</title>', '<title>Histology for nurses – tissues under the microscope</title>')]),
     'catheter': dict(single='tools/build-single.py', img='catheter.jpg',
                      title='Virtual Catheter Trainer – urinary catheterisation simulator',
                      desc='Practise urinary catheter insertion in men and women: equipment, catheter choice, patient preparation and asepsis, anatomy, then advance the catheter with a live resistance gauge (penoscrotal and bulbar curves, sphincter, prostate). Four clinical scenarios, scored assessment. English and Italian.',
@@ -271,6 +278,8 @@ def build(key):
             for f in os.listdir(src):
                 if f != 'index.html' and os.path.isfile(os.path.join(src, f)):
                     shutil.copyfile(os.path.join(src, f), os.path.join(DIST, key, f))
+        for d in a.get('dirs', []):  # sottocartelle da pubblicare così come sono (es. le foto dell'istologia)
+            shutil.copytree(os.path.join(src, d), os.path.join(DIST, key, d), dirs_exist_ok=True)
         for f in a.get('extra', []):  # file presi da un'altra app (es. lo scheletro 3D), non duplicati nel repo
             shutil.copyfile(os.path.join(ROOT, f), os.path.join(DIST, key, os.path.basename(f)))
         s = open(os.path.join(src, 'index.html'), encoding='utf8').read()

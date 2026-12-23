@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Istologia per infermieri – i tessuti al microscopio</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.alay{display:grid;grid-template-columns:230px minmax(0,1fr) 330px;gap:14px;align-items:start}
+@media (max-width:1150px){.alay{grid-template-columns:minmax(0,1fr) 320px}.alay .slist{grid-column:1/-1}}
+@media (max-width:820px){.alay{grid-template-columns:minmax(0,1fr)}}
+.gchips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.gchips button{font-size:.82rem;padding:4px 9px;border-radius:999px}
+.slist{max-height:76vh;overflow:auto}
+.slist .it{display:flex;gap:8px;align-items:center;width:100%;text-align:left;margin:0 0 5px;padding:4px 6px;font-size:.84rem}
+.slist .it img{width:54px;height:40px;object-fit:cover;border-radius:6px;flex:0 0 auto;background:#000}
+@media (max-width:1150px){.slist{max-height:none}.slist .lst{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.slist .it{flex:0 0 200px;margin:0}}
+.stage{position:relative;width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#000;touch-action:none;cursor:grab;user-select:none}
+.stage.drag{cursor:grabbing}.stage.find{cursor:crosshair}
+.stage img.main{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;z-index:2}
+.pin i{display:block;width:16px;height:16px;border-radius:50%;background:var(--acc2);border:2px solid #000;box-shadow:0 0 0 2px #fff8;cursor:pointer}
+.pin.on i{background:var(--acc);box-shadow:0 0 0 4px #ff6f5e66;animation:pp 1.2s ease-out infinite}
+@keyframes pp{0%{box-shadow:0 0 0 2px #ff6f5eaa}100%{box-shadow:0 0 0 18px #ff6f5e00}}
+.pin span{position:absolute;left:14px;top:-9px;white-space:nowrap;background:#0b1115e6;border:1px solid var(--line);padding:1px 7px;border-radius:7px;font-size:.78rem;pointer-events:none}
+.pin.on span{border-color:var(--acc);color:#ffd2cb}
+.pin.r span{left:auto;right:14px}
+.mark{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid;pointer-events:none;z-index:3}
+.mark.ok{border-color:var(--ok)}.mark.no{border-color:var(--acc)}
+.zbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
+.zbar button{font-size:.82rem;padding:5px 9px}
+.zbar .sp{flex:1}
+.objn{font:700 .8rem ui-monospace,monospace;color:var(--acc2)}
+.mini{position:absolute;right:8px;bottom:8px;width:120px;border:1px solid #fff6;border-radius:6px;overflow:hidden;z-index:4;background:#000;pointer-events:none}
+.mini img{display:block;width:100%}
+.mini b{position:absolute;border:2px solid var(--acc2)}
+.info h2{font-size:1.15rem;margin:0 0 4px}
+.info .meta{font-size:.78rem;color:var(--mute);margin:0 0 10px}
+.info .md .hl,.md .hl{color:var(--acc2);font-weight:700}
+.nurse{background:var(--card2);border-radius:10px;padding:9px 11px;border-left:4px solid var(--blue);margin:10px 0;font-size:.9rem}
+.nurse h5{margin:0 0 4px;font-size:.78rem;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.legendp button{display:block;width:100%;text-align:left;margin:0 0 4px;font-size:.84rem;padding:5px 8px}
+.legendp button b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc2);margin-right:6px}
+.cred{font-size:.74rem;color:var(--mute);margin-top:10px;word-break:break-word}
+.task{padding:9px 11px;border-radius:10px;background:var(--card2);border-left:4px solid var(--acc);margin:0 0 8px;font-size:.95rem}
+.msg{padding:8px 10px;border-radius:9px;margin:8px 0;font-size:.9rem}
+.msg.ok{background:#1e3a2a;border:1px solid var(--ok)}.msg.no{background:#3a1f1e;border:1px solid var(--acc)}
+.qimg{display:block;max-width:100%;max-height:340px;margin:6px auto 10px;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cmp2 figure{margin:0}.cmp2 img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.cmp2 figcaption{font-size:.76rem;color:var(--mute);text-align:center}
+/* riconosci */
+.idimg{width:100%;max-height:60vh;object-fit:contain;background:#000;border-radius:12px;border:1px solid var(--line);display:block}
+.score{font:700 1.4rem ui-monospace,monospace;color:var(--acc2)}
+/* epiteli */
+.epl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.epl{grid-template-columns:1fr}}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.seg button{flex:1 1 110px;font-size:.86rem}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.exs{display:flex;gap:8px;flex-wrap:wrap}
+.exs button{padding:3px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.74rem;width:120px}
+.exs img{width:110px;height:78px;object-fit:cover;border-radius:6px}
+/* formula */
+.cellbox{width:min(360px,100%);aspect-ratio:1;border-radius:50%;border:3px solid var(--line);margin:4px auto 10px;background-repeat:no-repeat;background-color:#ddd;box-shadow:inset 0 0 40px #0008}
+.wbtn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wbtn button{font-size:.88rem;padding:9px 6px}
+.wbtn kbd{font-size:.7rem;color:var(--mute);margin-left:4px}
+.ftab td.v{font-variant-numeric:tabular-nums;font-weight:700}
+.hi{color:#ffb3a8}.lo{color:#9fd6ff}.okv{color:#9fe8bd}
+.refg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.refg figure{margin:0;background:var(--card2);border-radius:10px;padding:6px;cursor:pointer;border:1px solid var(--line)}
+.refg .cb{width:100%;aspect-ratio:1;border-radius:50%;background-repeat:no-repeat}
+.refg figcaption{font-size:.78rem;text-align:center;margin-top:4px}
+/* cute */
+.skl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.skl{grid-template-columns:1fr}}
+.skl svg text,.epl svg text{fill:#e8e3d8;font-size:13px;paint-order:stroke;stroke:#0009;stroke-width:3px}
+.ctl{margin:0 0 10px}.ctl .lb{display:flex;justify-content:space-between;font-size:.84rem;color:var(--mute)}.ctl .lb b{color:var(--ink)}
+.ctl input[type=range]{width:100%;accent-color:var(--acc)}
+.verdict{font-weight:700;padding:8px 10px;border-radius:9px;margin:8px 0}
+.phase{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 10px}
+.phase button{font-size:.82rem;padding:8px 4px}
+.credlist{font-size:.8rem;columns:2 320px;column-gap:24px}
+.credlist p{margin:0 0 6px;break-inside:avoid}
+@media (max-width:700px){#main .grid[style*="1.6fr"]{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<header id="top"><h1 id="ttl"></h1><nav id="tabs"></nav><span class="sp"></span><button id="bVoice"></button><button id="bSet" aria-label="Impostazioni">⚙</button><button id="bLang"></button></header>
+<main id="main"></main>
+<div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div><button id="cPrev" aria-label="Indietro">⏮</button><button id="cPause" aria-label="Pausa">⏸</button><button id="cNext" aria-label="Avanti">⏭</button><button id="cStop" aria-label="Stop">✕</button></div>
+<div id="toast"></div><div id="set"></div>
+<script src="data.js"></script>
+<script src="slides.js"></script>
+<script src="teach.js"></script>
+<script>
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('histology-lang', urlLang); } catch (e) {}
+let lang = localStorage.getItem('histology-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+
+/* le risposte giuste sono scritte per prime: le mescolo in modo stabile (stesso ordine a ogni visita) */
+function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let q = Math.imul(a ^ a >>> 15, 1 | a); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; }; }
+function hashS(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function shuffleQ(q) { const r = rng(hashS(JSON.stringify(q.q))), idx = q.o.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  q.o = idx.map(i => q.o[i]); q.c = idx.indexOf(q.c); }
+QUIZ.forEach(shuffleQ); CASES.forEach(c => c.steps.forEach(shuffleQ));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const IMG = k => 'img/' + k + '.jpg', TH = k => 'img/t/' + k + '.jpg';
+const pinsOf = k => PINS[k] || [];
+const NPINS = Object.values(PINS).reduce((s, a) => s + a.length, 0);
+
+const S = { sl: 'ep_cub', grp: 'ep', pin: null, z: 1, cx: .5, cy: .5, lbl: 1, mode: 'explore', task: null, mk: null, fmsg: null, cmp: '', creds: 0,
+  lay: 'simple', shape: 'squam', ker: 0, inj: 'id', fat: 15, nlen: 8, ang: 90, ph: 0 };
+function setSlide(k) { if (!SL[k]) return; S.sl = k; S.grp = SL[k].g; S.pin = null; S.z = 1; S.cx = .5; S.cy = .5; S.mode = 'explore'; S.task = null; S.mk = null; S.fmsg = null; }
+const md = s => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
+
+const APP = {
+  key: 'histology', icon: '🔬', title: ['Istologia per infermieri', 'Histology for nurses'],
+  tabs: { atlas: ['Atlante', 'Atlas'], id: ['Riconosci il tessuto', 'Identify the tissue'], epi: ['Classifica gli epiteli', 'Classify epithelia'], blood: ['Formula leucocitaria', 'Differential count'], skin: ['Cute e iniezioni', 'Skin and injections'] },
+  order: ['atlas', 'id', 'epi', 'blood', 'skin'],
+  intro: [`I quattro tessuti del corpo — epiteliale, connettivo, muscolare e nervoso — e gli organi che costruiscono, visti su ${SLIDES.length} micrografie vere con licenza libera e ${NPINS} strutture indicate. Un microscopio virtuale con zoom e spostamento, l'esercizio «trova la struttura», il gioco del riconoscimento, la classificazione degli epiteli, la formula leucocitaria sullo striscio e gli strati della cute per le iniezioni. Undici lezioni con voce narrante, casi clinici, un quiz lungo con spiegazioni e un manuale: sempre con un occhio a quello che serve in reparto.`,
+    `The body's four tissues — epithelial, connective, muscle and nervous — and the organs they build, seen on ${SLIDES.length} real, freely licensed micrographs with ${NPINS} labelled structures. A virtual microscope with zoom and pan, a "find the structure" exercise, an identification game, epithelium classification, a differential count on a blood smear and the skin layers for injections. Eleven voice-narrated lessons, clinical cases, a long quiz with explanations and a manual: always with an eye on what matters on the ward.`],
+  cards: [['atlas', [`${SLIDES.length} micrografie vere, microscopio virtuale, ${NPINS} strutture e l'esercizio «trova la struttura»`, `${SLIDES.length} real micrographs, a virtual microscope, ${NPINS} structures and "find the structure"`]],
+    ['id', ['Un vetrino senza nome: che tessuto o organo è?', 'An unnamed slide: which tissue or organ is it?']],
+    ['epi', ['Strati e forma: costruisci un epitelio e scopri dove si trova', 'Layers and shape: build an epithelium and see where it lives']],
+    ['blood', ['Classifica i globuli bianchi di uno striscio e interpreta la formula', 'Classify the white cells of a smear and interpret the count']],
+    ['skin', ['Intradermica, sottocutanea, intramuscolare: dove arriva l\'ago; guarigione delle ferite', 'Intradermal, subcutaneous, intramuscular: where the needle ends; wound healing']],
+    ['cases', ['Biopsia, neutropenia febbrile, iniezioni, ferite, Barrett, celiachia, intubazione', 'Biopsy, febrile neutropenia, injections, wounds, Barrett\'s, coeliac disease, intubation']],
+    ['quiz', [`${QUIZ.length} domande con spiegazione, molte su immagini vere`, `${QUIZ.length} questions with explanations, many on real images`]], ['manual', [`Manuale di formazione in ${MANUAL.length} capitoli`, `Training manual in ${MANUAL.length} chapters`]]],
+  foot: ['Micrografie da Wikimedia Commons con licenza libera (CC0, pubblico dominio, CC BY, CC BY-SA): autori e licenze nella scheda di ogni immagine e nell\'elenco dei crediti dell\'Atlante. Le etichette sono posizionate a scopo didattico e possono essere approssimative; casi inventati. Non sostituisce i protocolli del tuo servizio.',
+    'Micrographs from Wikimedia Commons under free licences (CC0, public domain, CC BY, CC BY-SA): authors and licences on each image card and in the Atlas credits list. Labels are placed for teaching and may be approximate; invented cases. It does not replace your department\'s protocols.'],
+  action(k, v) {
+    if (k === 'sl') setSlide(v);
+    else if (k === 'pin') { S.pin = v || null; S.lbl = 1; if (v) { const p = pinsOf(S.sl).find(q => q[0] === v); if (p && S.z > 1) { S.cx = p[1]; S.cy = p[2]; clampView(); } } }
+    else if (k === 'z') { S.z = +v; const p = S.pin && pinsOf(S.sl).find(q => q[0] === S.pin); if (p) { S.cx = p[1]; S.cy = p[2]; } clampView(); }
+    else if (k === 'grp') S.grp = v;
+    else if (k === 'lay') { S.lay = v; if (v === 'pseudo') S.shape = 'col'; if (v === 'trans') S.shape = 'cub'; }
+    else if (k === 'shape') S.shape = v;
+    else if (k === 'ker') S.ker = +v;
+    else if (k === 'inj') { if (v === 'heal') { S.inj = 'heal'; } else { S.inj = v; injPreset(v); } }
+  },
+  leave() { },
+  views: {}
+};
+
+/* ================================================================ ATLANTE */
+function clampView() { const h = .5 / S.z; S.cx = clamp(S.cx, h, 1 - h); S.cy = clamp(S.cy, h, 1 - h); }
+const OBJ = [[1, '4×'], [2, '10×'], [4, '40×']];
+function atlasHTML() {
+  const s = SL[S.sl], cr = CREDITS[S.sl], ps = pinsOf(S.sl), list = SLIDES.filter(x => x.g === S.grp);
+  const objName = OBJ.slice().reverse().find(o => S.z >= o[0] - .01)[1];
+  const legend = ps.length ? `<h3 style="margin-top:12px">${IT() ? 'Strutture' : 'Structures'}</h3><div class="legendp">${ps.map(p => p[0]).filter((c, i, a) => a.indexOf(c) === i).map(c => `<button data-pn="${c}" class="${S.pin === c ? 'on' : ''}"><b></b>${esc(pinName(S.sl, c))}</button>`).join('')}</div>` : '';
+  const findBox = S.mode === 'find' && S.task ? `<div class="task">🎯 ${IT() ? 'Clicca su' : 'Click on'}: <b>${esc(pinName(S.sl, S.task))}</b></div>${S.fmsg ? `<div class="msg ${S.fmsg[0]}">${S.fmsg[1]}</div>` : ''}` : '';
+  return `<div class="wrap" style="max-width:1400px"><div class="alay">
+    <div class="card slist"><div class="gchips">${GROUPS.map(g => `<button class="${g.id === S.grp ? 'on' : ''}" data-grp="${g.id}">${g.ic} ${esc(t(g.n))}</button>`).join('')}</div>
+      <div class="lst">${list.map(x => `<button class="it ${x.k === S.sl ? 'on' : ''}" data-sl="${x.k}"><img src="${TH(x.k)}" alt="" loading="lazy">${esc(t(x.n))}</button>`).join('')}</div></div>
+    <div><div class="stage ${S.mode === 'find' ? 'find' : ''}" id="stage" style="aspect-ratio:${cr.w}/${cr.h}"><img class="main" id="mimg" src="${IMG(S.sl)}" alt="${esc(t(s.n))}"><div id="pins"></div><div class="mini" id="mini" style="display:${S.z > 1 ? 'block' : 'none'}"><img src="${TH(S.sl)}" alt=""><b id="miniB"></b></div></div>
+      <div class="zbar"><span class="objn" id="objn">${objName}</span>${OBJ.map(o => `<button data-z="${o[0]}" class="${Math.abs(S.z - o[0]) < .01 ? 'on' : ''}">${IT() ? 'Obiettivo' : 'Objective'} ${o[1]}</button>`).join('')}
+        <button id="zm" aria-label="zoom -">−</button><button id="zp" aria-label="zoom +">+</button><span class="sp"></span>
+        <button id="tLbl">${S.lbl ? (IT() ? '🏷 Nascondi etichette' : '🏷 Hide labels') : (IT() ? '🏷 Mostra etichette' : '🏷 Show labels')}</button>
+        ${ps.length ? `<button id="tFind" class="${S.mode === 'find' ? 'on' : ''}">🎯 ${IT() ? 'Trova la struttura' : 'Find the structure'}</button>` : ''}
+        <button id="tPrev">◀</button><button id="tNext">▶</button></div>
+      <p class="small muted" style="margin:6px 0 0">${IT() ? 'Trascina per spostare il vetrino, rotella o doppio clic per ingrandire. Le etichette si possono toccare.' : 'Drag to move the slide, wheel or double-click to zoom. Labels can be tapped.'}</p>
+      <div class="row" style="margin-top:10px"><label class="small muted">${IT() ? 'Confronta con' : 'Compare with'}:</label><select id="cmpSel"><option value="">—</option>${GROUPS.map(g => `<optgroup label="${esc(t(g.n))}">${SLIDES.filter(x => x.g === g.id && x.k !== S.sl).map(x => `<option value="${x.k}" ${S.cmp === x.k ? 'selected' : ''}>${esc(t(x.n))}</option>`).join('')}</optgroup>`).join('')}</select></div>
+      ${S.cmp && SL[S.cmp] ? `<div class="cmp2"><figure><img src="${IMG(S.sl)}" alt=""><figcaption>${esc(t(s.n))}</figcaption></figure><figure><img src="${IMG(S.cmp)}" alt="" data-open="${S.cmp}" style="cursor:pointer"><figcaption>${esc(t(SL[S.cmp].n))} · ${esc(t(ST[SL[S.cmp].st]))}</figcaption></figure></div>` : ''}
+    </div>
+    <div class="card info">${findBox}<h2>${esc(t(s.n))}</h2><div class="meta">${esc(t(ST[s.st]))} · ${IT() ? 'ingrandimento originale circa' : 'original magnification about'} ${s.m}</div>
+      <div class="md">${md(t(s.d))}</div>${s.nu ? `<div class="nurse"><h5>🩺 ${IT() ? 'In reparto' : 'On the ward'}</h5>${md(t(s.nu))}</div>` : ''}${legend}
+      <div class="cred">📷 «${esc(cr.t)}» — ${esc(cr.a)} · ${esc(cr.l)} · <a href="${cr.u}" target="_blank" rel="noopener">Wikimedia Commons</a></div>
+      <button style="margin-top:10px" id="credAll">${IT() ? 'Crediti di tutte le immagini' : 'Credits for all images'}</button></div>
+  </div>${S.creds ? creditsHTML() : ''}</div>`;
+}
+function creditsHTML() {
+  return `<div class="card" style="margin-top:14px" id="credBox"><h3>${IT() ? 'Crediti delle immagini (Wikimedia Commons)' : 'Image credits (Wikimedia Commons)'}</h3><p class="small muted">${IT() ? 'Immagini ridimensionate; le licenze CC BY-SA si applicano anche alle versioni ridotte qui pubblicate.' : 'Images resized; CC BY-SA licences also apply to the reduced versions published here.'}</p>
+    <div class="credlist">${SLIDES.map(s => { const c = CREDITS[s.k]; return `<p><b>${esc(t(s.n))}</b>: «${esc(c.t)}», ${esc(c.a)}, ${esc(c.l)} — <a href="${c.u}" target="_blank" rel="noopener">${IT() ? 'fonte' : 'source'}</a></p>`; }).join('')}</div></div>`;
+}
+function placeView() {
+  const img = $('mimg'); if (!img) return; clampView();
+  img.style.transform = `translate(${(.5 - S.cx * S.z) * 100}%,${(.5 - S.cy * S.z) * 100}%) scale(${S.z})`;
+  const pe = $('pins'); const ps = pinsOf(S.sl);
+  let h = '';
+  if (S.lbl && S.mode !== 'find') ps.forEach(([c, x, y]) => {
+    const sx = (x - S.cx) * S.z + .5, sy = (y - S.cy) * S.z + .5; if (sx < -.02 || sx > 1.02 || sy < -.02 || sy > 1.02) return;
+    h += `<div class="pin ${S.pin === c ? 'on' : ''} ${sx > .62 ? 'r' : ''}" style="left:${sx * 100}%;top:${sy * 100}%" data-pc="${c}"><i></i>${!S.pin || S.pin === c ? `<span>${esc(pinName(S.sl, c))}</span>` : ''}</div>`; });
+  if (S.mk) { const sx = (S.mk[0] - S.cx) * S.z + .5, sy = (S.mk[1] - S.cy) * S.z + .5; h += `<div class="mark ${S.mk[2]}" style="left:${sx * 100}%;top:${sy * 100}%"></div>`; }
+  if (S.mode === 'find' && S.fmsg && S.fmsg[2]) for (const p of ps.filter(p => p[0] === S.task)) { const sx = (p[1] - S.cx) * S.z + .5, sy = (p[2] - S.cy) * S.z + .5; h += `<div class="pin on" style="left:${sx * 100}%;top:${sy * 100}%"><i></i><span>${esc(pinName(S.sl, p[0]))}</span></div>`; }
+  pe.innerHTML = h;
+  pe.querySelectorAll('[data-pc]').forEach(p => p.onclick = e => { e.stopPropagation(); S.pin = S.pin === p.dataset.pc ? null : p.dataset.pc; placeView(); document.querySelectorAll('[data-pn]').forEach(b => b.classList.toggle('on', b.dataset.pn === S.pin)); });
+  const mini = $('mini'); if (mini) { mini.style.display = S.z > 1.01 ? 'block' : 'none'; const b = $('miniB'), w = 1 / S.z; b.style.left = (S.cx - w / 2) * 100 + '%'; b.style.top = (S.cy - w / 2) * 100 + '%'; b.style.width = w * 100 + '%'; b.style.height = w * 100 + '%'; }
+  const on = OBJ.slice().reverse().find(o => S.z >= o[0] - .01); if ($('objn')) $('objn').textContent = on[1] + (S.z > 1.01 && !OBJ.some(o => Math.abs(o[0] - S.z) < .01) ? '+' : '');
+  document.querySelectorAll('[data-z]').forEach(b => b.classList.toggle('on', Math.abs(S.z - +b.dataset.z) < .01));
+}
+function zoomAt(nz, fx, fy) { /* fx,fy: punto dello schermo (0–1) che resta fermo */
+  nz = clamp(nz, 1, 8); const ix = (fx - .5) / S.z + S.cx, iy = (fy - .5) / S.z + S.cy;
+  S.z = nz; S.cx = ix - (fx - .5) / nz; S.cy = iy - (fy - .5) / nz; placeView(); }
+function newTask() { const ps = pinsOf(S.sl), codes = ps.map(p => p[0]).filter((c, i, a) => a.indexOf(c) === i);
+  let c = codes[Math.floor(Math.random() * codes.length)]; if (codes.length > 1) while (c === S.task) c = codes[Math.floor(Math.random() * codes.length)];
+  S.task = c; S.mk = null; S.fmsg = null; }
+function atlasBind() {
+  document.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { S.grp = b.dataset.grp; const f = SLIDES.find(x => x.g === S.grp); if (f) setSlide(f.k); render(); });
+  document.querySelectorAll('[data-sl]').forEach(b => b.onclick = () => { setSlide(b.dataset.sl); render(); });
+  document.querySelectorAll('[data-pn]').forEach(b => b.onclick = () => { APP.action('pin', S.pin === b.dataset.pn ? '' : b.dataset.pn); placeView(); document.querySelectorAll('[data-pn]').forEach(x => x.classList.toggle('on', x.dataset.pn === S.pin)); say(pinName(S.sl, b.dataset.pn)); });
+  document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { S.z = +b.dataset.z; placeView(); });
+  $('zp').onclick = () => zoomAt(S.z * 1.5, .5, .5); $('zm').onclick = () => zoomAt(S.z / 1.5, .5, .5);
+  $('tLbl').onclick = () => { S.lbl = S.lbl ? 0 : 1; render(); };
+  const tf = $('tFind'); if (tf) tf.onclick = () => { if (S.mode === 'find') { S.mode = 'explore'; S.task = null; S.mk = null; S.fmsg = null; } else { S.mode = 'find'; S.pin = null; newTask(); say((IT() ? 'Clicca su: ' : 'Click on: ') + pinName(S.sl, S.task)); } render(); };
+  const step = d => { const i = SLIDES.findIndex(x => x.k === S.sl); setSlide(SLIDES[(i + d + SLIDES.length) % SLIDES.length].k); render(); };
+  $('tPrev').onclick = () => step(-1); $('tNext').onclick = () => step(1);
+  $('cmpSel').onchange = e => { S.cmp = e.target.value; render(); };
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { setSlide(b.dataset.open); S.cmp = ''; render(); });
+  $('credAll').onclick = () => { S.creds = S.creds ? 0 : 1; render(); if (S.creds) $('credBox').scrollIntoView({ behavior: 'smooth' }); };
+  const st = $('stage'); let drag = null, moved = 0; const pts = new Map(); let pinch = null;
+  const rel = e => { const r = st.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  st.onpointerdown = e => { st.setPointerCapture(e.pointerId); pts.set(e.pointerId, rel(e)); moved = 0;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: S.z }; drag = null; }
+    else drag = { p: rel(e), cx: S.cx, cy: S.cy }; st.classList.add('drag'); };
+  st.onpointermove = e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, rel(e));
+    if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt(pinch.z * d / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); moved = 9; return; }
+    if (!drag) return; const p = rel(e), dx = p[0] - drag.p[0], dy = p[1] - drag.p[1]; if (Math.abs(dx) + Math.abs(dy) > .01) moved = 9;
+    S.cx = drag.cx - dx / S.z; S.cy = drag.cy - dy / S.z; placeView(); };
+  st.onpointerup = st.onpointercancel = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; st.classList.remove('drag');
+    if (drag && moved < 2 && e.type === 'pointerup') stageClick(rel(e)); drag = null; };
+  st.onwheel = e => { e.preventDefault(); const p = rel(e); zoomAt(S.z * (e.deltaY < 0 ? 1.25 : 0.8), p[0], p[1]); };
+  st.ondblclick = e => { const p = rel(e); zoomAt(S.z < 3.9 ? S.z * 2 : 1, p[0], p[1]); };
+  placeView();
+}
+function stageClick(p) {
+  if (S.mode !== 'find' || !S.task) return;
+  const ix = (p[0] - .5) / S.z + S.cx, iy = (p[1] - .5) / S.z + S.cy, cr = CREDITS[S.sl];
+  const m = Math.min(cr.w, cr.h), hit = pinsOf(S.sl).filter(q => q[0] === S.task).some(q => Math.hypot((q[1] - ix) * cr.w, (q[2] - iy) * cr.h) / m < 0.12);
+  S.mk = [ix, iy, hit ? 'ok' : 'no'];
+  if (hit) { const sc = store.get('found', 0) + 1; store.set('found', sc); S.fmsg = ['ok', (IT() ? '✓ Giusto! ' : '✓ Right! ') + `<button id="fNext">${IT() ? 'Un\'altra →' : 'Another →'}</button>`, 1]; }
+  else S.fmsg = ['no', (IT() ? '✗ Non è qui. Riprova, oppure ' : '✗ Not here. Try again, or ') + `<button id="fShow">${IT() ? 'mostrami dov\'è' : 'show me where'}</button>`, 0];
+  render();
+  const n = $('fNext'); if (n) n.onclick = () => { newTask(); render(); say((IT() ? 'Clicca su: ' : 'Click on: ') + pinName(S.sl, S.task)); };
+  const sh = $('fShow'); if (sh) sh.onclick = () => { S.fmsg = ['no', `${IT() ? 'Eccola.' : 'Here it is.'} <button id="fNext2">${IT() ? 'Un\'altra →' : 'Another →'}</button>`, 1]; S.mk = null; render(); const n2 = $('fNext2'); if (n2) n2.onclick = () => { newTask(); render(); }; };
+}
+APP.views.atlas = { html: atlasHTML, bind: atlasBind };
+window.addEventListener('resize', () => { if (tab === 'atlas') placeView(); });
+
+/* ================================================================ RICONOSCI IL TESSUTO */
+const ANS = {
+  sqs: ['Epitelio pavimentoso semplice', 'Simple squamous epithelium'], cub: ['Epitelio cubico semplice', 'Simple cuboidal epithelium'],
+  col: ['Epitelio cilindrico semplice', 'Simple columnar epithelium'], psd: ['Epitelio pseudostratificato ciliato', 'Pseudostratified ciliated epithelium'],
+  str: ['Epitelio pavimentoso pluristratificato', 'Stratified squamous epithelium'], trn: ['Epitelio di transizione (urotelio)', 'Transitional epithelium (urothelium)'],
+  lax: ['Connettivo lasso', 'Loose connective tissue'], dir: ['Connettivo denso irregolare', 'Dense irregular connective tissue'], drg: ['Connettivo denso regolare (tendine)', 'Dense regular connective tissue (tendon)'],
+  ret: ['Connettivo reticolare', 'Reticular connective tissue'], adi: ['Tessuto adiposo', 'Adipose tissue'], hya: ['Cartilagine ialina', 'Hyaline cartilage'],
+  ela: ['Cartilagine elastica', 'Elastic cartilage'], cmp: ['Osso compatto', 'Compact bone'], spg: ['Osso spugnoso', 'Spongy bone'], gro: ['Cartilagine di accrescimento', 'Growth plate'],
+  mar: ['Midollo osseo', 'Bone marrow'], ske: ['Muscolo scheletrico', 'Skeletal muscle'], car: ['Muscolo cardiaco', 'Cardiac muscle'], smo: ['Muscolo liscio', 'Smooth muscle'],
+  neu: ['Neurone / sostanza grigia', 'Neuron / grey matter'], cer: ['Cervelletto', 'Cerebellum'], ner: ['Nervo periferico', 'Peripheral nerve'], gan: ['Ganglio', 'Ganglion'],
+  skn: ['Cute', 'Skin'], gra: ['Tessuto di granulazione', 'Granulation tissue'], art: ['Arteria', 'Artery'], lun: ['Polmone', 'Lung'], tra: ['Trachea', 'Trachea'],
+  kid: ['Rene', 'Kidney'], liv: ['Fegato', 'Liver'], sto: ['Stomaco', 'Stomach'], int: ['Intestino tenue', 'Small intestine'], eso: ['Esofago', 'Oesophagus'],
+  thy: ['Tiroide', 'Thyroid'], pan: ['Pancreas', 'Pancreas'], neut: ['Neutrofilo', 'Neutrophil'], eos: ['Eosinofilo', 'Eosinophil'], baso: ['Basofilo', 'Basophil'],
+  mono: ['Monocita', 'Monocyte'], lym: ['Linfocita', 'Lymphocyte']
+};
+/* risposta di ogni foto e famiglia dei distrattori (per non mettere «rene» tra le opzioni di un globulo bianco) */
+const IDS = [['ep_squam', 'sqs', 'e'], ['ep_cub', 'cub', 'e'], ['ep_col', 'col', 'e'], ['ep_pseudo2', 'psd', 'e'], ['ep_strat', 'str', 'e'], ['ep_trans', 'trn', 'e'], ['ep_trans2', 'trn', 'e'], ['ep_strat2', 'str', 'e'],
+  ['ct_loose', 'lax', 't'], ['ct_dense_irr', 'dir', 't'], ['ct_dense_reg', 'drg', 't'], ['ct_reticular', 'ret', 't'], ['adipose', 'adi', 't'], ['adipose2', 'adi', 't'],
+  ['cart_hyal2', 'hya', 't'], ['cart_hyal', 'hya', 't'], ['cart_elast', 'ela', 't'], ['bone_ground', 'cmp', 't'], ['bone_osteon', 'cmp', 't'], ['bone_spongy', 'spg', 't'], ['ossif', 'gro', 't'], ['marrow', 'mar', 't'],
+  ['mu_skel_str', 'ske', 'm'], ['mu_skel_x2', 'ske', 'm'], ['mu_skel', 'ske', 'm'], ['mu_card', 'car', 'm'], ['mu_card_disc', 'car', 'm'], ['mu_smooth', 'smo', 'm'], ['mu_smooth_teased', 'smo', 'm'],
+  ['ne_motor', 'neu', 'n'], ['ne_cereb', 'cer', 'n'], ['ne_cereb2', 'cer', 'n'], ['ne_nerve', 'ner', 'n'], ['ne_ganglion', 'gan', 'n'],
+  ['sk_layers', 'skn', 'o'], ['sk_section', 'skn', 'o'], ['sk_granul', 'gra', 't'], ['va_artery', 'art', 'o'], ['lu_lung', 'lun', 'o'], ['lu_alv', 'lun', 'o'], ['tr_trachea2', 'tra', 'o'],
+  ['ki_corpuscle', 'kid', 'o'], ['ki_cortex', 'kid', 'o'], ['ki_medulla', 'kid', 'o'], ['li_liver', 'liv', 'o'], ['li_liver2', 'liv', 'o'], ['st_fundic', 'sto', 'o'], ['in_small', 'int', 'o'], ['in_small2', 'int', 'o'],
+  ['es_eso', 'eso', 'o'], ['th_thyroid', 'thy', 'o'], ['th_thyroid2', 'thy', 'o'], ['pa_islet', 'pan', 'o'], ['pa_islet2', 'pan', 'o'],
+  ['bl_neut', 'neut', 'b'], ['bl_eos', 'eos', 'b'], ['bl_baso', 'baso', 'b'], ['bl_mono', 'mono', 'b'], ['bl_lymph', 'lym', 'b']];
+let idg = null;
+function idNew(n) {
+  const order = shuffle(IDS).slice(0, n || 12);
+  idg = { order, k: 0, score: 0, a: null, opts: null, wrong: [] }; idOpts();
+}
+function idOpts() {
+  const it = idg.order[idg.k]; if (!it) return;
+  const same = shuffle(Object.keys(ANS).filter(a => a !== it[1] && IDS.some(x => x[1] === a && x[2] === it[2])));
+  const other = shuffle(Object.keys(ANS).filter(a => a !== it[1] && !same.includes(a)));
+  idg.opts = shuffle([it[1], ...same.concat(other).slice(0, 3)]); idg.a = null;
+}
+function idHTML() {
+  const best = store.get('idBest', null);
+  if (!idg) return `<div class="wrap"><div class="card" style="max-width:760px"><h2>${tabName('id')}</h2><p>${IT() ? `Ti mostro ${12} vetrini scelti a caso tra ${IDS.length}, senza nome: scegli il tessuto o l'organo. Dopo ogni risposta trovi la spiegazione e puoi aprire il vetrino nell'atlante.` : `I will show you ${12} slides picked at random from ${IDS.length}, unnamed: choose the tissue or organ. After each answer you get the explanation and can open the slide in the atlas.`}</p>${best != null ? `<p>${IT() ? 'Miglior risultato' : 'Best score'}: <b>${best}/12</b></p>` : ''}<button class="pri big" id="idStart">${IT() ? 'Inizia' : 'Start'}</button></div></div>`;
+  if (idg.k >= idg.order.length) { store.set('idBest', Math.max(best || 0, idg.score));
+    return `<div class="wrap"><div class="card" style="max-width:760px"><h2>${IT() ? 'Risultato' : 'Result'}: <span class="score">${idg.score}/${idg.order.length}</span></h2>${idg.wrong.length ? `<h3>${IT() ? 'Da rivedere' : 'To review'}</h3><div class="exs">${idg.wrong.map(k => `<button data-open="${k}"><img src="${TH(k)}" alt="">${esc(t(SL[k].n))}</button>`).join('')}</div>` : `<p>${IT() ? 'Tutto giusto: occhio da patologo!' : 'All correct: a pathologist\'s eye!'}</p>`}<button class="pri" id="idStart" style="margin-top:12px">${IT() ? 'Ancora' : 'Again'}</button></div></div>`; }
+  const it = idg.order[idg.k], s = SL[it[0]];
+  return `<div class="wrap"><div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr)">
+    <div class="card"><img class="idimg" src="${IMG(it[0])}" alt="?"><p class="small muted" style="margin:6px 0 0">${esc(t(ST[s.st]))} · ${s.m}</p></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><span class="muted">${idg.k + 1}/${idg.order.length}</span><span class="pill">${idg.score} ✓</span></div>
+      <div class="prog" style="margin:8px 0 12px"><i style="width:${idg.k / idg.order.length * 100}%"></i></div><h3>${IT() ? 'Che cos\'è?' : 'What is it?'}</h3>
+      ${idg.opts.map(o => `<button class="opt ${idg.a != null ? (o === it[1] ? 'good' : o === idg.a ? 'bad' : '') : ''}" data-ia="${o}">${esc(t(ANS[o]))}</button>`).join('')}
+      ${idg.a != null ? `<div class="fb"><b>${esc(t(s.n))}.</b> <span class="md">${md(t(s.d))}</span></div><div class="row" style="margin-top:10px"><button class="pri" id="idNext">${IT() ? 'Avanti →' : 'Next →'}</button><button data-open="${it[0]}">${IT() ? 'Apri nell\'atlante' : 'Open in atlas'}</button></div>` : ''}</div></div></div>`;
+}
+function idBind() {
+  const s = $('idStart'); if (s) s.onclick = () => { idNew(12); render(); };
+  document.querySelectorAll('[data-ia]').forEach(b => b.onclick = () => { if (idg.a != null) return; idg.a = b.dataset.ia; const it = idg.order[idg.k]; if (idg.a === it[1]) idg.score++; else idg.wrong.push(it[0]); render(); say(t(SL[it[0]].n)); });
+  const n = $('idNext'); if (n) n.onclick = () => { idg.k++; idOpts(); render(); };
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { setSlide(b.dataset.open); go('atlas'); });
+}
+APP.views.id = { html: idHTML, bind: idBind };
+
+/* ================================================================ CLASSIFICA GLI EPITELI */
+const EPIS = {
+  'simple.squam': { n: ['Pavimentoso semplice', 'Simple squamous'], w: ['Alveoli, endotelio di vasi e cuore, mesotelio di pleura, pericardio e peritoneo, capsula di Bowman', 'Alveoli, endothelium of vessels and heart, mesothelium of pleura, pericardium and peritoneum, Bowman\'s capsule'], f: ['Scambi rapidi per diffusione e filtrazione; superfici lisce che scorrono', 'Rapid exchange by diffusion and filtration; smooth gliding surfaces'], nu: ['Edema polmonare e versamenti passano da qui: è sottile e fragile.', 'Pulmonary oedema and effusions pass through here: it is thin and fragile.'], ex: ['ep_squam', 'lu_lung'] },
+  'simple.cub': { n: ['Cubico semplice', 'Simple cuboidal'], w: ['Tubuli renali, dotti delle ghiandole, follicoli tiroidei, superficie dell\'ovaio', 'Kidney tubules, gland ducts, thyroid follicles, ovarian surface'], f: ['Secrezione e assorbimento', 'Secretion and absorption'], nu: ['Necrosi tubulare acuta nello shock e con farmaci nefrotossici: controlla la diuresi oraria.', 'Acute tubular necrosis in shock and with nephrotoxic drugs: monitor hourly urine output.'], ex: ['ep_cub', 'ep_cub2', 'th_thyroid2'] },
+  'simple.col': { n: ['Cilindrico semplice', 'Simple columnar'], w: ['Stomaco, intestino tenue e crasso, colecisti, tube uterine (ciliato)', 'Stomach, small and large intestine, gallbladder, uterine tubes (ciliated)'], f: ['Assorbimento (microvilli) e secrezione di muco (caliciformi)', 'Absorption (microvilli) and mucus secretion (goblet cells)'], nu: ['Si rinnova in pochi giorni: chemio e radioterapia danno mucosite e diarrea.', 'It renews within days: chemo and radiotherapy cause mucositis and diarrhoea.'], ex: ['ep_col', 'ep_col2', 'st_foveolar', 'in_small'] },
+  'strat.squam': { n: ['Pavimentoso pluristratificato non cheratinizzato', 'Non-keratinised stratified squamous'], w: ['Bocca, esofago, vagina, esocervice, cornea', 'Mouth, oesophagus, vagina, ectocervix, cornea'], f: ['Protezione dall\'attrito in superfici umide', 'Protection from friction on moist surfaces'], nu: ['Igiene orale nei pazienti fragili: la mucosa lesa è una porta per le infezioni. Pap test: si raccolgono cellule di questo epitelio.', 'Oral care in frail patients: damaged mucosa is a gateway for infection. Pap test: cells of this epithelium are collected.'], ex: ['ep_strat', 'ep_strat2', 'es_eso'] },
+  'strat.squam.k': { n: ['Pavimentoso pluristratificato cheratinizzato', 'Keratinised stratified squamous'], w: ['Epidermide della cute', 'Epidermis of the skin'], f: ['Barriera contro acqua, germi, raggi UV e traumi', 'Barrier against water, germs, UV light and trauma'], nu: ['La macerazione da incontinenza ammorbidisce lo strato corneo e favorisce le lesioni: pelle pulita, asciutta, protetta.', 'Maceration from incontinence softens the horny layer and favours injury: keep skin clean, dry, protected.'], ex: ['sk_layers', 'sk_thick', 'sk_epi_derm'] },
+  'strat.cub': { n: ['Cubico pluristratificato', 'Stratified cuboidal'], w: ['Dotti delle ghiandole sudoripare e salivari più grandi (raro)', 'Ducts of sweat glands and larger salivary glands (rare)'], f: ['Protezione dei dotti', 'Protection of ducts'], nu: ['Raro: basta sapere che esiste.', 'Rare: enough to know it exists.'], ex: ['sk_glands'] },
+  'strat.col': { n: ['Cilindrico pluristratificato', 'Stratified columnar'], w: ['Uretra maschile, congiuntiva, grandi dotti (raro)', 'Male urethra, conjunctiva, large ducts (rare)'], f: ['Protezione e secrezione', 'Protection and secretion'], nu: ['Nell\'uretra maschile: inserisci il catetere con lubrificante abbondante e senza forzare.', 'In the male urethra: insert catheters with plenty of lubricant and without force.'], ex: [] },
+  'pseudo.col': { n: ['Pseudostratificato cilindrico ciliato', 'Pseudostratified ciliated columnar'], w: ['Cavità nasali, trachea, bronchi', 'Nasal cavity, trachea, bronchi'], f: ['Clearance mucociliare: il muco intrappola, le ciglia spingono verso la gola', 'Mucociliary clearance: mucus traps, cilia push towards the throat'], nu: ['Umidifica i gas nei pazienti intubati o tracheostomizzati; il fumo paralizza le ciglia.', 'Humidify gases in intubated or tracheostomy patients; smoke paralyses the cilia.'], ex: ['ep_pseudo', 'ep_pseudo2', 'tr_trachea'] },
+  'trans.cub': { n: ['Di transizione (urotelio)', 'Transitional (urothelium)'], w: ['Calici e pelvi renali, ureteri, vescica, prima parte dell\'uretra', 'Renal calyces and pelvis, ureters, bladder, proximal urethra'], f: ['Si distende con il riempimento e resta impermeabile all\'urina', 'It stretches as the bladder fills and stays impermeable to urine'], nu: ['Il catetere a permanenza lo irrita: tecnica asettica, fissaggio, rimozione appena possibile.', 'Indwelling catheters irritate it: aseptic technique, secure fixing, removal as soon as possible.'], ex: ['ep_trans', 'ep_trans2', 'bl_bladder'] }
+};
+function epiKey() { if (S.lay === 'pseudo') return 'pseudo.col'; if (S.lay === 'trans') return 'trans.cub'; return S.lay + '.' + S.shape + (S.lay === 'strat' && S.shape === 'squam' && S.ker ? '.k' : ''); }
+function epiSVG() {
+  const W = 560, H = 300, base = 210, lay = S.lay, sh = S.shape;
+  let g = `<rect x="0" y="${base}" width="${W}" height="${H - base}" fill="#5a2f3e"/><line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#f2c66d" stroke-width="3"/>`;
+  for (let i = 0; i < 26; i++) { const x = (i * 97) % W, y = base + 20 + (i * 53) % 70; g += `<path d="M${x} ${y} q 20 -8 40 0" stroke="#d79aa9" stroke-width="2" fill="none" opacity=".6"/>`; }
+  g += `<ellipse cx="300" cy="${base + 55}" rx="26" ry="14" fill="#2a0d14" stroke="#e0606a" stroke-width="3"/><circle cx="292" cy="${base + 55}" r="5" fill="#e0606a"/><circle cx="306" cy="${base + 52}" r="5" fill="#e0606a"/>`;
+  const cell = (x, y, w, h, nr, ny, col) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${col || '#e7a6c2'}" stroke="#7a3d62" stroke-width="1.5"/>` + (nr ? `<ellipse cx="${x + w / 2}" cy="${y + (ny || h / 2)}" rx="${nr[0]}" ry="${nr[1]}" fill="#4b2a7a"/>` : '');
+  const H1 = { squam: 16, cub: 46, col: 96 }[sh];
+  if (lay === 'simple') { const w = { squam: 92, cub: 46, col: 34 }[sh]; for (let x = 0; x < W; x += w) g += cell(x, base - H1, w, H1, sh === 'squam' ? [16, 5] : sh === 'cub' ? [11, 11] : [8, 14], sh === 'col' ? H1 * .72 : H1 / 2);
+    if (sh === 'col') { for (let x = 0; x < W; x += 34) g += `<path d="M${x + 3} ${base - H1} v-6 M${x + 9} ${base - H1} v-6 M${x + 15} ${base - H1} v-6 M${x + 21} ${base - H1} v-6 M${x + 27} ${base - H1} v-6" stroke="#f0c6dc" stroke-width="1.4"/>`; g += cell(4 * 34, base - H1, 34, H1, [7, 9], H1 * .85, '#cfd8e8') + `<ellipse cx="${4 * 34 + 17}" cy="${base - H1 + 30}" rx="13" ry="26" fill="#f4f6fb"/>`; } }
+  else if (lay === 'strat') { const rows = 6; let y = base; for (let r = 0; r < rows; r++) { const top = r === rows - 1; const hh = r === 0 ? 30 : top ? H1 > 40 ? H1 * .55 : 12 : 26 - r * 2; const w = r === 0 ? 30 : top ? (sh === 'squam' ? 90 : 40) : 36 + r * 8; const off = (r % 2) * w / 2;
+      for (let x = -off; x < W; x += w) g += cell(x, y - hh, w, hh, top && sh === 'squam' ? [14, 3] : [Math.min(9, w / 4), Math.min(8, hh / 3)], hh / 2, r === 0 ? '#c780ad' : '#e7a6c2'); y -= hh; }
+    if (sh === 'squam' && S.ker) { for (let i = 0; i < 5; i++) { y -= 7; g += `<rect x="0" y="${y}" width="${W}" height="7" fill="${i % 2 ? '#f7d9a8' : '#efcf9a'}" stroke="#b88f5a" stroke-width=".8"/>`; } g += `<text x="${W - 8}" y="${y - 6}" text-anchor="end">${IT() ? 'strato corneo (cheratina)' : 'stratum corneum (keratin)'}</text>`; } }
+  else if (lay === 'pseudo') { for (let x = 0, i = 0; x < W; x += 26, i++) { const tall = i % 3 !== 1; if (tall) { g += cell(x, base - 110, 26, 110, [7, 11], [80, 40, 60][i % 3], i % 5 === 4 ? '#cfd8e8' : '#e7a6c2'); if (i % 5 === 4) g += `<ellipse cx="${x + 13}" cy="${base - 82}" rx="10" ry="22" fill="#f4f6fb"/>`; else for (let c = 0; c < 5; c++) g += `<line x1="${x + 3 + c * 5}" y1="${base - 110}" x2="${x + 3 + c * 5 + 2}" y2="${base - 124}" stroke="#f0c6dc" stroke-width="1.6"/>`; } else g += cell(x, base - 34, 26, 34, [7, 8], 18, '#c780ad'); } }
+  else if (lay === 'trans') { let y = base; for (let r = 0; r < 4; r++) { const top = r === 3, hh = top ? 34 : 28, w = top ? 92 : 40 + r * 6, off = (r % 2) * w / 2; for (let x = -off; x < W; x += w) g += `<rect x="${x}" y="${y - hh}" width="${w}" height="${hh}" rx="${top ? 16 : 8}" fill="${top ? '#f0b8d2' : '#e7a6c2'}" stroke="#7a3d62" stroke-width="1.5"/><ellipse cx="${x + w / 2 - (top ? 14 : 0)}" cy="${y - hh / 2}" rx="7" ry="7" fill="#4b2a7a"/>` + (top ? `<ellipse cx="${x + w / 2 + 14}" cy="${y - hh / 2}" rx="7" ry="7" fill="#4b2a7a"/>` : ''); y -= hh; } }
+  g += `<text x="8" y="${base + 18}">${IT() ? 'membrana basale' : 'basement membrane'}</text><text x="8" y="${H - 12}">${IT() ? 'connettivo con capillare (l\'epitelio non ha vasi)' : 'connective tissue with capillary (epithelium has no vessels)'}</text><text x="8" y="20" fill="#9aa6ae">${IT() ? 'lume / superficie libera' : 'lumen / free surface'}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="${esc(t(EPIS[epiKey()].n))}">${g}</svg>`;
+}
+function epiHTML() {
+  const e = EPIS[epiKey()], dis = S.lay === 'pseudo' || S.lay === 'trans';
+  const L = [['simple', ['Semplice (1 strato)', 'Simple (1 layer)']], ['strat', ['Pluristratificato', 'Stratified']], ['pseudo', ['Pseudostratificato', 'Pseudostratified']], ['trans', ['Di transizione', 'Transitional']]];
+  const F = [['squam', ['Pavimentoso (piatto)', 'Squamous (flat)']], ['cub', ['Cubico', 'Cuboidal']], ['col', ['Cilindrico (alto)', 'Columnar (tall)']]];
+  return `<div class="wrap"><h2>${tabName('epi')}</h2><p class="muted" style="max-width:60em">${IT() ? 'Il nome di un epitelio è fatto di due parole: quanti strati ci sono e che forma hanno le cellule della superficie. Scegli e guarda come cambia.' : 'An epithelium\'s name is made of two words: how many layers and the shape of the surface cells. Choose and watch it change.'}</p>
+  <div class="epl"><div class="card">${epiSVG()}
+    <h3 style="margin-top:12px">${IT() ? 'Strati' : 'Layers'}</h3><div class="seg">${L.map(([k, n]) => `<button class="${S.lay === k ? 'on' : ''}" data-lay="${k}">${esc(t(n))}</button>`).join('')}</div>
+    <h3>${IT() ? 'Forma delle cellule in superficie' : 'Shape of surface cells'}</h3><div class="seg">${F.map(([k, n]) => `<button class="${S.shape === k ? 'on' : ''}" data-shape="${k}" ${dis ? 'disabled' : ''}>${esc(t(n))}</button>`).join('')}</div>
+    ${S.lay === 'strat' && S.shape === 'squam' ? `<label class="chk"><input type="checkbox" id="ker" ${S.ker ? 'checked' : ''}> ${IT() ? 'Con strato corneo di cheratina (cute)' : 'With a keratin horny layer (skin)'}</label>` : ''}</div>
+  <div class="card"><h2>${esc(t(e.n))}</h2><p><b>${IT() ? 'Dove' : 'Where'}:</b> ${esc(t(e.w))}</p><p><b>${IT() ? 'A che cosa serve' : 'What it does'}:</b> ${esc(t(e.f))}</p><div class="nurse"><h5>🩺 ${IT() ? 'In reparto' : 'On the ward'}</h5>${esc(t(e.nu))}</div>
+    ${e.ex.length ? `<h3>${IT() ? 'Al microscopio' : 'Under the microscope'}</h3><div class="exs">${e.ex.map(k => `<button data-open="${k}"><img src="${TH(k)}" alt="">${esc(t(SL[k].n))}</button>`).join('')}</div>` : `<p class="small muted">${IT() ? 'Nessuna foto di questo epitelio raro nell\'atlante.' : 'No photo of this rare epithelium in the atlas.'}</p>`}</div></div></div>`;
+}
+function epiBind() {
+  document.querySelectorAll('[data-lay]').forEach(b => b.onclick = () => { APP.action('lay', b.dataset.lay); render(); });
+  document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => { APP.action('shape', b.dataset.shape); render(); });
+  const k = $('ker'); if (k) k.onchange = () => { S.ker = k.checked ? 1 : 0; render(); };
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { setSlide(b.dataset.open); go('atlas'); });
+}
+APP.views.epi = { html: epiHTML, bind: epiBind };
+
+/* ================================================================ FORMULA LEUCOCITARIA */
+const WBC = [
+  { id: 'neut', k: 'bl_neut', n: ['Neutrofilo', 'Neutrophil'], r: [40, 75], key: '1', d: ['Nucleo a 3–5 lobi, granuli fini rosati', 'Nucleus with 3–5 lobes, fine pinkish granules'] },
+  { id: 'band', k: 'bl_band', n: ['Neutrofilo a banda', 'Band neutrophil'], r: [0, 5], key: '2', d: ['Nucleo a bastoncello non segmentato', 'Rod-shaped unsegmented nucleus'] },
+  { id: 'lymph', k: 'bl_lymph', n: ['Linfocita', 'Lymphocyte'], r: [20, 45], key: '3', d: ['Piccolo, quasi tutto nucleo', 'Small, almost all nucleus'] },
+  { id: 'mono', k: 'bl_mono', n: ['Monocita', 'Monocyte'], r: [2, 10], key: '4', d: ['Grande, nucleo a fagiolo, citoplasma grigio', 'Large, bean-shaped nucleus, grey cytoplasm'] },
+  { id: 'eos', k: 'bl_eos', n: ['Eosinofilo', 'Eosinophil'], r: [1, 4], key: '5', d: ['Due lobi, grossi granuli arancioni', 'Two lobes, large orange granules'] },
+  { id: 'baso', k: 'bl_baso', n: ['Basofilo', 'Basophil'], r: [0, 1], key: '6', d: ['Granuli viola-neri che coprono il nucleo', 'Purple-black granules covering the nucleus'] }
+];
+const SCEN = [
+  { id: 'norm', n: ['Controllo di routine', 'Routine check'], p: { neut: 58, band: 2, lymph: 30, mono: 6, eos: 3, baso: 1 }, wbc: 7200,
+    f: ['Formula nella norma: nessuna popolazione fuori dai limiti.', 'Normal count: no population out of range.'] },
+  { id: 'bact', n: ['Febbre alta e brividi dopo intervento addominale', 'High fever and rigors after abdominal surgery'], p: { neut: 72, band: 14, lymph: 8, mono: 5, eos: 1, baso: 0 }, wbc: 18500,
+    f: ['*Neutrofilia con deviazione a sinistra* (tanti neutrofili a banda): quadro da infezione batterica grave. Con febbre, tachicardia e ipotensione pensa alla sepsi: emocolture e avviso immediato.', '*Neutrophilia with left shift* (many band forms): picture of severe bacterial infection. With fever, tachycardia and hypotension think sepsis: blood cultures and immediate escalation.'] },
+  { id: 'viral', n: ['Ragazzo con mal di gola, febbre e linfonodi gonfi', 'Young man with sore throat, fever and swollen nodes'], p: { neut: 30, band: 1, lymph: 58, mono: 9, eos: 2, baso: 0 }, wbc: 11000,
+    f: ['*Linfocitosi*: tipica delle infezioni virali, per esempio la mononucleosi. Spesso con linfociti «attivati», più grandi.', '*Lymphocytosis*: typical of viral infections such as mononucleosis. Often with larger "activated" lymphocytes.'] },
+  { id: 'allerg', n: ['Asma e rinite stagionale', 'Asthma and seasonal rhinitis'], p: { neut: 50, band: 1, lymph: 30, mono: 5, eos: 13, baso: 1 }, wbc: 8300,
+    f: ['*Eosinofilia*: allergie, asma, parassitosi o reazione a farmaci. Chiedi di viaggi, nuovi farmaci ed eruzioni cutanee.', '*Eosinophilia*: allergy, asthma, parasites or drug reaction. Ask about travel, new drugs and rashes.'] }
+];
+let fc = null;
+function fcNew(sid) {
+  const sc = SCEN.find(s => s.id === sid) || SCEN[Math.floor(Math.random() * SCEN.length)];
+  const deck = []; const tot = 25; const ks = Object.keys(sc.p);
+  ks.forEach(k => { const n = Math.round(sc.p[k] * tot / 100); for (let i = 0; i < n; i++) deck.push(k); });
+  while (deck.length < tot) deck.push('neut'); while (deck.length > tot) deck.splice(deck.indexOf('neut'), 1);
+  fc = { sc: sc.id, deck: shuffle(deck).map(k => ({ k, rot: Math.floor(Math.random() * 4) * 90, fl: Math.random() < .5 })), i: 0, ans: [], fb: null };
+}
+const cellStyle = (k, rot, fl) => { const w = WBC.find(x => x.id === k), p = pinsOf(w.k).find(q => q[0] === k) || [0, .5, .5], cr = CREDITS[w.k];
+  const z = { neut: 3.2, band: 3, lymph: 6, mono: 5, eos: 2.6, baso: 4.5 }[k]; const bw = z * 100, bh = z * 100 * cr.h / cr.w;
+  const px = p[1] * bw - 50, py = p[2] * bh - 50;
+  return `background-image:url(${IMG(w.k)});background-size:${bw}% ${bh}%;background-position:${px / (bw - 100) * 100}% ${py / (bh - 100) * 100}%;transform:rotate(${rot || 0}deg) scaleX(${fl ? -1 : 1})`; };
+function bloodHTML() {
+  const ref = `<div class="card" style="margin-top:14px"><h3>${IT() ? 'Le sei cellule da riconoscere' : 'The six cells to recognise'}</h3><div class="refg">${WBC.map(w => `<figure data-open="${w.k}"><div class="cb" style="${cellStyle(w.id)}"></div><figcaption><b>${esc(t(w.n))}</b><br>${esc(t(w.d))}<br><span class="muted">${w.r[0]}–${w.r[1]} %</span></figcaption></figure>`).join('')}</div></div>`;
+  if (!fc) return `<div class="wrap"><h2>${tabName('blood')}</h2><div class="card" style="max-width:820px"><p>${IT() ? 'In laboratorio il tecnico scorre lo striscio e classifica 100 globuli bianchi uno per uno: le percentuali formano la *formula leucocitaria*. Qui ne classifichi 25, poi leggi il risultato come al reparto.' : 'In the lab the technician scans the smear and classifies 100 white cells one by one: the percentages form the *differential count*. Here you classify 25, then read the result as on the ward.'}</p>
+    <h3>${IT() ? 'Scegli un paziente' : 'Choose a patient'}</h3>${SCEN.map(s => `<button class="opt" data-sc="${s.id}">${esc(t(s.n))}</button>`).join('')}<button class="opt" data-sc="rnd">🎲 ${IT() ? 'Paziente a sorpresa' : 'Surprise patient'}</button></div>${ref}</div>`;
+  const sc = SCEN.find(s => s.id === fc.sc);
+  if (fc.i >= fc.deck.length) {
+    const cnt = {}; WBC.forEach(w => cnt[w.id] = 0); fc.ans.forEach(a => cnt[a]++); const N = fc.deck.length;
+    const right = fc.deck.filter((d, i) => fc.ans[i] === d.k).length;
+    const tr = {}; WBC.forEach(w => tr[w.id] = 0); fc.deck.forEach(d => tr[d.k]++);
+    const best = store.get('fcBest', 0); if (right > best) store.set('fcBest', right);
+    const row = w => { const pc = cnt[w.id] / N * 100, abs = Math.round(sc.wbc * pc / 100), cls = pc > w.r[1] ? 'hi' : pc < w.r[0] ? 'lo' : 'okv';
+      return `<tr><td>${esc(t(w.n))}</td><td class="v">${cnt[w.id]}</td><td class="v ${cls}">${pc.toFixed(0)} %</td><td class="v">${abs}</td><td class="muted">${w.r[0]}–${w.r[1]} %</td><td class="muted">${Math.round(tr[w.id] / N * 100)} %</td></tr>`; };
+    return `<div class="wrap"><h2>${tabName('blood')} · ${esc(t(sc.n))}</h2><div class="grid g2"><div class="card"><p>${IT() ? 'Cellule riconosciute correttamente' : 'Cells correctly identified'}: <span class="score">${right}/${N}</span></p>
+      <table class="t ftab"><tr><th>${IT() ? 'Cellula' : 'Cell'}</th><th>n</th><th>%</th><th>/mm³</th><th>${IT() ? 'Normale' : 'Normal'}</th><th>${IT() ? 'Vero' : 'True'}</th></tr>${WBC.map(row).join('')}</table>
+      <p class="small muted">${IT() ? 'Leucociti totali' : 'Total white cells'}: ${sc.wbc}/mm³ · ${IT() ? 'il valore assoluto = percentuale × totale' : 'absolute value = percentage × total'}</p></div>
+      <div class="card"><h3>${IT() ? 'Interpretazione' : 'Interpretation'}</h3><p class="md">${md(t(sc.f))}</p>${sc.wbc > 10000 ? `<p class="hi">${IT() ? 'Leucocitosi' : 'Leukocytosis'}: ${sc.wbc}/mm³</p>` : ''}<div class="row"><button class="pri" id="fcAgain">${IT() ? 'Un altro paziente' : 'Another patient'}</button></div></div></div>${ref}</div>`;
+  }
+  const d = fc.deck[fc.i];
+  return `<div class="wrap"><h2>${tabName('blood')} · ${esc(t(sc.n))}</h2><div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(280px,1fr)">
+    <div class="card"><div class="row" style="justify-content:space-between"><span class="muted">${IT() ? 'Cellula' : 'Cell'} ${fc.i + 1}/${fc.deck.length}</span><span class="pill">${fc.ans.filter((a, i) => a === fc.deck[i].k).length} ✓</span></div>
+      <div class="prog" style="margin:8px 0"><i style="width:${fc.i / fc.deck.length * 100}%"></i></div><div class="cellbox" style="${cellStyle(d.k, d.rot, d.fl)}"></div>
+      ${fc.fb ? `<div class="msg ${fc.fb[0]}">${fc.fb[1]}</div>` : ''}</div>
+    <div class="card"><h3>${IT() ? 'Che globulo bianco è?' : 'Which white cell is it?'}</h3><div class="wbtn">${WBC.map(w => `<button data-w="${w.id}">${esc(t(w.n))}<kbd>${w.key}</kbd></button>`).join('')}</div>
+      <p class="small muted" style="margin-top:10px">${IT() ? 'Puoi usare i tasti da 1 a 6.' : 'You can use keys 1 to 6.'}</p></div></div>${ref}</div>`;
+}
+function bloodBind() {
+  document.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => { fcNew(b.dataset.sc); render(); });
+  const pick = id => { if (!fc || fc.i >= fc.deck.length) return; const d = fc.deck[fc.i]; fc.ans.push(id); const ok = id === d.k; const w = WBC.find(x => x.id === d.k);
+    fc.fb = ok ? ['ok', '✓ ' + t(w.n)] : ['no', `✗ ${IT() ? 'Era un' : 'It was a'} <b>${esc(t(w.n))}</b>: ${esc(t(w.d))}`]; fc.i++; render(); };
+  document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => pick(b.dataset.w));
+  const a = $('fcAgain'); if (a) a.onclick = () => { fc = null; render(); };
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { setSlide(b.dataset.open); go('atlas'); });
+  document.onkeydown = e => { if (tab !== 'blood' || !fc) return; const w = WBC.find(x => x.key === e.key); if (w) pick(w.id); };
+}
+APP.views.blood = { html: bloodHTML, bind: bloodBind };
+
+/* ================================================================ CUTE E INIEZIONI */
+const INJ = {
+  id: { n: ['Intradermica', 'Intradermal'], ang: 12, nlen: 10, tgt: 'derm', ins: 2.5,
+    t: ['Nel *derma*, poco sotto l\'epidermide. Ago 25–27 G, 10 mm, smusso verso l\'alto, angolo 10–15°. Volume 0,1 mL: deve comparire un *pomfo* a buccia d\'arancia. Non massaggiare. Usi: Mantoux, test allergologici, anestesia locale.', 'Into the *dermis*, just below the epidermis. Needle 25–27 G, 10 mm, bevel up, 10–15° angle. Volume 0.1 mL: an orange-peel *bleb* must appear. Do not massage. Uses: Mantoux, allergy tests, local anaesthesia.'] },
+  sc: { n: ['Sottocutanea', 'Subcutaneous'], ang: 90, nlen: 6, tgt: 'hypo', ins: 6,
+    t: ['Nell\'*ipoderma*. Ago corto (4–8 mm) a 90°, oppure a 45° o con la plica se il grasso è sottile o l\'ago è lungo. Volume fino a 1–2 mL. Sedi: addome a 5 cm dall\'ombelico, coscia, braccio. Insulina ed eparine: niente aspirazione, niente massaggio, *rotazione delle sedi*.', 'Into the *hypodermis*. Short needle (4–8 mm) at 90°, or at 45° or with a pinch if the fat is thin or the needle long. Volume up to 1–2 mL. Sites: abdomen 5 cm from the navel, thigh, arm. Insulin and heparins: no aspiration, no massage, *site rotation*.'] },
+  im: { n: ['Intramuscolare', 'Intramuscular'], ang: 90, nlen: 25, tgt: 'musc', ins: 25,
+    t: ['Nel *muscolo*, a 90°. Ago 21–23 G, 25–38 mm secondo la corporatura. Sedi: ventrogluteo (preferito, fino a 3 mL), deltoide (fino a 1 mL), vasto laterale. Tecnica a Z per i farmaci irritanti. L\'ago deve superare tutto l\'ipoderma: nell\'obeso serve più lungo.', 'Into *muscle*, at 90°. Needle 21–23 G, 25–38 mm according to build. Sites: ventrogluteal (preferred, up to 3 mL), deltoid (up to 1 mL), vastus lateralis. Z-track for irritant drugs. The needle must cross the whole hypodermis: in obesity it must be longer.'] }
+};
+function injPreset(v) { const p = INJ[v]; if (!p) return; S.ang = p.ang; S.nlen = p.nlen; if (v === 'im' && S.fat > 30) S.nlen = 38; }
+const PH = [
+  { n: ['Emostasi', 'Haemostasis'], tm: ['minuti', 'minutes'], d: ['I vasi si contraggono, le piastrine aderiscono e si forma il coagulo di fibrina: la prima medicazione della ferita.', 'Vessels constrict, platelets stick and a fibrin clot forms: the wound\'s first dressing.'], k: 'bl_plt' },
+  { n: ['Infiammazione', 'Inflammation'], tm: ['1–4 giorni', '1–4 days'], d: ['Arrivano i neutrofili, poi i macrofagi che ripuliscono e richiamano i fibroblasti. Rossore, calore, gonfiore e dolore sono normali; pus, febbre e dolore crescente no.', 'Neutrophils arrive, then macrophages that clean up and recruit fibroblasts. Redness, warmth, swelling and pain are normal; pus, fever and worsening pain are not.'], k: 'bl_neut' },
+  { n: ['Proliferazione', 'Proliferation'], tm: ['4–21 giorni', '4–21 days'], d: ['Il *tessuto di granulazione* riempie la ferita: nuovi capillari e fibroblasti che producono collagene; i bordi si contraggono e l\'epitelio scivola dai margini. Serve ambiente umido.', '*Granulation tissue* fills the wound: new capillaries and fibroblasts making collagen; edges contract and epithelium slides in from the margins. It needs a moist environment.'], k: 'sk_granul' },
+  { n: ['Rimodellamento', 'Remodelling'], tm: ['3 settimane – 1 anno', '3 weeks – 1 year'], d: ['Il collagene si riorganizza lungo le linee di tensione; la cicatrice schiarisce. Raggiunge al massimo circa l\'80 % della resistenza della cute sana: proteggila dalla pressione.', 'Collagen reorganises along lines of tension; the scar fades. It reaches at most about 80 % of the strength of healthy skin: protect it from pressure.'], k: 'ct_dense_irr' }
+];
+function skinGeom() { const L = [['corn', .02, '#f2d7a0'], ['epi', .1, '#e8a6c0'], ['papd', .3, '#f0bfc6'], ['retd', 1.8, '#d9909e'], ['hypo', S.fat, '#f3e3a1'], ['fasc', .4, '#d8d0c4'], ['musc', 40, '#b8505a']];
+  /* spessori in mm, scala verticale adattata */
+  let y = 40; const tot = L.reduce((s, l) => s + l[1], 0) - 25, sc = 250 / tot; return L.map(([id, mm, c]) => { const h = id === 'musc' ? 380 - y : Math.max(id === 'corn' ? 4 : id === 'epi' ? 9 : id === 'papd' ? 14 : 8, mm * sc); const o = { id, y, h, c, mm }; y += h; return o; }); }
+function tipLayer() {
+  const G = skinGeom(), depthMm = S.nlen * Math.sin(S.ang * Math.PI / 180) * .92;
+  let acc = 0; for (const l of G) { acc += l.mm; if (depthMm <= acc) return [l.id, depthMm]; } return ['musc', depthMm]; }
+const LN = { corn: ['strato corneo', 'stratum corneum'], epi: ['epidermide', 'epidermis'], papd: ['derma papillare', 'papillary dermis'], retd: ['derma reticolare', 'reticular dermis'], hypo: ['ipoderma (grasso)', 'hypodermis (fat)'], fasc: ['fascia', 'fascia'], musc: ['muscolo', 'muscle'] };
+function skinSVG() {
+  const G = skinGeom(), W = 560, x0 = 300; let g = '';
+  G.forEach(l => { g += `<rect x="0" y="${l.y}" width="${W}" height="${l.h}" fill="${l.c}"/>`; if (l.id === 'musc') for (let k = l.y + 8; k < l.y + l.h; k += 9) g += `<line x1="0" y1="${k}" x2="${W}" y2="${k}" stroke="#8e3540" stroke-width="1"/>`;
+    if (l.id === 'hypo') for (let i = 0; i < 40; i++) { const cx = (i * 61) % W, cy = l.y + 6 + (i * 37) % Math.max(6, l.h - 12); g += `<circle cx="${cx}" cy="${cy}" r="${Math.min(9, l.h / 3)}" fill="none" stroke="#c9b468" stroke-width="1"/>`; }
+    if (l.h > 14) g += `<text x="${W - 6}" y="${l.y + l.h / 2 + 4}" text-anchor="end" style="font-weight:600;fill:#1a1012">${esc(t(LN[l.id]))}${l.id === 'musc' ? '' : ' · ' + l.mm.toFixed(1) + ' mm'}</text>`; });
+  /* capillari nel derma papillare e un nervo nella fascia */
+  const pd = G.find(l => l.id === 'papd'), rd = G.find(l => l.id === 'retd'); for (let i = 0; i < 8; i++) g += `<path d="M${30 + i * 70} ${rd.y + rd.h * .6} q 8 ${-rd.h * .5} 0 ${-(rd.h * .6 + pd.h * .6)} q -8 -4 -16 0" stroke="#c0283a" stroke-width="2" fill="none"/>`;
+  if (S.inj === 'heal') return `<svg viewBox="0 0 ${W} 380" class="fig">${g}</svg>`;
+  /* ago */
+  const top = G[0].y, a = S.ang * Math.PI / 180;
+  const hub = [x0 - Math.cos(a) * 60, top - Math.sin(a) * 60];
+  /* la profondità in pixel segue i mm reali degli strati: ricostruisco y con la geometria */
+  const [lay, dmm] = tipLayer(); let acc = 0, ypx = top; for (const l of G) { if (dmm <= acc + l.mm) { ypx = l.y + (dmm - acc) / l.mm * l.h; break; } acc += l.mm; ypx = l.y + l.h; }
+  const tx = x0 + (ypx - top) / Math.tan(Math.max(a, .05));
+  g += `<line x1="${hub[0]}" y1="${hub[1]}" x2="${tx}" y2="${ypx}" stroke="#dfe6ea" stroke-width="3"/><rect x="${hub[0] - 46 * Math.cos(a) - 9}" y="${hub[1] - 46 * Math.sin(a) - 9}" width="18" height="18" transform="rotate(${S.ang} ${hub[0] - 46 * Math.cos(a)} ${hub[1] - 46 * Math.sin(a)})" fill="#6fb6ff"/>`;
+  g += `<line x1="${hub[0]}" y1="${hub[1]}" x2="${hub[0] - 46 * Math.cos(a)}" y2="${hub[1] - 46 * Math.sin(a)}" stroke="#9fd0ff" stroke-width="10" stroke-linecap="round"/>`;
+  g += `<ellipse cx="${tx}" cy="${ypx}" rx="${lay === 'musc' ? 22 : lay === 'hypo' ? 18 : 12}" ry="${lay === 'papd' || lay === 'retd' ? 7 : 11}" fill="#6fb6ff99" stroke="#6fb6ff"/>`;
+  if (S.inj === 'id' && (lay === 'papd' || lay === 'retd')) g += `<path d="M${tx - 30} ${top} q 30 -16 60 0" fill="#f0bfc6" stroke="#b56b7c"/>`;
+  return `<svg viewBox="0 0 ${W} 380" class="fig" role="img" aria-label="${esc(t(LN[lay]))}">${g}<text x="8" y="22" fill="#e8e3d8">${IT() ? 'La punta finisce nel' : 'The tip ends in the'}: ${esc(t(LN[lay]))} (${dmm.toFixed(1)} mm)</text></svg>`;
+}
+function skinHTML() {
+  const tabs = [['id', INJ.id.n], ['sc', INJ.sc.n], ['im', INJ.im.n], ['heal', ['Guarigione delle ferite', 'Wound healing']]];
+  const head = `<div class="seg">${tabs.map(([k, n]) => `<button class="${S.inj === k ? 'on' : ''}" data-inj="${k}">${esc(t(n))}</button>`).join('')}</div>`;
+  if (S.inj === 'heal') { const p = PH[S.ph];
+    return `<div class="wrap"><h2>${tabName('skin')}</h2>${head}<div class="skl"><div class="card"><div class="phase">${PH.map((q, i) => `<button class="${i === S.ph ? 'on' : ''}" data-ph="${i}">${i + 1}. ${esc(t(q.n))}<br><span class="small">${esc(t(q.tm))}</span></button>`).join('')}</div>
+      <img src="${IMG(p.k)}" alt="" style="width:100%;border-radius:10px;border:1px solid var(--line)" data-open="${p.k}"><p class="small muted">${esc(t(SL[p.k].n))} — ${IT() ? 'tocca per aprire nell\'atlante' : 'tap to open in the atlas'}</p></div>
+      <div class="card"><h2>${esc(t(p.n))} <span class="pill">${esc(t(p.tm))}</span></h2><p class="md">${md(t(p.d))}</p>
+      <div class="nurse"><h5>🩺 ${IT() ? 'Che cosa aiuta' : 'What helps'}</h5>${IT() ? 'Ambiente umido, scarico della pressione, proteine, vitamina C e zinco, glicemia controllata, niente fumo. Ostacolano: ischemia, infezione, cortisonici, malnutrizione, garze secche.' : 'Moist environment, off-loading, protein, vitamin C and zinc, glucose control, no smoking. Hinder: ischaemia, infection, steroids, malnutrition, dry gauze.'}</div></div></div></div>`; }
+  const p = INJ[S.inj], [lay] = tipLayer(); const ok = lay === p.tgt || (p.tgt === 'derm' && (lay === 'papd' || lay === 'retd'));
+  const verdict = ok ? `<div class="verdict msg ok">✓ ${IT() ? 'Strato giusto per questa iniezione' : 'Right layer for this injection'}</div>` : `<div class="verdict msg no">✗ ${IT() ? 'La punta è nel' : 'The tip is in the'} ${esc(t(LN[lay]))}: ${S.inj === 'sc' && lay === 'musc' ? (IT() ? 'rischio di intramuscolare involontaria (insulina assorbita troppo in fretta → ipoglicemia). Usa un ago più corto, inclina a 45° o fai la plica.' : 'risk of accidental intramuscular injection (insulin absorbed too fast → hypoglycaemia). Use a shorter needle, angle at 45° or pinch up.') : S.inj === 'im' && lay !== 'musc' ? (IT() ? 'il farmaco resta nel grasso: assorbimento lento, ascessi sterili, vaccino meno efficace. Serve un ago più lungo.' : 'the drug stays in fat: slow absorption, sterile abscesses, a less effective vaccine. A longer needle is needed.') : (IT() ? 'correggi angolo e lunghezza.' : 'adjust angle and length.')}</div>`;
+  return `<div class="wrap"><h2>${tabName('skin')}</h2>${head}<div class="skl"><div class="card">${skinSVG()}
+    <div class="ctl"><div class="lb"><span>${IT() ? 'Spessore del grasso sottocutaneo' : 'Subcutaneous fat thickness'}</span><b>${S.fat} mm</b></div><input type="range" id="sFat" min="3" max="60" value="${S.fat}"></div>
+    <div class="ctl"><div class="lb"><span>${IT() ? 'Lunghezza dell\'ago' : 'Needle length'}</span><b>${S.nlen} mm</b></div><input type="range" id="sLen" min="0" max="7" step="1" value="${[4, 5, 6, 8, 10, 16, 25, 38].indexOf(S.nlen)}"></div>
+    <div class="ctl"><div class="lb"><span>${IT() ? 'Angolo' : 'Angle'}</span><b>${S.ang}°</b></div><input type="range" id="sAng" min="10" max="90" step="5" value="${S.ang}"></div></div>
+  <div class="card"><h2>${esc(t(p.n))}</h2>${verdict}<p class="md">${md(t(p.t))}</p>
+    <div class="nurse"><h5>🔬 ${IT() ? 'Perché' : 'Why'}</h5>${S.inj === 'id' ? (IT() ? 'Il derma ha pochi vasi e tanti linfociti e cellule presentanti l\'antigene: il farmaco resta lì a lungo e la reazione si vede.' : 'The dermis has few vessels and many immune cells: the drug stays there and the reaction is visible.') : S.inj === 'sc' ? (IT() ? 'L\'ipoderma è grasso e connettivo lasso poco vascolarizzato: assorbimento lento e costante, ideale per insulina basale ed eparine.' : 'The hypodermis is fat and loose, poorly vascular tissue: slow steady absorption, ideal for basal insulin and heparins.') : (IT() ? 'Tra le fibre muscolari corre una fitta rete di capillari: assorbimento rapido, volumi maggiori tollerati.' : 'A dense capillary network runs between muscle fibres: fast absorption, larger volumes tolerated.')}</div>
+    <div class="exs">${(S.inj === 'id' ? ['sk_layers', 'sk_dermis'] : S.inj === 'sc' ? ['adipose', 'ct_loose'] : ['mu_skel_x', 'mu_skel_x2', 'ne_nerve']).map(k => `<button data-open="${k}"><img src="${TH(k)}" alt="">${esc(t(SL[k].n))}</button>`).join('')}</div></div></div></div>`;
+}
+function skinBind() {
+  document.querySelectorAll('[data-inj]').forEach(b => b.onclick = () => { APP.action('inj', b.dataset.inj); render(); });
+  document.querySelectorAll('[data-ph]').forEach(b => b.onclick = () => { S.ph = +b.dataset.ph; render(); say(t(PH[S.ph].n) + '. ' + t(PH[S.ph].d)); });
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { setSlide(b.dataset.open); go('atlas'); });
+  const keep = (id, f) => { const e = $(id); if (e) e.oninput = () => { f(+e.value); const y = $('main').scrollTop; render(); $('main').scrollTop = y; $(id).focus(); }; };
+  keep('sFat', v => S.fat = v); keep('sLen', v => S.nlen = [4, 5, 6, 8, 10, 16, 25, 38][v]); keep('sAng', v => S.ang = v);
+}
+APP.views.skin = { html: skinHTML, bind: skinBind };
+
+/* ================================================================ QUIZ con immagine e spiegazione */
+let qz2 = null;
+function quizHTML() {
+  const best = store.get('quizBest', null);
+  if (!qz2) return `<div class="wrap"><div class="card" style="max-width:780px"><h2>Quiz</h2><p>${QUIZ.length} ${IT() ? 'domande in ordine casuale, ognuna con la spiegazione; ' : 'questions in random order, each with an explanation; '}${QUIZ.filter(q => q.img).length} ${IT() ? 'su micrografie vere.' : 'on real micrographs.'} ${best != null ? `${IT() ? 'Miglior risultato' : 'Best score'}: <b>${best}/${QUIZ.length}</b>` : ''}</p><button class="pri big" id="qStart">${IT() ? 'Inizia il quiz' : 'Start the quiz'}</button></div></div>`;
+  if (qz2.k >= qz2.order.length) { store.set('quizBest', Math.max(best || 0, qz2.score));
+    return `<div class="wrap"><div class="card"><h2>${IT() ? 'Risultato' : 'Result'}: ${qz2.score}/${QUIZ.length}</h2>${qz2.wrong.length ? `<h3>${IT() ? 'Da rivedere' : 'To review'}</h3><ul>${qz2.wrong.map(i => `<li style="margin-bottom:6px">${esc(t(QUIZ[i].q))} <b>${esc(t(QUIZ[i].o[QUIZ[i].c]))}</b><br><span class="small muted">${md(t(QUIZ[i].f))}</span></li>`).join('')}</ul>` : `<p>${IT() ? 'Tutto giusto!' : 'All correct!'}</p>`}<button class="pri" id="qStart">${IT() ? 'Ricomincia' : 'Again'}</button></div></div>`; }
+  const q = QUIZ[qz2.order[qz2.k]];
+  return `<div class="wrap"><div class="card" style="max-width:780px"><div class="row" style="justify-content:space-between"><span class="muted">${qz2.k + 1}/${QUIZ.length}</span><span class="pill">${qz2.score} ✓</span></div>
+    <div class="prog" style="margin:8px 0 12px"><i style="width:${qz2.k / QUIZ.length * 100}%"></i></div><h3>${esc(t(q.q))}</h3>${q.img ? `<img class="qimg" src="${IMG(q.img)}" alt="" data-zoom="${q.img}">` : ''}
+    ${q.o.map((o, j) => `<button class="opt ${qz2.a != null ? (j === q.c ? 'good' : j === qz2.a ? 'bad' : '') : ''}" data-qo="${j}">${esc(t(o))}</button>`).join('')}
+    ${qz2.a != null ? `<div class="fb">${qz2.a === q.c ? '✓ ' : '✗ '}${md(t(q.f))}</div><div class="row" style="margin-top:10px"><button class="pri" id="qNext">${IT() ? 'Avanti →' : 'Next →'}</button>${q.img ? `<button data-open="${q.img}">${IT() ? 'Apri nell\'atlante' : 'Open in atlas'}</button>` : ''}</div>` : ''}</div></div>`;
+}
+function quizBind() {
+  const s = $('qStart'); if (s) s.onclick = () => { qz2 = { order: QUIZ.map((_, i) => i).sort(() => Math.random() - .5), k: 0, a: null, score: 0, wrong: [] }; render(); };
+  document.querySelectorAll('[data-qo]').forEach(b => b.onclick = () => { if (qz2.a != null) return; qz2.a = +b.dataset.qo; const i = qz2.order[qz2.k]; if (qz2.a === QUIZ[i].c) qz2.score++; else qz2.wrong.push(i); render(); });
+  const n = $('qNext'); if (n) n.onclick = () => { qz2.k++; qz2.a = null; render(); };
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { setSlide(b.dataset.open); go('atlas'); });
+}
+APP.views.quiz = { html: quizHTML, bind: quizBind };
+</script>
+<script src="kit.js"></script>
+<script>startApp();</script>
+</body>
+</html>
