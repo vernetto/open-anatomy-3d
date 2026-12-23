@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomia lampo – 13 moduli narrati per infermieri</title>
+<style>
+:root{--bg:#0c1216;--card:#151c22;--card2:#1b242b;--line:#2a343d;--ink:#e8e3d8;--mute:#9aa6ae;--acc:#ff6f5e;--acc2:#f2c66d;--ok:#5ec98b;--blue:#6fb6ff;--pur:#b07ad8;--mc:#ff6f5e}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#1d2a33 0%,var(--bg) 60%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--mc)}
+button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--mc);border-color:var(--mc);color:#19100e;font-weight:700}
+button.big{padding:11px 18px;font-weight:700;font-size:1rem}
+a{color:var(--acc2)}
+h1{font-size:1.05rem;margin:0;white-space:nowrap}
+h2{font-size:1.35rem;margin:0 0 8px}
+h3{font-size:1.02rem;margin:0 0 6px}
+.muted{color:var(--mute)}.small{font-size:.85rem}
+#top{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:#101820;flex-wrap:wrap;position:relative;z-index:5}
+#top .sp{flex:1}
+#top .logo{cursor:pointer;display:flex;align-items:center;gap:8px}
+#top .logo b{font-size:1.25rem}
+.stat{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:.86rem;white-space:nowrap}
+#main{flex:1;overflow:auto;padding:18px 16px 40px}
+.wrap{max-width:1180px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--line);font-size:.78rem}
+.prog{height:8px;background:#0f171c;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--mc),var(--acc2));transition:width .4s}
+/* hub */
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.hero h2{font-size:1.7rem;line-height:1.2}
+.lvl{display:flex;align-items:center;gap:14px}
+.lvl .badge{font-size:2.6rem;line-height:1}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{position:relative;text-align:left;padding:0;overflow:hidden;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--tc)}
+.tile .ph{height:120px;background:#fff center/cover no-repeat;position:relative}
+.tile .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(12,18,22,.85))}
+.tile .num{position:absolute;left:10px;top:8px;z-index:1;background:var(--tc);color:#111;font-weight:800;border-radius:999px;padding:1px 9px;font-size:.8rem}
+.tile .ico{position:absolute;right:10px;bottom:6px;z-index:1;font-size:1.9rem}
+.tile .bd{padding:10px 12px 12px}
+.tile h3{margin:0 0 4px}
+.stars{letter-spacing:2px;color:#4a555e}.stars b{color:var(--acc2);font-weight:400}
+/* modulo */
+.mhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mhead .ico{font-size:2.3rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:16px}
+.step{border-top:4px solid var(--mc)}
+.step h3 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mc);color:#111;font-weight:800;margin-right:6px;font-size:.9rem}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.games button{text-align:left;padding:9px 10px}
+.games button small{display:block;color:var(--mute)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.thumbs button{padding:0;overflow:hidden;text-align:left;border-radius:12px}
+.thumbs img{width:100%;height:96px;object-fit:cover;background:#fff;display:block}
+.thumbs span{display:block;padding:6px 8px;font-size:.83rem}
+.thumbs .seen span::before{content:"✓ ";color:var(--ok);font-weight:700}
+/* scheda narrata */
+.learn{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.learn{grid-template-columns:1fr}}
+.fig{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;cursor:zoom-in}
+.fig img{display:block;width:100%;max-height:68vh;object-fit:contain}
+.fig .zb{position:absolute;right:8px;top:8px;background:rgba(16,24,32,.8);color:#fff;border-radius:999px;padding:3px 10px;font-size:.8rem}
+.credit{font-size:.74rem;color:var(--mute);margin-top:6px}
+.credit a{color:var(--mute)}
+.pts{list-style:none;padding:0;margin:10px 0}
+.pts li{padding:7px 10px 7px 34px;margin:5px 0;border-radius:10px;background:var(--card2);position:relative;opacity:.35;transition:opacity .4s,background .4s}
+.pts li::before{content:"";position:absolute;left:11px;top:12px;width:12px;height:12px;border-radius:50%;border:2px solid var(--mc)}
+.pts li.on{opacity:1}
+.pts li.on::before{background:var(--mc)}
+.narr{font-size:.95rem;color:#c9c4b9;max-height:230px;overflow:auto;padding-right:4px}
+.narr span.cur{color:#fff;background:rgba(242,198,109,.16);border-radius:4px}
+.tip{margin-top:10px;padding:10px 12px;border-radius:12px;background:#132430;border-left:4px solid var(--blue)}
+.tip b{color:var(--blue)}
+.check{margin-top:12px;padding:12px;border-radius:12px;background:var(--card2);border:1px dashed var(--acc2)}
+.check .tf{display:flex;gap:8px;margin-top:8px}
+.check .tf button{flex:1;font-weight:700;padding:10px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--card2);border-left:4px solid var(--acc2)}
+.fb.ok{border-left-color:var(--ok)}.fb.no{border-left-color:var(--acc)}
+.ctrl{position:sticky;bottom:-40px;margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(16,24,32,.95);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.ctrl .dots{display:flex;gap:4px;flex:1;flex-wrap:wrap;min-width:120px}
+.ctrl .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);cursor:pointer}
+.ctrl .dots i.s{background:#6b5a3a}.ctrl .dots i.c{background:var(--mc);transform:scale(1.3)}
+/* giochi */
+.gamebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.big3{font:800 1.5rem/1 ui-monospace,monospace}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.match button{text-align:left;min-height:48px;padding:9px 12px;transition:all .2s}
+.match button.sel{border-color:var(--acc2);background:#2c2716}
+.match button.done{background:#1e3a2a;border-color:var(--ok);opacity:.55}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.06)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:9px 12px}
+.seqout{display:flex;flex-direction:column;gap:6px;margin:10px 0;min-height:40px}
+.seqout div{padding:8px 12px;border-radius:10px;background:#1e3a2a;border:1px solid var(--ok)}
+.seqout div b{color:var(--ok);margin-right:6px}
+.blitz{text-align:center;max-width:680px;margin:0 auto}
+.blitz .st{font-size:1.25rem;min-height:110px;display:grid;place-items:center;padding:16px;border-radius:16px;background:var(--card2);border:1px solid var(--line);margin:12px 0}
+.blitz .tf{display:flex;gap:12px}
+.blitz .tf button{flex:1;font-size:1.15rem;font-weight:800;padding:16px}
+.bT{background:#1e3a2a!important;border-color:var(--ok)!important}
+.bF{background:#3a1f1e!important;border-color:var(--acc)!important}
+.timer{height:10px;border-radius:6px;background:#0f171c;overflow:hidden;border:1px solid var(--line)}
+.timer i{display:block;height:100%;background:var(--acc2)}
+.imgq{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:800px){.imgq{grid-template-columns:1fr}}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 13px}
+.good{background:#1e3a2a!important;border-color:var(--ok)!important}
+.bad{background:#3a1f1e!important;border-color:var(--acc)!important}
+.qwrap{max-width:780px;margin:0 auto}
+.result{text-align:center;padding:26px}
+.result .big{font-size:3rem;line-height:1}
+/* zoom, toast, impostazioni */
+#zoom{position:fixed;inset:0;background:rgba(5,8,10,.94);z-index:50;display:none;touch-action:none;overflow:hidden}
+#zoom.show{display:block}
+#zoom img{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;user-select:none;-webkit-user-drag:none;max-width:none}
+#zoom .zt{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:2}
+#zoom .zc{position:absolute;left:12px;bottom:10px;right:12px;color:#aaa;font-size:.8rem;z-index:2}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:#22303a;border:1px solid var(--line);border-radius:999px;padding:9px 18px;opacity:0;transition:all .3s;z-index:60;pointer-events:none;font-weight:600}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#set{position:absolute;right:12px;top:52px;width:320px;z-index:20;display:none;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#set.show{display:block}
+#set label{display:block;margin:10px 0 4px;font-size:.85rem;color:var(--mute)}
+#set select,#set input{width:100%}
+select{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+.kbd{font:600 .75rem ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--mute)}
+.credits td{padding:4px 8px;border-bottom:1px solid var(--line);font-size:.82rem;vertical-align:top}
+.credits img{width:70px;height:48px;object-fit:cover;background:#fff;border-radius:6px}
+@media (max-width:600px){#top .hide-s{display:none}.match{grid-template-columns:1fr 1fr;gap:6px}.match button{font-size:.86rem;padding:7px 8px}#main{padding:12px 10px 40px}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="logo" onclick="go('#/')"><b>⚡</b><h1 id="appTitle">Anatomia lampo</h1></div>
+  <span class="sp"></span>
+  <span class="stat" id="sLvl" title="Livello"></span>
+  <span class="stat" id="sXp" title="XP"></span>
+  <span class="stat" id="sStreak" title="Giorni di fila"></span>
+  <button id="bVoice"></button>
+  <button id="bLang"></button>
+  <button id="bSet" title="Impostazioni">⚙</button>
+  <div id="set" class="card"></div>
+</header>
+<main id="main"></main>
+<div id="zoom"><div class="zt"><button id="zIn">＋</button><button id="zOut">－</button><button id="zFit">⤢</button><button id="zX">✕</button></div><img id="zImg" alt=""><div class="zc" id="zCap"></div></div>
+<div id="toast"></div>
+<canvas id="fx"></canvas>
+<script src="credits.js"></script>
+<script>
+'use strict';
+/* ================= base ================= */
+let lang = (() => { try { return localStorage.getItem('anatomy-lang'); } catch (e) { return null; } })() || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+if (lang !== 'it' && lang !== 'en') lang = 'en';
+const IT = () => lang === 'it';
+const t = x => Array.isArray(x) ? x[IT() ? 0 : 1] : (x == null ? '' : x);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('anatomy-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('anatomy-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+let toastT = 0;
+function toast(s, ms = 2600) { const e = $('toast'); e.textContent = s; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), ms); }
+
+/* ================= moduli (contenuti in mXX.js, quiz in qXX.js) ================= */
+const MODS = [
+  { id: 1, ico: '🧭', c: '#6fb6ff', k: 'm01-regions', t: ['Il corpo e il linguaggio anatomico', 'The body and anatomical language'], d: ['Livelli di organizzazione, omeostasi, posizione anatomica, piani, direzioni, cavità e regioni dell\'addome.', 'Levels of organisation, homeostasis, anatomical position, planes, directions, cavities and abdominal regions.'] },
+  { id: 2, ico: '🧫', c: '#f2a3c5', k: 'm02-skin', t: ['Tessuti e cute', 'Tissues and skin'], d: ['I quattro tessuti, gli strati della pelle, le vie di iniezione, ustioni e lesioni da pressione.', 'The four tissues, skin layers, injection routes, burns and pressure injuries.'] },
+  { id: 3, ico: '🦴', c: '#e8dcc0', k: 'm03-appendicular', t: ['Apparato scheletrico', 'Skeletal system'], d: ['Struttura dell\'osso, calcio, fratture, cranio, colonna, torace, arti e bacino.', 'Bone structure, calcium, fractures, skull, spine, chest, limbs and pelvis.'] },
+  { id: 4, ico: '💪', c: '#ff8a65', k: 'm04-overview', t: ['Articolazioni e muscoli', 'Joints and muscles'], d: ['Tipi di articolazione, movimenti, contrazione muscolare e i muscoli delle iniezioni.', 'Joint types, movements, muscle contraction and the injection muscles.'] },
+  { id: 5, ico: '🧠', c: '#b07ad8', k: 'm05-brain', t: ['Sistema nervoso', 'Nervous system'], d: ['Neurone e sinapsi, encefalo, meningi e liquor, ictus, midollo, riflessi e autonomo.', 'Neuron and synapse, brain, meninges and CSF, stroke, spinal cord, reflexes and autonomic system.'] },
+  { id: 6, ico: '👁️', c: '#4dd0c8', k: 'm06-eye', t: ['Organi di senso', 'Sense organs'], d: ['Recettori e dolore, occhio e pupille, orecchio ed equilibrio, gusto e olfatto.', 'Receptors and pain, eye and pupils, ear and balance, taste and smell.'] },
+  { id: 7, ico: '⚗️', c: '#9ccc65', k: 'm07-system', t: ['Sistema endocrino', 'Endocrine system'], d: ['Ipotalamo e ipofisi, tiroide, calcio, surrene, pancreas, glicemia e diabete.', 'Hypothalamus and pituitary, thyroid, calcium, adrenals, pancreas, blood glucose and diabetes.'] },
+  { id: 8, ico: '❤️', c: '#ef5350', k: 'm08-flow', t: ['Sangue, cuore e vasi', 'Blood, heart and vessels'], d: ['Il sangue, le camere e le valvole, la conduzione e l\'ECG, i vasi e i polsi.', 'Blood, chambers and valves, conduction and the ECG, vessels and pulses.'] },
+  { id: 9, ico: '🛡️', c: '#7fd17f', k: 'm09-system', t: ['Linfatico e immunità', 'Lymphatic system and immunity'], d: ['Vasi e linfonodi, timo e milza, infiammazione, anticorpi, vaccini e allergie.', 'Vessels and lymph nodes, thymus and spleen, inflammation, antibodies, vaccines and allergies.'] },
+  { id: 10, ico: '🫁', c: '#64b5f6', k: 'm10-organs', t: ['Apparato respiratorio', 'Respiratory system'], d: ['Vie aeree, alveoli, pleure, meccanica del respiro, volumi, ossigeno e controllo.', 'Airways, alveoli, pleura, breathing mechanics, volumes, oxygen and control.'] },
+  { id: 11, ico: '🍽️', c: '#ffb74d', k: 'm11-system', t: ['Apparato digerente', 'Digestive system'], d: ['Dalla bocca al retto: deglutizione, stomaco, intestino, fegato, bile e pancreas.', 'From mouth to rectum: swallowing, stomach, intestines, liver, bile and pancreas.'] },
+  { id: 12, ico: '💧', c: '#4fc3f7', k: 'm12-kidney', t: ['Apparato urinario e liquidi', 'Urinary system and fluids'], d: ['Rene e nefrone, filtrazione, ADH e aldosterone, liquidi corporei, vescica e catetere.', 'Kidney and nephron, filtration, ADH and aldosterone, body fluids, bladder and catheter.'] },
+  { id: 13, ico: '👶', c: '#f48fb1', k: 'm13-female', t: ['Apparato riproduttore', 'Reproductive system'], d: ['Apparato maschile e femminile, ciclo, gravidanza, placenta, parto e allattamento.', 'Male and female systems, cycle, pregnancy, placenta, birth and breastfeeding.'] }
+];
+const DATA = {}, QUIZ = {};
+function MOD(n, d) { DATA[n] = d; }
+function QZ(n, q) { QUIZ[n] = q; }
+const loading = {};
+function loadMod(n) {
+  if (DATA[n] && QUIZ[n]) return Promise.resolve();
+  if (loading[n]) return loading[n];
+  const p2 = String(n).padStart(2, '0');
+  const one = f => new Promise((res, rej) => { const s = document.createElement('script'); s.src = f; s.onload = res; s.onerror = () => rej(new Error(f)); document.head.appendChild(s); });
+  return (loading[n] = Promise.all([one('m' + p2 + '.js'), one('q' + p2 + '.js')]));
+}
+const loadAll = () => Promise.all(MODS.map(m => loadMod(m.id)));
+const modOf = n => MODS.find(m => m.id === n);
+const img = (k, thumb) => 'img/' + (thumb ? 't/' : '') + k + '.jpg';
+
+/* ================= UI testi ================= */
+const UI = {
+  title: ['Anatomia lampo', 'Anatomy sprint'],
+  start: ['Inizia', 'Start'], cont: ['Continua', 'Continue'], back: ['← Moduli', '← Modules'],
+  listen: ['Ascolta', 'Listen'], play: ['Gioca', 'Play'], quiz: ['Quiz', 'Quiz'],
+  next: ['Avanti →', 'Next →'], prev: ['← Indietro', '← Back'], again: ['Rigioca', 'Play again'],
+  true_: ['Vero', 'True'], false_: ['Falso', 'False'], right: ['Giusto!', 'Right!'], wrong: ['No…', 'Not quite…'],
+  incorsia: ['In corsia', 'On the ward'], lampo: ['Domanda lampo', 'Quick check'],
+  voiceOn: ['🔊 Voce', '🔊 Voice'], voiceOff: ['🔇 Voce', '🔇 Voice'],
+  streak: ['giorni di fila', 'day streak'], cards: ['schede', 'cards'], minutes: ['min', 'min'],
+  match: ['Abbina', 'Match'], order: ['In ordine', 'In order'], blitz: ['Vero o falso: 60 secondi', 'True or false: 60 seconds'], what: ['Che cos\'è?', 'What is it?'],
+  review: ['Ripasso errori', 'Review mistakes'], mix: ['Sfida mista', 'Mixed challenge'], credits: ['Crediti delle immagini', 'Image credits'],
+  best: ['record', 'best'], noVoice: ['Nessuna voce installata: il testo scorre a tempo.', 'No voice installed: the text runs on a timer.']
+};
+const LEVELS = [[0, '🩺', ['Matricola', 'Fresher']], [150, '📘', ['Studente curioso', 'Curious student']], [400, '🧪', ['Tirocinante', 'Trainee']], [800, '💉', ['Infermiere in prova', 'Junior nurse']], [1400, '🏥', ['Infermiere di reparto', 'Ward nurse']], [2200, '⭐', ['Infermiere esperto', 'Expert nurse']], [3200, '🦉', ['Tutor clinico', 'Clinical tutor']], [4500, '🏆', ['Maestro dell\'anatomia', 'Anatomy master']]];
+
+/* ================= progressi ================= */
+const P = {
+  get xp() { return store.get('xp', 0); },
+  addXp(n) {
+    const before = level(); store.set('xp', this.xp + n); touchStreak(); updTop();
+    const after = level(); if (after.i > before.i) { setTimeout(() => { toast(`${after.ico} ${IT() ? 'Nuovo livello' : 'New level'}: ${t(after.name)}!`, 3500); confetti(); }, 400); }
+  },
+  seen(n) { return store.get('seen-' + n, []); },
+  markSeen(n, i) { const s = this.seen(n); if (!s.includes(i)) { s.push(i); store.set('seen-' + n, s); this.addXp(10); } },
+  best(n, g) { return store.get('best', {})[n + '-' + g]; },
+  setBest(n, g, v) { const b = store.get('best', {}); const k = n + '-' + g; if (b[k] == null || v > b[k]) { b[k] = v; store.set('best', b); return true; } return false; },
+  stars(n) {
+    const d = DATA[n], seen = this.seen(n).length, cnt = d ? d.cards.length : store.get('cnt-' + n, 99);
+    const games = ['match', 'order', 'blitz', 'what'].filter(g => (this.best(n, g) || 0) >= 70).length;
+    return (seen >= cnt ? 1 : 0) + (games >= 2 ? 1 : 0) + ((this.best(n, 'quiz') || 0) >= 80 ? 1 : 0);
+  }
+};
+function level() { const x = P.xp; let i = 0; LEVELS.forEach((l, j) => { if (x >= l[0]) i = j; }); const l = LEVELS[i], nx = LEVELS[i + 1]; return { i, ico: l[1], name: l[2], from: l[0], to: nx ? nx[0] : l[0] }; }
+const today = () => new Date().toISOString().slice(0, 10);
+function touchStreak() {
+  const s = store.get('streak', { d: '', n: 0 }), d = today(); if (s.d === d) return;
+  const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  store.set('streak', { d, n: s.d === y ? s.n + 1 : 1 });
+}
+function streakN() { const s = store.get('streak', { d: '', n: 0 }); const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10); return (s.d === today() || s.d === y) ? s.n : 0; }
+const starStr = n => `<span class="stars">${[0, 1, 2].map(i => i < n ? '<b>★</b>' : '★').join('')}</span>`;
+/* ripasso: id 'q5-12' (quiz) o 'c5-3' (domanda lampo della scheda 3) */
+const REV = {
+  all() { return store.get('rev', {}); },
+  add(id) { const r = this.all(); r[id] = 0; store.set('rev', r); },
+  ok(id) { const r = this.all(); if (r[id] == null) return; r[id]++; if (r[id] >= 2) delete r[id]; store.set('rev', r); },
+  count() { return Object.keys(this.all()).length; }
+};
+
+/* ================= voce ================= */
+const synth = window.speechSynthesis || null;
+let voiceOn = store.get('voice', true), rate = clamp(store.get('rate', 1), 0.6, 1.6), vGen = 0, vTimer = 0;
+const langVoices = () => synth ? synth.getVoices().filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(lang)) : [];
+function pickVoice() {
+  const vs = langVoices(); if (!vs.length) return null;
+  const ch = store.get('voice-' + lang, ''); if (ch) { const v = vs.find(x => x.name === ch); if (v) return v; }
+  const pref = IT() ? ['Isabella', 'Elsa', 'Diego', 'Google italiano', 'Alice', 'Federica'] : ['Libby', 'Sonia', 'Ryan', 'Google UK English Female', 'Samantha', 'Aria', 'Jenny'];
+  for (const p of pref) { const v = vs.find(x => x.name.includes(p) && /natural|online|google/i.test(x.name)); if (v) return v; }
+  for (const p of pref) { const v = vs.find(x => x.name.includes(p)); if (v) return v; }
+  return vs[0];
+}
+if (synth) synth.onvoiceschanged = () => { if ($('set').classList.contains('show')) renderSet(); };
+function splitSentences(s) { return String(s).replace(/\s+/g, ' ').trim().match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g).map(x => x.trim()).filter(Boolean); }
+/* legge una lista di frasi; onEach(i) prima di ognuna; onDone() alla fine (anche senza voce, a tempo) */
+function speak(list, onEach, onDone) {
+  stopVoice(); const g = ++vGen; list = Array.isArray(list) ? list : [list];
+  const v = voiceOn && synth ? pickVoice() : null; let i = 0;
+  const step = () => {
+    if (g !== vGen) return;
+    if (i >= list.length) { onDone && onDone(); return; }
+    const s = list[i]; onEach && onEach(i);
+    if (!v) { vTimer = setTimeout(() => { i++; step(); }, voiceOn ? Math.max(1400, s.length * 58) / rate : Math.max(1800, s.length * 50)); return; }
+    const u = new SpeechSynthesisUtterance(s.replace(/\*/g, '')); u.voice = v; u.lang = v.lang; u.rate = rate;
+    let fired = false; const end = () => { if (fired || g !== vGen) return; fired = true; i++; setTimeout(step, 120); };
+    u.onend = end; u.onerror = end;
+    const guard = setTimeout(end, 4000 + s.length * 140 / rate); u.addEventListener('end', () => clearTimeout(guard));
+    try { synth.speak(u); } catch (e) { end(); }
+  };
+  step();
+}
+function stopVoice() { vGen++; clearTimeout(vTimer); try { synth && synth.cancel(); } catch (e) {} }
+const sayOne = (s, cb) => { if (!voiceOn) { cb && cb(); return; } speak(splitSentences(s), null, cb); };
+
+/* ================= barra in alto e impostazioni ================= */
+function updTop() {
+  const l = level();
+  $('appTitle').textContent = t(UI.title); document.title = IT() ? 'Anatomia lampo – 13 moduli narrati per infermieri' : 'Anatomy sprint – 13 narrated modules for nurses';
+  $('sLvl').innerHTML = `${l.ico} <span class="hide-s">${esc(t(l.name))}</span>`;
+  $('sXp').textContent = `⚡ ${P.xp} XP`; $('sStreak').textContent = `🔥 ${streakN()}`;
+  $('sStreak').title = t(UI.streak);
+  $('bVoice').textContent = t(voiceOn ? UI.voiceOn : UI.voiceOff);
+  $('bLang').textContent = IT() ? 'EN' : 'IT'; $('bLang').title = IT() ? 'Switch to English' : 'Passa all\'italiano';
+}
+function renderSet() {
+  const vs = langVoices(), cur = pickVoice();
+  $('set').innerHTML = `<div class="row" style="justify-content:space-between"><b>${IT() ? 'Impostazioni' : 'Settings'}</b><button id="setX">✕</button></div>
+  <label>${IT() ? 'Voce narrante' : 'Narrator voice'}</label>
+  ${vs.length ? `<select id="setV">${vs.map(v => `<option ${cur && v.name === cur.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>` : `<div class="small muted">${t(UI.noVoice)}</div>`}
+  <label>${IT() ? 'Velocità' : 'Speed'}: <b id="setRv">${rate.toFixed(1)}×</b></label><input type="range" id="setR" min="0.6" max="1.6" step="0.1" value="${rate}">
+  <div class="row" style="margin-top:10px"><button id="setTest">▶ ${IT() ? 'Prova' : 'Test'}</button><button id="setCred">${t(UI.credits)}</button></div>
+  <p class="small muted" style="margin:10px 0 0">${IT() ? 'Le voci "Natural" di Edge o quelle di Google suonano meglio. I progressi restano solo in questo browser.' : 'Edge "Natural" voices or Google voices sound best. Progress is stored only in this browser.'}</p>
+  <button id="setReset" class="small" style="margin-top:8px">${IT() ? 'Azzera i progressi' : 'Reset progress'}</button>`;
+  $('setX').onclick = () => $('set').classList.remove('show');
+  if ($('setV')) $('setV').onchange = e => store.set('voice-' + lang, e.target.value);
+  $('setR').oninput = e => { rate = +e.target.value; store.set('rate', rate); $('setRv').textContent = rate.toFixed(1) + '×'; };
+  $('setTest').onclick = () => sayOne(IT() ? 'Ciao! Sono la voce che ti accompagnerà nei moduli di anatomia.' : 'Hello! I am the voice that will guide you through the anatomy modules.');
+  $('setCred').onclick = () => { $('set').classList.remove('show'); go('#/credits'); };
+  $('setReset').onclick = () => { if (!confirm(IT() ? 'Cancellare XP, stelle e record?' : 'Delete XP, stars and records?')) return; Object.keys(localStorage).filter(k => k.startsWith('anatomy-') && !/lang|voice|rate/.test(k)).forEach(k => localStorage.removeItem(k)); updTop(); route(); };
+}
+$('bSet').onclick = () => { renderSet(); $('set').classList.toggle('show'); };
+$('bVoice').onclick = () => { voiceOn = !voiceOn; store.set('voice', voiceOn); if (!voiceOn) stopVoice(); updTop(); };
+$('bLang').onclick = () => { lang = IT() ? 'en' : 'it'; try { localStorage.setItem('anatomy-lang', lang); } catch (e) {} document.documentElement.lang = lang; stopVoice(); updTop(); route(); };
+
+/* ================= effetti ================= */
+function confetti() {
+  const c = $('fx'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#ff6f5e', '#f2c66d', '#5ec98b', '#6fb6ff', '#b07ad8'];
+  const ps = Array.from({ length: 140 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .35, vx: (Math.random() - .5) * 14, vy: -Math.random() * 13 - 3, r: Math.random() * 6 + 3, c: cols[Math.floor(Math.random() * 5)], a: Math.random() * 6 }));
+  let f = 0; const tick = () => { x.clearRect(0, 0, c.width, c.height); ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .35; p.vx *= .99; p.a += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); }); if (++f < 120) requestAnimationFrame(tick); else x.clearRect(0, 0, c.width, c.height); };
+  tick();
+}
+function beep(ok) {
+  try { const a = beep.ctx || (beep.ctx = new (window.AudioContext || window.webkitAudioContext)()); const o = a.createOscillator(), g = a.createGain();
+    o.frequency.value = ok ? 880 : 220; o.type = ok ? 'sine' : 'square'; g.gain.setValueAtTime(.06, a.currentTime); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + (ok ? .18 : .25));
+    o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .3); } catch (e) {}
+}
+
+/* ================= zoom immagine ================= */
+const Z = { s: 1, x: 0, y: 0, pts: new Map(), d0: 0, s0: 1 };
+function credLine(k) { const c = (window.IMG || {})[k]; if (!c) return ''; return `${IT() ? 'Immagine' : 'Image'}: <a href="${esc(c.p)}" target="_blank" rel="noopener">${esc(c.f)}</a> · ${esc(c.a)} · ${c.u ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.l)}</a>` : esc(c.l)}`; }
+function openZoom(k) {
+  const z = $('zoom'), im = $('zImg'); im.src = img(k); $('zCap').innerHTML = credLine(k); z.classList.add('show');
+  const fit = () => { const W = innerWidth, H = innerHeight, w = im.naturalWidth || 1280, h = im.naturalHeight || 900; Z.s = Math.min(W / w, (H - 40) / h) * .96; Z.x = (W - w * Z.s) / 2; Z.y = (H - h * Z.s) / 2; ap(); };
+  im.onload = fit; if (im.complete) fit(); Z.fit = fit;
+}
+const ap = () => { $('zImg').style.transform = `translate(${Z.x}px,${Z.y}px) scale(${Z.s})`; };
+function zoomAt(f, cx = innerWidth / 2, cy = innerHeight / 2) { const ns = clamp(Z.s * f, .1, 8); Z.x = cx - (cx - Z.x) * ns / Z.s; Z.y = cy - (cy - Z.y) * ns / Z.s; Z.s = ns; ap(); }
+$('zIn').onclick = () => zoomAt(1.4); $('zOut').onclick = () => zoomAt(1 / 1.4); $('zFit').onclick = () => Z.fit && Z.fit(); $('zX').onclick = () => $('zoom').classList.remove('show');
+$('zoom').addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
+$('zoom').addEventListener('pointerdown', e => { if (e.target.closest('.zt') || e.target.tagName === 'A') return; $('zoom').setPointerCapture(e.pointerId); Z.pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (Z.pts.size === 2) { const [a, b] = [...Z.pts.values()]; Z.d0 = Math.hypot(a.x - b.x, a.y - b.y); Z.s0 = Z.s; } });
+$('zoom').addEventListener('pointermove', e => {
+  const p = Z.pts.get(e.pointerId); if (!p) return;
+  if (Z.pts.size === 1) { Z.x += e.clientX - p.x; Z.y += e.clientY - p.y; ap(); }
+  Z.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (Z.pts.size === 2) { const [a, b] = [...Z.pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (Z.d0) zoomAt((Z.s0 * d / Z.d0) / Z.s, (a.x + b.x) / 2, (a.y + b.y) / 2); }
+});
+['pointerup', 'pointercancel'].forEach(ev => $('zoom').addEventListener(ev, e => { Z.pts.delete(e.pointerId); Z.d0 = 0; }));
+
+/* ================= router ================= */
+let cleanup = null;
+function go(h) { if (location.hash === h) route(); else location.hash = h; }
+window.addEventListener('hashchange', route);
+async function route() {
+  if (cleanup) { cleanup(); cleanup = null; } stopVoice(); $('set').classList.remove('show'); $('zoom').classList.remove('show');
+  const p = (location.hash || '#/').slice(2).split('/'), main = $('main');
+  main.scrollTop = 0;
+  try {
+    if (p[0] === 'm' && p[1]) {
+      const n = +p[1]; if (!modOf(n)) return go('#/');
+      main.innerHTML = `<div class="wrap muted">…</div>`; await loadMod(n); store.set('cnt-' + n, DATA[n].cards.length);
+      document.documentElement.style.setProperty('--mc', modOf(n).c);
+      if (p[2] === 'learn') return viewLearn(n, +(p[3] || 0));
+      if (p[2] === 'game') return viewGame(n, p[3]);
+      if (p[2] === 'quiz') return viewQuiz(n);
+      return viewModule(n);
+    }
+    document.documentElement.style.setProperty('--mc', '#ff6f5e');
+    if (p[0] === 'review') { main.innerHTML = `<div class="wrap muted">…</div>`; await loadAll(); return viewReview(); }
+    if (p[0] === 'mix') { main.innerHTML = `<div class="wrap muted">…</div>`; await loadAll(); return viewMix(); }
+    if (p[0] === 'credits') { main.innerHTML = `<div class="wrap muted">…</div>`; await loadAll(); return viewCredits(); }
+    viewHub();
+  } catch (e) { main.innerHTML = `<div class="wrap card">${IT() ? 'Impossibile caricare il modulo' : 'Could not load the module'}: ${esc(e.message)}</div>`; }
+}
+
+/* ================= hub ================= */
+function viewHub() {
+  const l = level(), last = store.get('last', null), rc = REV.count();
+  const totStars = MODS.reduce((a, m) => a + P.stars(m.id), 0);
+  const pct = l.to > l.from ? (P.xp - l.from) / (l.to - l.from) * 100 : 100;
+  $('main').innerHTML = `<div class="wrap">
+  <div class="hero">
+    <div class="card"><h2>${IT() ? 'L\'anatomia che serve in corsia, in 13 moduli' : 'The anatomy you need on the ward, in 13 modules'}</h2>
+      <p class="muted" style="margin:0 0 12px">${IT() ? 'Ogni modulo: schede brevi con un\'immagine vera e una voce che te le racconta, una domanda lampo dopo ogni scheda, quattro giochi per fissare i concetti e un quiz con le spiegazioni. Dieci minuti per scheda? No: uno.' : 'Each module: short cards with a real picture and a voice that tells you about them, a quick check after every card, four games to make it stick and a quiz with explanations. Ten minutes per card? No: one.'}</p>
+      <div class="row">${last ? `<button class="pri big" id="hCont">▶ ${t(UI.cont)}: ${esc(t(modOf(last.n).t))}</button>` : `<button class="pri big" id="hStart">▶ ${t(UI.start)}: ${esc(t(MODS[0].t))}</button>`}
+      <button class="big" id="hMix">🎲 ${t(UI.mix)}</button><button class="big" id="hRev" ${rc ? '' : 'disabled'}>🔁 ${t(UI.review)} (${rc})</button></div></div>
+    <div class="card"><div class="lvl"><span class="badge">${l.ico}</span><div style="flex:1"><b>${esc(t(l.name))}</b><div class="small muted">${P.xp} XP${l.to > l.from ? ` · ${IT() ? 'prossimo livello a' : 'next level at'} ${l.to}` : ''}</div><div class="prog" style="margin-top:6px"><i style="width:${pct}%"></i></div></div></div>
+      <div class="row" style="margin-top:12px;gap:14px"><span>🔥 <b>${streakN()}</b> ${t(UI.streak)}</span><span>★ <b>${totStars}</b>/39</span><span>🏅 <b>${MODS.filter(m => P.stars(m.id) === 3).length}</b>/13 ${IT() ? 'moduli completi' : 'modules complete'}</span></div>
+      <p class="small muted" style="margin:10px 0 0">${IT() ? '★ schede ascoltate · ★ due giochi con almeno il 70% · ★ quiz con almeno l\'80%' : '★ all cards heard · ★ two games at 70% or more · ★ quiz at 80% or more'}</p></div>
+  </div>
+  <div class="mods">${MODS.map(m => { const s = P.stars(m.id), seen = P.seen(m.id).length, cnt = store.get('cnt-' + m.id, 0);
+    return `<button class="tile" style="--tc:${m.c}" data-m="${m.id}"><div class="ph" style="background-image:url('${img(m.k, 1)}')"><span class="num">${m.id}</span><span class="ico">${m.ico}</span></div>
+    <div class="bd"><h3>${esc(t(m.t))}</h3><div class="small muted">${esc(t(m.d))}</div><div class="row" style="justify-content:space-between;margin-top:6px">${starStr(s)}<span class="small muted">${cnt ? `${seen}/${cnt} ${t(UI.cards)}` : ''}</span></div></div></button>`; }).join('')}</div>
+  <p class="small muted" style="margin-top:18px">${IT() ? 'Immagini da Wikimedia Commons con licenza libera (OpenStax, Blausen Medical, Gray\'s Anatomy e altri), con autore e licenza sotto ogni immagine; le etichette delle tavole sono quasi tutte in inglese. Materiale di studio: non sostituisce i testi del corso né le indicazioni cliniche.' : 'Images from Wikimedia Commons under free licences (OpenStax, Blausen Medical, Gray\'s Anatomy and others), with author and licence under each picture. Study material: it does not replace textbooks or clinical guidance.'} <a href="#/credits">${t(UI.credits)}</a></p></div>`;
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => go('#/m/' + b.dataset.m));
+  const c = $('hCont'); if (c) c.onclick = () => go(`#/m/${last.n}/learn/${last.i}`);
+  const s = $('hStart'); if (s) s.onclick = () => go('#/m/1/learn/0');
+  $('hMix').onclick = () => go('#/mix'); $('hRev').onclick = () => go('#/review');
+}
+
+/* ================= pagina del modulo ================= */
+function viewModule(n) {
+  const m = modOf(n), d = DATA[n], seen = P.seen(n), words = d.cards.reduce((a, c) => a + t(c.s).split(' ').length, 0);
+  const g = (id, ico, name, sub) => { const b = P.best(n, id); return `<button data-g="${id}">${ico} <b>${name}</b><small>${sub}${b != null ? ` · ${t(UI.best)} ${b}%` : ''}</small></button>`; };
+  const firstNew = d.cards.findIndex((_, i) => !seen.includes(i));
+  $('main').innerHTML = `<div class="wrap">
+  <div class="mhead"><button onclick="go('#/')">${t(UI.back)}</button><span class="ico">${m.ico}</span><div style="flex:1;min-width:220px"><h2 style="margin:0">${m.id}. ${esc(t(m.t))}</h2><div class="muted small">${esc(t(m.d))}</div></div>${starStr(P.stars(n))}</div>
+  <div class="steps">
+    <div class="card step"><h3><span class="n">1</span>${t(UI.listen)}</h3><p class="small muted">${d.cards.length} ${t(UI.cards)} · ~${Math.round(words / 140 + d.cards.length * .4)} ${t(UI.minutes)} · ${IT() ? 'domanda lampo dopo ogni scheda' : 'quick check after each card'}</p>
+      <div class="prog" style="margin:6px 0 10px"><i style="width:${seen.length / d.cards.length * 100}%"></i></div>
+      <button class="pri big" id="mLearn">▶ ${seen.length && firstNew > 0 ? t(UI.cont) : t(UI.start)}</button></div>
+    <div class="card step"><h3><span class="n">2</span>${t(UI.play)}</h3><div class="games">
+      ${g('match', '🔗', t(UI.match), `${d.pairs.length} ${IT() ? 'coppie' : 'pairs'}`)}
+      ${g('order', '🔢', t(UI.order), `${d.seq.length} ${IT() ? 'sequenze' : 'sequences'}`)}
+      ${g('blitz', '⏱️', IT() ? 'Vero o falso' : 'True or false', IT() ? '60 secondi' : '60 seconds')}
+      ${g('what', '🖼️', t(UI.what), IT() ? 'riconosci la tavola' : 'name the picture')}</div></div>
+    <div class="card step"><h3><span class="n">3</span>${t(UI.quiz)}</h3><p class="small muted">${QUIZ[n].length} ${IT() ? 'domande con spiegazione, in ordine casuale' : 'questions with explanations, in random order'}${P.best(n, 'quiz') != null ? ` · ${t(UI.best)} ${P.best(n, 'quiz')}%` : ''}</p>
+      <button class="pri big" id="mQuiz">${IT() ? 'Inizia il quiz' : 'Start the quiz'}</button>
+      ${n < 13 ? `<p style="margin:12px 0 0"><button id="mNext">${IT() ? 'Modulo successivo' : 'Next module'}: ${esc(t(modOf(n + 1).t))} →</button></p>` : ''}</div>
+  </div>
+  <h3>${IT() ? 'Tutte le schede' : 'All cards'}</h3>
+  <div class="thumbs">${d.cards.map((c, i) => `<button class="${seen.includes(i) ? 'seen' : ''}" data-c="${i}"><img src="${img(c.k, 1)}" alt="" loading="lazy"><span>${i + 1}. ${esc(t(c.t))}</span></button>`).join('')}</div></div>`;
+  $('mLearn').onclick = () => go(`#/m/${n}/learn/${firstNew > 0 ? firstNew : 0}`);
+  $('mQuiz').onclick = () => go(`#/m/${n}/quiz`);
+  const nx = $('mNext'); if (nx) nx.onclick = () => go('#/m/' + (n + 1));
+  document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => go(`#/m/${n}/game/${b.dataset.g}`));
+  document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => go(`#/m/${n}/learn/${b.dataset.c}`));
+}
+
+/* ================= scheda narrata ================= */
+let autoNext = store.get('auto', true);
+function viewLearn(n, i) {
+  const d = DATA[n], c = d.cards[i]; if (!c) return go('#/m/' + n);
+  store.set('last', { n, i });
+  const sents = splitSentences(t(c.s)), pts = c.p.map(t);
+  const st = { paused: false, phase: 'narr', answered: false, si: 0 };
+  $('main').innerHTML = `<div class="wrap">
+  <div class="mhead" style="margin-bottom:10px"><button onclick="go('#/m/${n}')">← ${esc(t(modOf(n).t))}</button><span class="pill">${i + 1}/${d.cards.length}</span><h2 style="margin:0;flex:1;min-width:200px">${esc(t(c.t))}</h2></div>
+  <div class="learn">
+    <div><div class="fig" id="lFig"><img src="${img(c.k)}" alt="${esc(t(c.t))}"><span class="zb">🔍 zoom</span></div><div class="credit">${credLine(c.k)}</div></div>
+    <div class="card">
+      <ul class="pts">${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+      <div class="narr" id="lNarr">${sents.map((s, j) => `<span data-s="${j}">${esc(s)}</span> `).join('')}</div>
+      ${c.tip ? `<div class="tip"><b>🩺 ${t(UI.incorsia)}.</b> ${esc(t(c.tip))}</div>` : ''}
+      <div class="check" id="lCheck" ${c.q ? '' : 'hidden'}><b>⚡ ${t(UI.lampo)}</b><div style="margin-top:4px">${c.q ? esc(t(c.q[0])) : ''}</div>
+        <div class="tf"><button data-tf="1">✓ ${t(UI.true_)}</button><button data-tf="0">✗ ${t(UI.false_)}</button></div><div id="lFb"></div></div>
+    </div>
+  </div>
+  <div class="ctrl"><button id="lPrev" ${i ? '' : 'disabled'}>⏮</button><button class="pri" id="lPlay">⏸</button><button id="lNext">⏭</button>
+    <div class="dots">${d.cards.map((_, j) => `<i class="${j === i ? 'c' : P.seen(n).includes(j) ? 's' : ''}" data-j="${j}" title="${esc(t(d.cards[j].t))}"></i>`).join('')}</div>
+    <label class="small"><input type="checkbox" id="lAuto" ${autoNext ? 'checked' : ''}> ${IT() ? 'avanti da sola' : 'auto-advance'}</label>
+    <span class="small muted hide-s"><span class="kbd">spazio</span> <span class="kbd">←</span> <span class="kbd">→</span> <span class="kbd">V</span>/<span class="kbd">F</span></span></div></div>`;
+  const lis = [...document.querySelectorAll('.pts li')], spans = [...document.querySelectorAll('#lNarr span')];
+  const showPts = k => lis.forEach((li, j) => li.classList.toggle('on', j <= k));
+  const mark = j => { spans.forEach((s, x) => s.classList.toggle('cur', x === j)); const s = spans[j]; if (s) { const box = $('lNarr'); box.scrollTop = Math.max(0, s.offsetTop - box.offsetTop - 60); } showPts(Math.floor((j + 1) / sents.length * pts.length - 0.01)); };
+  const nextCard = () => { stopVoice(); if (i + 1 < d.cards.length) go(`#/m/${n}/learn/${i + 1}`); else { toast(IT() ? '✓ Schede finite: ora gioca!' : '✓ Cards done: now play!'); if (P.stars(n) === 3) confetti(); go('#/m/' + n); } };
+  const askCheck = () => {
+    st.phase = 'check'; P.markSeen(n, i);
+    if (!c.q) { st.phase = 'done'; if (autoNext) vTimer = setTimeout(nextCard, 1200); return; }
+    $('lCheck').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    speak([(IT() ? 'Vero o falso? ' : 'True or false? ') + t(c.q[0])]);
+  };
+  const run = from => {
+    st.phase = 'narr'; $('lPlay').textContent = '⏸'; st.paused = false;
+    const tail = c.tip ? [t(UI.incorsia) + '. ' + t(c.tip)] : [];
+    speak(sents.slice(from).concat(tail), k => { const j = from + k; st.si = j; if (j < sents.length) mark(j); else { mark(-1); showPts(pts.length); } }, askCheck);
+  };
+  const answer = v => {
+    if (!c.q || st.answered) return; st.answered = true; const ok = v === c.q[1]; beep(ok);
+    document.querySelectorAll('[data-tf]').forEach(b => { b.disabled = true; if (+b.dataset.tf === (c.q[1] ? 1 : 0)) b.classList.add('good'); else if (+b.dataset.tf === (v ? 1 : 0)) b.classList.add('bad'); });
+    const id = `c${n}-${i}`; if (ok) { P.addXp(5); REV.ok(id); } else REV.add(id);
+    const fb = (ok ? t(UI.right) : t(UI.wrong)) + ' ' + t(c.q[2]);
+    $('lFb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${esc(fb)}</div><button class="pri" id="lGo" style="margin-top:8px">${t(UI.next)}</button>`;
+    $('lGo').onclick = nextCard; st.phase = 'done';
+    speak(splitSentences(fb), null, () => { if (autoNext && st.phase === 'done') vTimer = setTimeout(nextCard, 900); });
+  };
+  document.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { stopVoice(); answer(b.dataset.tf === '1'); });
+  $('lFig').onclick = () => { openZoom(c.k); if (!st.paused && st.phase === 'narr') { stopVoice(); st.paused = true; $('lPlay').textContent = '▶'; } };
+  $('lPlay').onclick = () => { if (st.phase !== 'narr') { run(0); return; } if (st.paused) run(st.si); else { st.paused = true; stopVoice(); $('lPlay').textContent = '▶'; } };
+  $('lPrev').onclick = () => go(`#/m/${n}/learn/${i - 1}`);
+  $('lNext').onclick = () => { if (st.phase === 'narr') P.markSeen(n, i); nextCard(); };
+  $('lAuto').onchange = e => { autoNext = e.target.checked; store.set('auto', autoNext); };
+  document.querySelectorAll('[data-j]').forEach(x => x.onclick = () => go(`#/m/${n}/learn/${x.dataset.j}`));
+  spans.forEach((s, j) => s.onclick = () => run(j));
+  const key = e => {
+    if (e.target.tagName === 'INPUT' || $('zoom').classList.contains('show')) return;
+    if (e.key === ' ') { e.preventDefault(); $('lPlay').click(); }
+    else if (e.key === 'ArrowRight') $('lNext').click(); else if (e.key === 'ArrowLeft' && i) $('lPrev').click();
+    else if (/^[vVtT]$/.test(e.key)) answer(true); else if (/^[fF]$/.test(e.key)) answer(false);
+  };
+  addEventListener('keydown', key); cleanup = () => removeEventListener('keydown', key);
+  showPts(-1); run(0);
+}
+
+/* ================= giochi ================= */
+function gameHead(n, title, extra = '') { return `<div class="mhead" style="margin-bottom:10px"><button onclick="go('#/m/${n}')">← ${esc(t(modOf(n).t))}</button><h2 style="margin:0;flex:1">${title}</h2>${extra}</div>`; }
+function finish(n, g, pct, msg) {
+  const rec = P.setBest(n, g, pct), s0 = P.stars(n);
+  P.addXp(Math.round(pct / 5));
+  const good = pct >= 70;
+  if (good) confetti();
+  $('main').innerHTML = `<div class="wrap">${gameHead(n, '')}<div class="card result"><div class="big">${pct >= 90 ? '🏆' : good ? '🎉' : '💪'}</div><h2>${pct}%</h2><p>${msg || ''}</p>${rec ? `<p class="pill">${IT() ? 'Nuovo record!' : 'New best!'}</p>` : ''}
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="pri big" id="rAgain">↻ ${t(UI.again)}</button><button class="big" onclick="go('#/m/${n}')">${IT() ? 'Torna al modulo' : 'Back to module'}</button></div>
+    <p class="small muted" style="margin-top:10px">${starStr(s0)}</p></div></div>`;
+  $('rAgain').onclick = () => route();
+  sayOne(`${pct}%. ${msg || ''}`);
+}
+function viewGame(n, g) {
+  if (g === 'match') return gMatch(n); if (g === 'order') return gOrder(n); if (g === 'blitz') return gBlitz(n); if (g === 'what') return gWhat(n);
+  go('#/m/' + n);
+}
+/* --- abbina --- */
+function gMatch(n) {
+  const all = shuffle(DATA[n].pairs).slice(0, 6), L = shuffle(all.map((p, i) => i)), R = shuffle(all.map((p, i) => i));
+  const st = { sel: null, done: new Set(), err: 0, t0: Date.now() };
+  $('main').innerHTML = `<div class="wrap">${gameHead(n, '🔗 ' + t(UI.match), `<span class="big3" id="gT">0s</span><span class="pill" id="gE">0 ✗</span>`)}
+  <p class="muted">${IT() ? 'Tocca un termine a sinistra e poi la sua descrizione a destra.' : 'Tap a term on the left, then its description on the right.'}</p>
+  <div class="match"><div class="col">${L.map(i => `<button data-l="${i}"><b>${esc(t(all[i][0]))}</b></button>`).join('')}</div><div class="col">${R.map(i => `<button data-r="${i}">${esc(t(all[i][1]))}</button>`).join('')}</div></div></div>`;
+  const tm = setInterval(() => { const e = $('gT'); if (e) e.textContent = Math.round((Date.now() - st.t0) / 1000) + 's'; }, 500); cleanup = () => clearInterval(tm);
+  const pick = (side, i, b) => {
+    if (st.done.has(i)) return;
+    if (side === 'l') { document.querySelectorAll('[data-l]').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); st.sel = i; sayOne(t(all[i][0])); return; }
+    if (st.sel == null) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); return; }
+    if (st.sel === i) {
+      st.done.add(i); beep(true); document.querySelectorAll(`[data-l="${i}"],[data-r="${i}"]`).forEach(x => { x.classList.remove('sel'); x.classList.add('done', 'pop'); }); st.sel = null;
+      if (st.done.size === all.length) { clearInterval(tm); const sec = (Date.now() - st.t0) / 1000; const pct = clamp(Math.round(100 - st.err * 8 - Math.max(0, sec - 40) * .5), 10, 100);
+        setTimeout(() => finish(n, 'match', pct, IT() ? `Tutte le coppie in ${Math.round(sec)} secondi, ${st.err} errori.` : `All pairs in ${Math.round(sec)} seconds, ${st.err} mistakes.`), 600); }
+    } else { st.err++; beep(false); $('gE').textContent = st.err + ' ✗'; b.classList.add('shake', 'bad'); setTimeout(() => b.classList.remove('shake', 'bad'), 500); }
+  };
+  document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => pick('l', +b.dataset.l, b));
+  document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => pick('r', +b.dataset.r, b));
+}
+/* --- in ordine --- */
+function gOrder(n) {
+  const seqs = shuffle(DATA[n].seq); let k = 0, err = 0, tot = 0;
+  const one = () => {
+    const s = seqs[k], items = s.i, mix = shuffle(items.map((_, j) => j)); let pos = 0;
+    $('main').innerHTML = `<div class="wrap">${gameHead(n, '🔢 ' + t(UI.order), `<span class="pill">${k + 1}/${seqs.length}</span><span class="pill" id="gE">${err} ✗</span>`)}
+    <div class="card"><h3>${esc(t(s.t))}</h3><p class="small muted">${IT() ? 'Tocca i passaggi nell\'ordine giusto.' : 'Tap the steps in the right order.'}</p>
+    <div class="seqout" id="gOut"></div><div class="chips">${mix.map(j => `<button data-o="${j}">${esc(t(items[j]))}</button>`).join('')}</div></div></div>`;
+    sayOne(t(s.t));
+    document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      const j = +b.dataset.o;
+      if (j === pos) { beep(true); tot++; b.remove(); $('gOut').insertAdjacentHTML('beforeend', `<div class="pop"><b>${pos + 1}</b>${esc(t(items[j]))}</div>`); pos++;
+        if (pos === items.length) { k++; setTimeout(() => k < seqs.length ? one() : finish(n, 'order', clamp(Math.round(100 * tot / (tot + err)), 0, 100), IT() ? `${err} errori su ${tot} passaggi.` : `${err} mistakes over ${tot} steps.`), 900); } }
+      else { err++; beep(false); $('gE').textContent = err + ' ✗'; b.classList.add('shake', 'bad'); setTimeout(() => b.classList.remove('shake', 'bad'), 500); }
+    });
+  };
+  one();
+}
+/* --- vero o falso in 60 secondi --- */
+function tfPool(n) { const d = DATA[n]; return d.cards.map((c, i) => c.q ? { s: c.q[0], v: c.q[1], w: c.q[2], id: `c${n}-${i}` } : null).filter(Boolean).concat((d.tf || []).map(x => ({ s: x[0], v: x[1], w: x[2] }))); }
+function gBlitz(n) {
+  const pool = shuffle(tfPool(n)); let k = 0, ok = 0, no = 0, combo = 0, pts = 0, end = 0, lock = false; const missed = [];
+  $('main').innerHTML = `<div class="wrap">${gameHead(n, '⏱️ ' + t(UI.blitz))}<div class="blitz card">
+    <p class="muted">${IT() ? 'Più ne azzecchi di fila, più punti fai. Tasti: ← vero, → falso.' : 'The more in a row, the more points. Keys: ← true, → false.'}</p>
+    <button class="pri big" id="bGo">▶ ${t(UI.start)}</button><div id="bArea" hidden><div class="timer"><i id="bTime" style="width:100%"></i></div>
+    <div class="row" style="justify-content:space-between;margin-top:8px"><span class="big3" id="bPts">0</span><span class="pill" id="bCombo">x1</span></div>
+    <div class="st" id="bSt"></div><div class="tf"><button data-b="1">← ✓ ${t(UI.true_)}</button><button data-b="0">✗ ${t(UI.false_)} →</button></div></div></div></div>`;
+  const show = () => { if (k >= pool.length) { pool.push(...shuffle(pool.slice(0, k))); } $('bSt').textContent = t(pool[k].s); };
+  const stop = () => { clearInterval(tm); lock = true; const tot = ok + no, pct = tot ? Math.round(100 * ok / tot * Math.min(1, tot / 8)) : 0;
+    finish(n, 'blitz', pct, (IT() ? `${ok} giuste e ${no} sbagliate, ${pts} punti.` : `${ok} right and ${no} wrong, ${pts} points.`) + (missed.length ? ' ' + (IT() ? 'Da rivedere: ' : 'To review: ') + missed.slice(0, 3).map(m => t(m.w)).join(' ') : '')); };
+  let tm = 0;
+  const ans = v => { if (lock || !end) return; const q = pool[k], good = v === q.v; beep(good);
+    if (good) { ok++; combo++; pts += 10 * Math.min(5, 1 + Math.floor(combo / 3)); if (q.id) REV.ok(q.id); } else { no++; combo = 0; missed.push(q); if (q.id) REV.add(q.id); }
+    const b = document.querySelector(`[data-b="${v ? 1 : 0}"]`); b.classList.add(good ? 'bT' : 'bF'); $('bSt').classList.add(good ? 'pop' : 'shake');
+    $('bPts').textContent = pts; $('bCombo').textContent = 'x' + Math.min(5, 1 + Math.floor(combo / 3));
+    lock = true; setTimeout(() => { b.classList.remove('bT', 'bF'); $('bSt').classList.remove('pop', 'shake'); lock = false; k++; show(); }, good ? 280 : 900); };
+  $('bGo').onclick = () => { $('bGo').hidden = true; $('bArea').hidden = false; end = Date.now() + 60000; show();
+    tm = setInterval(() => { const left = end - Date.now(); $('bTime').style.width = clamp(left / 600, 0, 100) + '%'; if (left <= 0) stop(); }, 100); };
+  document.querySelectorAll('[data-b]').forEach(b => b.onclick = () => ans(b.dataset.b === '1'));
+  const key = e => { if (e.key === 'ArrowLeft') ans(true); else if (e.key === 'ArrowRight') ans(false); };
+  addEventListener('keydown', key); cleanup = () => { clearInterval(tm); removeEventListener('keydown', key); };
+}
+/* --- che cos'è? --- */
+function gWhat(n) {
+  const cards = DATA[n].cards.map((c, i) => ({ c, i })), rounds = shuffle(cards).slice(0, Math.min(8, cards.length)); let k = 0, ok = 0;
+  const one = () => {
+    const r = rounds[k], opts = shuffle([r].concat(shuffle(cards.filter(x => x.i !== r.i)).slice(0, 3)));
+    $('main').innerHTML = `<div class="wrap">${gameHead(n, '🖼️ ' + t(UI.what), `<span class="pill">${k + 1}/${rounds.length}</span><span class="pill">${ok} ✓</span>`)}
+    <div class="imgq"><div><div class="fig" id="wFig"><img src="${img(r.c.k)}" alt=""><span class="zb">🔍 zoom</span></div></div>
+    <div class="card"><h3>${IT() ? 'Quale scheda illustra questa immagine?' : 'Which card does this picture illustrate?'}</h3>${opts.map(o => `<button class="opt" data-w="${o.i}">${esc(t(o.c.t))}</button>`).join('')}<div id="wFb"></div></div></div></div>`;
+    $('wFig').onclick = () => openZoom(r.c.k);
+    document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
+      if (document.querySelector('.opt.good')) return; const good = +b.dataset.w === r.i; beep(good); if (good) ok++;
+      document.querySelectorAll('[data-w]').forEach(x => { if (+x.dataset.w === r.i) x.classList.add('good'); else if (x === b) x.classList.add('bad'); });
+      $('wFb').innerHTML = `<div class="fb ${good ? 'ok' : 'no'}">${esc(t(r.c.p[0]))} · ${esc(t(r.c.p[1]))}</div><button class="pri" id="wN" style="margin-top:8px">${t(UI.next)}</button>`;
+      $('wN').onclick = () => { k++; k < rounds.length ? one() : finish(n, 'what', Math.round(100 * ok / rounds.length), IT() ? `${ok} immagini riconosciute su ${rounds.length}.` : `${ok} of ${rounds.length} pictures recognised.`); };
+    });
+  };
+  one();
+}
+
+/* ================= quiz ================= */
+function quizRun(items, title, backHash, onEnd) {
+  /* items: [{q, id, n}] con q = {q,o,c,f} */
+  let k = 0, ok = 0, ans = null; const wrong = []; let order = [];
+  const one = () => {
+    if (k >= items.length) return onEnd(ok, wrong);
+    const it = items[k], q = it.q; order = shuffle(q.o.map((_, j) => j)); ans = null;
+    const m = modOf(it.n);
+    $('main').innerHTML = `<div class="wrap"><div class="mhead" style="margin-bottom:10px"><button onclick="go('${backHash}')">←</button><h2 style="margin:0;flex:1">${title}</h2><span class="pill">${k + 1}/${items.length}</span><span class="pill">${ok} ✓</span></div>
+    <div class="card qwrap"><div class="prog" style="margin-bottom:12px"><i style="width:${k / items.length * 100}%"></i></div>
+    <div class="small muted">${m.ico} ${esc(t(m.t))}</div><h3 style="font-size:1.12rem">${esc(t(q.q))}</h3>
+    ${order.map(j => `<button class="opt" data-q="${j}">${esc(t(q.o[j]))}</button>`).join('')}<div id="qFb"></div>
+    <div class="row" style="margin-top:8px"><button id="qRead">🔊</button></div></div></div>`;
+    $('qRead').onclick = () => speak(splitSentences(t(q.q)).concat(order.map((j, x) => `${'ABCD'[x]}: ${t(q.o[j])}.`)));
+    document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => {
+      if (ans != null) return; ans = +b.dataset.q; const good = ans === q.c; beep(good);
+      if (good) { ok++; P.addXp(5); REV.ok(it.id); } else { wrong.push(it); REV.add(it.id); }
+      document.querySelectorAll('[data-q]').forEach(x => { if (+x.dataset.q === q.c) x.classList.add('good'); else if (x === b) x.classList.add('bad'); });
+      $('qFb').innerHTML = `<div class="fb ${good ? 'ok' : 'no'}">${esc(t(q.f))}</div><button class="pri" id="qN" style="margin-top:8px">${t(UI.next)}</button>`;
+      $('qN').onclick = () => { k++; one(); }; $('qN').focus();
+      if (voiceOn) sayOne((good ? t(UI.right) : t(UI.wrong)) + ' ' + t(q.f));
+    });
+  };
+  one();
+}
+function quizResult(ok, wrong, tot, title, again, back) {
+  const pct = Math.round(100 * ok / tot);
+  $('main').innerHTML = `<div class="wrap"><div class="card result qwrap"><div class="big">${pct >= 90 ? '🏆' : pct >= 80 ? '🎉' : '📚'}</div><h2>${title}: ${ok}/${tot} (${pct}%)</h2>
+    ${wrong.length ? `<h3 style="text-align:left">${IT() ? 'Da rivedere' : 'To review'}</h3><ul style="text-align:left">${wrong.map(w => `<li>${esc(t(w.q.q))} <b>${esc(t(w.q.o[w.q.c]))}</b></li>`).join('')}</ul>` : `<p>${IT() ? 'Tutto giusto!' : 'All correct!'}</p>`}
+    <div class="row" style="justify-content:center"><button class="pri big" id="rA">↻ ${t(UI.again)}</button><button class="big" id="rB">${IT() ? 'Indietro' : 'Back'}</button></div></div></div>`;
+  $('rA').onclick = again; $('rB').onclick = back; if (pct >= 80) confetti();
+  return pct;
+}
+function viewQuiz(n) {
+  const items = shuffle(QUIZ[n].map((q, i) => ({ q, n, id: `q${n}-${i}` })));
+  quizRun(items, `${modOf(n).ico} ${t(UI.quiz)}`, '#/m/' + n, (ok, wrong) => {
+    const pct = Math.round(100 * ok / items.length), rec = P.setBest(n, 'quiz', pct);
+    quizResult(ok, wrong, items.length, t(UI.quiz), () => route(), () => go('#/m/' + n));
+    if (rec) toast(IT() ? 'Nuovo record nel quiz!' : 'New quiz record!');
+    if (P.stars(n) === 3) toast(`🏅 ${IT() ? 'Modulo completo' : 'Module complete'}: ${t(modOf(n).t)}`, 3500);
+  });
+}
+function viewMix() {
+  const all = []; MODS.forEach(m => QUIZ[m.id].forEach((q, i) => all.push({ q, n: m.id, id: `q${m.id}-${i}` })));
+  const items = shuffle(all).slice(0, 20);
+  quizRun(items, '🎲 ' + t(UI.mix), '#/', (ok, wrong) => { P.setBest(0, 'mix', Math.round(100 * ok / 20)); quizResult(ok, wrong, items.length, t(UI.mix), () => route(), () => go('#/')); });
+}
+function viewReview() {
+  const ids = Object.keys(REV.all()), items = [];
+  ids.forEach(id => {
+    const m = id.match(/^([qc])(\d+)-(\d+)$/); if (!m) return; const n = +m[2], i = +m[3];
+    if (m[1] === 'q' && QUIZ[n] && QUIZ[n][i]) items.push({ q: QUIZ[n][i], n, id });
+    if (m[1] === 'c' && DATA[n] && DATA[n].cards[i] && DATA[n].cards[i].q) { const c = DATA[n].cards[i].q; items.push({ q: { q: c[0], o: [UI.true_, UI.false_], c: c[1] ? 0 : 1, f: c[2] }, n, id }); }
+  });
+  if (!items.length) { $('main').innerHTML = `<div class="wrap"><div class="card result"><div class="big">✨</div><h2>${IT() ? 'Niente da ripassare' : 'Nothing to review'}</h2><button class="pri" onclick="go('#/')">${t(UI.back)}</button></div></div>`; return; }
+  const list = shuffle(items).slice(0, 25);
+  quizRun(list, '🔁 ' + t(UI.review), '#/', (ok, wrong) => quizResult(ok, wrong, list.length, t(UI.review), () => route(), () => go('#/')));
+}
+
+/* ================= crediti ================= */
+function viewCredits() {
+  const keys = []; MODS.forEach(m => DATA[m.id].cards.forEach(c => { if (!keys.includes(c.k)) keys.push(c.k); }));
+  $('main').innerHTML = `<div class="wrap"><div class="mhead"><button onclick="go('#/')">${t(UI.back)}</button><h2 style="margin:0">${t(UI.credits)}</h2></div>
+  <div class="card"><p class="small muted">${IT() ? 'Tutte le immagini vengono da Wikimedia Commons e sono in pubblico dominio o con licenza Creative Commons; sono state ridimensionate e, dove trasparenti, messe su fondo bianco. Clicca il nome del file per la pagina originale con la descrizione completa.' : 'All images come from Wikimedia Commons and are public domain or Creative Commons licensed; they were resized and, where transparent, placed on a white background. Click the file name for the original page with the full description.'}</p>
+  <table class="credits">${keys.map(k => { const c = IMG[k] || {}; return `<tr><td><img src="${img(k, 1)}" alt="" loading="lazy"></td><td><a href="${esc(c.p || '#')}" target="_blank" rel="noopener">${esc(c.f || k)}</a><br><span class="muted">${esc(c.a || '')}</span></td><td>${c.u ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.l)}</a>` : esc(c.l || '')}</td></tr>`; }).join('')}</table></div></div>`;
+}
+
+/* ================= avvio ================= */
+document.documentElement.lang = lang;
+touchStreak(); updTop(); route();
+</script>
+</body>
+</html>

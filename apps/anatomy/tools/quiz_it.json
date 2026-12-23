@@ -1,0 +1,2888 @@
+{
+ "1": [
+  {
+   "q": "Quale disciplina studia principalmente la struttura del corpo e i rapporti tra le sue parti?",
+   "o": [
+    "La fisiologia",
+    "L'anatomia",
+    "La biochimica",
+    "La patologia"
+   ],
+   "c": 1,
+   "f": "L'anatomia studia la struttura; la fisiologia studia la funzione. La biochimica studia le reazioni chimiche, la patologia le alterazioni dovute a malattia."
+  },
+  {
+   "q": "Qual è l'ordine corretto dei livelli di organizzazione, dal più semplice al più complesso?",
+   "o": [
+    "Cellulare, chimico, tissutale, organo",
+    "Chimico, tissutale, cellulare, apparato",
+    "Chimico, cellulare, tissutale, organo, apparato, organismo",
+    "Cellulare, organo, tissutale, apparato, organismo"
+   ],
+   "c": 2,
+   "f": "Atomi e molecole formano le cellule; cellule simili formano i tessuti; i tessuti formano gli organi; gli organi formano gli apparati, che insieme costituiscono l'organismo."
+  },
+  {
+   "q": "Quale dei seguenti è un esempio di retroazione positiva?",
+   "o": [
+    "La regolazione della temperatura con la sudorazione",
+    "La riduzione della glicemia ad opera dell'insulina",
+    "La regolazione della pressione arteriosa da parte dei barocettori",
+    "Le contrazioni uterine durante il parto potenziate dall'ossitocina"
+   ],
+   "c": 3,
+   "f": "Nel parto la contrazione stimola la liberazione di ossitocina, che rinforza la contrazione: il ciclo si amplifica fino all'espulsione del feto. Gli altri esempi sono retroazioni negative."
+  },
+  {
+   "q": "In un meccanismo omeostatico, quale componente produce la risposta che modifica la variabile controllata?",
+   "o": [
+    "L'effettore",
+    "Il recettore",
+    "Il valore di riferimento",
+    "Lo stimolo"
+   ],
+   "c": 0,
+   "f": "Il recettore rileva, il centro di controllo confronta con il valore di riferimento, l'effettore (per esempio le ghiandole sudoripare) produce la risposta."
+  },
+  {
+   "q": "Quali due sistemi coordinano e controllano le funzioni degli altri apparati?",
+   "o": [
+    "Scheletrico e muscolare",
+    "Cardiovascolare e linfatico",
+    "Nervoso ed endocrino",
+    "Respiratorio e urinario"
+   ],
+   "c": 2,
+   "f": "Il sistema nervoso comunica con impulsi elettrici rapidi, quello endocrino con ormoni trasportati dal sangue, più lenti ma duraturi."
+  },
+  {
+   "q": "In posizione anatomica, come sono orientati i palmi delle mani?",
+   "o": [
+    "Rivolti all'indietro",
+    "Rivolti verso le cosce",
+    "Rivolti in avanti",
+    "Rivolti verso l'alto"
+   ],
+   "c": 2,
+   "f": "Nella posizione anatomica gli arti superiori pendono lungo i fianchi con i palmi rivolti in avanti; per questo il radio risulta laterale e l'ulna mediale."
+  },
+  {
+   "q": "Quale piano divide il corpo in una parte anteriore e una posteriore?",
+   "o": [
+    "Il piano frontale, o coronale",
+    "Il piano sagittale mediano",
+    "Il piano trasversale",
+    "Il piano obliquo"
+   ],
+   "c": 0,
+   "f": "Il piano frontale (coronale) separa la parte anteriore da quella posteriore. Il sagittale separa destra e sinistra, il trasversale superiore e inferiore."
+  },
+  {
+   "q": "Un ictus nell'emisfero cerebrale sinistro causa tipicamente una paralisi del lato destro. Come si definisce questo lato rispetto alla lesione?",
+   "o": [
+    "Omolaterale",
+    "Mediale",
+    "Prossimale",
+    "Controlaterale"
+   ],
+   "c": 3,
+   "f": "Controlaterale significa del lato opposto. Le vie motorie si incrociano, quindi la lesione di un emisfero colpisce la metà opposta del corpo."
+  },
+  {
+   "q": "Quale affermazione è corretta?",
+   "o": [
+    "Il polso è prossimale rispetto al gomito",
+    "Il gomito è prossimale rispetto al polso",
+    "Le dita sono prossimali rispetto al palmo",
+    "La cute è profonda rispetto ai muscoli"
+   ],
+   "c": 1,
+   "f": "Prossimale significa più vicino all'attacco dell'arto al tronco: il gomito è più vicino alla spalla del polso, quindi è prossimale."
+  },
+  {
+   "q": "Le immagini di TC presentate come 'sezioni assiali' corrispondono a quale piano anatomico?",
+   "o": [
+    "Sagittale",
+    "Coronale",
+    "Trasversale",
+    "Mediano"
+   ],
+   "c": 2,
+   "f": "Le sezioni assiali sono perpendicolari all'asse lungo del corpo, cioè trasversali o orizzontali."
+  },
+  {
+   "q": "In anatomia, il termine 'braccio' indica:",
+   "o": [
+    "L'intero arto superiore",
+    "Il tratto tra spalla e gomito",
+    "Il tratto tra gomito e polso",
+    "La spalla e l'ascella"
+   ],
+   "c": 1,
+   "f": "In terminologia anatomica il braccio va dalla spalla al gomito; tra gomito e polso c'è l'avambraccio."
+  },
+  {
+   "q": "Quale struttura separa la cavità toracica dalla cavità addominopelvica?",
+   "o": [
+    "Il mediastino",
+    "Il peritoneo",
+    "La pleura parietale",
+    "Il diaframma"
+   ],
+   "c": 3,
+   "f": "Il diaframma è il muscolo a cupola che separa torace e addome; è anche il principale muscolo dell'inspirazione."
+  },
+  {
+   "q": "Il foglietto di una membrana sierosa che aderisce direttamente alla superficie dell'organo si chiama:",
+   "o": [
+    "Foglietto viscerale",
+    "Foglietto parietale",
+    "Mesentere",
+    "Meninge"
+   ],
+   "c": 0,
+   "f": "Il foglietto viscerale riveste l'organo, il parietale la parete della cavità; tra i due c'è il liquido sieroso."
+  },
+  {
+   "q": "Un dolore che inizia attorno all'ombelico e poi si localizza nella fossa iliaca destra fa pensare soprattutto a:",
+   "o": [
+    "Colecistite",
+    "Gastrite",
+    "Appendicite",
+    "Infarto inferiore"
+   ],
+   "c": 2,
+   "f": "La migrazione del dolore dalla regione periombelicale alla fossa iliaca destra è il quadro tipico dell'appendicite acuta."
+  },
+  {
+   "q": "Quale organo NON si trova nel mediastino?",
+   "o": [
+    "Il cuore",
+    "L'esofago",
+    "La trachea",
+    "Il polmone destro"
+   ],
+   "c": 3,
+   "f": "I polmoni stanno nelle cavità pleuriche, ai lati del mediastino; nel mediastino ci sono cuore, grandi vasi, trachea, esofago e timo."
+  },
+  {
+   "q": "In una radiografia del torace, come appare l'aria contenuta nei polmoni?",
+   "o": [
+    "Bianca, perché radiopaca",
+    "Grigia come i muscoli",
+    "Nera, perché radiotrasparente",
+    "Invisibile"
+   ],
+   "c": 2,
+   "f": "L'aria assorbe pochissimi raggi X e appare nera; l'osso assorbe molto e appare bianco."
+  },
+  {
+   "q": "Quale controllo è particolarmente importante prima di una TC con mezzo di contrasto iodato?",
+   "o": [
+    "La funzione renale e le allergie al contrasto",
+    "La presenza di un pacemaker",
+    "Il digiuno da almeno 48 ore",
+    "La glicemia capillare ogni ora"
+   ],
+   "c": 0,
+   "f": "Il contrasto iodato può dare reazioni allergiche e peggiorare una funzione renale compromessa; il questionario sui dispositivi metallici riguarda invece la risonanza."
+  },
+  {
+   "q": "Quale tecnica NON utilizza radiazioni ionizzanti?",
+   "o": [
+    "La radiografia",
+    "La TC",
+    "La TC con contrasto",
+    "La risonanza magnetica"
+   ],
+   "c": 3,
+   "f": "La risonanza usa campo magnetico e onde radio; anche l'ecografia non usa radiazioni ionizzanti. Radiografia e TC usano i raggi X."
+  },
+  {
+   "q": "In ecografia, l'urina contenuta nella vescica appare:",
+   "o": [
+    "Iperecogena, bianca",
+    "Anecogena, nera",
+    "Con cono d'ombra posteriore",
+    "Non visibile"
+   ],
+   "c": 1,
+   "f": "I liquidi non riflettono gli ultrasuoni e appaiono neri (anecogeni). Il cono d'ombra è tipico dei calcoli e dell'osso."
+  },
+  {
+   "q": "Per quale motivo la risonanza magnetica è preferita alla TC per studiare il midollo spinale e i legamenti?",
+   "o": [
+    "Perché è più rapida",
+    "Perché costa meno",
+    "Perché offre un miglior contrasto dei tessuti molli",
+    "Perché vede meglio l'osso corticale"
+   ],
+   "c": 2,
+   "f": "La risonanza distingue molto bene i tessuti molli; la TC è più rapida ed eccellente per l'osso e le emorragie acute."
+  }
+ ],
+ "2": [
+  {
+   "q": "Quale caratteristica è tipica di TUTTI gli epiteli?",
+   "o": [
+    "Sono ricchi di vasi sanguigni",
+    "Poggiano su una membrana basale e non hanno vasi",
+    "Hanno abbondante matrice extracellulare",
+    "Sono formati da più strati di cellule"
+   ],
+   "c": 1,
+   "f": "Gli epiteli sono avascolari e appoggiano su una membrana basale; ricevono nutrimento per diffusione dal connettivo sottostante."
+  },
+  {
+   "q": "Quale epitelio riveste gli alveoli polmonari?",
+   "o": [
+    "Pavimentoso semplice",
+    "Cilindrico pseudostratificato ciliato",
+    "Pavimentoso stratificato cheratinizzato",
+    "Di transizione"
+   ],
+   "c": 0,
+   "f": "Lo scambio di gas richiede una barriera sottilissima: un solo strato di cellule appiattite, l'epitelio pavimentoso semplice."
+  },
+  {
+   "q": "Quale epitelio riveste la vescica urinaria e le permette di distendersi?",
+   "o": [
+    "Cubico semplice",
+    "Cilindrico semplice",
+    "Pavimentoso semplice",
+    "Di transizione (urotelio)"
+   ],
+   "c": 3,
+   "f": "L'epitelio di transizione cambia forma, da cellule tondeggianti ad appiattite, quando la vescica si riempie."
+  },
+  {
+   "q": "Le ghiandole sebacee sono ghiandole:",
+   "o": [
+    "Endocrine",
+    "Merocrine",
+    "Olocrine",
+    "Unicellulari"
+   ],
+   "c": 2,
+   "f": "Nelle ghiandole olocrine l'intera cellula si riempie di secreto e si disgrega: è il caso del sebo."
+  },
+  {
+   "q": "Quale tessuto ha la MINORE capacità di rigenerazione?",
+   "o": [
+    "Epidermide",
+    "Epitelio intestinale",
+    "Tessuto connettivo lasso",
+    "Muscolo cardiaco"
+   ],
+   "c": 3,
+   "f": "Il muscolo cardiaco si rigenera pochissimo: dopo un infarto il tessuto necrotico viene sostituito da una cicatrice fibrosa."
+  },
+  {
+   "q": "Quale cellula del connettivo produce le fibre collagene ed è protagonista della guarigione delle ferite?",
+   "o": [
+    "Il mastocita",
+    "Il fibroblasto",
+    "Il macrofago",
+    "L'adipocita"
+   ],
+   "c": 1,
+   "f": "Il fibroblasto sintetizza collagene e sostanza fondamentale; i mastociti liberano istamina, i macrofagi fagocitano."
+  },
+  {
+   "q": "I dischi intervertebrali e i menischi del ginocchio sono formati da:",
+   "o": [
+    "Cartilagine ialina",
+    "Cartilagine elastica",
+    "Fibrocartilagine",
+    "Connettivo denso regolare"
+   ],
+   "c": 2,
+   "f": "La fibrocartilagine, ricca di collagene, resiste alla compressione: dischi intervertebrali, sinfisi pubica, menischi."
+  },
+  {
+   "q": "Quale tipo di muscolo è striato, involontario e possiede dischi intercalari?",
+   "o": [
+    "Il muscolo cardiaco",
+    "Il muscolo scheletrico",
+    "Il muscolo liscio",
+    "Il miometrio"
+   ],
+   "c": 0,
+   "f": "Solo il muscolo cardiaco unisce striatura, controllo involontario e dischi intercalari, che permettono la propagazione rapida dell'impulso."
+  },
+  {
+   "q": "Il sangue è classificato come tessuto connettivo perché:",
+   "o": [
+    "Contiene fibre collagene abbondanti",
+    "È rivestito da endotelio",
+    "Le sue cellule si contraggono",
+    "Ha cellule sospese in una matrice extracellulare liquida, il plasma"
+   ],
+   "c": 3,
+   "f": "Come ogni connettivo, il sangue ha cellule disperse in una matrice; qui la matrice è il plasma."
+  },
+  {
+   "q": "In quale tessuto si accumula tipicamente il liquido nell'edema con fovea?",
+   "o": [
+    "Nella cartilagine",
+    "Nel connettivo lasso",
+    "Nell'epidermide",
+    "Nel tessuto osseo"
+   ],
+   "c": 1,
+   "f": "Il connettivo lasso ha molta sostanza fondamentale e spazi in cui il liquido interstiziale può accumularsi."
+  },
+  {
+   "q": "Qual è lo strato più profondo dell'epidermide, dove le cellule si dividono?",
+   "o": [
+    "Strato corneo",
+    "Strato granuloso",
+    "Strato basale",
+    "Strato lucido"
+   ],
+   "c": 2,
+   "f": "Le mitosi avvengono nello strato basale; le cellule migrano poi verso la superficie fino allo strato corneo."
+  },
+  {
+   "q": "Il colore della pelle dipende principalmente da:",
+   "o": [
+    "Quantità e tipo di melanina prodotta",
+    "Numero di melanociti",
+    "Spessore dello strato corneo",
+    "Numero di cellule di Langerhans"
+   ],
+   "c": 0,
+   "f": "Il numero di melanociti è simile in tutte le persone; cambia la quantità e il tipo di melanina prodotta."
+  },
+  {
+   "q": "Le impronte digitali sono dovute a:",
+   "o": [
+    "Lo strato lucido",
+    "Le ghiandole sudoripare",
+    "Il derma reticolare",
+    "Le papille del derma papillare"
+   ],
+   "c": 3,
+   "f": "Le papille dermiche si incastrano con l'epidermide e sui polpastrelli formano le creste delle impronte."
+  },
+  {
+   "q": "In quale strato viene depositata l'insulina con un'iniezione sottocutanea?",
+   "o": [
+    "Nell'epidermide",
+    "Nell'ipoderma",
+    "Nel derma papillare",
+    "Nel muscolo"
+   ],
+   "c": 1,
+   "f": "L'iniezione sottocutanea deposita il farmaco nell'ipoderma, con assorbimento lento e costante."
+  },
+  {
+   "q": "Quale angolo di inserzione dell'ago si usa per un'iniezione intradermica?",
+   "o": [
+    "90 gradi",
+    "45 gradi",
+    "Circa 10-15 gradi",
+    "Circa 60 gradi"
+   ],
+   "c": 2,
+   "f": "L'intradermica si esegue quasi parallela alla cute, con angolo di 10-15 gradi, formando un piccolo pomfo."
+  },
+  {
+   "q": "Il muscolo erettore del pelo è un muscolo:",
+   "o": [
+    "Scheletrico volontario",
+    "Liscio involontario",
+    "Cardiaco",
+    "Scheletrico involontario"
+   ],
+   "c": 1,
+   "f": "È un piccolo muscolo liscio, attivato dal sistema nervoso simpatico per freddo o paura: produce la pelle d'oca."
+  },
+  {
+   "q": "Quali ghiandole sono le principali responsabili della termoregolazione tramite il sudore?",
+   "o": [
+    "Le ghiandole apocrine",
+    "Le ghiandole sebacee",
+    "Le ghiandole ceruminose",
+    "Le ghiandole sudoripare eccrine"
+   ],
+   "c": 3,
+   "f": "Le eccrine, diffuse ovunque, producono sudore acquoso che raffredda evaporando; le apocrine sono legate ai follicoli di ascelle e inguine."
+  },
+  {
+   "q": "Un'ustione con pelle bianca, cerea e poco dolente indica probabilmente:",
+   "o": [
+    "Un'ustione a spessore totale",
+    "Un'ustione superficiale",
+    "Un'ustione a spessore parziale superficiale",
+    "Una scottatura solare"
+   ],
+   "c": 0,
+   "f": "Nell'ustione a spessore totale le terminazioni nervose sono distrutte, per cui il dolore è scarso nonostante la gravità."
+  },
+  {
+   "q": "Secondo la regola del nove, quanto vale l'intero arto inferiore di un adulto?",
+   "o": [
+    "9%",
+    "1%",
+    "18%",
+    "27%"
+   ],
+   "c": 2,
+   "f": "Ogni arto inferiore vale il 18%; ogni arto superiore e la testa il 9%; tronco anteriore e posteriore il 18% ciascuno; perineo 1%."
+  },
+  {
+   "q": "Una lesione con cute integra ed eritema che non sbianca alla digitopressione è una lesione da pressione di:",
+   "o": [
+    "Stadio 2",
+    "Stadio 1",
+    "Stadio 3",
+    "Non stadiabile"
+   ],
+   "c": 1,
+   "f": "Lo stadio 1 è l'eritema non sbiancabile su cute integra; nello stadio 2 c'è già perdita parziale dello spessore cutaneo."
+  }
+ ],
+ "3": [
+  {
+   "q": "Quale funzione NON è svolta dallo scheletro?",
+   "o": [
+    "Riserva di calcio",
+    "Emopoiesi",
+    "Produzione di insulina",
+    "Protezione degli organi"
+   ],
+   "c": 2,
+   "f": "L'insulina è prodotta dalle cellule beta delle isole pancreatiche; lo scheletro sostiene, protegge, permette il movimento, conserva minerali e produce cellule del sangue."
+  },
+  {
+   "q": "Come si chiama la membrana che riveste esternamente l'osso ed è ricca di vasi e nervi?",
+   "o": [
+    "Periostio",
+    "Endostio",
+    "Cartilagine articolare",
+    "Pericondrio"
+   ],
+   "c": 0,
+   "f": "Il periostio riveste l'osso tranne le superfici articolari; è molto innervato e partecipa alla riparazione delle fratture."
+  },
+  {
+   "q": "Dove si trova prevalentemente il midollo rosso nell'adulto?",
+   "o": [
+    "Nella diafisi delle ossa lunghe",
+    "Nella cartilagine articolare",
+    "Nel periostio",
+    "Nell'osso spugnoso di sterno, vertebre, bacino e coste"
+   ],
+   "c": 3,
+   "f": "Nell'adulto il midollo rosso occupa l'osso spugnoso di ossa piatte e irregolari e delle epifisi prossimali di femore e omero; la diafisi contiene midollo giallo."
+  },
+  {
+   "q": "Quali cellule riassorbono la matrice ossea liberando calcio?",
+   "o": [
+    "Osteoblasti",
+    "Osteoclasti",
+    "Osteociti",
+    "Condrociti"
+   ],
+   "c": 1,
+   "f": "Gli osteoclasti, multinucleati, sciolgono la matrice con acido ed enzimi; gli osteoblasti invece la producono."
+  },
+  {
+   "q": "La rotula è un esempio di osso:",
+   "o": [
+    "Lungo",
+    "Piatto",
+    "Sesamoide",
+    "Irregolare"
+   ],
+   "c": 2,
+   "f": "La rotula si sviluppa all'interno del tendine del quadricipite: è il più grande osso sesamoide."
+  },
+  {
+   "q": "Quale struttura permette alle ossa lunghe di allungarsi durante la crescita?",
+   "o": [
+    "Il periostio",
+    "La cartilagine articolare",
+    "La cartilagine di accrescimento (piastra epifisaria)",
+    "La cavità midollare"
+   ],
+   "c": 2,
+   "f": "La piastra epifisaria, tra epifisi e diafisi, produce cartilagine che viene ossificata; si chiude alla fine della pubertà."
+  },
+  {
+   "q": "Quale ormone aumenta la calcemia stimolando il riassorbimento osseo?",
+   "o": [
+    "Il paratormone",
+    "La calcitonina",
+    "L'insulina",
+    "L'ossitocina"
+   ],
+   "c": 0,
+   "f": "Il paratormone, prodotto dalle paratiroidi, alza la calcemia agendo su osso e rene e favorendo l'attivazione della vitamina D."
+  },
+  {
+   "q": "Una frattura in cui un frammento osseo ha lacerato la cute si definisce:",
+   "o": [
+    "Composta",
+    "A legno verde",
+    "Patologica",
+    "Esposta"
+   ],
+   "c": 3,
+   "f": "La frattura esposta comunica con l'esterno e comporta un alto rischio di osteomielite."
+  },
+  {
+   "q": "Qual è la sequenza corretta della guarigione di una frattura?",
+   "o": [
+    "Callo osseo, ematoma, callo fibrocartilagineo, rimodellamento",
+    "Ematoma, callo fibrocartilagineo, callo osseo, rimodellamento",
+    "Rimodellamento, ematoma, callo osseo",
+    "Callo fibrocartilagineo, ematoma, callo osseo"
+   ],
+   "c": 1,
+   "f": "Prima l'ematoma, poi il callo molle fibrocartilagineo, poi il callo osseo, infine il rimodellamento."
+  },
+  {
+   "q": "Nel paziente con un arto ingessato, quale controllo infermieristico è prioritario?",
+   "o": [
+    "Misurare la circonferenza cranica",
+    "Valutare il riflesso pupillare",
+    "Controllare colore, temperatura, polsi, sensibilità e motilità a valle",
+    "Misurare la glicemia"
+   ],
+   "c": 2,
+   "f": "Gonfiore e gesso possono comprimere vasi e nervi: il controllo neurovascolare distale è fondamentale."
+  },
+  {
+   "q": "Quante vertebre cervicali ha l'essere umano?",
+   "o": [
+    "5",
+    "12",
+    "7",
+    "8"
+   ],
+   "c": 2,
+   "f": "Sette cervicali, dodici toraciche, cinque lombari, poi sacro e coccige."
+  },
+  {
+   "q": "Quale osso del cranio è mobile?",
+   "o": [
+    "La mascella",
+    "La mandibola",
+    "Lo sfenoide",
+    "Il temporale"
+   ],
+   "c": 1,
+   "f": "La mandibola si articola con il temporale nell'articolazione temporo-mandibolare; le altre ossa del cranio sono unite da suture immobili."
+  },
+  {
+   "q": "Perché la puntura lombare si esegue di solito tra L3-L4 o L4-L5?",
+   "o": [
+    "Perché lì i dischi sono più sottili",
+    "Perché lì il canale è più largo che altrove",
+    "Perché le vertebre lombari non hanno processo spinoso",
+    "Perché nell'adulto il midollo spinale termina a livello di L1-L2"
+   ],
+   "c": 3,
+   "f": "Sotto L2 il canale contiene solo radici nervose (cauda equina), che si spostano davanti all'ago: il rischio di lesione midollare è minimo."
+  },
+  {
+   "q": "Come si chiamano le coste 11 e 12?",
+   "o": [
+    "Fluttuanti",
+    "Vere",
+    "False articolate",
+    "Sternali"
+   ],
+   "c": 0,
+   "f": "Le coste 11 e 12 non si uniscono anteriormente allo sterno né alle cartilagini sovrastanti: sono fluttuanti."
+  },
+  {
+   "q": "Quale struttura palpabile indica il livello della seconda costa?",
+   "o": [
+    "Il processo xifoideo",
+    "La vertebra prominente",
+    "L'angolo sternale (di Louis)",
+    "La clavicola"
+   ],
+   "c": 2,
+   "f": "A livello dell'angolo sternale, tra manubrio e corpo dello sterno, si articola la seconda costa: è il punto di partenza per contare le coste."
+  },
+  {
+   "q": "Quale osso dell'avambraccio si trova dal lato del pollice?",
+   "o": [
+    "L'ulna",
+    "Il radio",
+    "L'omero",
+    "Lo scafoide"
+   ],
+   "c": 1,
+   "f": "In posizione anatomica il radio è laterale, dal lato del pollice; l'ulna è mediale, dal lato del mignolo."
+  },
+  {
+   "q": "Quali ossa si fondono a formare l'osso dell'anca?",
+   "o": [
+    "Ileo, ischio e pube",
+    "Sacro, coccige e ileo",
+    "Femore, ileo e pube",
+    "Ischio, sacro e pube"
+   ],
+   "c": 0,
+   "f": "Ileo, ischio e pube si fondono e convergono nell'acetabolo."
+  },
+  {
+   "q": "Un anziano caduto presenta l'arto inferiore accorciato e ruotato esternamente. Si sospetta:",
+   "o": [
+    "Frattura della rotula",
+    "Frattura di Colles",
+    "Frattura del malleolo",
+    "Frattura del collo del femore"
+   ],
+   "c": 3,
+   "f": "Accorciamento e rotazione esterna dell'arto sono tipici della frattura del collo del femore."
+  },
+  {
+   "q": "Quali repere ossei si usano per individuare la sede ventrogluteale?",
+   "o": [
+    "Acromion e olecrano",
+    "Tuberosità ischiatica e coccige",
+    "Grande trocantere, spina iliaca anteriore superiore e cresta iliaca",
+    "Malleolo e calcagno"
+   ],
+   "c": 2,
+   "f": "Palmo sul grande trocantere, indice sulla spina iliaca anteriore superiore, medio lungo la cresta: si inietta al centro del triangolo."
+  },
+  {
+   "q": "Quante ossa tarsali ha ciascun piede?",
+   "o": [
+    "5",
+    "8",
+    "14",
+    "7"
+   ],
+   "c": 3,
+   "f": "Il piede ha 7 ossa tarsali (tra cui calcagno e astragalo), 5 metatarsali e 14 falangi; la mano ha invece 8 carpali."
+  }
+ ],
+ "4": [
+  {
+   "q": "Le suture del cranio sono articolazioni:",
+   "o": [
+    "Fibrose",
+    "Cartilaginee",
+    "Sinoviali",
+    "A cerniera"
+   ],
+   "c": 0,
+   "f": "Le suture sono articolazioni fibrose immobili (sinartrosi), con ossa unite da connettivo denso."
+  },
+  {
+   "q": "Quale struttura produce il liquido sinoviale?",
+   "o": [
+    "La cartilagine articolare",
+    "Il legamento",
+    "La membrana sinoviale",
+    "Il menisco"
+   ],
+   "c": 2,
+   "f": "Lo strato interno della capsula, la membrana sinoviale, produce il liquido che lubrifica e nutre la cartilagine."
+  },
+  {
+   "q": "Quale tipo di articolazione è l'anca?",
+   "o": [
+    "A cerniera",
+    "Trocoide",
+    "A sella",
+    "Sferica (enartrosi)"
+   ],
+   "c": 3,
+   "f": "Spalla e anca sono enartrosi: una testa sferica in una cavità, con movimenti su tutti gli assi."
+  },
+  {
+   "q": "Sollevare lateralmente il braccio allontanandolo dal tronco è un movimento di:",
+   "o": [
+    "Adduzione",
+    "Abduzione",
+    "Flessione",
+    "Pronazione"
+   ],
+   "c": 1,
+   "f": "L'abduzione allontana un segmento dalla linea mediana; l'adduzione lo avvicina."
+  },
+  {
+   "q": "Quali muscoli garantiscono gran parte della stabilità della spalla?",
+   "o": [
+    "I muscoli della cuffia dei rotatori",
+    "Il bicipite e il tricipite",
+    "Il trapezio e il gran dorsale",
+    "Gli intercostali"
+   ],
+   "c": 0,
+   "f": "Sovraspinato, sottospinato, piccolo rotondo e sottoscapolare avvolgono la testa omerale e la mantengono nella glena."
+  },
+  {
+   "q": "Come si chiama il connettivo che avvolge ogni singola fibra muscolare?",
+   "o": [
+    "Epimisio",
+    "Perimisio",
+    "Endomisio",
+    "Periostio"
+   ],
+   "c": 2,
+   "f": "L'epimisio avvolge il muscolo, il perimisio i fascicoli, l'endomisio ogni singola fibra."
+  },
+  {
+   "q": "Durante la contrazione, cosa accade nel sarcomero?",
+   "o": [
+    "I filamenti di actina e miosina si accorciano",
+    "I filamenti sottili scivolano su quelli spessi e le linee Z si avvicinano",
+    "Le linee Z si allontanano",
+    "La miosina si trasforma in actina"
+   ],
+   "c": 1,
+   "f": "Secondo la teoria dello scorrimento i filamenti mantengono la loro lunghezza; è la loro sovrapposizione che aumenta."
+  },
+  {
+   "q": "Quale neurotrasmettitore viene liberato alla giunzione neuromuscolare?",
+   "o": [
+    "Noradrenalina",
+    "Dopamina",
+    "Serotonina",
+    "Acetilcolina"
+   ],
+   "c": 3,
+   "f": "Il motoneurone libera acetilcolina, che si lega ai recettori della placca motrice."
+  },
+  {
+   "q": "Quale ione, liberato dal reticolo sarcoplasmatico, avvia la contrazione legandosi alla troponina?",
+   "o": [
+    "Calcio",
+    "Sodio",
+    "Potassio",
+    "Cloro"
+   ],
+   "c": 0,
+   "f": "Il calcio si lega alla troponina, la tropomiosina si sposta e la miosina può legarsi all'actina."
+  },
+  {
+   "q": "Perché dopo la morte si verifica il rigor mortis?",
+   "o": [
+    "Perché si accumula calcio nelle ossa",
+    "Perché manca l'ATP necessario a staccare la miosina dall'actina",
+    "Perché l'acetilcolina non viene più degradata",
+    "Perché i muscoli si disidratano"
+   ],
+   "c": 1,
+   "f": "Senza ATP le teste di miosina non possono staccarsi dall'actina e i muscoli restano rigidi."
+  },
+  {
+   "q": "Quale nervo innerva i muscoli mimici della faccia?",
+   "o": [
+    "Il nervo trigemino",
+    "Il nervo facciale",
+    "Il nervo vago",
+    "Il nervo frenico"
+   ],
+   "c": 1,
+   "f": "Il nervo facciale innerva i muscoli mimici; il trigemino innerva i masticatori e la sensibilità del volto."
+  },
+  {
+   "q": "Qual è il principale muscolo della respirazione?",
+   "o": [
+    "Lo sternocleidomastoideo",
+    "Il retto dell'addome",
+    "Il diaframma",
+    "Il trapezio"
+   ],
+   "c": 2,
+   "f": "La contrazione del diaframma abbassa la cupola e fa entrare l'aria nei polmoni."
+  },
+  {
+   "q": "Il nervo frenico nasce da quali segmenti del midollo spinale?",
+   "o": [
+    "Cervicali 3-5",
+    "Toracici 1-4",
+    "Lombari 1-3",
+    "Sacrali 2-4"
+   ],
+   "c": 0,
+   "f": "C3, C4 e C5: per questo una lesione midollare cervicale alta può compromettere la respirazione spontanea."
+  },
+  {
+   "q": "Quale dei seguenti è il muscolo più profondo della parete addominale laterale?",
+   "o": [
+    "Obliquo esterno",
+    "Obliquo interno",
+    "Retto dell'addome",
+    "Trasverso dell'addome"
+   ],
+   "c": 3,
+   "f": "Dall'esterno all'interno: obliquo esterno, obliquo interno, trasverso dell'addome."
+  },
+  {
+   "q": "Quale gruppo muscolare mantiene la postura eretta estendendo la colonna?",
+   "o": [
+    "Il gran dorsale",
+    "L'erettore della colonna",
+    "Il trapezio",
+    "L'elevatore dell'ano"
+   ],
+   "c": 1,
+   "f": "L'erettore della colonna decorre lungo tutta la colonna ed estende il tronco."
+  },
+  {
+   "q": "Quale muscolo, oltre a flettere il gomito, è un potente supinatore dell'avambraccio?",
+   "o": [
+    "Il tricipite brachiale",
+    "Il bicipite brachiale",
+    "Il deltoide",
+    "Il pettorale grande"
+   ],
+   "c": 1,
+   "f": "Il bicipite flette il gomito e supina l'avambraccio; il tricipite lo estende."
+  },
+  {
+   "q": "Quale muscolo è la sede preferita per le iniezioni intramuscolari nel lattante?",
+   "o": [
+    "Il deltoide",
+    "Il grande gluteo",
+    "Il vasto laterale",
+    "Il gastrocnemio"
+   ],
+   "c": 2,
+   "f": "Il vasto laterale del quadricipite è ben sviluppato già nel lattante e lontano da grandi vasi e nervi."
+  },
+  {
+   "q": "Quale funzione ha la contrazione dei muscoli del polpaccio sul circolo venoso?",
+   "o": [
+    "Spinge il sangue venoso verso il cuore (pompa muscolare)",
+    "Rallenta il ritorno venoso",
+    "Dilata le arterie",
+    "Chiude le valvole cardiache"
+   ],
+   "c": 0,
+   "f": "Comprimendo le vene profonde, con le valvole che impediscono il reflusso, il polpaccio spinge il sangue verso il cuore; l'immobilità favorisce la trombosi."
+  },
+  {
+   "q": "Il piede cadente dopo compressione del nervo peroneo comune è dovuto alla paralisi del:",
+   "o": [
+    "Soleo",
+    "Gastrocnemio",
+    "Quadricipite",
+    "Tibiale anteriore"
+   ],
+   "c": 3,
+   "f": "Il tibiale anteriore, innervato dal peroneo profondo, produce la flessione dorsale; se è paralizzato il piede cade."
+  },
+  {
+   "q": "Qual è il segno più precoce della sindrome compartimentale?",
+   "o": [
+    "Assenza del polso",
+    "Dolore sproporzionato che aumenta allo stiramento passivo",
+    "Cute fredda e pallida",
+    "Febbre"
+   ],
+   "c": 1,
+   "f": "Il dolore sproporzionato e accentuato dallo stiramento passivo è precoce; l'assenza del polso è un segno tardivo."
+  }
+ ],
+ "5": [
+  {
+   "q": "Il sistema nervoso centrale comprende:",
+   "o": [
+    "Encefalo e nervi cranici",
+    "Midollo spinale e nervi spinali",
+    "Encefalo e midollo spinale",
+    "Gangli e nervi"
+   ],
+   "c": 2,
+   "f": "Il SNC è formato da encefalo e midollo spinale; nervi e gangli appartengono al periferico."
+  },
+  {
+   "q": "Quale parte del neurone conduce l'impulso lontano dal corpo cellulare?",
+   "o": [
+    "L'assone",
+    "Il dendrite",
+    "Il nucleo",
+    "La cellula di Schwann"
+   ],
+   "c": 0,
+   "f": "I dendriti ricevono i segnali, l'assone li conduce verso i terminali sinaptici."
+  },
+  {
+   "q": "Quali cellule formano la mielina nel sistema nervoso centrale?",
+   "o": [
+    "Cellule di Schwann",
+    "Astrociti",
+    "Microglia",
+    "Oligodendrociti"
+   ],
+   "c": 3,
+   "f": "Nel SNC la mielina è prodotta dagli oligodendrociti; nel SNP dalle cellule di Schwann."
+  },
+  {
+   "q": "Durante la fase di salita del potenziale d'azione:",
+   "o": [
+    "Il potassio entra nella cellula",
+    "Il sodio entra nella cellula",
+    "Il calcio esce dalla cellula",
+    "Il cloro entra nella cellula"
+   ],
+   "c": 1,
+   "f": "L'apertura dei canali del sodio fa entrare sodio e l'interno diventa positivo; poi l'uscita di potassio ripolarizza."
+  },
+  {
+   "q": "Quale neurotrasmettitore è il principale inibitorio del sistema nervoso centrale?",
+   "o": [
+    "Glutammato",
+    "Acetilcolina",
+    "GABA",
+    "Noradrenalina"
+   ],
+   "c": 2,
+   "f": "Il GABA è il principale neurotrasmettitore inibitorio; le benzodiazepine ne potenziano l'effetto."
+  },
+  {
+   "q": "Quale struttura collega i due emisferi cerebrali?",
+   "o": [
+    "Il corpo calloso",
+    "Il ponte",
+    "Il talamo",
+    "Il cervelletto"
+   ],
+   "c": 0,
+   "f": "Il corpo calloso è il grande fascio di fibre che collega i due emisferi."
+  },
+  {
+   "q": "In quale lobo si trova la corteccia motoria primaria?",
+   "o": [
+    "Parietale",
+    "Temporale",
+    "Occipitale",
+    "Frontale"
+   ],
+   "c": 3,
+   "f": "La corteccia motoria primaria si trova nel giro precentrale del lobo frontale; il giro postcentrale parietale è somatosensitivo."
+  },
+  {
+   "q": "Un paziente capisce ciò che gli si dice ma parla con grande fatica, con frasi brevi. La lesione interessa probabilmente:",
+   "o": [
+    "L'area di Wernicke",
+    "L'area di Broca",
+    "Il lobo occipitale",
+    "Il cervelletto"
+   ],
+   "c": 1,
+   "f": "L'area di Broca, nel lobo frontale sinistro, produce il linguaggio: la sua lesione dà un'afasia non fluente con comprensione conservata."
+  },
+  {
+   "q": "Quale struttura regola temperatura corporea, fame e sete?",
+   "o": [
+    "Il talamo",
+    "Il cervelletto",
+    "L'ipotalamo",
+    "Il bulbo"
+   ],
+   "c": 2,
+   "f": "L'ipotalamo contiene i centri dell'omeostasi e controlla l'ipofisi e il sistema nervoso autonomo."
+  },
+  {
+   "q": "Un'andatura barcollante a gambe larghe con tremore nei movimenti finalizzati suggerisce una lesione:",
+   "o": [
+    "Del lobo frontale",
+    "Dei nuclei della base",
+    "Del cervelletto",
+    "Del lobo occipitale"
+   ],
+   "c": 2,
+   "f": "Il cervelletto coordina movimento ed equilibrio; la sua lesione provoca atassia e tremore intenzionale."
+  },
+  {
+   "q": "Qual è la meninge più esterna?",
+   "o": [
+    "La pia madre",
+    "L'aracnoide",
+    "La dura madre",
+    "L'ependima"
+   ],
+   "c": 2,
+   "f": "Dall'esterno: dura madre, aracnoide, pia madre."
+  },
+  {
+   "q": "In quale spazio circola il liquido cerebrospinale attorno all'encefalo?",
+   "o": [
+    "Nello spazio subaracnoideo",
+    "Nello spazio epidurale",
+    "Nello spazio subdurale",
+    "Nei seni venosi"
+   ],
+   "c": 0,
+   "f": "Il liquor circola nei ventricoli e nello spazio subaracnoideo, tra aracnoide e pia madre."
+  },
+  {
+   "q": "Dove viene prodotto il liquido cerebrospinale?",
+   "o": [
+    "Nei villi aracnoidei",
+    "Nella dura madre",
+    "Nell'ipotalamo",
+    "Nei plessi corioidei dei ventricoli"
+   ],
+   "c": 3,
+   "f": "I plessi corioidei lo producono; i villi aracnoidei lo riassorbono nei seni venosi."
+  },
+  {
+   "q": "Quale sostanza attraversa facilmente la barriera ematoencefalica?",
+   "o": [
+    "La dopamina",
+    "L'ossigeno",
+    "La maggior parte delle proteine plasmatiche",
+    "I batteri"
+   ],
+   "c": 1,
+   "f": "Gas e sostanze liposolubili passano facilmente; proteine, molte molecole idrosolubili e microrganismi sono bloccati."
+  },
+  {
+   "q": "Quale arteria cerebrale è più frequentemente coinvolta negli ictus e irrora aree motorie e del linguaggio?",
+   "o": [
+    "L'arteria cerebrale media",
+    "L'arteria cerebrale anteriore",
+    "L'arteria basilare",
+    "L'arteria vertebrale"
+   ],
+   "c": 0,
+   "f": "La cerebrale media irrora gran parte della superficie laterale dell'emisfero, con aree motorie, sensitive e del linguaggio."
+  },
+  {
+   "q": "Nel midollo spinale, dove si trovano i corpi dei motoneuroni che innervano i muscoli scheletrici?",
+   "o": [
+    "Nelle corna posteriori",
+    "Nelle corna anteriori",
+    "Nella sostanza bianca",
+    "Nei gangli delle radici posteriori"
+   ],
+   "c": 1,
+   "f": "Le corna anteriori contengono i motoneuroni; le posteriori ricevono le fibre sensitive."
+  },
+  {
+   "q": "Quanti sono i nervi spinali?",
+   "o": [
+    "12 paia",
+    "33 paia",
+    "31 paia",
+    "24 paia"
+   ],
+   "c": 2,
+   "f": "31 paia: 8 cervicali, 12 toracici, 5 lombari, 5 sacrali, 1 coccigeo."
+  },
+  {
+   "q": "Il segno di Babinski positivo nell'adulto indica una lesione:",
+   "o": [
+    "Del nervo sciatico",
+    "Del cervelletto",
+    "Del muscolo quadricipite",
+    "Della via corticospinale"
+   ],
+   "c": 3,
+   "f": "L'estensione dell'alluce alla stimolazione plantare è normale nel lattante, patologica nell'adulto: indica lesione del fascio corticospinale."
+  },
+  {
+   "q": "Quale effetto è prodotto dall'attivazione del simpatico?",
+   "o": [
+    "Dilatazione dei bronchi e aumento della frequenza cardiaca",
+    "Restringimento delle pupille",
+    "Aumento della motilità intestinale",
+    "Rallentamento del cuore"
+   ],
+   "c": 0,
+   "f": "Il simpatico prepara all'azione: tachicardia, broncodilatazione, midriasi, inibizione della digestione."
+  },
+  {
+   "q": "Quale nervo cranico porta la maggior parte delle fibre parasimpatiche ai visceri di torace e addome?",
+   "o": [
+    "Il trigemino",
+    "Il facciale",
+    "Il vago",
+    "L'oculomotore"
+   ],
+   "c": 2,
+   "f": "Il nervo vago (X) innerva cuore, polmoni e gran parte dell'apparato digerente."
+  }
+ ],
+ "6": [
+  {
+   "q": "Quali recettori generano la sensazione di dolore?",
+   "o": [
+    "I nocicettori",
+    "I corpuscoli di Pacini",
+    "I propriocettori",
+    "I fotocettori"
+   ],
+   "c": 0,
+   "f": "I nocicettori sono terminazioni nervose libere che rispondono a stimoli dannosi; si adattano poco."
+  },
+  {
+   "q": "In quale area si trova la corteccia somatosensitiva primaria?",
+   "o": [
+    "Giro precentrale del lobo frontale",
+    "Lobo occipitale",
+    "Giro postcentrale del lobo parietale",
+    "Cervelletto"
+   ],
+   "c": 2,
+   "f": "La corteccia somatosensitiva primaria è nel giro postcentrale del lobo parietale."
+  },
+  {
+   "q": "Quale caratteristica è tipica del dolore viscerale?",
+   "o": [
+    "È ben localizzato e puntorio",
+    "È provocato soprattutto dal taglio",
+    "Non si accompagna mai a nausea",
+    "È sordo, mal localizzato e spesso associato a nausea e sudorazione"
+   ],
+   "c": 3,
+   "f": "Il dolore viscerale è vago, mal localizzato, scatenato da distensione o ischemia, con sintomi neurovegetativi."
+  },
+  {
+   "q": "Il dolore alla spalla dopo un sanguinamento addominale si spiega con l'irritazione:",
+   "o": [
+    "Del fegato",
+    "Del diaframma, innervato dal nervo frenico",
+    "Del muscolo deltoide",
+    "Della colecisti"
+   ],
+   "c": 1,
+   "f": "Il nervo frenico nasce da C3-C5, gli stessi segmenti della sensibilità della spalla: il dolore diaframmatico viene riferito lì."
+  },
+  {
+   "q": "Quale scala è più adatta a valutare il dolore in un paziente con demenza avanzata che non comunica?",
+   "o": [
+    "La scala numerica da 0 a 10",
+    "Una scala comportamentale osservazionale",
+    "La regola del nove",
+    "La scala di Braden"
+   ],
+   "c": 1,
+   "f": "Nei pazienti che non possono riferire il dolore si usano scale basate sull'osservazione di comportamenti, espressione, vocalizzazioni."
+  },
+  {
+   "q": "Quale struttura dell'occhio è trasparente, priva di vasi e molto innervata?",
+   "o": [
+    "La sclera",
+    "La cornea",
+    "La coroide",
+    "L'iride"
+   ],
+   "c": 1,
+   "f": "La cornea è la prima lente dell'occhio: trasparente, avascolare e ricchissima di terminazioni nervose."
+  },
+  {
+   "q": "Il glaucoma è dovuto principalmente a:",
+   "o": [
+    "Opacità del cristallino",
+    "Distacco della retina",
+    "Aumento della pressione intraoculare che danneggia il nervo ottico",
+    "Infiammazione della congiuntiva"
+   ],
+   "c": 2,
+   "f": "Un drenaggio insufficiente dell'umor acqueo aumenta la pressione intraoculare e danneggia le fibre del nervo ottico."
+  },
+  {
+   "q": "Quali fotorecettori permettono la visione dei colori?",
+   "o": [
+    "I coni",
+    "I bastoncelli",
+    "Le cellule gangliari",
+    "Le cellule di Müller"
+   ],
+   "c": 0,
+   "f": "I coni, concentrati nella fovea, contengono tre pigmenti sensibili a blu, verde e rosso."
+  },
+  {
+   "q": "Perché la papilla ottica corrisponde al punto cieco?",
+   "o": [
+    "Perché contiene solo coni",
+    "Perché è coperta dalla coroide",
+    "Perché vi arriva poca luce",
+    "Perché non contiene fotorecettori"
+   ],
+   "c": 3,
+   "f": "Nella papilla escono le fibre del nervo ottico ed entrano i vasi: non ci sono fotorecettori."
+  },
+  {
+   "q": "In un paziente con trauma cranico compare una pupilla dilatata e non reagente da un solo lato. Cosa può indicare?",
+   "o": [
+    "Intossicazione da oppioidi",
+    "Compressione del nervo oculomotore da erniazione",
+    "Normale variazione individuale",
+    "Congiuntivite"
+   ],
+   "c": 1,
+   "f": "La midriasi fissa monolaterale nel trauma cranico può indicare compressione del III nervo cranico per erniazione: è un allarme."
+  },
+  {
+   "q": "Quale ossicino è attaccato alla membrana timpanica?",
+   "o": [
+    "La staffa",
+    "L'incudine",
+    "Il martello",
+    "La coclea"
+   ],
+   "c": 2,
+   "f": "La catena è martello (sul timpano), incudine, staffa (sulla finestra ovale)."
+  },
+  {
+   "q": "Perché l'otite media è più frequente nei bambini?",
+   "o": [
+    "Perché la tromba di Eustachio è più corta e orizzontale",
+    "Perché il timpano è più spesso",
+    "Perché non producono cerume",
+    "Perché la coclea è immatura"
+   ],
+   "c": 0,
+   "f": "La tromba di Eustachio del bambino è corta e orizzontale: le infezioni della faringe risalgono facilmente all'orecchio medio."
+  },
+  {
+   "q": "Dove si trovano le cellule ciliate responsabili dell'udito?",
+   "o": [
+    "Nei canali semicircolari",
+    "Nell'utricolo",
+    "Nella membrana timpanica",
+    "Nell'organo del Corti della coclea"
+   ],
+   "c": 3,
+   "f": "L'organo del Corti, sulla membrana basilare della coclea, contiene le cellule ciliate uditive."
+  },
+  {
+   "q": "Quali strutture rilevano le rotazioni della testa?",
+   "o": [
+    "La coclea",
+    "I canali semicircolari",
+    "Il sacculo",
+    "Gli ossicini"
+   ],
+   "c": 1,
+   "f": "I tre canali semicircolari, su tre piani perpendicolari, rilevano le rotazioni; utricolo e sacculo rilevano gravità e accelerazioni lineari."
+  },
+  {
+   "q": "Quale senso raggiunge la corteccia senza passare prima dal talamo?",
+   "o": [
+    "L'olfatto",
+    "Il gusto",
+    "La vista",
+    "L'udito"
+   ],
+   "c": 0,
+   "f": "L'olfatto è l'unica via sensoriale che non fa tappa nel talamo e ha connessioni dirette con il sistema limbico."
+  },
+  {
+   "q": "Dopo un ictus, un paziente non mangia il cibo sul lato sinistro del piatto. Che cosa può spiegarlo?",
+   "o": [
+    "Un deficit di metà del campo visivo",
+    "Un'ipoacusia neurosensoriale",
+    "Una cataratta bilaterale",
+    "Una presbiopia"
+   ],
+   "c": 0,
+   "f": "La perdita di metà del campo visivo (emianopsia) fa ignorare ciò che si trova da quel lato."
+  },
+  {
+   "q": "Quale farmaco è noto per il possibile effetto ototossico?",
+   "o": [
+    "Il paracetamolo",
+    "La levotiroxina",
+    "La gentamicina",
+    "L'insulina"
+   ],
+   "c": 2,
+   "f": "Gli aminoglicosidi come la gentamicina possono danneggiare le cellule ciliate; si chiede al paziente di segnalare fischi o calo dell'udito."
+  },
+  {
+   "q": "Nell'otoscopia dell'adulto, come si tira il padiglione per raddrizzare il condotto?",
+   "o": [
+    "Verso il basso e avanti",
+    "Verso il basso e indietro",
+    "Verso l'alto e avanti",
+    "Verso l'alto e indietro"
+   ],
+   "c": 3,
+   "f": "Nell'adulto verso l'alto e indietro; nel bambino piccolo verso il basso e indietro."
+  },
+  {
+   "q": "Qual è il comportamento più corretto parlando con un paziente ipoacusico?",
+   "o": [
+    "Urlare per farsi sentire",
+    "Mettersi di fronte con il viso illuminato e parlare chiaramente",
+    "Parlare da dietro per non metterlo a disagio",
+    "Ripetere sempre la stessa frase identica"
+   ],
+   "c": 1,
+   "f": "Di fronte, viso visibile, frasi chiare, senza urlare; se non capisce, si riformula."
+  },
+  {
+   "q": "Quale intervento aiuta a prevenire il delirium nell'anziano ricoverato?",
+   "o": [
+    "Togliere occhiali e protesi per sicurezza",
+    "Tenere le luci accese tutta la notte",
+    "Restituire occhiali e protesi acustiche e orientare il paziente",
+    "Limitare le visite dei familiari"
+   ],
+   "c": 2,
+   "f": "Ripristinare gli ausili sensoriali, orientare, favorire il sonno e coinvolgere i familiari sono interventi di prevenzione efficaci."
+  }
+ ],
+ "7": [
+  {
+   "q": "Perché l'insulina non può essere assunta per bocca, mentre il cortisone sì?",
+   "o": [
+    "Perché l'insulina è uno steroide",
+    "Perché l'insulina è una proteina che verrebbe digerita, il cortisone è uno steroide liposolubile",
+    "Perché il cortisone agisce solo sullo stomaco",
+    "Perché l'insulina è troppo liposolubile"
+   ],
+   "c": 1,
+   "f": "L'insulina è una proteina idrosolubile, demolita dagli enzimi digestivi; gli steroidi sono liposolubili e vengono assorbiti."
+  },
+  {
+   "q": "Perché una terapia cortisonica prolungata non va sospesa bruscamente?",
+   "o": [
+    "Perché l'asse ipotalamo-ipofisi-surrene è soppresso e il surrene non produce subito cortisolo",
+    "Perché il cortisone crea dipendenza psicologica",
+    "Perché aumenta la glicemia",
+    "Perché provoca ipertensione"
+   ],
+   "c": 0,
+   "f": "Il cortisolo esogeno inibisce l'asse per retroazione negativa; la sospensione brusca può causare una crisi surrenalica."
+  },
+  {
+   "q": "Quale ormone NON è prodotto dall'adenoipofisi?",
+   "o": [
+    "TSH",
+    "ACTH",
+    "Prolattina",
+    "ADH"
+   ],
+   "c": 3,
+   "f": "L'ADH è prodotto dall'ipotalamo e liberato dalla neuroipofisi; TSH, ACTH e prolattina sono adenoipofisari."
+  },
+  {
+   "q": "Un paziente dopo un trauma cranico produce grandi quantità di urine diluite e ha molta sete. Si sospetta:",
+   "o": [
+    "SIADH",
+    "Diabete mellito tipo 2",
+    "Diabete insipido",
+    "Ipertiroidismo"
+   ],
+   "c": 2,
+   "f": "Nel diabete insipido manca l'ADH: il rene non riassorbe acqua, con poliuria di urine diluite e sete."
+  },
+  {
+   "q": "Quale ormone stimola le contrazioni uterine durante il parto e l'espulsione del latte?",
+   "o": [
+    "L'ossitocina",
+    "La prolattina",
+    "L'FSH",
+    "Il cortisolo"
+   ],
+   "c": 0,
+   "f": "L'ossitocina, liberata dalla neuroipofisi, agisce su utero e ghiandola mammaria; la prolattina stimola la produzione del latte."
+  },
+  {
+   "q": "Quale elemento è indispensabile per la sintesi degli ormoni tiroidei?",
+   "o": [
+    "Il ferro",
+    "Lo iodio",
+    "Il calcio",
+    "Il sodio"
+   ],
+   "c": 1,
+   "f": "T4 e T3 contengono iodio; la carenza di iodio provoca gozzo e ipotiroidismo."
+  },
+  {
+   "q": "Quale sintomo è tipico dell'ipertiroidismo?",
+   "o": [
+    "Intolleranza al freddo",
+    "Bradicardia",
+    "Aumento di peso",
+    "Tachicardia e intolleranza al caldo"
+   ],
+   "c": 3,
+   "f": "L'eccesso di ormoni tiroidei accelera il metabolismo: tachicardia, calore, sudorazione, dimagrimento, tremore."
+  },
+  {
+   "q": "Come va assunta la levotiroxina?",
+   "o": [
+    "Al mattino a digiuno, lontano da ferro e calcio",
+    "La sera insieme al calcio",
+    "Durante il pasto principale",
+    "Solo al bisogno"
+   ],
+   "c": 0,
+   "f": "Cibo, ferro e calcio ne riducono l'assorbimento: si assume a digiuno al mattino."
+  },
+  {
+   "q": "Dopo una tiroidectomia, la paziente riferisce formicolio attorno alla bocca e crampi alle mani. Cosa si sospetta?",
+   "o": [
+    "Ipertiroidismo",
+    "Lesione del nervo facciale",
+    "Ipocalcemia da danno alle paratiroidi",
+    "Ipoglicemia"
+   ],
+   "c": 2,
+   "f": "Le paratiroidi possono essere lese durante l'intervento: il calo del paratormone causa ipocalcemia con parestesie e tetania."
+  },
+  {
+   "q": "Quale effetto ha il paratormone sul rene?",
+   "o": [
+    "Aumenta il riassorbimento di calcio e attiva la vitamina D",
+    "Aumenta l'eliminazione di calcio",
+    "Riduce l'eliminazione di fosfato",
+    "Blocca la produzione di urina"
+   ],
+   "c": 0,
+   "f": "Il PTH trattiene calcio, elimina fosfato e stimola l'attivazione renale della vitamina D."
+  },
+  {
+   "q": "Quale zona della corticale surrenale produce il cortisolo?",
+   "o": [
+    "Zona glomerulare",
+    "Zona reticolare",
+    "Midollare",
+    "Zona fascicolata"
+   ],
+   "c": 3,
+   "f": "Glomerulare: aldosterone. Fascicolata: cortisolo. Reticolare: androgeni. Midollare: adrenalina."
+  },
+  {
+   "q": "Quale effetto ha l'aldosterone sul rene?",
+   "o": [
+    "Trattiene sodio ed elimina potassio",
+    "Elimina sodio e trattiene potassio",
+    "Elimina acqua libera",
+    "Riduce il riassorbimento di sodio"
+   ],
+   "c": 0,
+   "f": "L'aldosterone fa riassorbire sodio (e acqua) ed elimina potassio, aumentando volume e pressione."
+  },
+  {
+   "q": "Quale di questi è un effetto collaterale tipico della terapia cortisonica prolungata?",
+   "o": [
+    "Ipoglicemia",
+    "Iperpigmentazione cutanea",
+    "Iperglicemia e osteoporosi",
+    "Bradicardia"
+   ],
+   "c": 2,
+   "f": "Il cortisolo aumenta la glicemia e favorisce la perdita di osso, oltre a fragilità cutanea, ipertensione e infezioni."
+  },
+  {
+   "q": "Nel morbo di Addison sono tipici:",
+   "o": [
+    "Ipertensione e potassio basso",
+    "Ipotensione, sodio basso e potassio alto",
+    "Aumento di peso e faccia a luna piena",
+    "Glicemia molto alta"
+   ],
+   "c": 1,
+   "f": "Mancano cortisolo e aldosterone: si perde sodio, si trattiene potassio, la pressione scende."
+  },
+  {
+   "q": "Qual è il farmaco di prima scelta nello shock anafilattico?",
+   "o": [
+    "Cortisone per bocca",
+    "Antistaminico per bocca",
+    "Insulina",
+    "Adrenalina intramuscolare"
+   ],
+   "c": 3,
+   "f": "L'adrenalina intramuscolare (faccia laterale della coscia) è il trattamento di prima scelta dell'anafilassi."
+  },
+  {
+   "q": "Quali cellule delle isole pancreatiche producono insulina?",
+   "o": [
+    "Cellule alfa",
+    "Cellule beta",
+    "Cellule delta",
+    "Cellule acinose"
+   ],
+   "c": 1,
+   "f": "Le cellule beta producono insulina, le alfa glucagone, le delta somatostatina; le acinose sono esocrine."
+  },
+  {
+   "q": "Quale effetto ha il glucagone sul fegato?",
+   "o": [
+    "Stimola la glicogenolisi e la gluconeogenesi",
+    "Stimola la sintesi di glicogeno",
+    "Fa entrare glucosio nel fegato",
+    "Riduce la produzione di glucosio"
+   ],
+   "c": 0,
+   "f": "Il glucagone fa liberare glucosio dal fegato demolendo il glicogeno e producendone di nuovo."
+  },
+  {
+   "q": "Un paziente diabetico in terapia insulinica è sudato, tremante e confuso. Qual è la prima azione se è cosciente e può deglutire?",
+   "o": [
+    "Somministrare altra insulina",
+    "Farlo bere molta acqua",
+    "Dare zuccheri semplici per bocca e ricontrollare la glicemia dopo circa 15 minuti",
+    "Attendere il pasto successivo"
+   ],
+   "c": 2,
+   "f": "Sono segni di ipoglicemia: zuccheri semplici per bocca se il paziente è cosciente e deglutisce, poi ricontrollo."
+  },
+  {
+   "q": "Il diabete di tipo 1 è causato principalmente da:",
+   "o": [
+    "Insulino-resistenza da sovrappeso",
+    "Eccesso di glucagone",
+    "Carenza di iodio",
+    "Distruzione autoimmune delle cellule beta"
+   ],
+   "c": 3,
+   "f": "Nel tipo 1 il sistema immunitario distrugge le cellule beta: l'insulina manca ed è indispensabile la terapia insulinica."
+  },
+  {
+   "q": "Quale ormone, prodotto dal rene, stimola la produzione di globuli rossi?",
+   "o": [
+    "Renina",
+    "Eritropoietina",
+    "Calcitriolo",
+    "Melatonina"
+   ],
+   "c": 1,
+   "f": "L'eritropoietina stimola il midollo; nell'insufficienza renale la sua carenza causa anemia."
+  }
+ ],
+ "8": [
+  {
+   "q": "Che cos'è l'ematocrito?",
+   "o": [
+    "La concentrazione di emoglobina",
+    "Il numero di globuli bianchi",
+    "La percentuale del volume di sangue occupata dai globuli rossi",
+    "Il volume totale di plasma"
+   ],
+   "c": 2,
+   "f": "L'ematocrito è la percentuale di volume ematico occupata dagli eritrociti, circa 40-50%."
+  },
+  {
+   "q": "Quale proteina plasmatica, prodotta dal fegato, mantiene la pressione oncotica?",
+   "o": [
+    "L'albumina",
+    "Il fibrinogeno",
+    "L'emoglobina",
+    "L'eritropoietina"
+   ],
+   "c": 0,
+   "f": "L'albumina trattiene l'acqua nei vasi; se è bassa, come nelle epatopatie e nella malnutrizione, si formano edemi."
+  },
+  {
+   "q": "Da dove deriva la bilirubina?",
+   "o": [
+    "Dalla demolizione delle piastrine",
+    "Dalla digestione dei grassi",
+    "Dal metabolismo del glucosio",
+    "Dalla demolizione dell'eme dei globuli rossi"
+   ],
+   "c": 3,
+   "f": "Alla fine della loro vita i globuli rossi sono demoliti; l'eme diventa bilirubina, eliminata dal fegato con la bile."
+  },
+  {
+   "q": "Quali leucociti sono i primi ad arrivare in un'infezione batterica?",
+   "o": [
+    "Eosinofili",
+    "Neutrofili",
+    "Basofili",
+    "Linfociti B"
+   ],
+   "c": 1,
+   "f": "I neutrofili sono i leucociti più numerosi e i primi fagociti a raggiungere il focolaio batterico."
+  },
+  {
+   "q": "Una persona di gruppo sanguigno 0 ha nel plasma:",
+   "o": [
+    "Anticorpi anti-A e anti-B",
+    "Nessun anticorpo",
+    "Solo anticorpi anti-A",
+    "Antigeni A e B"
+   ],
+   "c": 0,
+   "f": "Il gruppo 0 non ha antigeni A né B sui globuli rossi e ha entrambi gli anticorpi nel plasma."
+  },
+  {
+   "q": "Dove si palpa normalmente l'itto della punta (battito apicale)?",
+   "o": [
+    "Secondo spazio intercostale a destra dello sterno",
+    "Quinto spazio intercostale sulla linea emiclaveare sinistra",
+    "Sotto il processo xifoideo",
+    "Al giugulo"
+   ],
+   "c": 1,
+   "f": "L'apice del cuore è in basso e a sinistra, al quinto spazio intercostale sulla linea emiclaveare sinistra."
+  },
+  {
+   "q": "Perché il ventricolo sinistro ha la parete più spessa del destro?",
+   "o": [
+    "Perché riceve più sangue",
+    "Perché contiene la valvola mitrale",
+    "Perché deve pompare il sangue in tutta la grande circolazione, ad alta pressione",
+    "Perché è più vicino ai polmoni"
+   ],
+   "c": 2,
+   "f": "Il ventricolo sinistro vince la resistenza della circolazione sistemica, molto maggiore di quella polmonare."
+  },
+  {
+   "q": "Quale valvola si trova tra atrio sinistro e ventricolo sinistro?",
+   "o": [
+    "Tricuspide",
+    "Aortica",
+    "Polmonare",
+    "Mitrale"
+   ],
+   "c": 3,
+   "f": "A sinistra la valvola atrioventricolare è la mitrale (bicuspide); a destra la tricuspide."
+  },
+  {
+   "q": "Quali vasi portano sangue ossigenato dai polmoni al cuore?",
+   "o": [
+    "Le vene polmonari",
+    "Le arterie polmonari",
+    "Le vene cave",
+    "Le coronarie"
+   ],
+   "c": 0,
+   "f": "Le vene polmonari portano sangue ossigenato all'atrio sinistro: vena significa che va verso il cuore."
+  },
+  {
+   "q": "Un accumulo rapido di sangue nella cavità pericardica con ipotensione e giugulari turgide fa pensare a:",
+   "o": [
+    "Endocardite",
+    "Stenosi mitralica",
+    "Tamponamento cardiaco",
+    "Ipertrofia ventricolare"
+   ],
+   "c": 2,
+   "f": "Il pericardio fibroso non si distende: il liquido comprime il cuore, che non si riempie. È un'emergenza."
+  },
+  {
+   "q": "Quale struttura è il segnapassi naturale del cuore?",
+   "o": [
+    "Il nodo atrioventricolare",
+    "Il fascio di His",
+    "Il nodo senoatriale",
+    "Le fibre di Purkinje"
+   ],
+   "c": 2,
+   "f": "Il nodo senoatriale, nell'atrio destro, genera spontaneamente 60-100 impulsi al minuto a riposo."
+  },
+  {
+   "q": "A cosa corrisponde il complesso QRS dell'ECG?",
+   "o": [
+    "Alla depolarizzazione dei ventricoli",
+    "Alla depolarizzazione degli atri",
+    "Alla ripolarizzazione dei ventricoli",
+    "Al ritardo nel nodo atrioventricolare"
+   ],
+   "c": 0,
+   "f": "P = atri; QRS = depolarizzazione ventricolare; T = ripolarizzazione ventricolare."
+  },
+  {
+   "q": "Il secondo tono cardiaco è prodotto da:",
+   "o": [
+    "La chiusura delle valvole atrioventricolari",
+    "L'apertura della mitrale",
+    "La contrazione degli atri",
+    "La chiusura delle valvole semilunari"
+   ],
+   "c": 3,
+   "f": "Il primo tono è la chiusura di mitrale e tricuspide, il secondo la chiusura di aortica e polmonare."
+  },
+  {
+   "q": "Se la frequenza è 80 battiti al minuto e la gittata sistolica 70 ml, la gittata cardiaca è circa:",
+   "o": [
+    "5,6 litri al minuto",
+    "150 ml al minuto",
+    "56 litri al minuto",
+    "1,1 litri al minuto"
+   ],
+   "c": 0,
+   "f": "80 × 70 ml = 5600 ml/min, cioè circa 5,6 litri al minuto."
+  },
+  {
+   "q": "Nella fibrillazione atriale, perché aumenta il rischio di ictus?",
+   "o": [
+    "Perché la pressione arteriosa sale molto",
+    "Perché gli atri non si contraggono efficacemente e possono formarsi trombi",
+    "Perché i ventricoli si fermano",
+    "Perché il QRS diventa largo"
+   ],
+   "c": 1,
+   "f": "Il sangue ristagna negli atri, soprattutto nell'auricola sinistra, si formano trombi che possono embolizzare al cervello."
+  },
+  {
+   "q": "Quale tipo di vaso è il principale responsabile delle resistenze periferiche?",
+   "o": [
+    "Le grandi arterie elastiche",
+    "Le arteriole",
+    "I capillari",
+    "Le vene"
+   ],
+   "c": 1,
+   "f": "Le arteriole, con la loro tonaca muscolare, regolano il calibro e quindi la resistenza al flusso."
+  },
+  {
+   "q": "Nello scompenso del ventricolo sinistro, dove ristagna il sangue?",
+   "o": [
+    "Nelle vene degli arti inferiori",
+    "Nel fegato",
+    "Nei polmoni, con dispnea ed edema polmonare",
+    "Nella vena porta"
+   ],
+   "c": 2,
+   "f": "Il ventricolo sinistro riceve dai polmoni: se cede, la congestione si sviluppa a monte, nella circolazione polmonare."
+  },
+  {
+   "q": "Dove si palpa il polso pedidio?",
+   "o": [
+    "Dietro il malleolo mediale",
+    "Dietro il ginocchio",
+    "All'inguine",
+    "Sul dorso del piede"
+   ],
+   "c": 3,
+   "f": "Il polso pedidio si palpa sul dorso del piede; il tibiale posteriore dietro il malleolo mediale."
+  },
+  {
+   "q": "Quale vena collega cefalica e basilica nella piega del gomito ed è spesso usata per i prelievi?",
+   "o": [
+    "La vena mediana del gomito",
+    "La vena giugulare",
+    "La vena succlavia",
+    "La vena safena"
+   ],
+   "c": 0,
+   "f": "La vena mediana del gomito (mediana cubitale) è superficiale e stabile, comoda per i prelievi."
+  },
+  {
+   "q": "Perché un paziente con cirrosi e albumina bassa sviluppa edemi?",
+   "o": [
+    "Perché aumenta la pressione oncotica",
+    "Perché si riduce la pressione oncotica del plasma",
+    "Perché i capillari si chiudono",
+    "Perché aumenta il drenaggio linfatico"
+   ],
+   "c": 1,
+   "f": "L'albumina trattiene acqua nei vasi; se cala, prevale la filtrazione e il liquido si accumula nei tessuti."
+  }
+ ],
+ "9": [
+  {
+   "q": "Quale NON è una funzione del sistema linfatico?",
+   "o": [
+    "Drenare il liquido interstiziale",
+    "Trasportare i grassi assorbiti dall'intestino",
+    "Pompare il sangue nelle arterie",
+    "Ospitare cellule immunitarie"
+   ],
+   "c": 2,
+   "f": "Il sistema linfatico drena, trasporta grassi e difende; non ha funzione di pompa per il sangue."
+  },
+  {
+   "q": "Come si chiamano i capillari linfatici dei villi intestinali che assorbono i grassi?",
+   "o": [
+    "Vasi chiliferi",
+    "Sinusoidi",
+    "Vasa vasorum",
+    "Dotti collettori"
+   ],
+   "c": 0,
+   "f": "I vasi chiliferi raccolgono i chilomicroni; la linfa lattescente che ne deriva si chiama chilo."
+  },
+  {
+   "q": "Che cosa fa avanzare la linfa nei vasi linfatici?",
+   "o": [
+    "Il cuore",
+    "La gravità soltanto",
+    "La pressione arteriosa diretta",
+    "Contrazione muscolare, respiro, pulsazioni arteriose e valvole"
+   ],
+   "c": 3,
+   "f": "Il sistema linfatico non ha pompa: il flusso è sostenuto da muscoli, respiro e pulsazioni, con valvole che impediscono il reflusso."
+  },
+  {
+   "q": "Dove sbocca il dotto toracico?",
+   "o": [
+    "Nell'atrio destro",
+    "Alla confluenza tra giugulare interna e succlavia di sinistra",
+    "Nella vena porta",
+    "Nella vena cava inferiore"
+   ],
+   "c": 1,
+   "f": "Il dotto toracico drena circa tre quarti del corpo e sbocca nella confluenza venosa sinistra alla base del collo."
+  },
+  {
+   "q": "Una paziente operata di tumore della mammella con asportazione dei linfonodi ascellari è a rischio di:",
+   "o": [
+    "Linfedema dell'arto superiore dello stesso lato",
+    "Chilotorace",
+    "Linfedema dell'arto inferiore",
+    "Ittero"
+   ],
+   "c": 0,
+   "f": "La rimozione dei linfonodi ascellari riduce il drenaggio dell'arto superiore omolaterale: rischio di linfedema."
+  },
+  {
+   "q": "Dove maturano i linfociti T?",
+   "o": [
+    "Nella milza",
+    "Nei linfonodi",
+    "Nel timo",
+    "Nelle tonsille"
+   ],
+   "c": 2,
+   "f": "I precursori arrivano dal midollo e maturano nel timo; i linfociti B maturano nel midollo osseo."
+  },
+  {
+   "q": "Quale caratteristica di un linfonodo fa sospettare una malattia maligna più che un'infezione?",
+   "o": [
+    "Dolente alla palpazione",
+    "Duro, non dolente, fisso e in crescita",
+    "Comparso durante una faringite",
+    "Mobile e morbido"
+   ],
+   "c": 1,
+   "f": "Linfonodi dolenti e mobili sono tipici delle infezioni; duri, fissi e non dolenti fanno sospettare metastasi o linfoma."
+  },
+  {
+   "q": "Quale funzione svolge la polpa rossa della milza?",
+   "o": [
+    "Produce linfociti T",
+    "Filtra la linfa",
+    "Produce insulina",
+    "Elimina i globuli rossi vecchi e conserva piastrine"
+   ],
+   "c": 3,
+   "f": "Nella polpa rossa i macrofagi rimuovono globuli rossi invecchiati e piastrine; la polpa bianca svolge la risposta immunitaria."
+  },
+  {
+   "q": "Perché i pazienti splenectomizzati devono essere vaccinati contro pneumococco e meningococco?",
+   "o": [
+    "Perché senza milza sono più esposti a infezioni gravi da batteri capsulati",
+    "Perché perdono il timo",
+    "Perché non producono più globuli rossi",
+    "Perché diventano allergici"
+   ],
+   "c": 0,
+   "f": "La milza è fondamentale nella difesa dai batteri capsulati; senza milza queste infezioni possono essere fulminanti."
+  },
+  {
+   "q": "Come si chiama la tonsilla faringea quando è ingrossata?",
+   "o": [
+    "Placca di Peyer",
+    "Tonsilla palatina",
+    "Adenoidi",
+    "Linfonodo sentinella"
+   ],
+   "c": 2,
+   "f": "La tonsilla faringea ipertrofica nel bambino è chiamata adenoidi e può ostruire la respirazione nasale."
+  },
+  {
+   "q": "Quale caratteristica distingue l'immunità innata da quella adattativa?",
+   "o": [
+    "L'immunità innata è specifica per ogni antigene",
+    "L'immunità innata è rapida, aspecifica e senza memoria",
+    "L'immunità innata richiede settimane per attivarsi",
+    "L'immunità innata produce anticorpi"
+   ],
+   "c": 1,
+   "f": "L'innata è immediata e non specifica, senza memoria; l'adattativa è lenta la prima volta, specifica e con memoria."
+  },
+  {
+   "q": "Quali cellule catturano gli antigeni nei tessuti e li presentano ai linfociti T nei linfonodi?",
+   "o": [
+    "Le cellule dendritiche",
+    "I neutrofili",
+    "I globuli rossi",
+    "Le piastrine"
+   ],
+   "c": 0,
+   "f": "Le cellule dendritiche sono il ponte tra immunità innata e adattativa."
+  },
+  {
+   "q": "Perché un tessuto infiammato è gonfio?",
+   "o": [
+    "Per la contrazione dei muscoli",
+    "Per l'aumento della pressione arteriosa",
+    "Per la produzione di grasso",
+    "Per l'aumento della permeabilità capillare con uscita di plasma"
+   ],
+   "c": 3,
+   "f": "I mediatori infiammatori rendono i capillari più permeabili: plasma e proteine passano nei tessuti causando edema."
+  },
+  {
+   "q": "Nella fase di salita della febbre il paziente:",
+   "o": [
+    "Suda abbondantemente",
+    "Ha la pelle calda e arrossata",
+    "Ha brividi e si sente freddo",
+    "Ha bradicardia"
+   ],
+   "c": 2,
+   "f": "Il nuovo valore di riferimento è più alto: il corpo produce calore con i brividi e riduce le perdite con la vasocostrizione."
+  },
+  {
+   "q": "Perché i dispositivi come i cateteri vescicali aumentano il rischio di infezione?",
+   "o": [
+    "Perché superano le barriere naturali creando una porta d'ingresso",
+    "Perché abbassano la febbre",
+    "Perché distruggono i linfociti",
+    "Perché producono istamina"
+   ],
+   "c": 0,
+   "f": "Ogni dispositivo invasivo supera cute o mucose; per questo asepsi e igiene delle mani sono fondamentali."
+  },
+  {
+   "q": "In quali cellule si trasformano i linfociti B attivati per produrre anticorpi?",
+   "o": [
+    "Macrofagi",
+    "Linfociti T citotossici",
+    "Plasmacellule",
+    "Cellule natural killer"
+   ],
+   "c": 2,
+   "f": "I linfociti B attivati si moltiplicano e diventano plasmacellule, vere fabbriche di anticorpi."
+  },
+  {
+   "q": "Quale cellula viene distrutta dal virus HIV?",
+   "o": [
+    "Il linfocita B",
+    "Il linfocita T helper (CD4)",
+    "Il neutrofilo",
+    "Il globulo rosso"
+   ],
+   "c": 1,
+   "f": "L'HIV infetta e distrugge i linfociti T CD4, coordinatori della risposta immunitaria."
+  },
+  {
+   "q": "Quale classe di anticorpi attraversa la placenta?",
+   "o": [
+    "IgG",
+    "IgM",
+    "IgA",
+    "IgE"
+   ],
+   "c": 0,
+   "f": "Solo le IgG attraversano la placenta e proteggono il neonato nei primi mesi; le IgA passano con il latte."
+  },
+  {
+   "q": "La somministrazione di immunoglobuline antitetaniche a una persona ferita e non vaccinata è un esempio di immunità:",
+   "o": [
+    "Attiva naturale",
+    "Attiva artificiale",
+    "Passiva naturale",
+    "Passiva artificiale"
+   ],
+   "c": 3,
+   "f": "Gli anticorpi vengono forniti già pronti da una fonte esterna: immunità passiva artificiale, immediata ma breve."
+  },
+  {
+   "q": "Quali anticorpi sono coinvolti nelle reazioni allergiche immediate e nell'anafilassi?",
+   "o": [
+    "IgD",
+    "IgG",
+    "IgE",
+    "IgM"
+   ],
+   "c": 2,
+   "f": "Le IgE legate ai mastociti, al contatto con l'allergene, provocano la liberazione di istamina."
+  }
+ ],
+ "10": [
+  {
+   "q": "Che cos'è lo spazio morto anatomico?",
+   "o": [
+    "Il volume d'aria che resta nei polmoni dopo un'espirazione forzata",
+    "Il volume delle vie di conduzione in cui l'aria non partecipa agli scambi",
+    "La parte di polmone non perfusa",
+    "Lo spazio tra le pleure"
+   ],
+   "c": 1,
+   "f": "Circa 150 ml nell'adulto: aria che riempie le vie di conduzione senza raggiungere gli alveoli."
+  },
+  {
+   "q": "Perché l'ossigeno ad alti flussi va umidificato?",
+   "o": [
+    "Per aumentarne la concentrazione",
+    "Per ridurre il rumore",
+    "Perché altrimenti secca la mucosa e le secrezioni",
+    "Per raffreddarlo"
+   ],
+   "c": 2,
+   "f": "I gas medicali sono secchi; se le vie nasali sono bypassate o il flusso è alto, mancano riscaldamento e umidificazione naturali."
+  },
+  {
+   "q": "Quale parte della faringe è percorsa solo dall'aria?",
+   "o": [
+    "Il rinofaringe",
+    "L'orofaringe",
+    "La laringofaringe",
+    "Nessuna"
+   ],
+   "c": 0,
+   "f": "Il rinofaringe, dietro le cavità nasali, è percorso solo dall'aria; oro- e laringofaringe sono vie comuni."
+  },
+  {
+   "q": "Quale cartilagine forma l'unico anello completo delle vie aeree?",
+   "o": [
+    "La tiroidea",
+    "L'epiglottide",
+    "Gli anelli tracheali",
+    "La cricoidea"
+   ],
+   "c": 3,
+   "f": "La cartilagine cricoidea è un anello completo; gli anelli tracheali sono a forma di C."
+  },
+  {
+   "q": "Qual è la manovra di base per liberare le vie aeree di un paziente incosciente in cui la lingua ostruisce l'orofaringe?",
+   "o": [
+    "Flessione del capo sul petto",
+    "Iperestensione del capo e sollevamento del mento",
+    "Posizione prona",
+    "Compressioni addominali"
+   ],
+   "c": 1,
+   "f": "Iperestensione del capo e sollevamento del mento spostano in avanti lingua e tessuti molli (nel trauma si preferisce la sublussazione della mandibola)."
+  },
+  {
+   "q": "Perché i corpi estranei inalati finiscono più spesso nel bronco destro?",
+   "o": [
+    "Perché il bronco destro è più stretto",
+    "Perché il polmone destro è più piccolo",
+    "Perché il bronco destro è più corto, largo e verticale",
+    "Perché il bronco sinistro è chiuso da una valvola"
+   ],
+   "c": 2,
+   "f": "La direzione più verticale e il calibro maggiore del bronco destro favoriscono l'ingresso di corpi estranei e del tubo endotracheale troppo profondo."
+  },
+  {
+   "q": "Quali cellule producono il surfattante?",
+   "o": [
+    "I pneumociti di tipo II",
+    "I pneumociti di tipo I",
+    "I macrofagi alveolari",
+    "Le cellule caliciformi"
+   ],
+   "c": 0,
+   "f": "I pneumociti di tipo II producono il surfattante, che riduce la tensione superficiale e impedisce il collasso alveolare."
+  },
+  {
+   "q": "Quanti lobi ha il polmone sinistro?",
+   "o": [
+    "Tre",
+    "Quattro",
+    "Uno",
+    "Due"
+   ],
+   "c": 3,
+   "f": "Il polmone sinistro ha due lobi (superiore e inferiore) e l'incisura cardiaca; il destro ne ha tre."
+  },
+  {
+   "q": "Che cosa mantiene il polmone disteso contro la parete toracica?",
+   "o": [
+    "La pressione positiva nella cavità pleurica",
+    "La pressione negativa nella cavità pleurica",
+    "La contrazione continua del diaframma",
+    "I legamenti polmonari"
+   ],
+   "c": 1,
+   "f": "Il ritorno elastico del polmone e l'espansione della parete creano una pressione intrapleurica negativa che tiene uniti i foglietti."
+  },
+  {
+   "q": "Nel paziente allettato, dove si accumulano più facilmente secrezioni e atelettasie?",
+   "o": [
+    "Negli apici polmonari",
+    "Nella trachea",
+    "Nelle basi polmonari posteriori",
+    "Nel lobo medio"
+   ],
+   "c": 2,
+   "f": "Le zone declivi posteriori delle basi sono quelle più colpite: per questo si incoraggiano mobilizzazione e respiri profondi."
+  },
+  {
+   "q": "Durante l'inspirazione tranquilla, che cosa accade?",
+   "o": [
+    "Il diaframma si rilascia e sale",
+    "La pressione alveolare supera quella atmosferica",
+    "Gli addominali si contraggono",
+    "Il diaframma si contrae, il volume toracico aumenta e la pressione alveolare scende"
+   ],
+   "c": 3,
+   "f": "L'aumento di volume riduce la pressione negli alveoli sotto quella atmosferica e l'aria entra."
+  },
+  {
+   "q": "L'espirazione a riposo è:",
+   "o": [
+    "Passiva, dovuta al ritorno elastico",
+    "Attiva, dovuta agli addominali",
+    "Attiva, dovuta al diaframma",
+    "Impossibile senza muscoli accessori"
+   ],
+   "c": 0,
+   "f": "A riposo l'espirazione non richiede contrazione muscolare: polmoni e parete tornano al volume di partenza."
+  },
+  {
+   "q": "Se il raggio di un bronco si dimezza, la resistenza al flusso:",
+   "o": [
+    "Si dimezza",
+    "Raddoppia",
+    "Aumenta di circa sedici volte",
+    "Non cambia"
+   ],
+   "c": 2,
+   "f": "La resistenza è inversamente proporzionale alla quarta potenza del raggio: 2⁴ = 16."
+  },
+  {
+   "q": "Qual è il volume corrente approssimativo di un adulto a riposo?",
+   "o": [
+    "150 ml",
+    "500 ml",
+    "1,5 litri",
+    "4,5 litri"
+   ],
+   "c": 1,
+   "f": "Circa 500 ml per atto; la capacità vitale è circa 4-5 litri, lo spazio morto circa 150 ml."
+  },
+  {
+   "q": "Un respiro profondo e frequente in un paziente diabetico scompensato con alito fruttato è:",
+   "o": [
+    "Respiro di Cheyne-Stokes",
+    "Apnea ostruttiva",
+    "Respiro a labbra socchiuse",
+    "Respiro di Kussmaul"
+   ],
+   "c": 3,
+   "f": "Il respiro di Kussmaul compensa l'acidosi metabolica eliminando anidride carbonica, come nella chetoacidosi."
+  },
+  {
+   "q": "Gli scambi di gas tra alveoli e sangue avvengono per:",
+   "o": [
+    "Trasporto attivo con consumo di ATP",
+    "Diffusione secondo le differenze di pressione parziale",
+    "Filtrazione dovuta alla pressione arteriosa",
+    "Osmosi"
+   ],
+   "c": 1,
+   "f": "Ossigeno e anidride carbonica diffondono passivamente dalla pressione parziale più alta a quella più bassa."
+  },
+  {
+   "q": "Qual è un valore normale di saturazione arteriosa dell'ossigeno in una persona sana?",
+   "o": [
+    "75-80%",
+    "85-88%",
+    "94-98%",
+    "100% sempre"
+   ],
+   "c": 2,
+   "f": "Nel sangue arterioso la saturazione normale è circa 94-98%; nel sangue venoso a riposo è circa 75%."
+  },
+  {
+   "q": "In quale forma viene trasportata la maggior parte dell'anidride carbonica nel sangue?",
+   "o": [
+    "Come bicarbonato",
+    "Disciolta nel plasma",
+    "Legata all'albumina",
+    "Legata alle piastrine"
+   ],
+   "c": 0,
+   "f": "Circa il 70% viaggia come bicarbonato, grazie all'anidrasi carbonica dei globuli rossi."
+  },
+  {
+   "q": "Un paziente sedato con oppioidi respira lentamente e superficialmente. Quale alterazione si sviluppa?",
+   "o": [
+    "Alcalosi respiratoria",
+    "Alcalosi metabolica",
+    "Acidosi metabolica",
+    "Acidosi respiratoria"
+   ],
+   "c": 3,
+   "f": "L'ipoventilazione fa accumulare anidride carbonica, che abbassa il pH: acidosi respiratoria."
+  },
+  {
+   "q": "Nella persona sana, qual è lo stimolo principale alla respirazione?",
+   "o": [
+    "La diminuzione dell'ossigeno",
+    "L'aumento dell'anidride carbonica",
+    "La temperatura",
+    "La pressione arteriosa"
+   ],
+   "c": 1,
+   "f": "I chemocettori centrali rispondono soprattutto all'anidride carbonica (tramite il pH); l'ipossia agisce sui chemocettori periferici."
+  }
+ ],
+ "11": [
+  {
+   "q": "Qual è l'ordine degli strati della parete del tubo digerente dall'interno all'esterno?",
+   "o": [
+    "Sierosa, muscolare, sottomucosa, mucosa",
+    "Mucosa, muscolare, sottomucosa, sierosa",
+    "Mucosa, sottomucosa, muscolare, sierosa",
+    "Sottomucosa, mucosa, sierosa, muscolare"
+   ],
+   "c": 2,
+   "f": "Dall'interno: mucosa, sottomucosa, tonaca muscolare, sierosa (o avventizia)."
+  },
+  {
+   "q": "Quale di questi organi è retroperitoneale?",
+   "o": [
+    "Il rene",
+    "Lo stomaco",
+    "Il digiuno",
+    "La milza"
+   ],
+   "c": 0,
+   "f": "Reni, surreni, ureteri, aorta, vena cava, gran parte di duodeno e pancreas sono retroperitoneali."
+  },
+  {
+   "q": "Quale enzima contenuto nella saliva inizia la digestione dell'amido?",
+   "o": [
+    "La pepsina",
+    "La lipasi pancreatica",
+    "La tripsina",
+    "L'amilasi salivare"
+   ],
+   "c": 3,
+   "f": "L'amilasi salivare inizia la scomposizione dell'amido già nella bocca."
+  },
+  {
+   "q": "Quale struttura impedisce normalmente la risalita del contenuto gastrico nell'esofago?",
+   "o": [
+    "Lo sfintere esofageo superiore",
+    "Lo sfintere esofageo inferiore",
+    "Il piloro",
+    "L'epiglottide"
+   ],
+   "c": 1,
+   "f": "Lo sfintere esofageo inferiore, alla giunzione con lo stomaco; se funziona male si ha reflusso."
+  },
+  {
+   "q": "Durante la nutrizione enterale, quale posizione riduce il rischio di reflusso e aspirazione?",
+   "o": [
+    "Supina completamente piana",
+    "Trendelenburg",
+    "Testiera del letto sollevata",
+    "Prona"
+   ],
+   "c": 2,
+   "f": "La testiera sollevata (in genere almeno 30-45 gradi) riduce reflusso e aspirazione."
+  },
+  {
+   "q": "Quale parte dello stomaco regola il passaggio del chimo nel duodeno?",
+   "o": [
+    "Il cardias",
+    "Il fondo",
+    "Il corpo",
+    "Il piloro"
+   ],
+   "c": 3,
+   "f": "Lo sfintere pilorico controlla lo svuotamento gastrico verso il duodeno."
+  },
+  {
+   "q": "Quale sostanza prodotta dalle cellule parietali è indispensabile per assorbire la vitamina B12?",
+   "o": [
+    "Il fattore intrinseco",
+    "Il pepsinogeno",
+    "La gastrina",
+    "Il muco"
+   ],
+   "c": 0,
+   "f": "Le cellule parietali producono acido cloridrico e fattore intrinseco; senza fattore intrinseco la B12 non viene assorbita nell'ileo."
+  },
+  {
+   "q": "Quali sono le due cause principali di ulcera peptica?",
+   "o": [
+    "Fumo e caffè",
+    "Helicobacter pylori e farmaci antinfiammatori non steroidei",
+    "Stress e alcol",
+    "Celiachia e reflusso"
+   ],
+   "c": 1,
+   "f": "L'infezione da Helicobacter pylori e i FANS sono le cause principali; fumo e alcol sono fattori aggravanti."
+  },
+  {
+   "q": "Quali strutture aumentano la superficie di assorbimento dell'intestino tenue?",
+   "o": [
+    "Le austre e le tenie",
+    "Le pliche gastriche",
+    "Pliche circolari, villi e microvilli",
+    "I denti e la lingua"
+   ],
+   "c": 2,
+   "f": "Tre livelli di ripiegamento – pliche, villi e microvilli – portano la superficie a centinaia di metri quadrati."
+  },
+  {
+   "q": "Dove vengono assorbiti i grassi alimentari, sotto forma di chilomicroni?",
+   "o": [
+    "Nei capillari sanguigni dello stomaco",
+    "Nella vena porta direttamente",
+    "Nel colon",
+    "Nei vasi chiliferi dei villi"
+   ],
+   "c": 3,
+   "f": "I chilomicroni sono troppo grandi per i capillari ed entrano nei vasi chiliferi, quindi nella linfa."
+  },
+  {
+   "q": "Da quale vaso il fegato riceve la maggior parte del suo sangue?",
+   "o": [
+    "Dall'arteria epatica",
+    "Dalla vena porta",
+    "Dalla vena cava inferiore",
+    "Dalle vene sovraepatiche"
+   ],
+   "c": 1,
+   "f": "Circa tre quarti del sangue arriva dalla vena porta, ricco di sostanze assorbite; un quarto dall'arteria epatica."
+  },
+  {
+   "q": "In un paziente con insufficienza epatica, perché compaiono confusione e sonnolenza?",
+   "o": [
+    "Per accumulo di ammoniaca non trasformata in urea",
+    "Per eccesso di albumina",
+    "Per eccesso di glicogeno",
+    "Per eccesso di vitamina K"
+   ],
+   "c": 0,
+   "f": "Il fegato trasforma l'ammoniaca in urea; se non funziona, l'ammoniaca si accumula e causa encefalopatia epatica."
+  },
+  {
+   "q": "Qual è la funzione principale dei sali biliari?",
+   "o": [
+    "Digerire le proteine",
+    "Neutralizzare l'acido gastrico",
+    "Assorbire la vitamina B12",
+    "Emulsionare i grassi"
+   ],
+   "c": 3,
+   "f": "I sali biliari agiscono come detergenti, frammentando i grassi in goccioline attaccabili dalla lipasi."
+  },
+  {
+   "q": "Un dolore intenso all'ipocondrio destro, irradiato alla spalla destra dopo un pasto grasso, fa pensare a:",
+   "o": [
+    "Pancreatite",
+    "Appendicite",
+    "Colica biliare",
+    "Ulcera duodenale"
+   ],
+   "c": 2,
+   "f": "Un calcolo che ostruisce il dotto cistico durante la contrazione della colecisti dà la colica biliare tipica."
+  },
+  {
+   "q": "Perché gli enzimi proteolitici del pancreas sono prodotti in forma inattiva?",
+   "o": [
+    "Per non digerire il pancreas stesso",
+    "Perché agiscono solo nello stomaco",
+    "Perché devono passare nel sangue",
+    "Perché sono ormoni"
+   ],
+   "c": 0,
+   "f": "Si attivano solo nel duodeno; la loro attivazione prematura nel pancreas causa la pancreatite."
+  },
+  {
+   "q": "In quale regione si trovano normalmente cieco e appendice?",
+   "o": [
+    "Fossa iliaca destra",
+    "Fossa iliaca sinistra",
+    "Ipocondrio destro",
+    "Epigastrio"
+   ],
+   "c": 0,
+   "f": "Il cieco e l'appendice si trovano nella fossa iliaca destra; il sigma nella sinistra."
+  },
+  {
+   "q": "Qual è la funzione principale dell'intestino crasso?",
+   "o": [
+    "Digerire le proteine",
+    "Produrre bile",
+    "Assorbire acqua ed elettroliti",
+    "Assorbire i grassi"
+   ],
+   "c": 2,
+   "f": "Il crasso riassorbe quasi tutta l'acqua che vi arriva, compattando le feci."
+  },
+  {
+   "q": "Perché il Clostridioides difficile richiede il lavaggio delle mani con acqua e sapone?",
+   "o": [
+    "Perché è un virus",
+    "Perché si trasmette per via aerea",
+    "Perché provoca febbre",
+    "Perché le sue spore resistono ai disinfettanti alcolici"
+   ],
+   "c": 3,
+   "f": "Le spore non sono inattivate dal gel alcolico: servono acqua e sapone, precauzioni da contatto e disinfezione ambientale specifica."
+  },
+  {
+   "q": "Quale sfintere anale è sotto controllo volontario?",
+   "o": [
+    "Lo sfintere interno",
+    "Lo sfintere esterno",
+    "Entrambi",
+    "Nessuno dei due"
+   ],
+   "c": 1,
+   "f": "Lo sfintere interno è di muscolo liscio, involontario; l'esterno è di muscolo scheletrico, volontario."
+  },
+  {
+   "q": "Nell'esame dell'addome, perché si ausculta prima di palpare?",
+   "o": [
+    "Per non alterare la peristalsi con la palpazione",
+    "Per evitare il dolore",
+    "Per risparmiare tempo",
+    "Perché lo prevede la legge"
+   ],
+   "c": 0,
+   "f": "Palpazione e percussione possono modificare i rumori intestinali; per questo l'auscultazione si fa prima."
+  }
+ ],
+ "12": [
+  {
+   "q": "In quale parte del rene si trovano le piramidi?",
+   "o": [
+    "Nella corticale",
+    "Nella pelvi renale",
+    "Nella midollare",
+    "Nella capsula"
+   ],
+   "c": 2,
+   "f": "La midollare è formata dalle piramidi renali, con la papilla rivolta verso i calici."
+  },
+  {
+   "q": "Quale percentuale approssimativa della gittata cardiaca ricevono i reni?",
+   "o": [
+    "Circa il 2%",
+    "Circa il 20-25%",
+    "Circa il 50%",
+    "Circa il 5%"
+   ],
+   "c": 1,
+   "f": "Circa un quinto-un quarto della gittata, oltre un litro al minuto, necessario per la filtrazione."
+  },
+  {
+   "q": "Come si chiama il gomitolo di capillari in cui avviene la filtrazione?",
+   "o": [
+    "Glomerulo",
+    "Ansa di Henle",
+    "Dotto collettore",
+    "Vasi retti"
+   ],
+   "c": 0,
+   "f": "Il glomerulo, con la capsula di Bowman, forma il corpuscolo renale."
+  },
+  {
+   "q": "Quale tratto del nefrone ha un orletto a spazzola ed è adatto al riassorbimento massiccio?",
+   "o": [
+    "Il dotto collettore",
+    "L'ansa di Henle discendente",
+    "La capsula di Bowman",
+    "Il tubulo contorto prossimale"
+   ],
+   "c": 3,
+   "f": "Il tubulo prossimale, con microvilli e molti mitocondri, riassorbe la maggior parte del filtrato."
+  },
+  {
+   "q": "L'urina schiumosa con edemi importanti suggerisce:",
+   "o": [
+    "Perdita di proteine dal glomerulo (sindrome nefrosica)",
+    "Infezione urinaria semplice",
+    "Calcolo ureterale",
+    "Diabete insipido"
+   ],
+   "c": 0,
+   "f": "Il danno della barriera di filtrazione fa passare proteine nell'urina; la loro perdita riduce la pressione oncotica e causa edemi."
+  },
+  {
+   "q": "Qual è la velocità di filtrazione glomerulare approssimativa di un adulto giovane?",
+   "o": [
+    "12 ml al minuto",
+    "1,2 litri al minuto",
+    "120 ml al minuto",
+    "500 ml al minuto"
+   ],
+   "c": 2,
+   "f": "Circa 120 ml/min, cioè circa 180 litri al giorno, di cui oltre il 99% viene riassorbito."
+  },
+  {
+   "q": "Perché nel diabete scompensato compare glucosio nelle urine?",
+   "o": [
+    "Perché la glicemia supera la capacità di riassorbimento del tubulo prossimale",
+    "Perché il glomerulo non filtra il glucosio",
+    "Perché manca l'ADH",
+    "Perché il rene produce glucosio"
+   ],
+   "c": 0,
+   "f": "Oltre la soglia renale (circa 180 mg/dl) i trasportatori sono saturi e il glucosio passa nelle urine."
+  },
+  {
+   "q": "Su quale tratto del nefrone agisce la furosemide?",
+   "o": [
+    "Sul glomerulo",
+    "Sul tubulo prossimale",
+    "Sul dotto collettore",
+    "Sull'ansa di Henle"
+   ],
+   "c": 3,
+   "f": "La furosemide è un diuretico dell'ansa: blocca il riassorbimento di sodio e cloro nel tratto ascendente."
+  },
+  {
+   "q": "In presenza di ADH, cosa accade nel dotto collettore?",
+   "o": [
+    "Diventa impermeabile all'acqua",
+    "Diventa permeabile all'acqua, che viene riassorbita",
+    "Secerne glucosio",
+    "Filtra le proteine"
+   ],
+   "c": 1,
+   "f": "L'ADH rende permeabile il dotto collettore: l'acqua esce verso la midollare concentrata e l'urina si concentra."
+  },
+  {
+   "q": "Un paziente cateterizzato ha una diuresi improvvisamente azzerata. Qual è il primo controllo?",
+   "o": [
+    "Somministrare un diuretico",
+    "Verificare la pervietà del catetere",
+    "Aumentare i liquidi per via orale",
+    "Misurare la glicemia"
+   ],
+   "c": 1,
+   "f": "Un catetere ostruito o piegato è una causa post-renale frequente e facilmente risolvibile: va controllato per primo."
+  },
+  {
+   "q": "Quale ione prevale nel liquido extracellulare e determina il volume extracellulare?",
+   "o": [
+    "Il potassio",
+    "Il calcio",
+    "Il sodio",
+    "Il magnesio"
+   ],
+   "c": 2,
+   "f": "Il sodio è lo ione principale extracellulare; l'acqua segue il sodio."
+  },
+  {
+   "q": "Un aumento di peso di 2 kg in 24 ore in un paziente con scompenso corrisponde a circa:",
+   "o": [
+    "200 ml di liquidi trattenuti",
+    "2 litri di liquidi trattenuti",
+    "20 litri di liquidi trattenuti",
+    "Nessun cambiamento nei liquidi"
+   ],
+   "c": 1,
+   "f": "Un chilo in un giorno corrisponde a circa un litro di liquido: il peso quotidiano è un indicatore semplice del bilancio."
+  },
+  {
+   "q": "Quale affermazione sul potassio per endovena è corretta?",
+   "o": [
+    "Va sempre diluito e infuso lentamente, mai in bolo",
+    "Si può somministrare in bolo rapido",
+    "Non può mai essere somministrato per endovena",
+    "Si somministra sempre per via intramuscolare"
+   ],
+   "c": 0,
+   "f": "Il potassio in bolo può causare aritmie fatali: va diluito e infuso lentamente secondo protocollo."
+  },
+  {
+   "q": "Qual è l'intervallo normale del pH del sangue arterioso?",
+   "o": [
+    "6,8-7,0",
+    "7,0-7,2",
+    "7,55-7,65",
+    "7,35-7,45"
+   ],
+   "c": 3,
+   "f": "Il pH arterioso normale è 7,35-7,45; sotto si parla di acidosi, sopra di alcalosi."
+  },
+  {
+   "q": "Perché i pazienti con insufficienza renale cronica sviluppano anemia?",
+   "o": [
+    "Perché perdono sangue con le urine",
+    "Perché il rene produce troppa renina",
+    "Perché il rene produce poca eritropoietina",
+    "Perché manca l'ADH"
+   ],
+   "c": 2,
+   "f": "Il rene malato produce poca eritropoietina, l'ormone che stimola la produzione di globuli rossi."
+  },
+  {
+   "q": "Che cosa fa avanzare l'urina lungo gli ureteri?",
+   "o": [
+    "La gravità",
+    "Onde peristaltiche della muscolatura liscia",
+    "La pressione arteriosa",
+    "La contrazione del diaframma"
+   ],
+   "c": 1,
+   "f": "La peristalsi degli ureteri spinge l'urina anche in posizione sdraiata."
+  },
+  {
+   "q": "Come si chiama il muscolo liscio della parete vescicale che svuota la vescica?",
+   "o": [
+    "Detrusore",
+    "Trigono",
+    "Sfintere esterno",
+    "Elevatore dell'ano"
+   ],
+   "c": 0,
+   "f": "Il detrusore si contrae sotto stimolo parasimpatico durante la minzione."
+  },
+  {
+   "q": "Perché le infezioni urinarie sono più frequenti nelle donne?",
+   "o": [
+    "Perché la vescica è più piccola",
+    "Perché manca lo sfintere interno",
+    "Perché l'uretra è breve e vicina all'ano",
+    "Perché il rene è più basso"
+   ],
+   "c": 2,
+   "f": "L'uretra femminile è di circa 4 cm e sbocca vicino all'ano: i batteri intestinali risalgono più facilmente."
+  },
+  {
+   "q": "Quale indicazione è corretta nella gestione del catetere vescicale a permanenza?",
+   "o": [
+    "Aprire spesso il sistema per controllare l'urina",
+    "Tenere la sacca sopra il livello della vescica",
+    "Sostituirlo ogni giorno",
+    "Mantenere il sistema chiuso e rimuoverlo appena non serve"
+   ],
+   "c": 3,
+   "f": "Sistema chiuso, sacca in basso, indicazione appropriata e rimozione precoce riducono le infezioni."
+  },
+  {
+   "q": "La perdita di urina tossendo o sollevando pesi in una donna dopo la menopausa è tipica dell'incontinenza:",
+   "o": [
+    "Da sforzo",
+    "Da urgenza",
+    "Da rigurgito",
+    "Funzionale"
+   ],
+   "c": 0,
+   "f": "L'incontinenza da sforzo è dovuta alla debolezza del pavimento pelvico e dello sfintere."
+  }
+ ],
+ "13": [
+  {
+   "q": "Perché i testicoli si trovano nello scroto, fuori dall'addome?",
+   "o": [
+    "Perché la spermatogenesi richiede una temperatura inferiore a quella corporea",
+    "Perché nell'addome non c'è spazio",
+    "Per facilitare l'eiaculazione",
+    "Per produrre più testosterone"
+   ],
+   "c": 0,
+   "f": "La spermatogenesi richiede circa 2-3 gradi in meno rispetto alla temperatura corporea."
+  },
+  {
+   "q": "Quali cellule producono il testosterone?",
+   "o": [
+    "Le cellule del Sertoli",
+    "Gli spermatogoni",
+    "Le cellule di Leydig",
+    "Le cellule della prostata"
+   ],
+   "c": 2,
+   "f": "Le cellule di Leydig, tra i tubuli seminiferi, producono testosterone; le cellule del Sertoli sostengono gli spermatozoi."
+  },
+  {
+   "q": "Dove maturano e vengono conservati gli spermatozoi?",
+   "o": [
+    "Nelle vescicole seminali",
+    "Nella prostata",
+    "Nell'uretra",
+    "Nell'epididimo"
+   ],
+   "c": 3,
+   "f": "L'epididimo, sulla faccia posteriore del testicolo, è la sede di maturazione e deposito degli spermatozoi."
+  },
+  {
+   "q": "Quale ghiandola produce la maggior parte del volume dello sperma, ricco di fruttosio?",
+   "o": [
+    "Le vescicole seminali",
+    "La prostata",
+    "Le ghiandole bulbouretrali",
+    "Il testicolo"
+   ],
+   "c": 0,
+   "f": "Le vescicole seminali forniscono gran parte del liquido seminale e il fruttosio, fonte di energia per gli spermatozoi."
+  },
+  {
+   "q": "Perché l'ipertrofia prostatica provoca disturbi della minzione?",
+   "o": [
+    "Perché produce troppa urina",
+    "Perché la prostata circonda l'uretra e la comprime",
+    "Perché blocca gli ureteri",
+    "Perché paralizza il detrusore"
+   ],
+   "c": 1,
+   "f": "La prostata circonda il primo tratto dell'uretra: ingrossandosi la comprime e ostacola lo svuotamento vescicale."
+  },
+  {
+   "q": "In quale parte della tuba avviene normalmente la fecondazione?",
+   "o": [
+    "Nell'istmo",
+    "Nelle fimbrie",
+    "Nell'ampolla",
+    "Nella cavità uterina"
+   ],
+   "c": 2,
+   "f": "L'ampolla, il tratto più largo della tuba, è la sede abituale della fecondazione."
+  },
+  {
+   "q": "Quale strato dell'utero si sfalda durante la mestruazione?",
+   "o": [
+    "Il miometrio",
+    "L'endometrio",
+    "Il perimetrio",
+    "La cervice"
+   ],
+   "c": 1,
+   "f": "L'endometrio, la mucosa interna, si ispessisce ogni ciclo e si sfalda se non c'è gravidanza."
+  },
+  {
+   "q": "Qual è la causa principale del tumore del collo dell'utero?",
+   "o": [
+    "L'infezione persistente da papillomavirus umano (HPV)",
+    "La clamidia",
+    "La menopausa",
+    "L'uso di tamponi"
+   ],
+   "c": 0,
+   "f": "L'HPV è implicato nella quasi totalità dei casi; vaccino e screening (Pap test, test HPV) ne riducono l'incidenza."
+  },
+  {
+   "q": "Verso quali linfonodi drena soprattutto la mammella?",
+   "o": [
+    "Inguinali",
+    "Cervicali",
+    "Mesenterici",
+    "Ascellari"
+   ],
+   "c": 3,
+   "f": "La maggior parte della linfa mammaria va ai linfonodi ascellari, sede frequente delle metastasi."
+  },
+  {
+   "q": "Perché le infiammazioni pelviche possono causare gravidanze ectopiche?",
+   "o": [
+    "Perché bloccano l'ovulazione",
+    "Perché danneggiano le tube, ostacolando il transito dell'embrione",
+    "Perché alterano il pH vaginale",
+    "Perché riducono gli estrogeni"
+   ],
+   "c": 1,
+   "f": "Il danno a ciglia e lume della tuba può trattenere l'embrione, che si impianta nella tuba stessa."
+  },
+  {
+   "q": "Quale ormone, liberato dall'ipotalamo, stimola l'ipofisi a produrre FSH e LH?",
+   "o": [
+    "Il GnRH",
+    "Il TRH",
+    "L'ACTH",
+    "La prolattina"
+   ],
+   "c": 0,
+   "f": "Il GnRH ipotalamico, liberato in modo pulsatile, stimola le gonadotropine FSH e LH."
+  },
+  {
+   "q": "Che cosa provoca direttamente l'ovulazione?",
+   "o": [
+    "Il calo degli estrogeni",
+    "L'aumento del progesterone",
+    "Il picco di LH",
+    "Il calo dell'FSH"
+   ],
+   "c": 2,
+   "f": "Gli estrogeni alti e prolungati scatenano, per retroazione positiva, il picco di LH che fa rompere il follicolo."
+  },
+  {
+   "q": "Quale ormone è prodotto principalmente dal corpo luteo?",
+   "o": [
+    "FSH",
+    "Testosterone",
+    "Ossitocina",
+    "Progesterone"
+   ],
+   "c": 3,
+   "f": "Il corpo luteo produce soprattutto progesterone, che prepara l'endometrio nella fase secretiva."
+  },
+  {
+   "q": "Durante la fase proliferativa dell'endometrio, quale ormone prevale?",
+   "o": [
+    "Il progesterone",
+    "Gli estrogeni",
+    "La prolattina",
+    "L'hCG"
+   ],
+   "c": 1,
+   "f": "Gli estrogeni della fase follicolare ricostruiscono e ispessiscono l'endometrio."
+  },
+  {
+   "q": "In menopausa, perché FSH e LH risultano elevati nel sangue?",
+   "o": [
+    "Perché le ovaie ne producono di più",
+    "Perché manca la retroazione negativa degli estrogeni sull'ipofisi",
+    "Perché aumenta il progesterone",
+    "Perché l'ipofisi si ingrandisce"
+   ],
+   "c": 1,
+   "f": "Senza estrogeni che frenano ipotalamo e ipofisi, le gonadotropine aumentano."
+  },
+  {
+   "q": "Dove si impianta normalmente la blastocisti?",
+   "o": [
+    "Nella tuba",
+    "Nell'ovaio",
+    "Nella cervice",
+    "Nell'endometrio dell'utero"
+   ],
+   "c": 3,
+   "f": "L'impianto avviene nell'endometrio, circa 6-7 giorni dopo la fecondazione; l'impianto nella tuba è una gravidanza ectopica."
+  },
+  {
+   "q": "Quale ormone viene rilevato dai test di gravidanza?",
+   "o": [
+    "La gonadotropina corionica umana (hCG)",
+    "L'LH",
+    "Il progesterone",
+    "La prolattina"
+   ],
+   "c": 0,
+   "f": "L'hCG, prodotta dalle cellule della futura placenta, mantiene il corpo luteo e compare in sangue e urine."
+  },
+  {
+   "q": "Perché il periodo embrionale è il più vulnerabile ai danni da farmaci e alcol?",
+   "o": [
+    "Perché la placenta è più spessa",
+    "Perché si formano tutti gli organi",
+    "Perché il feto è più grande",
+    "Perché manca il liquido amniotico"
+   ],
+   "c": 1,
+   "f": "Nelle prime otto settimane avviene l'organogenesi: un danno in questa fase può causare malformazioni."
+  },
+  {
+   "q": "Che cosa ferma normalmente il sanguinamento dopo il secondamento?",
+   "o": [
+    "La contrazione del miometrio che comprime i vasi",
+    "La coagulazione del liquido amniotico",
+    "La chiusura della cervice",
+    "La produzione di prolattina"
+   ],
+   "c": 0,
+   "f": "Il miometrio contratto comprime i vasi del letto placentare; l'atonia uterina causa emorragia post partum."
+  },
+  {
+   "q": "Quale ormone provoca il riflesso di emissione del latte durante la suzione?",
+   "o": [
+    "La prolattina",
+    "Gli estrogeni",
+    "Il progesterone",
+    "L'ossitocina"
+   ],
+   "c": 3,
+   "f": "La prolattina stimola la produzione; l'ossitocina fa contrarre le cellule attorno agli alveoli ed espelle il latte."
+  }
+ ]
+}
