@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Istologia in aula – lezioni frontali con verifiche</title>
+<style>
+:root{--bg:#0d1115;--card:#161b21;--card2:#1c232a;--line:#2b343d;--ink:#ebe6dc;--mute:#9aa5ad;--acc:#e47db8;--acc2:#f2c66d;--ok:#5ec98b;--bad:#ff7a6b;--blue:#7fb8ff}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#23202b 0%,var(--bg) 60%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+button,select{font:inherit;color:inherit}
+button{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--acc);border-color:var(--acc);color:#1b0f16;font-weight:700}
+button.big{padding:11px 18px;font-weight:700;font-size:1rem}
+a{color:var(--acc2)}
+h1{font-size:1.05rem;margin:0;white-space:nowrap}
+h2{font-size:1.3rem;margin:0 0 8px}
+h3{font-size:1.02rem;margin:0 0 6px}
+.muted{color:var(--mute)}.small{font-size:.85rem}
+#top{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:#11151b;flex-wrap:wrap}
+#top .sp{flex:1}
+#top .logo{cursor:pointer;display:flex;align-items:center;gap:8px}
+.stat{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:.86rem;white-space:nowrap}
+#main{flex:1;overflow:auto;padding:18px 16px 40px}
+.wrap{max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:16px}
+.hero h2{font-size:1.55rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.lec{cursor:pointer;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.lec:hover{border-color:var(--acc)}
+.lec .ph{height:120px;background:#000 center/cover;position:relative}
+.lec .ph b{position:absolute;left:10px;top:8px;background:#000a;border-radius:8px;padding:2px 8px;font-size:.8rem}
+.lec .ph i{position:absolute;right:10px;bottom:6px;font-style:normal;font-size:1.8rem}
+.lec .bd{padding:10px 14px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pills{display:flex;gap:5px;flex-wrap:wrap}
+.pill{font-size:.74rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--mute)}
+.pill.ok{border-color:var(--ok);color:var(--ok)}.pill.mid{border-color:var(--acc2);color:var(--acc2)}
+.mhead{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.parts{display:grid;gap:10px}
+.part{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.part .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font-weight:700}
+.part .tt{flex:1;min-width:200px}
+/* lettore */
+.player{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line);user-select:none}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 2.2s cubic-bezier(.45,.05,.3,1)}
+.cam img{display:block;width:100%;height:100%;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.035)}}
+.pinl{position:absolute;inset:0}
+.mk{position:absolute;transform:translate(-50%,-50%) scale(var(--inv,1));transition:transform 2.2s cubic-bezier(.45,.05,.3,1),opacity .5s;pointer-events:none}
+.mk .ring{width:34px;height:34px;border-radius:50%;border:3px solid var(--acc2);box-shadow:0 0 0 2px #000a,0 0 16px #f2c66d99;animation:pulse 1.6s ease-in-out infinite}
+.mk .tag{position:absolute;left:26px;top:-30px;white-space:nowrap;background:#0b0e12e8;border:1px solid var(--acc2);color:#fff;font-size:15px;font-weight:600;padding:2px 9px;border-radius:8px}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.75}}
+.subs{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(92%,900px);text-align:center;font-size:clamp(14px,1.9vw,21px);line-height:1.35;background:#000c;padding:6px 14px;border-radius:10px;transition:opacity .3s}
+.subs b{color:var(--acc2)}
+.third{position:absolute;left:18px;top:16px;background:linear-gradient(90deg,#e47db8ee,#e47db800);padding:6px 60px 6px 14px;border-radius:8px;font-weight:700;color:#1b0f16;transition:opacity .6s,transform .6s}
+.third.hide{opacity:0;transform:translateX(-20px)}
+.board{position:absolute;inset:0;background:radial-gradient(120% 120% at 20% 0%,#24313a,#11181e);padding:5% 7%;display:flex;flex-direction:column;justify-content:center}
+.board h3{font-size:clamp(18px,2.6vw,32px);margin:0 0 4%;color:var(--acc2)}
+.board li{font-size:clamp(14px,2vw,25px);margin:.45em 0;opacity:0;transform:translateX(-14px);transition:all .6s}
+.board li.on{opacity:1;transform:none}
+.ctrl{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.bar{flex:1;min-width:160px;height:10px;background:var(--card2);border-radius:6px;display:flex;gap:2px;overflow:hidden;cursor:pointer}
+.bar span{flex:1;background:#33404a}
+.bar span.done{background:var(--acc)}
+.bar span.cur{background:var(--acc2)}
+.cred{margin-top:6px;font-size:.78rem;color:var(--mute)}
+.side{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 120px)}
+.trans{overflow:auto;flex:1;padding:12px 14px}
+.trans p{margin:0 0 8px;padding:5px 8px;border-radius:8px;cursor:pointer;color:var(--mute);font-size:.92rem}
+.trans p:hover{background:var(--card2)}
+.trans p.cur{background:#2a2230;color:var(--ink);border-left:3px solid var(--acc)}
+.trans p b{color:var(--ink)}
+.trans h4{margin:10px 0 6px;font-size:.8rem;color:var(--acc2);text-transform:uppercase;letter-spacing:.04em}
+/* verifica */
+.quiz{max-width:860px;margin:0 auto}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--card2);border:1px solid var(--line)}
+.dots i.ok{background:var(--ok);border-color:var(--ok)}.dots i.no{background:var(--bad);border-color:var(--bad)}.dots i.cur{border-color:var(--acc2)}
+.qimg{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:6px 0 12px}
+.qimg .cam{transition:none}
+.qimg .cam img{animation:none}
+.qtext{font-size:1.15rem;font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:11px 14px;border-radius:12px;font-size:1rem}
+.opt.ok{border-color:var(--ok);background:#173325}.opt.no{border-color:var(--bad);background:#3a1d1b}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}
+.score{font-size:2.6rem;font-weight:800;color:var(--acc2)}
+table.credits{width:100%;border-collapse:collapse;font-size:.85rem}
+table.credits td{border-top:1px solid var(--line);padding:6px;vertical-align:top}
+table.credits img{width:90px;border-radius:6px}
+kbd{background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.8rem}
+@media (max-width:980px){.player{grid-template-columns:1fr}.side{max-height:none}.trans{max-height:320px}.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="top">
+  <div class="logo" onclick="go('#/')"><span style="font-size:1.4rem">🔬</span><h1 id="ttl"></h1></div>
+  <span class="sp"></span>
+  <span class="stat" id="stA"></span><span class="stat" id="stL"></span>
+  <button id="bVoice" onclick="toggleVoice()"></button>
+  <button id="bLang" onclick="toggleLang()"></button>
+</div>
+<div id="main"></div>
+<script src="../histology/slides.js"></script>
+<script src="../histology/data.js"></script>
+<script src="lec-a.js"></script>
+<script src="lec-b.js"></script>
+<script>
+'use strict';
+/* ================= basi ================= */
+let lang = (() => { try { return localStorage.getItem('hclass-lang'); } catch (e) { return null; } })() || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+const IT = () => lang === 'it';
+function t(p) { return Array.isArray(p) ? (IT() ? p[0] : p[1]) : p; }   // usata anche da pinName() di ../histology/slides.js
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rich = s => esc(s).replace(/\*(.+?)\*/g, '<b>$1</b>');
+const plain = s => String(s).replace(/\*/g, '');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('hclass-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('hclass-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const IMGP = k => '../histology/img/' + k + '.jpg', THP = k => '../histology/img/t/' + k + '.jpg';
+const lecOf = id => LECT.find(l => l.id === id);
+const UI = {
+  title: ['Istologia in aula', 'Histology class'],
+  voiceOn: ['🔊 Voce', '🔊 Voice'], voiceOff: ['🔇 Voce', '🔇 Voice'],
+  part: ['Parte', 'Part'], of: ['di', 'of'], watch: ['▶ Guarda', '▶ Watch'], test: ['Verifica', 'Check'],
+  final: ['Verifica finale', 'Final test'], back: ['← Lezioni', '← Lessons'], next: ['Avanti →', 'Next →'],
+  review: ['Ripasso errori', 'Review mistakes'], credits: ['Crediti delle immagini', 'Image credits'],
+  skip: ['Salta alla verifica', 'Skip to the check'], tf: [['Vero', 'True'], ['Falso', 'False']],
+  pinQ: ['Che cosa indica il cerchio giallo?', 'What does the yellow circle mark?'],
+  idQ: ['Che cosa mostra questa immagine?', 'What does this image show?'],
+  rewatch: ['Rivedi il passaggio', 'Rewatch that passage'], answers: ['risposte', 'answers'], right: ['giuste', 'correct'],
+  lessons: ['lezioni superate', 'lessons passed'], photo: ['Foto', 'Photo']
+};
+
+/* ================= progressi ================= */
+const P_ = { res: store.get('res', {}), fin: store.get('fin', {}), seen: store.get('seen', {}), n: store.get('n', 0), ok: store.get('ok', 0) };
+const saveP = () => { store.set('res', P_.res); store.set('fin', P_.fin); store.set('seen', P_.seen); store.set('n', P_.n); store.set('ok', P_.ok); };
+const REV = { all: () => store.get('rev', {}), add(s) { const r = this.all(); r[s.id] = { s, c: 0 }; store.set('rev', r); }, ok(id) { const r = this.all(); if (!r[id]) return; if (++r[id].c >= 2) delete r[id]; store.set('rev', r); } };
+const passed = l => l.parts.every((p, i) => (P_.res[l.id + '-' + i] || 0) >= 70) && (P_.fin[l.id] || 0) >= 70;
+function updTop() {
+  $('ttl').textContent = t(UI.title); document.title = IT() ? 'Istologia in aula – lezioni frontali con verifiche' : 'Histology class – narrated lectures with checks';
+  $('stA').textContent = `✓ ${P_.n} ${t(UI.answers)} · ${P_.n ? Math.round(P_.ok * 100 / P_.n) : 0}% ${t(UI.right)}`;
+  $('stL').textContent = `🎓 ${LECT.filter(passed).length}/${LECT.length} ${t(UI.lessons)}`;
+  $('bVoice').textContent = t(voiceOn ? UI.voiceOn : UI.voiceOff); $('bLang').textContent = IT() ? 'EN' : 'IT';
+}
+function toggleLang() { lang = IT() ? 'en' : 'it'; try { localStorage.setItem('hclass-lang', lang); } catch (e) {} document.documentElement.lang = lang; updTop(); route(); }
+function toggleVoice() { voiceOn = !voiceOn; store.set('voice', voiceOn); updTop(); if (PL && PL.playing) playBeat(PL.i); }
+
+/* ================= voce ================= */
+const synth = window.speechSynthesis || null;
+let voiceOn = store.get('voice', true), rate = store.get('rate', 1), vGen = 0, vTimer = 0;
+function pickVoice() {
+  if (!synth) return null;
+  const vs = synth.getVoices().filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(lang)); if (!vs.length) return null;
+  const pref = IT() ? ['Isabella', 'Elsa', 'Diego', 'Google italiano', 'Alice', 'Federica'] : ['Libby', 'Sonia', 'Ryan', 'Google UK English Female', 'Samantha', 'Aria', 'Jenny'];
+  for (const p of pref) { const v = vs.find(x => x.name.includes(p) && /natural|online|google/i.test(x.name)); if (v) return v; }
+  for (const p of pref) { const v = vs.find(x => x.name.includes(p)); if (v) return v; }
+  return vs[0];
+}
+const sentences = s => (String(s).replace(/\s+/g, ' ').trim().match(/[^.!?…]+(?:[.!?…]+(?=\s|$)|$)/g) || [s]).map(x => x.trim()).filter(Boolean);
+/* legge un testo frase per frase (Chrome tronca le frasi lunghe); senza voce avanza a tempo */
+function speak(text, onDone) {
+  stopVoice(); const g = ++vGen, list = sentences(plain(text)), v = voiceOn ? pickVoice() : null; let i = 0;
+  const step = () => {
+    if (g !== vGen) return;
+    if (i >= list.length) { onDone && onDone(); return; }
+    const s = list[i];
+    if (!v) { vTimer = setTimeout(() => { i++; step(); }, Math.max(1500, s.length * 62) / rate); return; }
+    const u = new SpeechSynthesisUtterance(s); u.voice = v; u.lang = v.lang; u.rate = rate;
+    let fired = false; const end = () => { if (fired || g !== vGen) return; fired = true; clearTimeout(guard); i++; setTimeout(step, 90); };
+    const guard = setTimeout(end, 5000 + s.length * 150 / rate);
+    u.onend = end; u.onerror = end;
+    try { synth.speak(u); } catch (e) { end(); }
+  };
+  step();
+}
+function stopVoice() { vGen++; clearTimeout(vTimer); try { synth && synth.cancel(); } catch (e) {} }
+
+/* ================= camera sulle foto ================= */
+function camHTML(k, cls) {
+  return `<div class="cam ${cls || ''}" data-k="${k}"><img src="${IMGP(k)}" alt=""><div class="pinl"></div></div>`;
+}
+/* dispone la foto nel riquadro e zooma su (px,py) con fattore z; z=1 → foto intera */
+function placeCam(stage, k, px, py, z) {
+  const cam = stage.querySelector('.cam'); if (!cam) return;
+  const cr = CREDITS[k] || { w: 1280, h: 960 }, SW = stage.clientWidth, SH = stage.clientHeight;
+  const s0 = Math.min(SW / cr.w, SH / cr.h), cw = cr.w * s0, ch = cr.h * s0;
+  cam.style.width = cw + 'px'; cam.style.height = ch + 'px';
+  let X = (SW - cw) / 2, Y = (SH - ch) / 2;
+  if (z > 1) {
+    X = SW / 2 - px * cw * z; Y = SH / 2 - py * ch * z;
+    X = cw * z > SW ? Math.min(0, Math.max(SW - cw * z, X)) : (SW - cw * z) / 2;
+    Y = ch * z > SH ? Math.min(0, Math.max(SH - ch * z, Y)) : (SH - ch * z) / 2;
+  }
+  cam.style.transform = `translate(${X}px,${Y}px) scale(${z})`; cam.style.setProperty('--inv', 1 / z);
+}
+function setPins(stage, k, which, withTag) {
+  const l = stage.querySelector('.pinl'); if (!l) return [];
+  const ps = (PINS[k] || []).filter(p => which === '*' || p[0] === which);
+  l.innerHTML = ps.map(p => `<div class="mk" style="left:${p[1] * 100}%;top:${p[2] * 100}%"><div class="ring"></div>${withTag ? `<div class="tag">${esc(pinName(k, p[0]))}</div>` : ''}</div>`).join('');
+  return ps;
+}
+
+/* ================= router ================= */
+let PL = null, onKey = null;
+function go(h) { if (location.hash === h) route(); else location.hash = h; }
+window.addEventListener('hashchange', route);
+window.addEventListener('resize', () => { if (PL) showBeat(PL.i, true); });
+document.addEventListener('keydown', e => { if (onKey && !e.ctrlKey && !e.metaKey && !e.altKey) onKey(e); });
+function route() {
+  stopVoice(); PL = null; onKey = null;
+  const p = (location.hash || '#/').slice(2).split('/'); $('main').scrollTop = 0;
+  updTop();
+  const l = p[0] === 'l' ? lecOf(p[1]) : null;
+  if (l && p[2] === 'p') return viewPlayer(l, clampPart(l, p[3]), +(p[4] || 0));
+  if (l && p[2] === 'q') return viewCheck(l, clampPart(l, p[3]));
+  if (l && p[2] === 'final') return viewFinal(l);
+  if (l) return viewLecture(l);
+  if (p[0] === 'review') return viewReview();
+  if (p[0] === 'credits') return viewCredits();
+  viewHub();
+}
+const clampPart = (l, v) => Math.min(l.parts.length - 1, Math.max(0, (+v || 1) - 1));
+
+/* ================= hub e pagina della lezione ================= */
+const firstImg = l => { for (const p of l.parts) for (const s of p.scenes) if (s.k) return s.k; return 'ep_cub'; };
+function partPill(l, i) { const r = P_.res[l.id + '-' + i]; return `<span class="pill ${r == null ? '' : r >= 70 ? 'ok' : 'mid'}">${t(UI.part)} ${i + 1}${r == null ? '' : ' · ' + r + '%'}</span>`; }
+function finPill(l) { const r = P_.fin[l.id]; return `<span class="pill ${r == null ? '' : r >= 70 ? 'ok' : 'mid'}">🏁 ${r == null ? t(UI.final) : r + '%'}</span>`; }
+function viewHub() {
+  const nq = LECT.reduce((a, l) => a + l.parts.reduce((b, p) => b + p.qs.length + 3, 0), 0), nRev = Object.keys(REV.all()).length;
+  $('main').innerHTML = `<div class="wrap">
+  <div class="hero"><div class="card"><h2>${IT() ? 'Istologia come in aula: guarda, poi rispondi' : 'Histology like in class: watch, then answer'}</h2>
+    <p class="muted">${IT() ? `Undici lezioni frontali narrate su vere micrografie, divise in parti brevi. Alla fine di ogni parte una verifica di 7 domande su quello che hai appena visto, con la spiegazione. Poi una verifica finale per lezione. In tutto più di ${nq} domande.` : `Eleven narrated lectures on real micrographs, split into short parts. After every part a 7-question check on what you just watched, with explanations. Then a final test for each lesson. Over ${nq} questions in all.`}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${(() => { const nx = LECT.find(l => !passed(l)) || LECT[0]; return `<button class="pri big" onclick="go('#/l/${nx.id}')">▶ ${esc(t(nx.t))}</button>`; })()}
+    <button class="big" onclick="go('#/review')" ${nRev ? '' : 'disabled'}>🔁 ${t(UI.review)} (${nRev})</button></div></div>
+    <div class="card small muted"><b style="color:var(--ink)">${IT() ? 'Come funziona' : 'How it works'}</b><br>${IT() ? '▶ La voce spiega, la camera si sposta sulle strutture e i sottotitoli scorrono. La trascrizione a destra si può cliccare per tornare indietro. <kbd>spazio</kbd> pausa, <kbd>←</kbd> <kbd>→</kbd> frase precedente o successiva.<br>✅ Una parte è superata con il 70%. Gli errori finiscono nel ripasso finché non rispondi giusto due volte.<br>🖼️ Le micrografie vengono dal modulo Istologia, con i crediti.' : '▶ The voice explains, the camera moves onto the structures and subtitles run. Click the transcript on the right to go back. <kbd>space</kbd> pause, <kbd>←</kbd> <kbd>→</kbd> previous or next sentence.<br>✅ A part is passed at 70%. Mistakes go into the review until you answer them right twice.<br>🖼️ The micrographs come from the Histology module, with credits.'}</div></div>
+  <div class="grid">${LECT.map((l, i) => `<div class="card lec" onclick="go('#/l/${l.id}')"><div class="ph" style="background-image:url('${THP(firstImg(l))}')"><b>${i + 1}</b><i>${l.ic}</i></div>
+    <div class="bd"><h3>${esc(t(l.t))}${passed(l) ? ' ✅' : ''}</h3><div class="small muted">${esc(t(l.d))}</div><div class="pills">${l.parts.map((_, j) => partPill(l, j)).join('')}${finPill(l)}</div></div></div>`).join('')}</div>
+  <p class="small muted" style="margin-top:16px">${IT() ? 'Le etichette sulle foto sono posizionate a mano e a volte approssimative. Contenuti didattici, non sostituiscono il manuale né il docente.' : 'Labels on the photos are placed by hand and sometimes approximate. Teaching content, not a substitute for the textbook or the teacher.'} <a href="#/credits">${t(UI.credits)}</a></p></div>`;
+}
+function viewLecture(l) {
+  const idx = LECT.indexOf(l);
+  $('main').innerHTML = `<div class="wrap" style="max-width:900px"><div class="mhead"><button onclick="go('#/')">${t(UI.back)}</button><h2 style="margin:0">${l.ic} ${idx + 1}. ${esc(t(l.t))}</h2></div>
+  <p class="muted">${esc(t(l.d))}</p>
+  <div class="parts">${l.parts.map((p, i) => { const r = P_.res[l.id + '-' + i], nb = p.scenes.reduce((a, s) => a + s.b.length, 0);
+    return `<div class="card part"><div class="n">${i + 1}</div><div class="tt"><b>${esc(t(p.t))}</b><div class="small muted">${nb} ${IT() ? 'frasi' : 'sentences'} · ${p.qs.length + 3} ${IT() ? 'domande' : 'questions'}${P_.seen[l.id + '-' + i] ? ' · 👁 ' + (IT() ? 'vista' : 'watched') : ''}${r != null ? ' · ' + (IT() ? 'migliore' : 'best') + ' ' + r + '%' : ''}</div></div>
+      <button class="pri" onclick="go('#/l/${l.id}/p/${i + 1}')">${t(UI.watch)}</button><button onclick="go('#/l/${l.id}/q/${i + 1}')">✏️ ${t(UI.test)}</button></div>`; }).join('')}
+    <div class="card part"><div class="n">🏁</div><div class="tt"><b>${t(UI.final)}</b><div class="small muted">${IT() ? '10 domande su tutta la lezione' : '10 questions on the whole lesson'}${P_.fin[l.id] != null ? ' · ' + (IT() ? 'migliore' : 'best') + ' ' + P_.fin[l.id] + '%' : ''}</div></div><button onclick="go('#/l/${l.id}/final')">✏️ ${t(UI.final)}</button></div></div>
+  ${LECT[idx + 1] ? `<p style="margin-top:14px"><a href="#/l/${LECT[idx + 1].id}">${IT() ? 'Lezione successiva' : 'Next lesson'}: ${esc(t(LECT[idx + 1].t))} →</a></p>` : ''}</div>`;
+}
+
+/* ================= lettore ================= */
+function flatten(p) { const out = []; p.scenes.forEach((s, si) => s.b.forEach((b, bi) => out.push({ s, si, bi, txt: [b[0], b[1]], pin: b[2] }))); return out; }
+function viewPlayer(l, pi, start) {
+  const p = l.parts[pi], beats = flatten(p);
+  PL = { l, pi, beats, i: Math.min(start, beats.length - 1), playing: false, k: null };
+  $('main').innerHTML = `<div class="wrap"><div class="mhead"><button onclick="go('#/l/${l.id}')">← ${esc(t(l.t))}</button>
+    <b>${t(UI.part)} ${pi + 1} ${t(UI.of)} ${l.parts.length}: ${esc(t(p.t))}</b><span style="flex:1"></span><button onclick="go('#/l/${l.id}/q/${pi + 1}')">⏭ ${t(UI.skip)}</button></div>
+  <div class="player"><div><div class="stage" id="stage"><div id="stageIn"></div><div class="third" id="third">${t(UI.part)} ${pi + 1} · ${esc(t(p.t))}</div><div class="subs" id="subs"></div></div>
+    <div class="ctrl"><button id="bPrev" title="←">⏮</button><button id="bPlay" class="pri" style="min-width:52px" title="${IT() ? 'spazio' : 'space'}">▶</button><button id="bNext" title="→">⏭</button>
+      <div class="bar" id="bar">${beats.map(() => '<span></span>').join('')}</div><span class="small muted" id="cnt"></span>
+      <select id="rate" title="${IT() ? 'velocità' : 'speed'}">${[0.85, 1, 1.15, 1.3].map(r => `<option value="${r}" ${r === rate ? 'selected' : ''}>${r}×</option>`).join('')}</select>
+      <button id="bCC" title="CC">CC</button></div>
+    <div class="cred" id="cred"></div></div>
+  <div class="side"><div class="card trans" id="trans"></div></div></div></div>`;
+  $('trans').innerHTML = p.scenes.map((s, si) => `<h4>${s.card ? (IT() ? 'Lavagna' : 'Board') : esc(t(SL[s.k] ? SL[s.k].n : s.k))}</h4>` +
+    beats.map((b, i) => b.si === si ? `<p data-i="${i}">${rich(t(b.txt))}</p>` : '').join('')).join('');
+  $('trans').onclick = e => { const x = e.target.closest('p[data-i]'); if (x) { PL.playing = true; playBeat(+x.dataset.i); } };
+  $('bar').onclick = e => { const r = $('bar').getBoundingClientRect(); PL.playing = true; playBeat(Math.floor((e.clientX - r.left) / r.width * beats.length)); };
+  $('bPlay').onclick = togglePlay; $('bPrev').onclick = () => { PL.playing = true; playBeat(Math.max(0, PL.i - 1)); }; $('bNext').onclick = () => { PL.playing = true; playBeat(Math.min(beats.length - 1, PL.i + 1)); };
+  $('rate').onchange = e => { rate = +e.target.value; store.set('rate', rate); if (PL.playing) playBeat(PL.i); };
+  let cc = store.get('cc', true); const setCC = () => { $('subs').style.opacity = cc ? 1 : 0; $('bCC').classList.toggle('pri', cc); }; setCC();
+  $('bCC').onclick = () => { cc = !cc; store.set('cc', cc); setCC(); };
+  onKey = e => { if (e.key === ' ') { e.preventDefault(); togglePlay(); } else if (e.key === 'ArrowRight') $('bNext').click(); else if (e.key === 'ArrowLeft') $('bPrev').click(); };
+  setTimeout(() => $('third') && $('third').classList.add('hide'), 4500);
+  showBeat(PL.i);
+  PL.playing = true; playBeat(PL.i);
+}
+function togglePlay() { if (!PL) return; if (PL.playing) { PL.playing = false; stopVoice(); updCtrl(); } else { PL.playing = true; playBeat(PL.i); } }
+function updCtrl() { if (!PL) return; $('bPlay').textContent = PL.playing ? '⏸' : '▶'; $('cnt').textContent = `${PL.i + 1}/${PL.beats.length}`; }
+function showBeat(i, resize) {
+  const b = PL.beats[i], stage = $('stage'), inner = $('stageIn'); if (!stage) return;
+  if (b.s.card) {
+    if (PL.k !== '@' + b.si || resize) { inner.innerHTML = `<div class="board"><h3>${esc(t(PL.l.parts[PL.pi].t))}</h3><ul>${b.s.card.map(x => `<li>${rich(t(x))}</li>`).join('')}</ul></div>`; PL.k = '@' + b.si; }
+    const nb = b.s.b.length, on = Math.ceil((b.bi + 1) / nb * b.s.card.length);
+    inner.querySelectorAll('li').forEach((li, j) => li.classList.toggle('on', j < on));
+    $('cred').textContent = '';
+  } else {
+    const fresh = PL.k !== b.s.k;
+    if (fresh) { inner.innerHTML = camHTML(b.s.k); PL.k = b.s.k; }
+    const ps = b.pin ? setPins(stage, b.s.k, b.pin, true) : setPins(stage, b.s.k, '-', false);
+    const cam = stage.querySelector('.cam');
+    if (fresh) { cam.style.transition = 'none'; placeCam(stage, b.s.k, .5, .5, 1); void cam.offsetWidth; cam.style.transition = ''; }
+    if (b.pin && b.pin !== '*' && ps.length) { const x = ps.reduce((a, q) => a + q[1], 0) / ps.length, y = ps.reduce((a, q) => a + q[2], 0) / ps.length; placeCam(stage, b.s.k, x, y, ps.length > 1 ? 1.6 : 2); }
+    else placeCam(stage, b.s.k, .5, .5, 1);
+    if (resize) { cam.style.transition = 'none'; void cam.offsetWidth; cam.style.transition = ''; }
+    const c = CREDITS[b.s.k]; $('cred').innerHTML = c ? `${t(UI.photo)}: <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a> · ${esc(c.a)} · ${esc(c.l)}` : '';
+  }
+  $('subs').innerHTML = rich(t(b.txt));
+  [...$('bar').children].forEach((x, j) => { x.className = j < i ? 'done' : j === i ? 'cur' : ''; });
+  $('trans').querySelectorAll('p').forEach(x => x.classList.toggle('cur', +x.dataset.i === i));
+  const cur = $('trans').querySelector('p.cur'); if (cur && !resize) { const tr = $('trans'); tr.scrollTop = cur.offsetTop - tr.clientHeight / 3; }
+  updCtrl();
+}
+function playBeat(i) {
+  if (!PL) return; PL.i = i; showBeat(i); const my = PL;
+  if (!PL.playing) { stopVoice(); return; }
+  speak(t(PL.beats[i].txt), () => {
+    if (PL !== my || !PL.playing) return;
+    if (i + 1 < PL.beats.length) vTimer = setTimeout(() => { if (PL === my && PL.playing) playBeat(i + 1); }, 450);
+    else { P_.seen[my.l.id + '-' + my.pi] = 1; saveP(); vTimer = setTimeout(() => { if (PL === my) go(`#/l/${my.l.id}/q/${my.pi + 1}`); }, 900); }
+  });
+}
+
+/* ================= domande ================= */
+/* spec serializzabili (servono anche al ripasso): m = scelta multipla, t = vero/falso, pin = struttura indicata, id = che cosa mostra la foto */
+function partSpecs(l, pi) {
+  const p = l.parts[pi], out = p.qs.map((q, qi) => Object.assign({ id: `${l.id}-${pi}-${qi}`, ty: q.o ? 'm' : 't', lid: l.id, pi }, q));
+  const pinned = [], ks = [];
+  p.scenes.forEach(s => { if (!s.k) return; if (!ks.includes(s.k)) ks.push(s.k); s.b.forEach(b => { if (b[2] && b[2] !== '*' && !pinned.some(x => x.k === s.k && x.lbl === b[2])) pinned.push({ k: s.k, lbl: b[2] }); }); });
+  shuffle(pinned).slice(0, 2).forEach(x => out.push({ id: `${l.id}-${pi}-pin-${x.k}-${x.lbl}`, ty: 'pin', k: x.k, lbl: x.lbl, lid: l.id, pi }));
+  const ki = shuffle(ks)[0]; if (ki && SL[ki]) out.push({ id: `${l.id}-${pi}-id-${ki}`, ty: 'id', k: ki, lid: l.id, pi });
+  return out;
+}
+/* tre distrattori di lunghezza simile alla risposta giusta */
+function pickDistr(correct, pool) {
+  const c = t(correct), seen = new Set([c.toLowerCase()]), cand = [];
+  for (const x of pool) { const s = t(x); if (!s || seen.has(s.toLowerCase())) continue; seen.add(s.toLowerCase()); cand.push(x); }
+  cand.sort((a, b) => Math.abs(t(a).length - c.length) - Math.abs(t(b).length - c.length));
+  return shuffle(cand.slice(0, 6)).slice(0, 3);
+}
+function buildQ(sp) {
+  if (sp.ty === 'm') return { q: sp.q, opts: shuffle(sp.o.map((o, i) => ({ t: o, ok: i === 0 }))), f: sp.f };
+  if (sp.ty === 't') return { q: sp.q, opts: UI.tf.map((o, i) => ({ t: o, ok: (i === 0) === sp.a })), f: sp.f };
+  if (sp.ty === 'pin') {
+    const right = [pinName(sp.k, sp.lbl), pinName(sp.k, sp.lbl)];
+    const rightPair = (typeof LBLX !== 'undefined' && LBLX[sp.k + '.' + sp.lbl]) || LBL[sp.lbl] || right;
+    const g = SL[sp.k] ? SL[sp.k].g : null, pool = [];
+    SLIDES.forEach(s => { if (s.g === g || !g) (PINS[s.k] || []).forEach(pn => { if (pn[0] !== sp.lbl && LBL[pn[0]]) pool.push(LBL[pn[0]]); }); });
+    Object.keys(LBL).forEach(c => { if (c !== sp.lbl) pool.push(LBL[c]); });
+    const ds = pickDistr(rightPair, shuffle(pool));
+    return { q: UI.pinQ, k: sp.k, lbl: sp.lbl, opts: shuffle([{ t: rightPair, ok: true }, ...ds.map(d => ({ t: d, ok: false }))]),
+      f: [`Il cerchio indica: *${rightPair[0]}*. Foto: ${SL[sp.k] ? plain(SL[sp.k].n[0]) : ''}.`, `The circle marks: *${rightPair[1]}*. Photo: ${SL[sp.k] ? plain(SL[sp.k].n[1]) : ''}.`] };
+  }
+  /* distrattori solo da altri gruppi: nello stesso gruppo ci sono foto dello stesso tessuto e le risposte giuste sarebbero due */
+  const s = SL[sp.k], ds = pickDistr(s.n, SLIDES.filter(x => x.g !== s.g).map(x => x.n));
+  return { q: UI.idQ, k: sp.k, opts: shuffle([{ t: s.n, ok: true }, ...ds.map(d => ({ t: d, ok: false }))]), f: s.d };
+}
+/* dove rivedere: la prima frase della parte che mostra quella foto (e quell'etichetta) */
+function rewatchBeat(sp) {
+  const l = lecOf(sp.lid); if (!l) return 0; const bs = flatten(l.parts[sp.pi]);
+  let i = sp.k ? bs.findIndex(b => b.s.k === sp.k && (!sp.lbl || b.pin === sp.lbl)) : -1; if (i < 0 && sp.k) i = bs.findIndex(b => b.s.k === sp.k);
+  return Math.max(0, i);
+}
+/* esegue una serie di domande: onEnd(okCount, total) */
+function runQuiz(specs, head, onEnd) {
+  let i = 0, okN = 0; const res = [];
+  const draw = () => {
+    if (i >= specs.length) return onEnd(okN, specs.length, res);
+    const sp = specs[i], q = buildQ(sp);
+    $('main').innerHTML = `<div class="wrap quiz">${head}
+      <div class="qhead"><span class="small muted">${IT() ? 'Domanda' : 'Question'} ${i + 1} ${t(UI.of)} ${specs.length}</span><div class="dots">${specs.map((_, j) => `<i class="${j < i ? (res[j] ? 'ok' : 'no') : j === i ? 'cur' : ''}"></i>`).join('')}</div></div>
+      <div class="card">${q.k ? `<div class="qimg" id="qimg">${camHTML(q.k)}</div>` : ''}<div class="qtext">${rich(t(q.q))}</div>
+      <div class="opts">${q.opts.map((o, j) => `<button class="opt" data-j="${j}"><b>${'ABCD'[j]}</b> · ${rich(t(o.t))}</button>`).join('')}</div><div id="fb"></div></div></div>`;
+    if (q.k) { const st = $('qimg'); setPins(st, q.k, q.lbl || '-', false); const pn = q.lbl ? (PINS[q.k] || []).find(p => p[0] === q.lbl) : null;
+      requestAnimationFrame(() => placeCam(st, q.k, pn ? pn[1] : .5, pn ? pn[2] : .5, pn ? 1.7 : 1)); }
+    const answer = j => {
+      if ($('fb').innerHTML) return; const ok = q.opts[j].ok; res.push(ok); if (ok) okN++;
+      P_.n++; if (ok) P_.ok++; saveP(); if (ok) REV.ok(sp.id); else REV.add(sp);
+      document.querySelectorAll('.opt').forEach((b, x) => { b.disabled = true; if (q.opts[x].ok) b.classList.add('ok'); else if (x === j) b.classList.add('no'); });
+      const rw = sp.lid ? `<a href="#/l/${sp.lid}/p/${sp.pi + 1}/${rewatchBeat(sp)}">▶ ${t(UI.rewatch)}</a>` : '';
+      $('fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? (IT() ? '✓ Giusto!' : '✓ Correct!') : (IT() ? '✗ Non proprio.' : '✗ Not quite.')}</b> ${rich(t(q.f))}
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="pri" id="bGo">${t(UI.next)}</button><span class="small">${ok ? '' : rw}</span></div></div>`;
+      $('bGo').onclick = () => { i++; draw(); }; $('bGo').focus(); updTop();
+    };
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.j));
+    onKey = e => { const n = 'abcd'.indexOf(e.key.toLowerCase()); if (n >= 0 && n < q.opts.length && !$('fb').innerHTML) answer(n); else if (e.key === 'Enter' && $('bGo')) $('bGo').click(); };
+  };
+  draw();
+}
+const pctOf = (a, b) => Math.round(a * 100 / Math.max(1, b));
+function resultCard(okN, tot, buttons, note) {
+  const pc = pctOf(okN, tot);
+  return `<div class="wrap quiz"><div class="card" style="text-align:center"><div class="score">${okN}/${tot}</div><div style="font-size:1.2rem">${pc >= 90 ? '🌟' : pc >= 70 ? '✅' : '📚'} ${pc}%</div>
+    <p class="muted">${pc >= 90 ? (IT() ? 'Eccellente: hai fissato bene questa parte.' : 'Excellent: you have this part nailed.') : pc >= 70 ? (IT() ? 'Superata. Gli errori sono nel ripasso.' : 'Passed. Your mistakes are in the review.') : (IT() ? 'Meglio rivedere il video e riprovare: il ripasso ti aspetta.' : 'Better rewatch the video and try again: the review is waiting.')}</p>
+    ${note || ''}<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">${buttons}</div></div></div>`;
+}
+function viewCheck(l, pi) {
+  const head = `<div class="mhead"><button onclick="go('#/l/${l.id}')">← ${esc(t(l.t))}</button><b>✏️ ${t(UI.test)} · ${t(UI.part)} ${pi + 1}: ${esc(t(l.parts[pi].t))}</b></div>`;
+  runQuiz(shuffle(partSpecs(l, pi)), head, (okN, tot) => {
+    const key = l.id + '-' + pi, pc = pctOf(okN, tot); P_.res[key] = Math.max(P_.res[key] || 0, pc); saveP(); updTop();
+    const last = pi === l.parts.length - 1;
+    const nextBtn = last ? `<button class="pri big" onclick="go('#/l/${l.id}/final')">🏁 ${t(UI.final)}</button>` : `<button class="pri big" onclick="go('#/l/${l.id}/p/${pi + 2}')">▶ ${t(UI.part)} ${pi + 2}</button>`;
+    $('main').innerHTML = head + resultCard(okN, tot, (pc >= 70 ? nextBtn : '') + `<button class="big" onclick="go('#/l/${l.id}/p/${pi + 1}')">↺ ${IT() ? 'Rivedi la parte' : 'Rewatch the part'}</button><button class="big" onclick="go('#/l/${l.id}/q/${pi + 1}')">✏️ ${IT() ? 'Ripeti la verifica' : 'Retake the check'}</button>` + (pc < 70 ? nextBtn.replace('pri big', 'big') : ''));
+    onKey = e => { if (e.key === 'Enter') { const b = document.querySelector('#main .card button'); b && b.click(); } };
+  });
+}
+function viewFinal(l) {
+  const head = `<div class="mhead"><button onclick="go('#/l/${l.id}')">← ${esc(t(l.t))}</button><b>🏁 ${t(UI.final)}: ${esc(t(l.t))}</b></div>`;
+  const all = l.parts.flatMap((_, pi) => partSpecs(l, pi)).map(s => Object.assign({}, s, { id: s.id }));
+  runQuiz(shuffle(all).slice(0, 10), head, (okN, tot) => {
+    const pc = pctOf(okN, tot); P_.fin[l.id] = Math.max(P_.fin[l.id] || 0, pc); saveP(); updTop();
+    const nx = LECT[LECT.indexOf(l) + 1];
+    $('main').innerHTML = head + resultCard(okN, tot, (nx ? `<button class="pri big" onclick="go('#/l/${nx.id}')">▶ ${esc(t(nx.t))}</button>` : `<button class="pri big" onclick="go('#/')">🎓 ${IT() ? 'Tutte le lezioni' : 'All lessons'}</button>`) + `<button class="big" onclick="go('#/l/${l.id}/final')">✏️ ${IT() ? 'Riprova' : 'Try again'}</button>`,
+      passed(l) ? `<p>🎓 <b>${IT() ? 'Lezione superata!' : 'Lesson passed!'}</b></p>` : '');
+  });
+}
+function viewReview() {
+  const r = REV.all(), specs = Object.values(r).map(x => x.s).filter(s => s.ty !== 'm' && s.ty !== 't' ? SL[s.k] : true);
+  const head = `<div class="mhead"><button onclick="go('#/')">${t(UI.back)}</button><b>🔁 ${t(UI.review)}</b></div>`;
+  if (!specs.length) { $('main').innerHTML = `<div class="wrap quiz">${head}<div class="card">${IT() ? 'Nessun errore da ripassare. Ottimo!' : 'No mistakes to review. Great!'}</div></div>`; return; }
+  runQuiz(shuffle(specs).slice(0, 15), head, (okN, tot) => { $('main').innerHTML = head + resultCard(okN, tot, `<button class="pri big" onclick="go('#/')">${t(UI.back)}</button>` + (Object.keys(REV.all()).length ? `<button class="big" onclick="go('#/review')">🔁 ${IT() ? 'Ancora' : 'Again'} (${Object.keys(REV.all()).length})</button>` : '')); });
+}
+function viewCredits() {
+  const ks = []; LECT.forEach(l => l.parts.forEach(p => p.scenes.forEach(s => { if (s.k && !ks.includes(s.k)) ks.push(s.k); })));
+  $('main').innerHTML = `<div class="wrap"><div class="mhead"><button onclick="go('#/')">${t(UI.back)}</button><h2 style="margin:0">${t(UI.credits)}</h2></div>
+  <div class="card"><p class="small muted">${IT() ? 'Le micrografie sono quelle del modulo Istologia di Open Anatomy, da Wikimedia Commons, in pubblico dominio o con licenza Creative Commons. Clicca il nome del file per la pagina originale.' : 'The micrographs are those of the Open Anatomy Histology module, from Wikimedia Commons, public domain or Creative Commons licensed. Click the file name for the original page.'}</p>
+  <table class="credits">${ks.map(k => { const c = CREDITS[k] || {}; return `<tr><td><img src="${THP(k)}" alt="" loading="lazy"></td><td><b>${esc(t(SL[k] ? SL[k].n : k))}</b><br><a href="${esc(c.u || '#')}" target="_blank" rel="noopener">${esc(c.t || k)}</a><br><span class="muted">${esc(c.a || '')}</span></td><td>${esc(c.l || '')}</td></tr>`; }).join('')}</table></div></div>`;
+}
+
+document.documentElement.lang = lang;
+if (synth) synth.onvoiceschanged = () => {};
+route();
+</script>
+</body>
+</html>
