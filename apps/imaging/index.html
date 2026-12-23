@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnostica per immagini – leggere le immagini</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.mchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.mchips button{flex:0 0 auto;font-size:.85rem;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.vlay{display:grid;grid-template-columns:220px minmax(0,1fr) 330px;gap:14px;align-items:start}
+@media (max-width:1100px){.vlay{grid-template-columns:minmax(0,1fr) 320px}.vlay .clist{grid-column:1/-1}}
+@media (max-width:800px){.vlay{grid-template-columns:minmax(0,1fr)}}
+.clist{max-height:72vh;overflow:auto}
+.clist button{display:block;width:100%;text-align:left;margin:0 0 5px;font-size:.86rem;padding:6px 9px}
+.clist button small{display:block;color:var(--mute);font-size:.72rem}
+.clist button.on small{color:#3a1d18}
+@media (max-width:1100px){.clist{display:flex;gap:6px;overflow-x:auto;max-height:none;padding-bottom:4px}.clist button{flex:0 0 auto;width:auto;margin:0;max-width:210px}.clist .hd{display:none}}
+.figs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fw{position:relative;max-width:100%;margin:0 auto;background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--line);touch-action:manipulation}
+.fw canvas{display:block;width:100%;height:100%;image-rendering:auto}
+.fw svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fw.find{cursor:crosshair}
+.fcap{font-size:.75rem;color:var(--mute);text-align:center;margin-top:3px}
+.fbox{flex:1 1 260px;min-width:0}
+.lens{position:fixed;width:150px;height:150px;border-radius:50%;border:2px solid var(--acc2);pointer-events:none;z-index:15;display:none;box-shadow:0 4px 18px #000a;overflow:hidden;background:#000}
+.ctl{margin:0 0 10px}
+.ctl .lb{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mute);margin-bottom:3px}
+.ctl .lb b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:var(--acc)}
+.ctl .row button{font-size:.8rem;padding:4px 8px}
+.modes{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.modes button{flex:1 1 90px;font-size:.84rem}
+.readout{min-height:1.6em;font-size:.88rem;margin-top:6px;padding:5px 9px;border-radius:8px;background:var(--card2);color:var(--acc2)}
+.stp{padding:10px 12px;border-radius:10px;background:var(--card2);border-left:4px solid var(--acc2);margin:6px 0 8px}
+.stp .hl,.md .hl{color:var(--acc2);font-weight:700}
+.msg{padding:8px 10px;border-radius:9px;margin:8px 0;font-size:.9rem}
+.msg.ok{background:#1e3a2a;border:1px solid var(--ok)}.msg.no{background:#3a1f1e;border:1px solid var(--acc)}.msg.mid{background:#3a321e;border:1px solid var(--acc2)}
+.fl li{margin:0 0 6px;font-size:.88rem}
+.infob{font-size:.86rem}
+.infob table{border-collapse:collapse;width:100%}.infob td,.infob th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left}
+.ctx{font-size:.92rem;margin:0 0 8px}
+.mlay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.mlay{grid-template-columns:1fr}.mlay .list{display:flex;flex-wrap:wrap;gap:5px}.mlay .list button{width:auto;margin:0}}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.bdg{font-size:.78rem;padding:2px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.bdg.ion{border-color:var(--acc);color:#ffb3a8}.bdg.noion{border-color:var(--ok);color:#9fe8bd}
+.sec{margin:0 0 12px}.sec h4{margin:0 0 3px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--acc2)}
+.sec p{margin:0;max-width:66em}
+.nurse{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 12px}
+.nurse div{background:var(--card2);border-radius:10px;padding:9px 11px;border-top:3px solid var(--blue)}
+.nurse h5{margin:0 0 4px;font-size:.8rem;color:var(--blue)}
+.nurse p{margin:0;font-size:.88rem}
+.thumb{float:right;margin:0 0 10px 14px;max-width:180px;width:40%;border-radius:10px;border:1px solid var(--line);background:#000}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.cmp{border-collapse:collapse;font-size:.84rem;min-width:1050px}
+table.cmp th,table.cmp td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp th{position:sticky;top:0;background:#101820;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+table.cmp td:first-child,table.cmp th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:130px}
+table.cmp tr:hover td{background:#1a232a}
+.yes{color:#ffb3a8;font-weight:700}.no{color:#9fe8bd;font-weight:700}
+.dchart text{fill:var(--ink);font-size:12px}
+.dchart .ax text{fill:var(--mute);font-size:11px}
+.dchart .ax line{stroke:var(--line)}
+.dchart rect.b{rx:4}
+.dchart g.r:hover rect.b{filter:brightness(1.25)}
+.dchart g.r:focus{outline:none}.dchart g.r:focus rect.hit{stroke:var(--acc2);stroke-width:1.5}
+.ddist input{width:100%;accent-color:var(--acc)}
+/* la griglia della pagina iniziale del kit ha colonne fisse: sul telefono una sola colonna */
+@media (max-width:700px){#main .grid[style*="1.6fr"]{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<header id="top"><h1 id="ttl"></h1><nav id="tabs"></nav><span class="sp"></span><button id="bVoice"></button><button id="bSet" aria-label="Impostazioni">⚙</button><button id="bLang"></button></header>
+<main id="main"></main>
+<div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div><button id="cPrev" aria-label="Indietro">⏮</button><button id="cPause" aria-label="Pausa">⏸</button><button id="cNext" aria-label="Avanti">⏭</button><button id="cStop" aria-label="Stop">✕</button></div>
+<div id="toast"></div><div id="set"></div><div class="lens" id="lens"><canvas id="lensC" width="150" height="150"></canvas></div>
+<script src="engine.js"></script>
+<script src="mods.js"></script>
+<script src="img1.js"></script>
+<script src="img2.js"></script>
+<script src="cases.js"></script>
+<script src="teach.js"></script>
+<script>
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('imaging-lang', urlLang); } catch (e) {}
+let lang = localStorage.getItem('imaging-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+
+/* le risposte giuste sono scritte per prime nei dati: qui le mescolo in modo stabile (stesso ordine a ogni visita) */
+function hashS(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function shuffleQ(q) { const r = rng(hashS(JSON.stringify(q.q))), idx = q.o.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  q.o = idx.map(i => q.o[i]); q.c = idx.indexOf(q.c); }
+QUIZ.forEach(shuffleQ); CASES.forEach(c => c.steps.forEach(shuffleQ));
+for (const m in IMG) IMG[m].forEach(c => { if (c.ask) shuffleQ(c.ask); });
+const NCASES = Object.values(IMG).reduce((s, a) => s + a.length, 0);
+
+const S = { mod: 'ct', vc: 'hn', st: {}, mode: 'explore', ti: 0, cmp: 0, ans: null, fr: null, miss: 0, mk: null, rd: null, lens: 0, last: {}, mm: 'mri', csub: 'table', dist: 1 };
+function caseOf(m, id) { return (IMG[m] || []).find(c => c.id === id); }
+function resolve(id) {
+  if (id.includes('.')) { const [m, i] = id.split('.'); return caseOf(m, i) ? [m, i] : null; }
+  if (caseOf(S.mod, id)) return [S.mod, id];
+  for (const m of MODS) if (caseOf(m.id, id)) return [m.id, id];
+  return null;
+}
+const CUR = () => caseOf(S.mod, S.vc) || IMG[S.mod][0];
+function setCase(m, id) {
+  S.mod = m; S.vc = id; S.last[m] = id; const c = CUR();
+  S.st = Object.assign({}, VIEW[m].def(c), c.st || {});
+  S.mode = 'explore'; S.ti = 0; S.cmp = 0; S.ans = null; S.fr = null; S.miss = 0; S.mk = null; S.rd = null;
+}
+function applyTour(i) { const c = CUR(); if (!c.tour || !c.tour.length) return; S.mode = 'tour'; S.ti = clamp(i, 0, c.tour.length - 1); const s = c.tour[S.ti]; if (s.set) Object.assign(S.st, s.set); S.rd = null; }
+const num = v => (v !== '' && !isNaN(+v) ? +v : v);
+
+const APP = {
+  key: 'imaging', icon: '🩻', title: ['Diagnostica per immagini', 'Diagnostic imaging'],
+  tabs: { viewer: ['Leggi l\'immagine', 'Read the image'], mods: ['Metodiche', 'Techniques'], compare: ['Confronto e dosi', 'Comparison and doses'] },
+  order: ['viewer', 'mods', 'compare'],
+  intro: [`Quindici metodiche, dalla risonanza alla termografia, spiegate per chi assiste il paziente prima, durante e dopo l'esame. Il cuore del modulo sono ${NCASES} immagini dimostrative disegnate al computer che puoi regolare come al monitor: finestre della TC in Hounsfield, sequenze della RM, guadagno e frequenza dell'ecografia, scala del color Doppler, scala SUV della PET, sottrazione dell'angiografia, impulsi della fluoroscopia. Segui il percorso «dove guardare», confronta con il normale, trova il reperto e rispondi alla domanda infermieristica. Poi la scheda di ogni metodica, il confronto di dosi e controindicazioni, casi clinici, un quiz lungo e un manuale.`,
+    `Fifteen techniques, from MRI to thermography, explained for those who care for the patient before, during and after the test. At the heart of the module are ${NCASES} computer-drawn demonstration images you can adjust as on the monitor: CT windows in Hounsfield units, MRI sequences, ultrasound gain and frequency, colour Doppler scale, PET SUV scale, angiographic subtraction, fluoroscopy pulse rate. Follow the "where to look" tour, compare with normal, find the finding and answer the nursing question. Then a card for each technique, a comparison of doses and contraindications, clinical cases, a long quiz and a manual.`],
+  cards: [['viewer', [`${NCASES} immagini da esplorare e regolare, con esercizi «trova il reperto»`, `${NCASES} images to explore and adjust, with "find the finding" exercises`]],
+    ['mods', ['15 schede: principio fisico, indicazioni, preparazione, ruolo infermieristico, errori', '15 cards: physics, indications, preparation, nursing role, mistakes']],
+    ['compare', ['Tabella comparativa, dosi in giorni di fondo naturale, radioprotezione', 'Comparison table, doses in days of natural background, radiation protection']],
+    ['cases', ['Casi clinici a tappe: ictus, contrasto, RM e pacemaker, PET, coronarografia, gravidanza', 'Step-by-step cases: stroke, contrast, MRI and pacemaker, PET, angiography, pregnancy']],
+    ['quiz', [`${QUIZ.length} domande con spiegazione`, `${QUIZ.length} questions with explanations`]], ['manual', ['Manuale di formazione in 10 capitoli', 'Training manual in 10 chapters']]],
+  foot: ['Immagini schematiche generate al computer a scopo didattico (nessuna foto di pazienti); casi inventati; valori e dosi indicativi, variabili con apparecchi e protocolli. Non sostituisce i protocolli del tuo servizio né il referto del medico.',
+    'Schematic computer-generated images for teaching (no patient photos); invented cases; values and doses are indicative and vary with equipment and protocols. It does not replace your department\'s protocols or the doctor\'s report.'],
+  action(k, v) {
+    if (k === 'mod') { if (MOD[v]) { S.mm = v; setCase(v, S.last[v] && caseOf(v, S.last[v]) ? S.last[v] : IMG[v][0].id); } }
+    else if (k === 'vc') { const r = resolve(v); if (r) setCase(r[0], r[1]); }
+    else if (k === 'mode') { S.mode = v; S.fr = null; S.mk = null; S.miss = 0; S.ans = null; if (v === 'tour') applyTour(0); }
+    else if (k === 'tour') applyTour(+v);
+    else if (k === 'st') { const i = v.indexOf(':'); S.st[v.slice(0, i)] = num(v.slice(i + 1)); }
+    else if (k === 'cmp') S.cmp = +v;
+    else if (k === 'mm') S.mm = v;
+    else if (k === 'csub') S.csub = v;
+  },
+  leave() { stopAnim(); hideLens(); },
+  views: {}
+};
+setCase('ct', 'hn');
+</script>
+<script src="kit.js"></script>
+<script>
+const md = s => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
+const lab = x => Array.isArray(x) ? t(x) : (typeof x === 'string' && x.includes('|') ? x.split('|')[IT() ? 0 : 1] : String(x));
+const sizeOf = m => { const V = VIEW[m], c = CUR(), H = V.hi || 420, A = V.A(c); return { H, W: Math.round(H * A), A }; };
+
+/* ================================================================ LEGGI L'IMMAGINE */
+function viewerHTML() {
+  const m = S.mod, c = CUR(), V = VIEW[m], M = MOD[m], { A } = sizeOf(m), list = IMG[m], found = store.get('found', {});
+  const nc = c.norm ? caseOf(m, c.norm) : null;
+  const fig = (id, cap) => `<div class="fbox" style="max-width:${S.cmp && nc ? 'calc(50% - 5px)' : '100%'}"><div class="fw ${S.mode === 'find' && id === 'cv' ? 'find' : ''}" id="${id}w" style="aspect-ratio:${A}/1;width:min(100%, calc(66vh * ${A}))">
+      <canvas id="${id}" role="img" aria-label="${esc(cap)}"></canvas>${id === 'cv' ? `<svg id="ov" viewBox="0 0 ${A} 1" preserveAspectRatio="none" aria-hidden="true"></svg>` : ''}</div><div class="fcap">${esc(cap)}</div></div>`;
+  const modes = [['explore', ['Esplora', 'Explore']], ...(c.tour && c.tour.length ? [['tour', ['Dove guardare', 'Where to look']]] : []), ...(c.q ? [['find', ['Trova il reperto', 'Find it']]] : [])];
+  return `<div class="wrap" style="max-width:1400px">
+  <div class="mchips" role="tablist">${MODS.map(x => `<button role="tab" aria-selected="${x.id === m}" class="${x.id === m ? 'on' : ''}" data-mod="${x.id}">${x.ic} ${t(x.ab)}</button>`).join('')}</div>
+  <div class="vlay">
+    <div class="card clist"><div class="small muted hd" style="margin-bottom:6px">${M.ic} ${t(M.n)} · ${list.length} ${IT() ? 'immagini' : 'images'}</div>
+      ${list.map(x => `<button class="${x.id === c.id ? 'on' : ''}" data-vc="${x.id}">${t(x.n)} ${found[m + '.' + x.id] ? '<span class="done">✓</span>' : ''}<small>${x.q ? (IT() ? 'esercizio' : 'exercise') : (IT() ? 'riferimento' : 'reference')}</small></button>`).join('')}</div>
+    <div>
+      <div class="card" style="padding:12px">
+        <p class="ctx"><b>${t(c.n)}.</b> ${md(t(c.d))}</p>
+        <div class="figs">${S.cmp && nc ? fig('cn', (IT() ? 'Normale: ' : 'Normal: ') + t(nc.n)) : ''}${fig('cv', t(c.n))}</div>
+        <div class="readout" id="rd" aria-live="polite">${S.mode === 'find' ? '🎯 ' + esc(t(c.q)) : (IT() ? '👆 Tocca l\'immagine per sapere che cosa stai guardando.' : '👆 Tap the image to learn what you are looking at.')}</div>
+        <div class="row" style="margin-top:8px">${nc ? `<button id="bCmp" aria-pressed="${!!S.cmp}" class="${S.cmp ? 'on' : ''}">⇆ ${IT() ? 'Confronta con il normale' : 'Compare with normal'}</button>` : ''}
+          <button id="bLens" aria-pressed="${!!S.lens}" class="${S.lens ? 'on' : ''}">🔍 ${IT() ? 'Lente' : 'Magnifier'}</button>
+          <button id="bReset">↺ ${IT() ? 'Regolazioni iniziali' : 'Reset settings'}</button>
+          <button id="bMod">${M.ic} ${IT() ? 'Scheda della metodica' : 'Technique card'} →</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px"><div class="modes">${modes.map(([k, l]) => `<button data-mode="${k}" class="${S.mode === k ? 'on' : ''}">${t(l)}</button>`).join('')}</div><div id="task">${taskHTML(c)}</div></div>
+      <div class="card" style="margin-bottom:12px"><h3>${IT() ? 'Regolazioni' : 'Settings'}</h3>${V.ctrls(c).map(ctrlHTML).join('')}</div>
+      <div class="card infob" id="info" style="${V.info ? '' : 'display:none'}"></div>
+    </div>
+  </div><p class="small muted" style="margin-top:14px">${t(APP.foot)}</p></div>`;
+}
+function ctrlHTML(q) {
+  const v = S.st[q.k];
+  if (q.ty === 'range') return `<div class="ctl"><div class="lb"><label for="r_${q.k}">${t(q.lab)}</label><b id="v_${q.k}">${fmtV(q, v)}</b></div><input type="range" id="r_${q.k}" data-rk="${q.k}" min="${q.min}" max="${q.max}" step="${q.step}" value="${v}"></div>`;
+  if (q.ty === 'tog') return `<div class="ctl"><button data-tk="${q.k}" aria-pressed="${!!v}" class="${v ? 'on' : ''}" style="width:100%;text-align:left">${v ? '☑' : '☐'} ${t(q.lab)}</button></div>`;
+  if (q.ty === 'seg') return `<div class="ctl"><div class="lb">${t(q.lab)}</div><div class="row">${q.o.map(([val, l]) => `<button data-sk="${q.k}" data-sv="${val}" aria-pressed="${val == v}" class="${val == v ? 'on' : ''}">${esc(lab(l))}</button>`).join('')}</div></div>`;
+  if (q.ty === 'pre') return `<div class="ctl"><div class="lb">${t(q.lab)}</div><div class="row">${q.o.map(([l, set], i) => { const on = Object.keys(set).every(k => S.st[k] == set[k]); return `<button data-pk="${q.k}" data-pi="${i}" class="${on ? 'on' : ''}">${esc(lab(l))}</button>`; }).join('')}</div></div>`;
+  return '';
+}
+function fmtV(q, v) { const d = q.step < .1 ? 2 : q.step < 1 ? 1 : 0; let s = (+v).toFixed(d); if (q.k === 'h') s += ' h'; return fx(s); }
+function taskHTML(c) {
+  if (S.mode === 'tour' && c.tour) { const s = c.tour[S.ti];
+    return `<div class="small muted">${IT() ? 'Passo' : 'Step'} ${S.ti + 1}/${c.tour.length}</div><div class="stp">${md(t(s.s))}</div>
+      <div class="row"><button id="tPrev" ${S.ti ? '' : 'disabled'}>←</button><button class="pri" id="tNext">${S.ti + 1 < c.tour.length ? (IT() ? 'Avanti →' : 'Next →') : (c.q ? (IT() ? 'Ora trova il reperto →' : 'Now find it →') : (IT() ? 'Fine ✓' : 'Done ✓'))}</button><button id="tSay" aria-label="Ascolta">🔊</button></div>`; }
+  if (S.mode === 'find' && c.q) {
+    let h = `<div class="stp">🎯 ${md(t(c.q))}<div class="small muted" style="margin-top:4px">${IT() ? 'Tocca il punto sull\'immagine. Puoi usare le regolazioni.' : 'Tap the spot on the image. You can use the settings.'}</div></div>`;
+    if (S.fr) h += `<div class="msg ${S.fr.k}">${S.fr.msg}</div>`;
+    const solved = S.fr && (S.fr.k === 'ok' || S.fr.sol);
+    if (!solved) h += `<button id="fSol">${IT() ? 'Mostra la soluzione' : 'Show the answer'}</button>`;
+    else h += `<ol class="fl">${c.find.map(f => `<li><b>${t(f.n)}</b> — ${md(t(f.d))}</li>`).join('')}</ol>` + askHTML(c);
+    return h;
+  }
+  let h = `<p class="small">${IT() ? 'Modalità libera: cambia le regolazioni e tocca l\'immagine per leggere tessuti e valori.' : 'Free mode: change the settings and tap the image to read tissues and values.'}</p>`;
+  if (c.tour) h += `<button class="pri" data-mode="tour">${IT() ? 'Inizia «Dove guardare»' : 'Start "Where to look"'} →</button> `;
+  else if (c.q) h += `<button class="pri" data-mode="find">${IT() ? 'Trova il reperto' : 'Find it'} →</button>`;
+  if (!c.q && c.ask) h += askHTML(c);
+  return h;
+}
+function askHTML(c) {
+  if (!c.ask) return ''; const q = c.ask;
+  return `<h3 style="margin-top:12px">❓ ${t(q.q)}</h3>${q.o.map((o, j) => `<button class="opt ${S.ans != null ? (j === q.c ? 'good' : j === S.ans ? 'bad' : '') : ''}" data-ans="${j}">${t(o)}</button>`).join('')}${S.ans != null ? `<div class="fb">${md(t(q.f))}</div>` : ''}`;
+}
+
+/* disegno */
+let animId = 0, animT0 = performance.now(), lastFrame = 0;
+function drawOne(id, c, st, time) {
+  const cv = $(id); if (!cv) return; const V = VIEW[S.mod], H = V.hi || 420, W = Math.round(H * V.A(c));
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext('2d');
+  try { V.draw(ctx, W, H, c, st, time); } catch (e) { console.error(e); ctx.fillStyle = '#300'; ctx.fillRect(0, 0, W, H); tag(ctx, 'Errore: ' + e.message, 10, 20); }
+}
+function redraw(time) {
+  if (tab !== 'viewer') return; const c = CUR(), V = VIEW[S.mod];
+  time = time == null ? (performance.now() - animT0) / 1000 : time;
+  drawOne('cv', c, S.st, time);
+  if (S.cmp && c.norm) { const nc = caseOf(S.mod, c.norm); drawOne('cn', nc, Object.assign({}, V.def(nc), nc.st || {}, S.st), time); }
+  overlay();
+  const inf = $('info'); if (inf && V.info) { const h = V.info(c, S.st) || ''; if (inf.dataset.h !== h) { inf.innerHTML = h; inf.dataset.h = h; } inf.style.display = h ? '' : 'none'; }
+}
+function overlay() {
+  const ov = $('ov'); if (!ov) return; const c = CUR(); let s = '';
+  const ring = (x, y, r, col, dash, lbl) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-width=".008" ${dash ? 'stroke-dasharray=".02 .012"' : ''}/>${lbl ? `<text x="${lbl > 1 ? x - r * .75 - .03 : x + r * .75}" y="${lbl > 1 ? y + r * .75 + .04 : y - r * .75}" font-size=".045" fill="${col}" font-weight="700" stroke="#000" stroke-width=".006" paint-order="stroke">${lbl}</text>` : ''}`;
+  if (S.mode === 'tour' && c.tour) { const p = c.tour[S.ti]; s += ring(p.x, p.y, p.r, '#ffd75e', 1) + `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="none" stroke="#ffd75e" stroke-width=".004" opacity=".7"><animate attributeName="r" from="${p.r}" to="${p.r * 1.6}" dur="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" from=".8" to="0" dur="1.4s" repeatCount="indefinite"/></circle>`; }
+  if (S.mode === 'find' && S.fr && (S.fr.k === 'ok' || S.fr.sol)) c.find.forEach((f, i) => { s += ring(f.x, f.y, f.r, i ? '#6fb6ff' : '#5ec98b', i > 0, i + 1); });
+  if (S.mk) { const [x, y, ok] = S.mk; s += `<g stroke="${ok ? '#5ec98b' : '#ff6f5e'}" stroke-width=".008"><line x1="${x - .018}" y1="${y}" x2="${x + .018}" y2="${y}"/><line x1="${x}" y1="${y - .018}" x2="${x}" y2="${y + .018}"/></g>`; }
+  ov.innerHTML = s;
+}
+function animOn() { const V = VIEW[S.mod]; return tab === 'viewer' && V.anim && V.anim(CUR()) && S.st.play; }
+function loop(ts) { animId = 0; if (!animOn()) return; if (ts - lastFrame > 45) { lastFrame = ts; redraw(); } animId = requestAnimationFrame(loop); }
+function startAnim() { if (!animId && animOn()) animId = requestAnimationFrame(loop); }
+function stopAnim() { if (animId) cancelAnimationFrame(animId); animId = 0; }
+
+function figXY(e) { const w = $('cvw'), r = w.getBoundingClientRect(), A = sizeOf(S.mod).A; return [(e.clientX - r.left) / r.width * A, (e.clientY - r.top) / r.height]; }
+function figClick(e) {
+  const c = CUR(), V = VIEW[S.mod], [x, y] = figXY(e), { W, H } = sizeOf(S.mod);
+  if (S.mode === 'find' && c.q) {
+    if (S.fr && (S.fr.k === 'ok' || S.fr.sol)) return;
+    const d = f => Math.hypot(x - f.x, y - f.y), tgt = c.find[0];
+    if (d(tgt) <= tgt.r + .02) { S.fr = { k: 'ok', msg: `✓ ${IT() ? 'Esatto' : 'Correct'}: <b>${esc(t(tgt.n))}</b>` }; S.mk = [x, y, 1];
+      const f = store.get('found', {}); f[S.mod + '.' + c.id] = 1; store.set('found', f); say(t(tgt.d)); }
+    else { const o = c.find.slice(1).find(f => d(f) <= f.r + .015); S.miss++; S.mk = [x, y, 0];
+      S.fr = o ? { k: 'mid', msg: `${IT() ? 'Hai trovato un altro reperto' : 'You found another finding'}: <b>${esc(t(o.n))}</b>. ${md(t(o.d))} ${IT() ? 'Ma non è quello richiesto: riprova.' : 'But it is not the one asked for: try again.'}` }
+        : { k: 'no', msg: (IT() ? 'Qui non c\'è il reperto. ' : 'The finding is not here. ') + (S.miss >= 2 && c.tour ? (IT() ? 'Suggerimento: ripassa «Dove guardare» o prova a cambiare le regolazioni.' : 'Hint: review "Where to look" or try changing the settings.') : (IT() ? 'Riprova.' : 'Try again.')) };
+      if (S.miss >= 4) { S.fr.sol = 1; S.fr.msg += ' ' + (IT() ? 'Ecco la soluzione.' : 'Here is the answer.'); } }
+    $('task').innerHTML = taskHTML(c); bindTask(); overlay(); return;
+  }
+  if (V.click && V.click(x, y, c, S.st)) { renderKeep(); return; }
+  let r = null; try { r = V.read(x, y, c, S.st, W, H); } catch (err) { console.error(err); }
+  S.mk = r ? [x, y, 1] : null; $('rd').innerHTML = r ? '📍 ' + esc(r) : (IT() ? 'Fuori dall\'immagine utile.' : 'Outside the useful image.'); overlay();
+}
+/* lente d'ingrandimento */
+function lensMove(e) {
+  if (!S.lens) return; const cv = $('cv'), w = $('cvw'), r = w.getBoundingClientRect(), L = $('lens'), lc = $('lensC').getContext('2d');
+  const fx_ = (e.clientX - r.left) / r.width, fy_ = (e.clientY - r.top) / r.height; if (fx_ < 0 || fx_ > 1 || fy_ < 0 || fy_ > 1) { L.style.display = 'none'; return; }
+  const z = 2.6, sw = cv.width * (150 / r.width) / z, sh = cv.height * (150 / r.height) / z;
+  lc.fillStyle = '#000'; lc.fillRect(0, 0, 150, 150); lc.imageSmoothingEnabled = true;
+  lc.drawImage(cv, fx_ * cv.width - sw / 2, fy_ * cv.height - sh / 2, sw, sh, 0, 0, 150, 150);
+  L.style.display = 'block'; L.style.left = (e.clientX - 75) + 'px'; L.style.top = (e.clientY - 170) + 'px';
+}
+function hideLens() { const L = $('lens'); if (L) L.style.display = 'none'; }
+function renderKeep() { const y = $('main').scrollTop; render(); $('main').scrollTop = y; }
+function bindTask() {
+  const c = CUR();
+  document.querySelectorAll('#task [data-mode]').forEach(b => b.onclick = () => { APP.action('mode', b.dataset.mode); renderKeep(); });
+  const p = $('tPrev'); if (p) p.onclick = () => { applyTour(S.ti - 1); renderKeep(); say(t(c.tour[S.ti].s)); };
+  const n = $('tNext'); if (n) n.onclick = () => { if (S.ti + 1 < c.tour.length) { applyTour(S.ti + 1); renderKeep(); say(t(c.tour[S.ti].s)); } else if (c.q) { APP.action('mode', 'find'); renderKeep(); } else { S.mode = 'explore'; renderKeep(); } };
+  const sy = $('tSay'); if (sy) sy.onclick = () => say(t(c.tour[S.ti].s));
+  const so = $('fSol'); if (so) so.onclick = () => { S.fr = { k: 'mid', sol: 1, msg: IT() ? 'Ecco dove si trova (cerchio verde).' : 'Here it is (green circle).' }; $('task').innerHTML = taskHTML(c); bindTask(); overlay(); };
+  document.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { if (S.ans != null) return; S.ans = +b.dataset.ans; $('task').innerHTML = taskHTML(c); bindTask(); say(t(c.ask.f)); });
+}
+function viewerBind() {
+  document.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => { stopAnim(); APP.action('mod', b.dataset.mod); shutUp(); caption(''); render(); });
+  document.querySelectorAll('[data-vc]').forEach(b => b.onclick = () => { stopAnim(); APP.action('vc', S.mod + '.' + b.dataset.vc); shutUp(); caption(''); renderKeep(); });
+  document.querySelectorAll('.modes [data-mode]').forEach(b => b.onclick = () => { APP.action('mode', b.dataset.mode); renderKeep(); if (S.mode === 'tour') say(t(CUR().tour[0].s)); });
+  bindTask();
+  const c = CUR(), V = VIEW[S.mod];
+  document.querySelectorAll('[data-rk]').forEach(r => r.oninput = () => { const q = V.ctrls(c).find(x => x.k === r.dataset.rk); S.st[q.k] = +r.value; $('v_' + q.k).textContent = fmtV(q, r.value);
+    document.querySelectorAll('[data-pk]').forEach(b => { const pq = V.ctrls(c).find(x => x.k === b.dataset.pk), set = pq.o[+b.dataset.pi][1]; b.classList.toggle('on', Object.keys(set).every(k => S.st[k] == set[k])); });
+    if (!animOn()) redraw(); });
+  document.querySelectorAll('[data-tk]').forEach(b => b.onclick = () => { S.st[b.dataset.tk] = S.st[b.dataset.tk] ? 0 : 1; renderKeep(); });
+  document.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => { S.st[b.dataset.sk] = num(b.dataset.sv); renderKeep(); });
+  document.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const q = V.ctrls(c).find(x => x.k === b.dataset.pk); Object.assign(S.st, q.o[+b.dataset.pi][1]); renderKeep(); });
+  const cm = $('bCmp'); if (cm) cm.onclick = () => { S.cmp = S.cmp ? 0 : 1; renderKeep(); };
+  $('bLens').onclick = () => { S.lens = S.lens ? 0 : 1; hideLens(); $('bLens').classList.toggle('on', !!S.lens); $('bLens').setAttribute('aria-pressed', !!S.lens); };
+  $('bReset').onclick = () => { S.st = Object.assign({}, V.def(c), c.st || {}); renderKeep(); };
+  $('bMod').onclick = () => { S.mm = S.mod; go('mods'); };
+  const w = $('cvw'); w.onclick = figClick; w.onpointermove = lensMove; w.onpointerleave = hideLens;
+  redraw(); startAnim();
+}
+APP.views.viewer = { html: viewerHTML, bind: viewerBind };
+
+/* ================================================================ METODICHE */
+function thumbOf(m) {
+  return cached('thumb|' + m + '|' + lang, () => { const c = IMG[m][0], V = VIEW[m], H = 220, W = Math.round(H * V.A(c)), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    try { V.draw(cv.getContext('2d'), W, H, c, Object.assign({}, V.def(c), c.st || {}), 1.2); } catch (e) { console.error(e); } return cv.toDataURL('image/jpeg', .85); });
+}
+function modsHTML() {
+  const M = MOD[S.mm], sec = (h, k) => `<div class="sec"><h4>${h}</h4><p>${md(t(M[k]))}</p></div>`;
+  const doseB = M.ion ? `☢ ${IT() ? 'Ionizzante' : 'Ionising'}` : `✓ ${IT() ? 'Non ionizzante' : 'Non-ionising'}`;
+  return `<div class="wrap"><div class="mlay">
+    <div class="card list">${MODS.map(x => `<button class="${x.id === S.mm ? 'on' : ''}" data-mm="${x.id}">${x.ic} ${t(x.n)}</button>`).join('')}</div>
+    <div class="card md">
+      <img class="thumb" src="${thumbOf(M.id)}" alt="${esc((IT() ? 'Immagine dimostrativa: ' : 'Demonstration image: ') + t(IMG[M.id][0].n))}">
+      <h2>${M.ic} ${t(M.n)} <span class="muted" style="font-size:1rem">(${t(M.ab)})</span></h2>
+      <div class="badges"><span class="bdg ${M.ion ? 'ion' : 'noion'}">${doseB}</span><span class="bdg">⏱ ${t(M.time)}</span><span class="bdg">${IT() ? 'Costo' : 'Cost'} ${'€'.repeat(M.cost)}</span>${M.bed ? `<span class="bdg">🛏 ${IT() ? 'anche al letto' : 'bedside too'}</span>` : ''}</div>
+      <div class="sec"><h4>${IT() ? 'Dose' : 'Dose'}</h4><p>${md(t(M.doseT))}</p></div>
+      ${sec(IT() ? 'Come funziona' : 'How it works', 'princ')}${sec(IT() ? 'Vede bene' : 'Good at', 'good')}${sec(IT() ? 'Vede male / limiti' : 'Poor at / limits', 'bad')}
+      ${sec(IT() ? 'Mezzo di contrasto o tracciante' : 'Contrast or tracer', 'contr')}${sec(IT() ? 'Indicazioni principali' : 'Main indications', 'ind')}${sec(IT() ? 'Controindicazioni e cautele' : 'Contraindications and cautions', 'ci')}
+      ${sec(IT() ? 'Preparazione del paziente' : 'Patient preparation', 'prep')}
+      <h3 style="margin-top:6px">👩‍⚕️ ${IT() ? 'Ruolo infermieristico' : 'Nursing role'}</h3>
+      <div class="nurse"><div><h5>${IT() ? 'Prima' : 'Before'}</h5><p>${md(t(M.before))}</p></div><div><h5>${IT() ? 'Durante' : 'During'}</h5><p>${md(t(M.during))}</p></div><div><h5>${IT() ? 'Dopo' : 'After'}</h5><p>${md(t(M.after))}</p></div></div>
+      ${sec(IT() ? 'Radioprotezione e sicurezza' : 'Radiation protection and safety', 'rp')}${sec(IT() ? 'Errori frequenti' : 'Common mistakes', 'err')}
+      <div class="row" style="margin-top:12px"><button class="pri" id="mImg">${IT() ? 'Guarda e regola le immagini' : 'View and adjust the images'} (${IMG[M.id].length}) →</button><button id="mSay">🔊 ${IT() ? 'Ascolta il principio' : 'Listen to the principle'}</button>
+        ${MODS.indexOf(M) + 1 < MODS.length ? `<button id="mNx">${IT() ? 'Metodica successiva' : 'Next technique'} →</button>` : ''}</div>
+    </div></div></div>`;
+}
+function modsBind() {
+  document.querySelectorAll('[data-mm]').forEach(b => b.onclick = () => { S.mm = b.dataset.mm; shutUp(); caption(''); render(); $('main').scrollTop = 0; });
+  $('mImg').onclick = () => { APP.action('mod', S.mm); go('viewer'); };
+  $('mSay').onclick = () => say(t(MOD[S.mm].princ), { head: t(MOD[S.mm].n) });
+  const n = $('mNx'); if (n) n.onclick = () => { S.mm = MODS[MODS.indexOf(MOD[S.mm]) + 1].id; render(); $('main').scrollTop = 0; };
+}
+APP.views.mods = { html: modsHTML, bind: modsBind };
+
+/* ================================================================ CONFRONTO E DOSI */
+function bgTime(v) {
+  const d = v / BG_DAY; if (v === 0) return IT() ? 'nessuna' : 'none';
+  if (d < 1) return IT() ? 'meno di un giorno' : 'under a day';
+  if (d < 60) return `≈ ${Math.round(d)} ${IT() ? (Math.round(d) === 1 ? 'giorno' : 'giorni') : (Math.round(d) === 1 ? 'day' : 'days')}`;
+  if (d < 365 * 1.5) return `≈ ${Math.round(d / 30.4)} ${IT() ? 'mesi' : 'months'}`;
+  return `≈ ${fx((d / 365).toFixed(d / 365 < 3 ? 1 : 0))} ${IT() ? 'anni' : 'years'}`;
+}
+const mSv = v => fx(v < .01 ? v.toFixed(3) : v < .1 ? v.toFixed(2) : v < 1 ? v.toFixed(1) : String(v)) + ' mSv';
+function doseChart() {
+  const rows = DOSES.slice().sort((a, b) => a.v - b.v), lo = Math.log10(.001), hi = Math.log10(30), L = 250, R = 860, rh = 26, top = 30, H = top + rows.length * rh + 30;
+  const X = v => L + (Math.log10(v) - lo) / (hi - lo) * (R - L);
+  let s = `<svg class="dchart" viewBox="0 0 980 ${H}" style="width:100%;height:auto" role="img" aria-label="${IT() ? 'Dose efficace indicativa di esami e riferimenti, scala logaritmica' : 'Indicative effective dose of tests and references, logarithmic scale'}"><g class="ax">`;
+  for (const v of [.001, .01, .1, 1, 10]) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${top - 6}" y2="${H - 26}"/><text x="${X(v)}" y="${top - 12}" text-anchor="middle">${mSv(v)}</text>`;
+  s += `<line x1="${X(2.4)}" x2="${X(2.4)}" y1="${top - 6}" y2="${H - 26}" stroke-dasharray="4 4" style="stroke:var(--acc2)"/></g>`;
+  rows.forEach((d, i) => { const y = top + i * rh, ref = !d.m, w = X(d.v) - L, tip = `${t(d.n)}: ${mSv(d.v)} · ${bgTime(d.v)} ${IT() ? 'di fondo naturale' : 'of natural background'}`;
+    s += `<g class="r" tabindex="0" ${d.m ? `data-gm="${d.m}" style="cursor:pointer"` : ''}><title>${esc(tip)}</title><rect class="hit" x="0" y="${y}" width="980" height="${rh}" fill="transparent"/>
+      <text x="${L - 10}" y="${y + rh / 2 + 4}" text-anchor="end">${esc(t(d.n))}</text>
+      <rect class="b" x="${L}" y="${y + 5}" width="${Math.max(3, w)}" height="${rh - 10}" fill="${ref ? '#8a96a0' : '#ff8a6e'}"/>
+      <text x="${L + Math.max(3, w) + 8}" y="${y + rh / 2 + 4}">${mSv(d.v)} <tspan style="fill:var(--mute)">· ${bgTime(d.v)}</tspan></text></g>`; });
+  s += `<text x="${L}" y="${H - 8}" style="fill:var(--mute);font-size:11px">${IT() ? 'Scala logaritmica: ogni linea verticale vale 10 volte la precedente. Linea tratteggiata = fondo naturale di un anno (2,4 mSv).' : 'Logarithmic scale: each vertical line is 10 times the previous one. Dashed line = one year of natural background (2.4 mSv).'}</text></svg>`;
+  return s;
+}
+function compareHTML() {
+  const sub = [['table', ['Tabella comparativa', 'Comparison table']], ['dose', ['Dosi a confronto', 'Doses compared']], ['rp', ['Radioprotezione', 'Radiation protection']]];
+  let body = '';
+  if (S.csub === 'table') body = `<p class="small muted">${IT() ? 'Tocca il nome di una metodica per aprirne la scheda. Scorri la tabella di lato sul telefono.' : 'Tap a technique name to open its card. Scroll the table sideways on a phone.'}</p>
+    <div class="tw"><table class="cmp"><thead><tr><th>${IT() ? 'Metodica' : 'Technique'}</th><th>${IT() ? 'Radiazioni ionizzanti' : 'Ionising radiation'}</th><th>${IT() ? 'Dose tipica' : 'Typical dose'}</th><th>${IT() ? 'Costo' : 'Cost'}</th><th>${IT() ? 'Durata' : 'Duration'}</th><th>${IT() ? 'Contrasto / tracciante' : 'Contrast / tracer'}</th><th>${IT() ? 'Gravidanza' : 'Pregnancy'}</th><th>${IT() ? 'Pacemaker e metalli' : 'Pacemaker and metal'}</th><th>${IT() ? 'Al letto' : 'Bedside'}</th></tr></thead><tbody>
+    ${MODS.map(m => `<tr><td><button data-mm="${m.id}" style="padding:3px 8px">${m.ic} ${t(m.n)}</button></td><td class="${m.ion ? 'yes' : 'no'}">${m.ion ? (IT() ? 'Sì' : 'Yes') : 'No'}</td><td>${m.ion ? '≈ ' + mSv(m.dose) + '<br><span class="small muted">' + bgTime(m.dose) + '</span>' : '—'}</td><td>${'€'.repeat(m.cost)}</td><td>${t(m.time)}</td><td>${t(m.cm)}</td><td>${t(m.preg)}</td><td>${t(m.metal)}</td><td>${m.bed ? (IT() ? 'Sì' : 'Yes') : 'No'}</td></tr>`).join('')}
+    </tbody></table></div><p class="small muted">${IT() ? 'Dosi efficaci indicative per un adulto (Mettler 2008, RadiologyInfo); costi relativi in Italia, indicativi. «Dose tipica» è un valore rappresentativo: ogni scheda riporta l\'intervallo.' : 'Indicative effective doses for an adult (Mettler 2008, RadiologyInfo); relative costs, indicative. "Typical dose" is a representative value: each card gives the range.'}</p>`;
+  else if (S.csub === 'dose') body = `<p>${IT() ? 'Per capire una dose la si confronta con la radioattività naturale che tutti riceviamo (radon, raggi cosmici, terreno, cibo): in media circa <b>2,4 mSv all\'anno</b>, cioè circa 0,007 mSv al giorno. Passa sopra una barra (o toccala) per il dettaglio; le barre arancioni aprono la metodica.' : 'To understand a dose, compare it with the natural radioactivity we all receive (radon, cosmic rays, soil, food): on average about <b>2.4 mSv a year</b>, about 0.007 mSv a day. Hover over (or tap) a bar for details; orange bars open the technique.'}</p>
+    <div class="legend" style="margin-bottom:6px"><span><b style="background:#ff8a6e"></b>${IT() ? 'Esame' : 'Test'}</span><span><b style="background:#8a96a0"></b>${IT() ? 'Riferimento' : 'Reference'}</span></div>
+    <div class="card" style="padding:8px;overflow-x:auto"><div style="min-width:640px">${doseChart()}</div></div>
+    <p class="small muted">${IT() ? 'RM, ecografia, Doppler, endoscopia (senza raggi X) e termografia non compaiono: la loro dose ionizzante è zero. I valori sono indicativi e possono variare anche di molte volte.' : 'MRI, ultrasound, Doppler, endoscopy (without X-rays) and thermography do not appear: their ionising dose is zero. Values are indicative and can vary several-fold.'}</p>`;
+  else { const d = S.dist, rel = 1 / (d * d);
+    body = `<div class="grid g2">
+      <div class="card"><h3>⏱ ${IT() ? 'Tempo, distanza, schermatura' : 'Time, distance, shielding'}</h3><p class="small">${IT() ? 'La dose che ricevi è proporzionale al tempo vicino alla sorgente e cala con il <b>quadrato</b> della distanza. Sposta il cursore.' : 'The dose you receive is proportional to time near the source and falls with the <b>square</b> of distance. Move the slider.'}</p>
+        <div class="ctl ddist"><div class="lb"><label for="dist">${IT() ? 'Distanza dal paziente durante l\'esposizione' : 'Distance from the patient during exposure'}</label><b>${fx(d.toFixed(1))} m</b></div><input type="range" id="dist" min="0.5" max="4" step="0.1" value="${d}"></div>
+        <div class="bar" style="height:16px"><i style="width:${Math.min(100, rel / 4 * 100)}%;background:var(--acc)"></i></div>
+        <p>${IT() ? 'Dose relativa rispetto a 1 metro' : 'Dose relative to 1 metre'}: <b>${fx((rel * 100).toFixed(rel < .1 ? 1 : 0))} %</b></p>
+        <p class="small muted">${IT() ? 'Con un apparecchio portatile in reparto: almeno 2 metri dal tubo o dietro uno schermo; il camice piombato riduce la dose diffusa di circa il 90 % o più.' : 'With a portable unit on the ward: at least 2 metres from the tube or behind a screen; a lead apron cuts scattered dose by about 90 % or more.'}</p></div>
+      <div class="card"><h3>⚖️ ${IT() ? 'I tre principi' : 'The three principles'}</h3><ul class="small"><li><b>${IT() ? 'Giustificazione' : 'Justification'}</b>: ${IT() ? 'l\'esame serve e il beneficio supera il rischio.' : 'the test is needed and benefit outweighs risk.'}</li><li><b>${IT() ? 'Ottimizzazione' : 'Optimisation'}</b>: ${IT() ? 'dose più bassa ragionevolmente ottenibile (ALARA), preferire metodiche non ionizzanti a parità di risposta.' : 'dose as low as reasonably achievable (ALARA), prefer non-ionising tests when they answer equally well.'}</li><li><b>${IT() ? 'Limitazione' : 'Limitation'}</b>: ${IT() ? 'lavoratori esposti 20 mSv/anno (cristallino 20 mSv); pubblico 1 mSv/anno (esclusi fondo ed esami medici).' : 'exposed workers 20 mSv/year (eye lens 20 mSv); public 1 mSv/year (excluding background and medical tests).'}</li></ul></div>
+      <div class="card"><h3>☢ ${IT() ? 'Il paziente radioattivo (medicina nucleare)' : 'The radioactive patient (nuclear medicine)'}</h3><ul class="small"><li>${IT() ? 'Assistenza normale ma efficiente: prepara prima, stai vicino solo il necessario.' : 'Normal but efficient care: prepare first, stay close only as needed.'}</li><li>${IT() ? 'Guanti per urine, vomito e pannoloni; rifiuti secondo le indicazioni della fisica sanitaria.' : 'Gloves for urine, vomit and pads; waste as directed by medical physics.'}</li><li>${IT() ? 'Bere e urinare spesso accelera l\'eliminazione; tirare lo sciacquone due volte.' : 'Drinking and voiding often speeds elimination; flush twice.'}</li><li>${IT() ? 'Contatti stretti con bambini piccoli e donne incinte limitati per alcune ore secondo il foglio del servizio.' : 'Close contact with small children and pregnant women limited for some hours per the service\'s leaflet.'}</li></ul></div>
+      <div class="card"><h3>🤰 ${IT() ? 'Gravidanza' : 'Pregnancy'}</h3><ul class="small"><li>${IT() ? 'Chiedi sempre e documenta la possibilità di gravidanza (data dell\'ultima mestruazione).' : 'Always ask about and document possible pregnancy (date of last period).'}</li><li>${IT() ? 'Prima ecografia, poi RM senza gadolinio; un esame ionizzante giustificato non si nega.' : 'Ultrasound first, then MRI without gadolinium; a justified ionising test is not refused.'}</li><li>${IT() ? 'Operatrice in gravidanza: lo comunica; dose al feto ≤ 1 mSv per il resto della gravidanza; non tiene fermi i pazienti.' : 'Pregnant staff member: declares it; fetal dose ≤ 1 mSv for the rest of pregnancy; does not hold patients.'}</li></ul></div>
+      <div class="card"><h3>🧲 ${IT() ? 'Sicurezza RM (non ionizzante ma pericolosa)' : 'MRI safety (non-ionising but hazardous)'}</h3><ul class="small"><li>${IT() ? 'Magnete sempre acceso: niente oggetti ferromagnetici in sala.' : 'Magnet always on: no ferromagnetic objects in the room.'}</li><li>${IT() ? 'Questionario per paziente e accompagnatore; dispositivi verificati con il tesserino.' : 'Checklist for patient and companion; devices checked against their card.'}</li><li>${IT() ? 'Arresto cardiaco: fuori dalla sala per rianimare.' : 'Cardiac arrest: out of the room to resuscitate.'}</li></ul></div>
+      <div class="card"><h3>🛡 ${IT() ? 'Schermature del paziente' : 'Patient shielding'}</h3><p class="small">${IT() ? 'Grembiuli sulle gonadi e collari non sono più raccomandati di routine dalle principali società scientifiche (2019–2024): con gli apparecchi moderni il beneficio è minimo e possono nascondere la zona da studiare o far aumentare la dose. Segui il protocollo del tuo servizio.' : 'Gonad aprons and collars are no longer routinely recommended by the main professional bodies (2019–2024): with modern equipment the benefit is minimal and they can hide the area of interest or increase dose. Follow your department\'s protocol.'}</p></div>
+    </div>`; }
+  return `<div class="wrap"><div class="row" style="margin-bottom:12px">${sub.map(([k, l]) => `<button data-cs="${k}" class="${S.csub === k ? 'on' : ''}">${t(l)}</button>`).join('')}</div>${body}<p class="small muted" style="margin-top:14px">${t(APP.foot)}</p></div>`;
+}
+function compareBind() {
+  document.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { S.csub = b.dataset.cs; render(); });
+  document.querySelectorAll('[data-mm]').forEach(b => b.onclick = () => { S.mm = b.dataset.mm; go('mods'); });
+  document.querySelectorAll('[data-gm]').forEach(g => { const f = () => { S.mm = g.dataset.gm; go('mods'); }; g.onclick = f; g.onkeydown = e => { if (e.key === 'Enter') f(); }; });
+  const d = $('dist'); if (d) d.oninput = () => { S.dist = +d.value; const y = $('main').scrollTop; render(); $('main').scrollTop = y; $('dist').focus(); };
+}
+APP.views.compare = { html: compareHTML, bind: compareBind };
+
+/* ================================================================ QUIZ con spiegazione */
+let qz2 = null;
+function quizHTML() {
+  const best = store.get('quizBest', null);
+  if (!qz2) return `<div class="wrap"><div class="card"><h2>Quiz</h2><p>${QUIZ.length} ${IT() ? 'domande in ordine casuale, ognuna con la spiegazione.' : 'questions in random order, each with an explanation.'} ${best != null ? `${IT() ? 'Miglior risultato' : 'Best score'}: <b>${best}/${QUIZ.length}</b>` : ''}</p><button class="pri big" id="qStart">${IT() ? 'Inizia il quiz' : 'Start the quiz'}</button></div></div>`;
+  if (qz2.k >= qz2.order.length) { store.set('quizBest', Math.max(best || 0, qz2.score));
+    return `<div class="wrap"><div class="card"><h2>${IT() ? 'Risultato' : 'Result'}: ${qz2.score}/${QUIZ.length}</h2>${qz2.wrong.length ? `<h3>${IT() ? 'Da rivedere' : 'To review'}</h3><ul class="fl">${qz2.wrong.map(i => `<li>${t(QUIZ[i].q)} <b>${t(QUIZ[i].o[QUIZ[i].c])}</b><br><span class="small muted">${md(t(QUIZ[i].f))}</span></li>`).join('')}</ul>` : `<p>${IT() ? 'Tutto giusto!' : 'All correct!'}</p>`}<button class="pri" id="qStart">${IT() ? 'Ricomincia' : 'Again'}</button></div></div>`; }
+  const q = QUIZ[qz2.order[qz2.k]];
+  return `<div class="wrap"><div class="card" style="max-width:780px"><div class="row" style="justify-content:space-between"><span class="muted">${qz2.k + 1}/${QUIZ.length}</span><span class="pill">${qz2.score} ✓</span></div>
+    <div class="prog" style="margin:8px 0 12px"><i style="width:${qz2.k / QUIZ.length * 100}%"></i></div><h3>${t(q.q)}</h3>
+    ${q.o.map((o, j) => `<button class="opt ${qz2.a != null ? (j === q.c ? 'good' : j === qz2.a ? 'bad' : '') : ''}" data-qo="${j}">${t(o)}</button>`).join('')}
+    ${qz2.a != null ? `<div class="fb">${qz2.a === q.c ? '✓ ' : '✗ '}${md(t(q.f))}</div><button class="pri" id="qNext" style="margin-top:10px">${IT() ? 'Avanti →' : 'Next →'}</button>` : ''}</div></div>`;
+}
+function quizBind() {
+  const s = $('qStart'); if (s) s.onclick = () => { qz2 = { order: QUIZ.map((_, i) => i).sort(() => Math.random() - .5), k: 0, a: null, score: 0, wrong: [] }; render(); };
+  document.querySelectorAll('[data-qo]').forEach(b => b.onclick = () => { if (qz2.a != null) return; qz2.a = +b.dataset.qo; const i = qz2.order[qz2.k]; if (qz2.a === QUIZ[i].c) qz2.score++; else qz2.wrong.push(i); render(); });
+  const n = $('qNext'); if (n) n.onclick = () => { qz2.k++; qz2.a = null; render(); };
+}
+APP.views.quiz = { html: quizHTML, bind: quizBind };
+window.addEventListener('resize', () => { if (tab === 'viewer') overlay(); });
+startApp();
+</script>
+</body>
+</html>
