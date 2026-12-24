@@ -49,7 +49,7 @@ S_('dent', 'cb', ['Nuclei cerebellari profondi', 'Deep cerebellar nuclei'], 'Nuc
   ['Immersi nella sostanza bianca. Da lato a mezzo: dentato, emboliforme e globoso (insieme: interposto), fastigio.', 'Buried in the white matter. From lateral to medial: dentate, emboliform and globose (together: interposed), fastigial.'],
   ['Sono l\'uscita del cervelletto. Dentato: programmazione. Interposto: arti. Fastigio: tronco ed equilibrio.', 'They are the output of the cerebellum. Dentate: planning. Interposed: limbs. Fastigial: trunk and balance.'],
   ['Le cellule di Purkinje li inibiscono; proiettano a talamo, nucleo rosso, nuclei vestibolari.', 'Purkinje cells inhibit them; they project to thalamus, red nucleus, vestibular nuclei.'],
-  ['Tremore intenzionale e dismetria dallo stesso lato.', 'Intention tremor and dysmetria on the same side.'], { x: 1 });
+  ['Tremore intenzionale e dismetria dallo stesso lato.', 'Intention tremor and dysmetria on the same side.']);
 S_('scp', 'cb', ['Peduncolo cerebellare superiore', 'Superior cerebellar peduncle'], 'Pedunculus cerebellaris superior',
   ['Dal cervelletto al mesencefalo; forma i lati del tetto del quarto ventricolo.', 'From the cerebellum to the midbrain; it forms the sides of the roof of the fourth ventricle.'],
   ['Via di *uscita* principale.', 'The main *output* route.'],
@@ -94,6 +94,11 @@ S_('roP', 'sc', ['Radice posteriore', 'Posterior root'], 'Radix posterior',
   ['Entra nel solco posterolaterale. Porta il ganglio spinale, con i corpi dei neuroni sensitivi.', 'Enters the posterolateral sulcus. It carries the spinal ganglion, with the sensory neuron bodies.'],
   ['Sensitiva: tatto, dolore, temperatura, posizione.', 'Sensory: touch, pain, temperature, position.'], '',
   ['Dolore e perdita di sensibilità lungo il dermatomero.', 'Pain and loss of sensation along the dermatome.']);
+S_('nSp', 'sc', ['Nervo spinale', 'Spinal nerve'], 'Nervus spinalis',
+  ['Nasce dall\'unione di radice anteriore e posteriore ed esce dal foro intervertebrale. Sono 31 paia: 8 cervicali, 12 toracici, 5 lombari, 5 sacrali, 1 coccigeo.', 'Formed by the union of anterior and posterior roots; it leaves through the intervertebral foramen. There are 31 pairs: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral, 1 coccygeal.'],
+  ['È *misto*: porta fibre motorie, sensitive e autonome. Qui comincia il sistema nervoso periferico.', 'It is *mixed*: motor, sensory and autonomic fibres. The peripheral nervous system starts here.'],
+  ['Si divide subito in un ramo posteriore per il dorso e uno anteriore, che forma i plessi e i nervi intercostali.', 'It divides at once into a posterior ramus for the back and an anterior ramus, which forms the plexuses and the intercostal nerves.'],
+  ['Compresso da un\'ernia: dolore, formicolio e debolezza lungo il suo territorio (radicolopatia).', 'Compressed by a herniated disc: pain, tingling and weakness in its territory (radiculopathy).']);
 S_('hA', 'sc', ['Corno anteriore', 'Anterior horn'], 'Cornu anterius',
   ['La parte anteriore, larga, della farfalla grigia.', 'The broad front part of the grey butterfly.'],
   ['Contiene i motoneuroni: quelli mediali per il tronco, quelli laterali per gli arti.', 'Contains the motor neurons: medial ones for the trunk, lateral ones for the limbs.'],
@@ -292,6 +297,10 @@ S_('asa', 'va', ['Arteria spinale anteriore', 'Anterior spinal artery'], 'A. spi
   ['Irrora i due terzi anteriori del midollo. Le due spinali posteriori irrorano il resto.', 'Supplies the anterior two thirds of the cord. The two posterior spinal arteries supply the rest.'],
   ['Rinforzata dalle arterie radicolari; la maggiore è quella di Adamkiewicz, di solito fra T9 e L2.', 'Reinforced by radicular arteries; the largest is the artery of Adamkiewicz, usually between T9 and L2.'],
   ['Sindrome midollare anteriore: paraplegia e perdita del dolore, con tatto fine e posizione conservati.', 'Anterior cord syndrome: paraplegia and loss of pain, with fine touch and position preserved.']);
+S_('mma', 'va', ['Arteria meningea media', 'Middle meningeal artery'], 'A. meningea media',
+  ['Ramo dell\'arteria mascellare (carotide esterna). Entra dal foro spinoso e corre fra osso e dura, sotto la sottile zona della tempia (pterion).', 'A branch of the maxillary artery (external carotid). It enters through the foramen spinosum and runs between bone and dura, under the thin temple area (pterion).'],
+  ['Irrora la dura madre e l\'osso, non il cervello.', 'Supplies dura mater and bone, not the brain.'], '',
+  ['Una frattura della tempia può strapparla: ematoma *epidurale*, che cresce in fretta, a volte dopo un intervallo di lucidità.', 'A fracture of the temple can tear it: *epidural* haematoma, which grows fast, sometimes after a lucid interval.']);
 /* ===== Microscopio ===== */
 S_('mol', 'mi', ['Strato molecolare', 'Molecular layer'], 'Stratum moleculare',
   ['Lo strato più superficiale e chiaro della corteccia cerebellare.', 'The outermost, pale layer of the cerebellar cortex.'],
