@@ -118,7 +118,7 @@ const TRACTS=[
 {id:'sct',col:'#5ec98b',t:['Spinocerebellare posteriore: dove sono i miei muscoli','Posterior spinocerebellar: where my muscles are'],m:['Ascendente · *non incrocia*','Ascending · *does not cross*'],p:[
  [.62,8,['Fusi muscolari e organi tendinei misurano lunghezza e tensione.','Muscle spindles and tendon organs measure length and tension.'],'roots','roP'],
  [.12,7,['Le fibre della gamba salgono un poco nelle colonne posteriori.','Fibres from the leg climb briefly in the dorsal columns.'],'cordb','gra'],
- [.32,6,['Cambiano neurone nel nucleo toracico posteriore (circa T1–L2) e salgono sul bordo laterale, *stesso lato*.','They relay in the posterior thoracic nucleus (about T1–L2) and climb along the lateral edge, *same side*.'],'cordb','fL'],
+ [.32,6,['Cambiano neurone nel nucleo toracico posteriore (circa C8–L3) e salgono sul bordo laterale, *stesso lato*.','They relay in the posterior thoracic nucleus (about C8–L3) and climb along the lateral edge, *same side*.'],'cordb','fL'],
  [.32,5,['Midollo cervicale.','Cervical cord.'],'cordb','fL'],
  [.36,4,['Peduncolo cerebellare *inferiore*.','*Inferior* cerebellar peduncle.'],'bsp','icp'],
  [.62,3.4,['Verme e zona vicina del cervelletto. Per questo una lesione cerebellare dà segni dallo *stesso lato*.','Vermis and nearby cerebellum. That is why a cerebellar lesion causes signs on the *same side*.'],'cbp','verm']]}
@@ -133,7 +133,7 @@ function lesion(level,side){
   if(!cord) return {t:['Lesione completa del tronco','Complete brainstem damage'],l:[['Paralisi e anestesia dei quattro arti.','Paralysis and loss of sensation in all four limbs.'],['Danno dei nervi cranici, della coscienza e, nel bulbo, del respiro: pericolo di vita immediato.','Damage to cranial nerves, consciousness and, in the medulla, breathing: immediate threat to life.']]};
   const l=[[level===5?'Tetraplegia: quattro arti.':'Paraplegia: due gambe.',level===5?'Tetraplegia: all four limbs.':'Paraplegia: both legs.'],['Persa ogni sensibilità sotto il livello, dai due lati.','All sensation lost below the level, on both sides.'],['Persi il controllo volontario di vescica e intestino.','Voluntary bladder and bowel control lost.']];
   if(level===5) l.push(['Sopra C3–C5 si ferma il diaframma: serve ventilazione.','Above C3–C5 the diaphragm stops: ventilation is needed.']);
-  if(level<=6) l.push(['Sopra T6: rischio di shock neurogeno all\'inizio e di disreflessia autonomica in seguito.','Above T6: risk of neurogenic shock at first and autonomic dysreflexia later.']);
+  if(level<=6) l.push(['Da T6 in su: rischio di shock neurogeno all\'inizio e di disreflessia autonomica in seguito.','At T6 or above: risk of neurogenic shock at first and autonomic dysreflexia later.']);
   l.push(['Nei primi giorni i muscoli sono flaccidi e senza riflessi (shock spinale); poi, se la lesione è sopra il cono, compaiono spasticità e segno di Babinski.','In the first days muscles are flaccid with no reflexes (spinal shock); then, if the lesion is above the conus, spasticity and Babinski sign appear.']);
   return {t:['Lesione midollare completa','Complete cord lesion'],l};
  }

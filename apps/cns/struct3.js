@@ -75,7 +75,7 @@ S_('cord', 'sc', ['Midollo spinale', 'Spinal cord'], 'Medulla spinalis',
   ['31 paia di nervi spinali.', '31 pairs of spinal nerves.'],
   ['Sotto la lesione si perdono movimento, sensibilità e controllo degli sfinteri. Sopra C3–C5 si perde anche il respiro spontaneo (diaframma).', 'Below the lesion movement, sensation and sphincter control are lost. Above C3–C5 spontaneous breathing is lost too (diaphragm).']);
 S_('conus', 'sc', ['Cono midollare', 'Conus medullaris'], 'Conus medullaris',
-  ['La punta del midollo, a circa L1–L2 nell\'adulto (L3 nel neonato).', 'The tip of the cord, at about L1–L2 in adults (L3 in the newborn).'],
+  ['La punta del midollo, a circa L1–L2 nell\'adulto (L2–L3 nel neonato).', 'The tip of the cord, at about L1–L2 in adults (L2–L3 in the newborn).'],
   ['Contiene i segmenti sacrali: vescica, intestino, funzione sessuale, pianta del piede e perineo.', 'Contains the sacral segments: bladder, bowel, sexual function, sole of the foot and perineum.'], '',
   ['Ritenzione urinaria, incontinenza fecale, anestesia a sella. Poiché il midollo finisce qui, la puntura lombare si fa sotto: L3–L4 o L4–L5.', 'Urinary retention, faecal incontinence, saddle anaesthesia. Because the cord ends here, lumbar puncture is done below: L3–L4 or L4–L5.']);
 S_('cauda', 'sc', ['Cauda equina', 'Cauda equina'], 'Cauda equina',
@@ -112,7 +112,7 @@ S_('hP', 'sc', ['Corno posteriore', 'Posterior horn'], 'Cornu posterius',
 S_('hL', 'sc', ['Corno laterale', 'Lateral horn'], 'Cornu laterale',
   ['Piccola sporgenza della sostanza grigia, presente solo da T1 a L2.', 'A small projection of the grey matter, present only from T1 to L2.'],
   ['Contiene i neuroni pregangliari del *simpatico*. Il parasimpatico sacrale nasce da S2–S4.', 'Contains the preganglionic *sympathetic* neurons. Sacral parasympathetic neurons arise from S2–S4.'], '',
-  ['Lesione sopra T6: rischio di shock neurogeno (pressione e battito bassi) e, più tardi, di disreflessia autonomica.', 'Lesion above T6: risk of neurogenic shock (low pressure and slow heart) and, later, of autonomic dysreflexia.'], { x: 1 });
+  ['Lesione a T6 o più in alto: rischio di shock neurogeno (pressione e battito bassi) e, più tardi, di disreflessia autonomica.', 'Lesion at T6 or above: risk of neurogenic shock (low pressure and slow heart) and, later, of autonomic dysreflexia.'], { x: 1 });
 S_('canal', 'sc', ['Canale centrale', 'Central canal'], 'Canalis centralis',
   ['Al centro della commessura grigia, rivestito di cellule ependimali. Nell\'adulto è spesso in parte chiuso.', 'In the centre of the grey commissure, lined by ependymal cells. In adults it is often partly closed.'],
   ['Resto del tubo neurale; contiene un po\' di liquor.', 'A remnant of the neural tube; it contains a little CSF.'], '',
