@@ -171,7 +171,13 @@ function overlay() {
   if (st.dots && !tween) for (const k of visSet) { const [id, i] = k.split('|'); if (st.sel && st.sel.id === id) continue; put(lmPos(id, +i), 'sk-dot' + (st.labels ? ' lb' : ''), st.labels ? st.name(id) : '', `data-dot="${id}"`); }
   for (const m of st.pins || []) put(m.p ? v3(m.p) : lmPos(m.id, m.side || 0), 'sk-pin' + (m.cls ? ' ' + m.cls : ''), m.t || '');
   if (st.sel) { const l = J.lm[st.sel.id]; if (l) l.p.forEach((_, i) => { if (l.p.length > 1 && i !== st.side && !st.bothSides) return; if (!lmHidden(st.sel.id, i)) put(lmPos(st.sel.id, i), 'sk-sel' + (st.sel.ind ? ' ind' : ''), st.sel.label || ''); }); else if (st.sel.at) put(st.sel.at.isVector3 ? st.sel.at : v3(st.sel.at), 'sk-none', st.sel.label || ''); }
-  elo.innerHTML = s; elo.classList.toggle('arrow', !!st.quiz);
+  elo.innerHTML = s; elo.classList.toggle('arrow', !!st.quiz); if (st.labels || (st.pins || []).length > 1) spread(h);
+}
+/* nomi che si coprono: quelli dei nervi si spostano in verticale, quelli dei punti si nascondono (ingrandendo ricompaiono) */
+function spread(h) {
+  const done = [], L = [...elo.querySelectorAll('.sk-lb')].reverse(), R = L.map(e => [e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight]);
+  L.forEach((e, i) => { const [x, y, w, H] = R[i], dot = e.previousElementSibling.classList.contains('sk-dot'), free = d => y + d > 0 && y + d + H < h && !done.some(b => x < b[0] + b[2] && b[0] < x + w && y + d < b[1] + b[3] + 1 && b[1] < y + d + H + 1);
+    const d = (dot ? [0] : [0, -20, 20, -40, 40, -60, 60, -80, 80]).find(free); if (d === undefined) { e.style.display = 'none'; return; } if (d) { e.style.top = y + d + 'px'; const o = e.previousElementSibling, a = o.offsetLeft, c = o.offsetTop, u = Math.max(x, Math.min(x + w, a)) - a, v = y + d + H / 2 - c, k = document.createElement('u'); k.style.cssText = `left:${a}px;top:${c}px;width:${Math.hypot(u, v).toFixed(1)}px;transform:rotate(${Math.atan2(v, u).toFixed(3)}rad)`; elo.prepend(k); } done.push([x, y + d, w, H]); });
 }
 
 /* ---------- interfaccia ---------- */

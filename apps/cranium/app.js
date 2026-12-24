@@ -21,7 +21,7 @@ function act(k, v) {
 function setView(v) { E.view = v; E.target = null; E.cam++; const w = VIEW[v]; E.ghost = w.ghost || 1; E.explode = w.explode || 0; if (v !== 'int') E.reg = 0; }
 function select(id, move) { E.sel = id; if (id && move) { const S = SM[id], w = VIEW[S.v]; E.view = S.v; E.target = id; E.cam++; E.ghost = w.ghost || 1; E.explode = 0; E.open = S.g; } }
 const passView = id => ({ int: 'int', base: 'base' })[SM[id].v] || SM[id].v;
-const cnView = c => ({ I: 'cribr', II: 'nervOrb', III: 'nervOrb', IV: 'nervOrb', VI: 'nervOrb', V: 'latCut', VII: 'facN', VIII: 'intpost' })[c] || 'neckIn';
+const cnView = c => ({ I: 'olf', II: 'nervOrb', III: 'nervOrb', IV: 'nervOrb', VI: 'nervOrb', V: 'latCut', VII: 'facN', VIII: 'intpost' })[c] || 'neckIn';
 
 /* ---------- inquadratura ---------- */
 function anchor(S) { if (!S) return null; if (SK.J.lm[S.id]) return SK.J.lm[S.id].p[0]; if (S.kind === 'sut') return SK.sutMid(S.lines[0]); if (S.kind === 'bone' && S.bones[0] !== 'TEETH') return SK.parts.get(S.bones[0]).c.toArray(); return null; }
@@ -39,7 +39,7 @@ function hiOf(S, label = true) {
 const REGP = { 1: [-25, -150, 1545], 2: [-34, -114, 1522], 3: [-24, -42, 1500] };
 function syncX() {   // Esplora
   if (skOn !== 2) return; const w = VIEW[E.view], S = E.sel ? SM[E.sel] : null;
-  const extra = { ghost: E.ghost, explode: E.explode, dots: E.explode > .02 ? 0 : E.dots, labels: E.labels, dotIds: null, ...hiOf(S) }; if (E.reg) extra.reg = E.reg; if (E.sutAll) { extra.sut = Object.keys(SK.J.sut); extra.sutCol = E.sutAll === 2 ? null : null; }
+  const extra = { ghost: E.ghost, explode: E.explode, dots: E.explode > .02 ? 0 : E.dots, labels: E.labels, dotIds: w.cut ? STRUCT.filter(x => !x.kind && VIEW[x.v].cut === w.cut).map(x => x.id) : null, ...hiOf(S) }; if (E.reg) extra.reg = E.reg; if (E.sutAll) { extra.sut = Object.keys(SK.J.sut); extra.sutCol = E.sutAll === 2 ? null : null; }
   if (E.ves.length) extra.tubes = { paths: vesPaths(E.ves) };
   if (E.camDone !== E.cam) { E.camDone = E.cam; applyView(E.view, E.target, extra); } else SK.set({ natural: E.natural, tubes: null, cut: w.cut || 0, sec: w.sec || null, hide: w.hide || [], iso: w.iso || null, pins: null, ...extra });
   document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === E.view));

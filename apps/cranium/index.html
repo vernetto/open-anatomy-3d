@@ -25,6 +25,7 @@ body:has(#cap.show) #main:has(.xp){padding-bottom:104px}
 .sk-pin.q::after{content:'';position:absolute;left:50%;top:50%;width:74px;height:4px;background:#ff4d3d;transform-origin:0 50%;transform:rotate(-38deg) translate(9px,0);border-radius:3px;box-shadow:0 0 0 1px #12191e}
 .sk-lb{position:absolute;background:#0b1115e6;color:#fff;border:1px solid #ffffff30;border-radius:7px;padding:2px 8px;font-size:.84rem;font-weight:600;line-height:1.3;width:max-content}
 .sk-lb.l{text-align:right}
+.sk-ov u{position:absolute;height:2px;background:#ffffffc0;transform-origin:0 50%}
 .lb+.sk-lb{font-size:.72rem;font-weight:500;padding:0 5px}
 .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);padding:20px;pointer-events:none}
 .tb{position:absolute;left:8px;right:8px;top:8px;display:flex;flex-wrap:wrap;gap:5px;z-index:2;pointer-events:none}
@@ -64,7 +65,7 @@ body:has(#cap.show) #main:has(.xp){padding-bottom:104px}
  #wrapgrid{grid-template-columns:1fr!important}
  #cap{padding:8px 8px;gap:5px}#capTxt{font-size:.92rem;max-height:9.6em;overflow:auto}#cap button{padding:6px 8px}
 }
-@media (max-width:640px){#main .grid{grid-template-columns:minmax(0,1fr)!important}.g3{gap:8px}h1{white-space:normal}#tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%}#tabs button{white-space:nowrap}.xp .stg,.pr .stg{height:52vh}.tb.vw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tb.vw button{white-space:nowrap;flex:none}}
+@media (max-width:640px){#main .grid{grid-template-columns:minmax(0,1fr)!important}.g3{gap:8px}h1{white-space:normal}#tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%}#tabs button{white-space:nowrap}.xp .stg,.pr .stg{height:52vh}.tb.vw,.tb.bt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:auto}.tb.vw button,.tb.bt button{white-space:nowrap;flex:none}.tb.bt label,.tb.bt .lg{flex:none}body:has(#cap.show) .xp .tb.bt{display:none}.sk-dot{width:7px;height:7px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>

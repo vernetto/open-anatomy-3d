@@ -14,6 +14,7 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Knee 3D | `/knee/` | `apps/knee/index.html` |
 | Foot 3D | `/foot/` | `apps/foot/index.html` |
 | Shoulder and hip 3D | `/shoulder-hip/` | `apps/shoulder-hip/` (`index.html` engine + `content.js` bilingual texts; `bones.bin`/`bones.json` extracted from the Skeleton by `model/build_bones.mjs`; test: `apps/shoulder-hip/tests/t1.mjs`) |
+| Inside the skull | `/cranium/` | `apps/cranium/` (`scene.js` 3D engine, `struct.js` structures, `pass.js` openings and nerves, `teach.js` lessons, `quiz.js`; `skull.bin`/`skull.json` from BodyParts3D by `model/build_skull.py`, licences in `ATTRIBUTION-modello.md`; tests: `node apps/cranium/tests/dati.mjs`, `viste.mjs` and `giro.mjs` in Chrome) |
 | Kidney & fluids | `/kidney/` | `apps/kidney/` (`rene3d.js` from `tools/rene3d.mjs`) |
 | Physiology animations (pacemaker, ventricular AP, calcium, ECG, advanced ECG) | `/<app>/`, Italian in `/<app>/it` | `apps/physiology/<app>.it.html` + `<app>.en.txt` |
 | The Krebs cycle, animated | `/krebs/` | `apps/krebs/index.html` |
