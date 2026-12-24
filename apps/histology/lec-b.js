@@ -1,5 +1,12 @@
 /* Istologia in aula — lezioni 7-11 (vedi lec-a.js per il formato). */
 'use strict';
+{
+const S = (k, b) => ({ k, b });
+const C = (card, b) => ({ card, b });
+const M = (q, o, f) => ({ q, o, f });
+const T = (q, a, f) => ({ q, a, f });
+const P = (t, scenes, qs) => ({ t, scenes, qs });
+const L = (id, ic, t, d, parts) => ({ id, ic, t, d, parts });
 LECT.push(L('l7', '🧠', ['Il tessuto nervoso', 'Nervous tissue'], ['Neuroni e glia, sostanza grigia e bianca, cervelletto, nervi e gangli.', 'Neurons and glia, grey and white matter, cerebellum, nerves and ganglia.'], [
   P(['Il neurone', 'The neuron'], [
     S('ne_motor', [
@@ -256,3 +263,4 @@ LECT.push(L('l11', '🫘', ['Rene, vescica e ghiandole endocrine', 'Kidney, blad
     T(['Le cellule C della tiroide producono calcitonina.', 'Thyroid C cells produce calcitonin.'], true, ['Si trovano tra i follicoli.', 'They lie between the follicles.'])
   ])
 ]));
+}

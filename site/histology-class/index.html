@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Histology course – one narrated lesson after another</title>
+<meta name="description" content="Eleven voice-narrated histology lessons on real micrographs, in a set order from the slide to the organs. English and Italian.">
+<meta property="og:title" content="Histology course – one narrated lesson after another"><meta property="og:type" content="website">
+<meta property="og:description" content="Eleven voice-narrated histology lessons on real micrographs, in a set order from the slide to the organs. English and Italian.">
+<meta property="og:url" content="https://open-anatomy-3d.pages.dev/histology-class/"><meta property="og:image" content="https://open-anatomy-3d.pages.dev/img/histology-class.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://open-anatomy-3d.pages.dev/histology/">
+<script>
+/* Il corso vive in /histology/: qui si arriva alla sezione «Corso», una lezione dopo l'altra. I vecchi indirizzi interni restano validi. */
+(() => {
+  const q = new URLSearchParams(location.search), h = location.hash; let l = q.get('lang');
+  try { if (!l && !localStorage.getItem('histology-lang')) l = localStorage.getItem('hclass-lang'); } catch (e) {}
+  const to = /^#\/(l|a|album|mystery)\b/.test(h) ? h : /^#\/(review|warm)\b/.test(h) ? '#quiz' : '#/corso';
+  location.replace('../histology/' + (l === 'it' || l === 'en' ? '?lang=' + l : '') + to);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/histology/#/corso"></noscript>
+</head>
+<body style="font:16px system-ui;padding:40px;background:#0c1216;color:#e8e3d8"><p><a style="color:#f2c66d" href="/histology/#/corso">Histology course → · Corso di istologia →</a></p></body>
+</html>

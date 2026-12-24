@@ -1,18 +1,20 @@
-/* Istologia in aula — lezioni frontali, testi bilingui [italiano, inglese].
-   Le foto, le etichette (PINS/LBL) e i crediti vengono dal modulo Istologia (../histology/).
+/* Le lezioni narrate, testi bilingui [italiano, inglese]: si vedono nelle stanze e, in sequenza, nel Corso.
+   Le foto, le etichette (PINS/LBL) e i crediti sono in slides.js e data.js.
    Scena:  S('chiave foto', [battute])  oppure  C([punti della lavagna], [battute]).
    Battuta: ['italiano', 'english', 'etichetta']  — etichetta = chiave di PINS da evidenziare e su cui zoomare,
             '*' = tutte le etichette senza zoom, assente = foto intera.
    Domande: M(domanda, [opzioni], spiegazione) con la risposta giusta PRIMA (la pagina mescola);
             T(affermazione, vero/falso, spiegazione). Ogni parte ha poi domande automatiche sulle sue foto. */
 'use strict';
+const LECT = [];
+{
 const S = (k, b) => ({ k, b });
 const C = (card, b) => ({ card, b });
 const M = (q, o, f) => ({ q, o, f });
 const T = (q, a, f) => ({ q, a, f });
 const P = (t, scenes, qs) => ({ t, scenes, qs });
 const L = (id, ic, t, d, parts) => ({ id, ic, t, d, parts });
-const LECT = [];
+
 
 LECT.push(L('l1', '🔬', ['Leggere un vetrino', 'Reading a slide'], ['Dal tessuto al vetrino, i colori dell\'ematossilina-eosina, i quattro tessuti.', 'From tissue to slide, the colours of H&E, the four tissues.'], [
   P(['Dal tessuto al vetrino', 'From tissue to slide'], [
@@ -207,7 +209,7 @@ LECT.push(L('l4', '🦴', ['Cartilagine e osso', 'Cartilage and bone'], ['Cartil
       ['Nell\'osteoporosi le trabecole si assottigliano e si interrompono: vertebre e collo del femore si rompono anche per traumi minimi.', 'In osteoporosis the trabeculae thin and break: vertebrae and femoral neck fracture even after minor trauma.']])
   ], [
     M(['Che cosa contiene il canale di Havers?', 'What does the Haversian canal contain?'], [['Vasi sanguigni e nervi', 'Blood vessels and nerves'], ['Midollo giallo e grasso', 'Yellow marrow and fat'], ['Condrociti e matrice', 'Chondrocytes and matrix'], ['Liquido sinoviale', 'Synovial fluid']], ['È il canale centrale dell\'osteone, con i vasi che nutrono l\'osso.', 'It is the central canal of the osteon, carrying the vessels that feed bone.']),
-    M(['Che cos\'è un osteone?', 'What is an osteon?'], [['Lamelle concentriche intorno a un canale centrale', 'Concentric lamellae around a central canal'], ['Una trabecola dell\'osso spugnoso', 'A trabecula of spongy bone'], ['Una cellula che riassorbe l\'osso', 'A cell that resorbs bone'], ['Il rivestimento esterno dell\'osso', 'The outer covering of bone']], ['È l\'unità strutturale dell\'osso compatto.', 'It is the structural unit of compact bone.']),
+    M(['Che cos\'è un osteone?', 'What is an osteon?'], [['Lamelle concentriche intorno a un canale centrale', 'Concentric rings around a canal'], ['Una trabecola dell\'osso spugnoso', 'A trabecula of spongy bone'], ['Una cellula che riassorbe l\'osso', 'A cell that resorbs bone'], ['Il rivestimento esterno dell\'osso', 'The outer covering of bone']], ['È l\'unità strutturale dell\'osso compatto.', 'It is the structural unit of compact bone.']),
     M(['Dove si trova il midollo rosso nell\'adulto?', 'Where is red marrow found in adults?'], [['Tra le trabecole dell\'osso spugnoso', 'Between the trabeculae of spongy bone'], ['Dentro i canali di Havers', 'Inside the Haversian canals'], ['Nella cartilagine articolare', 'In the joint cartilage'], ['Nel periostio delle ossa lunghe', 'In the periosteum of long bones']], ['Soprattutto in sterno, vertebre, bacino e coste.', 'Mostly in sternum, vertebrae, pelvis and ribs.']),
     T(['Una frattura di femore può causare una perdita di sangue importante.', 'A femoral fracture can cause significant blood loss.'], true, ['L\'osso è molto vascolarizzato: si può perdere più di un litro.', 'Bone is highly vascular: more than a litre can be lost.'])
   ]),
@@ -334,3 +336,4 @@ LECT.push(L('l6', '💪', ['I tessuti muscolari', 'Muscle tissues'], ['Scheletri
     T(['Il muscolo liscio si stanca rapidamente.', 'Smooth muscle tires quickly.'], false, ['Si contrae lentamente e può mantenere il tono a lungo.', 'It contracts slowly and can hold its tone for a long time.'])
   ])
 ]));
+}

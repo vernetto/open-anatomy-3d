@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Istologia per infermieri – i tessuti al microscopio</title>
 <link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="aula.css">
 <style>
 .alay{display:grid;grid-template-columns:230px minmax(0,1fr) 330px;gap:14px;align-items:start}
 @media (max-width:1150px){.alay{grid-template-columns:minmax(0,1fr) 320px}.alay .slist{grid-column:1/-1}}
@@ -86,7 +87,11 @@
 @media (max-width:700px){#main .grid[style*="1.6fr"]{grid-template-columns:1fr!important}}
 .big{font-size:1.15rem;line-height:1.4}.huge{font-size:2.4rem;line-height:1.2}.ctr{text-align:center}
 h3.big{font-size:1.2rem;margin:4px 0 12px}
-#tabs [data-tab=room]{display:none}
+#tabs [data-tab=room],#tabs [data-tab=id],#tabs [data-tab=twins],#tabs [data-tab=epi],#tabs [data-tab=blood],#tabs [data-tab=skin]{display:none}
+.lpt{display:flex;gap:12px;align-items:center;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}.lpt.nx{border-color:var(--acc2)}.lpt>span{flex:1;min-width:0}.lpt button{flex:0 0 auto}
+.qpin{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.two button{text-align:left}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
 button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .hm .sec{margin:26px 0 10px;font-size:1.1rem}
 .hero,.rmh{border-radius:18px;background-size:cover;background-position:center;overflow:hidden;border:1px solid var(--line)}
@@ -121,7 +126,7 @@ textarea{width:100%;background:var(--card2);color:inherit;border:1px solid var(-
 .party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}.party i{position:absolute;top:-40px;border-radius:50%;opacity:.85;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) scale(.7);opacity:0}}
 @media (max-width:900px){.map{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){#main{padding:12px 10px 90px}#top{padding:8px 10px}#tabs{order:9;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}#tabs button{flex:0 0 auto}#ttl{white-space:normal;font-size:.95rem}
+@media (max-width:640px){#main{padding:12px 10px 90px}#top{padding:8px 10px}#tabs{order:9;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}#tabs button{flex:0 0 auto}#ttl{white-space:normal;font-size:.95rem}#top{gap:6px}#top h1{flex:1}#top .sp{display:none}#top>button{padding:6px 8px;font-size:.82rem}
 .map,.prac{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero>div{padding:22px 16px;background:#0b1115c9}.hero h2{font-size:1.35rem}.today{flex-direction:column;align-items:stretch}.today img{width:100%}.steps b{font-size:.66rem}.twg{gap:7px}.g2{grid-template-columns:minmax(0,1fr)}
 .rmh h2{flex:1 0 100%;order:-1;font-size:1.15rem}.alay .slist{order:3}.alay>*{min-width:0}#cmpSel{max-width:100%}#main .lay{grid-template-columns:minmax(0,1fr)!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -136,6 +141,10 @@ textarea{width:100%;background:var(--card2);color:inherit;border:1px solid var(-
 <script src="slides.js"></script>
 <script src="teach.js"></script>
 <script src="rooms.js"></script>
+<script src="lec-a.js"></script>
+<script src="lec-b.js"></script>
+<script src="journey.js"></script>
+<script src="finds.js"></script>
 <script>
 const urlLang = new URLSearchParams(location.search).get('lang');
 if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('histology-lang', urlLang); } catch (e) {}
@@ -147,7 +156,11 @@ function hashS(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^
 function shuffleQ(q) { const r = rng(hashS(JSON.stringify(q.q))), idx = q.o.map((_, i) => i);
   for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
   q.o = idx.map(i => q.o[i]); q.c = idx.indexOf(q.c); }
-QUIZ.forEach(shuffleQ); CASES.forEach(c => c.steps.forEach(shuffleQ));
+/* le domande scritte delle lezioni si aggiungono in coda alle altre: un solo quiz, un solo ripasso (gli indici sono salvati nei progressi) */
+const NQ0 = QUIZ.length, QIDX = {};
+LECT.forEach(l => l.parts.forEach((p, pi) => p.qs.forEach((q, qi) => { const sid = `${l.id}-${pi}-${qi}`, tf = !q.o; QIDX[sid] = QUIZ.length;
+  QUIZ.push({ q: q.q, o: tf ? [['Vero', 'True'], ['Falso', 'False']] : q.o.slice(), c: tf ? (q.a ? 0 : 1) : 0, f: q.f, tf, sid, rm: ROOMS.find(r => r.lec.includes(l.id)).id }); })));
+QUIZ.forEach(q => q.tf || shuffleQ(q)); CASES.forEach(c => c.steps.forEach(shuffleQ));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const IMG = k => 'img/' + k + '.jpg', TH = k => 'img/t/' + k + '.jpg';
 const pinsOf = k => PINS[k] || [];
@@ -160,8 +173,8 @@ const md = s => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
 
 const APP = {
   key: 'histology', icon: '🔬', title: ['Istologia per infermieri', 'Histology for nurses'],
-  tabs: { atlas: ['Atlante', 'Atlas'], room: ['Stanza', 'Room'], id: ['Riconosci il tessuto', 'Identify the tissue'], twins: ['Sosia', 'Look-alikes'], epi: ['Classifica gli epiteli', 'Classify epithelia'], blood: ['Formula leucocitaria', 'Differential count'], skin: ['Cute e iniezioni', 'Skin and injections'] },
-  order: ['atlas', 'room', 'id', 'twins', 'epi', 'blood', 'skin'],
+  tabs: { class: ['Corso', 'Course'], gym: ['Palestra', 'Gym'], atlas: ['Atlante', 'Atlas'], room: ['Stanza', 'Room'], id: ['Riconosci il tessuto', 'Identify the tissue'], twins: ['Sosia', 'Look-alikes'], epi: ['Classifica gli epiteli', 'Classify epithelia'], blood: ['Formula leucocitaria', 'Differential count'], skin: ['Cute e iniezioni', 'Skin and injections'] },
+  order: ['atlas', 'class', 'gym', 'room', 'id', 'twins', 'epi', 'blood', 'skin'],
   foot: ['Micrografie da Wikimedia Commons con licenza libera (CC0, pubblico dominio, CC BY, CC BY-SA): autori e licenze nella scheda di ogni immagine e nell\'elenco dei crediti dell\'Atlante. Le etichette sono posizionate a scopo didattico e possono essere approssimative; casi inventati. Non sostituisce i protocolli del tuo servizio.',
     'Micrographs from Wikimedia Commons under free licences (CC0, public domain, CC BY, CC BY-SA): authors and licences on each image card and in the Atlas credits list. Labels are placed for teaching and may be approximate; invented cases. It does not replace your department\'s protocols.'],
   action(k, v) {
@@ -529,7 +542,8 @@ APP.views.skin = { html: skinHTML, bind: skinBind };
 let qz2 = null, quizHTML, quizBind;
 </script>
 <script src="kit.js"></script>
+<script src="aula.js"></script>
 <script src="percorso.js"></script>
-<script>startApp();</script>
+<script>startApp(); if (location.hash.startsWith('#/')) enterClass();</script>
 </body>
 </html>
