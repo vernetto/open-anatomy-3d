@@ -1,5 +1,7 @@
 /* Scena 3D del cranio: ossa vere (skull.bin/skull.json), calotta che si solleva, sezioni, esploso, trasparenza,
    punti di repere, suture, fosse colorate, nervi e vasi. Espone window.SK (usato da index.html, dalle lezioni e dai test).
+   Lo usa anche apps/foramina (Il film dei fori) con: SK_BASE = cartella del modello, api.matHook = aggiunte ai materiali delle ossa,
+   api.onframe = animazioni proprie a ogni fotogramma, api.holeAt = punti scavati da ignorare nei raggi, st.smooth = ossa che sfumano.
    Sistema di riferimento del modello: mm, x destra negativa, y davanti negativa, z in alto. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -15,7 +17,7 @@ const COL = { frontal: '#e9d2a6', parietal: '#dfae8e', occipital: '#d99b83', tem
 const BONE = '#e8d9bd';
 const TEETHL = 'TEETHL', TEETHU = 'TEETHU';
 
-let ready = false, J, renderer, scene, cam, ctl, host = null, raf = 0, dirty = true, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fading = false, ready = false, J, renderer, scene, cam, ctl, host = null, raf = 0, dirty = true, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const parts = new Map();      // id → { id, bone, c, geo, base: Mesh, top: Mesh|null, mat, topMat, ex: Vector3 }
 const G = {}; const shared = { cap: { value: new THREE.Color('#b5523f') }, reg: { value: V3(0, 0, 0) } };
 const st = { cut: 0, sec: null, explode: 0, ghost: 1, natural: 0, hide: [], iso: null, reg: 0, sel: null, side: 0, dots: 0, labels: 0, tubes: null, vols: [], sut: [], bones: [], quiz: 0 };
@@ -24,7 +26,7 @@ const elo = document.createElement('div'); elo.className = 'sk-ov'; const cv = d
 
 /* ---------- caricamento ---------- */
 async function load(onp) {
-  J = await (await fetch('skull.json')).json(); const r = await fetch('skull.bin'); if (!r.ok) throw new Error('skull.bin ' + r.status); let buf;
+  const BASE = window.SK_BASE || ''; J = await (await fetch(BASE + 'skull.json')).json(); const r = await fetch(BASE + 'skull.bin'); if (!r.ok) throw new Error('skull.bin ' + r.status); let buf;
   if (r.body && onp) { const rd = r.body.getReader(), ch = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); n += value.length; onp(n); } const u = new Uint8Array(n); let o = 0; for (const c of ch) { u.set(c, o); o += c.length; } buf = u.buffer; } else buf = await r.arrayBuffer();
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); renderer.localClippingEnabled = true; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
   scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(28, 1, 2, 4000); cam.up.set(0, 0, 1); cam.position.set(-300, -500, 1600);
@@ -52,23 +54,25 @@ function exOf(p, c, o) {
   return V3(...B[p.bone]);
 }
 function mkMat(b) {
-  const m = new THREE.MeshStandardMaterial({ color: COL[b] || BONE, roughness: .78, metalness: 0, side: THREE.DoubleSide }); m.userData.bone = b; m.userData.hi = { value: 0 };
+  const m = new THREE.MeshStandardMaterial({ color: COL[b] || BONE, roughness: .78, metalness: 0, side: THREE.DoubleSide }); m.userData.bone = b; m.userData.hi = { value: 0 }; if (api.matHook) m.customProgramCacheKey = () => 'sk-' + b;
   m.onBeforeCompile = sh => { sh.uniforms.uCap = shared.cap; sh.uniforms.uReg = shared.reg; sh.uniforms.uHi = m.userData.hi;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; attribute vec3 reg; varying float vAo; varying vec3 vReg;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = ao; vReg = reg;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo; varying vec3 vReg; uniform vec3 uCap; uniform vec3 uReg; uniform float uHi;')
       .replace('#include <color_fragment>', `#include <color_fragment>
         { vec3 w = vReg * uReg; float k = clamp(w.x + w.y + w.z, 0., 1.); vec3 c = (w.x * vec3(.96,.55,.22) + w.y * vec3(.25,.68,.92) + w.z * vec3(.62,.42,.9)) / max(.001, w.x + w.y + w.z); diffuseColor.rgb = mix(diffuseColor.rgb, c, .85 * smoothstep(.35, .65, k)); }
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1., .42, .03), uHi * .82); diffuseColor.rgb *= mix(.16, 1., pow(vAo, 1.25));`)
-      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\nif (!gl_FrontFacing) gl_FragColor = vec4(uCap, gl_FragColor.a);'); };
+      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\nif (!gl_FrontFacing) gl_FragColor = vec4(uCap, gl_FragColor.a);'); api.matHook && api.matHook(sh, m, b); };
   return m;
 }
 
 /* ---------- stato → scena ---------- */
 const isHidden = o => (st.iso && !st.iso.includes(o.id) && !st.iso.includes(o.grp)) || st.hide.includes(o.id) || st.hide.includes(o.grp) || st.hide.includes(o.bone) || (o.bone === 'ossicle' && !(st.bones.includes(o.id) || (st.iso && st.iso.includes(o.id)) || (st.sec && st.sec.oss)));
 function applyState() {
-  const cutOn = cur.cut > .001, up = cur.cut * 95, only = st.cut === 2;
+  const cutOn = cur.cut > .001, up = cur.cut * 95, only = st.cut === 2; fading = false;
   for (const o of parts.values()) {
-    const hid = isHidden(o), sel = st.bones.includes(o.id) || (st.bones.includes('TEETH') && o.bone === 'tooth'), ghosted = (cur.ghost < .995 && !(st.keep || []).includes(o.id) && !sel) || (st.bones.length && !sel && st.dim), op = ghosted ? Math.min(cur.ghost, st.dim && st.bones.length && !sel ? .28 : 1) : 1;
+    let hid = isHidden(o); const sel = st.bones.includes(o.id) || (st.bones.includes('TEETH') && o.bone === 'tooth'), ghosted = (cur.ghost < .995 && !(st.keep || []).includes(o.id) && !sel) || (st.bones.length && !sel && st.dim);
+    let op = ghosted ? Math.min(cur.ghost, st.dim && st.bones.length && !sel ? .28 : 1) : 1;
+    if (st.smooth) { const g = hid ? 0 : op; if (o.v == null) o.v = g; if (Math.abs(o.v - g) > .01) { o.v = reduce || st.instant ? g : o.v + (g - o.v) * .14; fading = true; } else o.v = g; op = o.v; hid = o.v < .012; }
     const off = o.ex.clone().multiplyScalar(cur.explode); o.off = off;
     for (const [mesh, mat, top] of [[o.base, o.mat, false], [o.top, o.topMat, true]]) { if (!mesh) continue;
       mesh.visible = !hid && (top ? cutOn && !(st.cut === 1 && cur.cut > .98 && st.away) : !(only && cur.cut > .5)); mesh.position.copy(off); if (top) mesh.position.z += st.cut === 2 ? 0 : up;
@@ -129,7 +133,9 @@ function frame(now) {
   raf = 0; let more = false; const ms = reduce || st.instant ? 0 : 1;
   if (tween) { const k = Math.min(1, (now - tween.t) / tween.ms); const tw = tween; tw.set(ease(k)); if (k >= 1 && tween === tw) tween = null; else more = true; dirty = true; }
   let ch = false; for (const k of ['cut', 'explode', 'ghost']) { const g = k === 'cut' ? (st.cut ? 1 : 0) : st[k]; if (Math.abs(cur[k] - g) > .002) { cur[k] = ms ? cur[k] + (g - cur[k]) * .16 : g; if (Math.abs(cur[k] - g) <= .002) cur[k] = g; ch = true; more = more || cur[k] !== g; } }
-  if (ch) { applyState(); if (st.vols.length) drawExtras(); }
+  if (fading) ch = true;
+  if (ch) { applyState(); if (fading) more = true; if (st.vols.length) drawExtras(); }
+  if (api.onframe && host && api.onframe(now)) { more = true; dirty = true; }
   if (dirty && host) { size(); G.key.position.copy(cam.position).add(V3(0, 0, 1).applyQuaternion(cam.quaternion)).add(V3(-90, 130, 0).applyQuaternion(cam.quaternion)); G.key.target.position.copy(ctl.target); G.fill.position.copy(cam.position).add(V3(220, -80, 0).applyQuaternion(cam.quaternion)); G.fill.target.position.copy(ctl.target); G.hemi.position.copy(V3(0, 1, .35).applyQuaternion(cam.quaternion)); renderer.render(scene, cam); overlay(); dirty = false; visT = 1; }
   if (more) kick(); else if (visT) { visT = 0; clearTimeout(visTimer); visTimer = setTimeout(() => { if (st.dots) { computeVis(); overlay(); } api.onsettle && api.onsettle(); }, 140); }
 }
@@ -140,7 +146,7 @@ function size() { const w = host.clientWidth, h = host.clientHeight; if (!w || !
 /* ---------- raggi, visibilità, clic ---------- */
 const rc = new THREE.Raycaster(); rc.firstHitOnly = false;
 function meshes() { const L = []; for (const o of parts.values()) { if (o.base.visible) L.push(o.base); if (o.top && o.top.visible) L.push(o.top); } return L; }
-function cast(origin, dir, far = Infinity) { rc.set(origin, dir); rc.far = far; for (const h of rc.intersectObjects(meshes(), false)) { const m = h.object.material; if (m.transparent && m.opacity < .5) continue; if (m.clippingPlanes.every(p => p.distanceToPoint(h.point) >= -1e-4)) return h; } return null; }
+function cast(origin, dir, far = Infinity) { rc.set(origin, dir); rc.far = far; for (const h of rc.intersectObjects(meshes(), false)) { const m = h.object.material; if (m.transparent && m.opacity < .5) continue; if (api.holeAt && api.holeAt(h.point, h.object)) continue; if (m.clippingPlanes.every(p => p.distanceToPoint(h.point) >= -1e-4)) return h; } return null; }
 /* il punto di repere si vede dalla camera? (tolleranza 2,5 mm; le aperture e gli spazi vuoti contano come visibili se niente li copre) */
 function visible(id, side = 0, tol = 2.5) { const l = J.lm[id]; if (!l || lmHidden(id, side)) return false; const p = lmPos(id, side), d = p.clone().sub(cam.position), L = d.length(); if (st.sec) { const pl = new THREE.Plane().setFromNormalAndCoplanarPoint(V3(...st.sec.n), V3(...st.sec.p)); if (pl.distanceToPoint(p) < -2) return false; }
   const h = cast(cam.position.clone(), d.normalize(), L); return !h || h.distance > L - (l.t === 'vol' ? 14 : l.t === 'air' ? 6 : tol); }
@@ -182,7 +188,7 @@ function spread(h) {
 
 /* ---------- interfaccia ---------- */
 const api = window.SK = {
-  THREE, st, cur, get J() { return J; }, get ready() { return ready; }, load, parts, onpick: null, onsettle: null, X0,
+  THREE, st, cur, get J() { return J; }, get ready() { return ready; }, load, parts, onpick: null, onsettle: null, onframe: null, matHook: null, holeAt: null, X0, get scene() { return scene; }, get host() { return host; }, kick() { dirty = true; kick(); }, overlay() { overlay(); },
   attach(el) { host = el; el.appendChild(cv); el.appendChild(elo); if (!api.ro) { api.ro = new ResizeObserver(() => { dirty = true; kick(); }); } else api.ro.disconnect(); api.ro.observe(el); size(); dirty = true; kick(); },
   detach() { host = null; },
   /* cambia stato: qualunque campo di st */
