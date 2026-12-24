@@ -1,0 +1,35 @@
+/* Coerenza dei dati, senza browser: node apps/cranium/tests/dati.mjs */
+import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const D = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), rd = f => fs.readFileSync(path.join(D, f), 'utf8'), c = vm.createContext({});
+vm.runInContext(['struct.js', 'pass.js', 'views.js', 'teach.js', 'quiz.js'].map(rd).join('\n') + ';globalThis.G={GROUPS,STRUCT,TR,PASS,FROMTO,CN,VES,cnOf,VIEW,VBTN,LESSONS,BORN,CLOSE,CASES,MANUAL,QTOP,QUIZ}', c);
+const { GROUPS, STRUCT, TR, PASS, FROMTO, CN, VES, cnOf, VIEW, VBTN, LESSONS, BORN, CLOSE, CASES, MANUAL, QTOP, QUIZ } = c.G, J = JSON.parse(rd('skull.json')), bad = []; let n = 0;
+const ok = (x, m) => { n++; if (!x) bad.push(m); }, two = (a, m) => ok(Array.isArray(a) && a.length === 2 && a.every(x => typeof x === 'string' && x.trim()), 'testo it/en: ' + m), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const SM = Object.fromEntries(STRUCT.map(x => [x.id, x])), pid = new Set(J.parts.map(p => p.id));
+/* strutture */
+ok(new Set(STRUCT.map(x => x.id)).size === STRUCT.length, 'id doppi'); ok(new Set(STRUCT.map(x => x.n[0])).size === STRUCT.length, 'nomi doppi');
+for (const S of STRUCT) { two(S.n, S.id); two(S.w, S.id); if (S.c) two(S.c, S.id); ok(S.la && S.la.trim(), 'latino ' + S.id); ok(GROUPS[S.g], 'gruppo ' + S.id); ok(VIEW[S.v], 'vista ' + S.id + ' ' + S.v);
+  if (S.kind === 'bone') S.bones.forEach(b => ok(b === 'TEETH' || pid.has(b), 'osso ' + b)); else if (S.kind === 'sut') S.lines.forEach(l => ok(J.sut[l] && J.sut[l].length > 1, 'linea ' + l)); else if (S.kind === 'reg') ok([1, 2, 3].includes(S.reg), 'zona ' + S.id); else ok(J.lm[S.id], 'manca il punto ' + S.id);
+  if (S.g !== 'bones' && !S.kind) ok(S.r > 0, 'raggio ' + S.id); }
+for (const k in J.lm) { ok(SM[k], 'punto senza testo ' + k); ok(J.lm[k].k.every(b => pid.has(b)), 'osso del punto ' + k); } for (const k in J.sut) ok(STRUCT.some(S => (S.lines || []).includes(k)), 'linea senza testo ' + k);
+ok(J.parts.filter(p => p.bone !== 'tooth' && p.bone !== 'ossicle' && p.bone !== 'hyoid').length === 22, '22 ossa'); for (const k in VIEW) for (const h of [...(VIEW[k].hide || []), ...(VIEW[k].iso || [])]) ok(pid.has(h) || ['TEETHL', 'TEETHU'].includes(h) || J.parts.some(p => p.bone === h), 'vista ' + k + ': ' + h); VBTN.forEach(([k, t]) => { ok(VIEW[k], 'pulsante ' + k); two(t, k); });
+/* aperture e nervi, nei due sensi */
+const used = new Set(); for (const h in PASS) { ok(SM[h] && J.lm[h], 'apertura ' + h); two(FROMTO[h], 'da-a ' + h); PASS[h].forEach(k => { ok(TR[k], 'contenuto ' + k); used.add(k); }); ok(new Set(PASS[h]).size === PASS[h].length, 'doppioni ' + h); } for (const k in TR) { ok(used.has(k), 'contenuto mai usato ' + k); two(TR[k][2], k); }
+ok(CN.length === 12 && CN.map(x => x.id).join() === 'I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII', '12 nervi');
+for (const x of CN) { const d = Object.keys(PASS).filter(h => PASS[h].some(k => cnOf(TR[k][1]) === x.id)); ok(d.length && d.every(h => x.holes.includes(h)) && x.holes.every(h => d.includes(h)), `nervo ${x.id} ↔ aperture`); two(x.n, x.id); two(x.f, x.id); two(x.c, x.id);
+  /* il percorso disegnato passa vicino alle aperture principali del nervo */
+  const seg = x.paths.flatMap(p => p.slice(1).flatMap((q, i) => [...Array(12)].map((_, k) => p[i].map((v, a) => v + (q[a] - v) * k / 11)))); const need = { I: ['cribriform'], II: ['opticCanal'], III: ['sof'], IV: ['sof'], V: ['sof', 'rotundum', 'ovale', 'iof', 'infraorbital', 'mandibularForamen', 'mentalForamen', 'supraorbital'], VI: ['sof'], VII: ['iam', 'stylomastoid', 'greaterPetrosal', 'lacerum', 'pterygoidCanal', 'petrotympanic'], VIII: ['iam'], IX: ['jugularForamen'], X: ['jugularForamen'], XI: ['jugularForamen', 'foramenMagnum'], XII: ['hypoglossal'] }[x.id];
+  for (const h of need) { const m = Math.min(...seg.map(s => dist(s, J.lm[h].p[0]))), lim = h === 'foramenMagnum' ? 14 : h === 'jugularForamen' ? 5 : 4; ok(m <= lim, `${x.id} passa a ${m.toFixed(1)} mm da ${h}`); } }
+/* lezioni, casi, manuale, neonato */
+const KEY = ['tab', 'sel', 'view', 'pass', 'cn', 'nb', 'ves', 'ghost', 'explode', 'reg', 'sutAll', 'labels', 'natural', 'dots'];
+const chk = (s, w) => { for (const a of (s || '').split(';')) { const [k, v] = a.split('='); ok(KEY.includes(k), `azione ${a} in ${w}`); if (k === 'sel' && v) ok(SM[v], `sel ${v} in ${w}`); if (k === 'view') ok(VIEW[v], `view ${v} in ${w}`); if (k === 'pass') ok(PASS[v], `pass ${v}`); if (k === 'cn') ok(CN.some(x => x.id === v), `cn ${v}`); if (k === 'nb') ok(BORN.some(x => x.id === v), `nb ${v}`); if (k === 'ves') v.split(',').forEach(x => ok(VES[x], 'ves ' + x)); } };
+const uniq = (L, w) => ok(new Set(L.map(x => x.id)).size === L.length, 'id doppi ' + w); uniq(LESSONS, 'lezioni'); uniq(CASES, 'casi'); uniq(MANUAL, 'manuale'); uniq(BORN, 'neonato');
+LESSONS.forEach(l => { two(l.t, l.id); ok(l.steps.length >= 4, 'passi ' + l.id); l.steps.forEach((s, i) => { two(s.s, l.id + i); chk(s.do, l.id + i); }); });
+CASES.forEach(k => { two(k.t, k.id); two(k.intro, k.id); k.steps.forEach((s, i) => { two(s.q, k.id + i); two(s.f, k.id + i); ok(s.o.length === 4 && s.c >= 0 && s.c < 4, 'opzioni ' + k.id + i); s.o.forEach(o => two(o, k.id + i)); chk(s.go, k.id + i); }); });
+MANUAL.forEach(m => { two(m.t, m.id); m.p.forEach(p => two(p, m.id)); ok(['explore', 'pass', 'newborn', 'practice'].includes(m.go), 'go ' + m.id); }); BORN.forEach(b => { two(b.n, b.id); two(b.w, b.id); if (b.c) two(b.c, b.id); ok(Object.keys(b.at).length, 'pin ' + b.id); }); CLOSE.forEach(r => r.forEach(x => two(x, 'chiusura')));
+/* quiz: 4 opzioni diverse, lunghezze simili, spiegazione, argomento */
+ok(QUIZ.length >= 80, 'almeno 80 domande'); ok(new Set(QUIZ.map(q => q.q[0])).size === QUIZ.length, 'domande doppie'); let longest = 0;
+QUIZ.forEach((q, i) => { two(q.q, 'quiz ' + i); two(q.e, 'quiz ' + i); ok(QTOP[q.g], 'argomento ' + i); ok(!q.s || SM[q.s], 'struttura quiz ' + i + ' ' + q.s); ok(q.o.length === 4 && q.c >= 0 && q.c < 4, 'opzioni ' + i); for (const l of [0, 1]) { const o = q.o.map(x => x[l]); ok(new Set(o).size === 4, 'opzioni uguali ' + i + ' ' + o); const L = o.map(x => x.length), r = L[q.c], other = L.filter((_, j) => j !== q.c), mx = Math.max(...other); ok(r <= mx * 1.45 + 4 && r * 1.6 + 5 >= Math.min(...other), `lunghezze quiz ${i} [${l}]: ${o.join(' | ')}`); if (!l && r > mx) longest++; } });
+ok(longest / QUIZ.length < .42, `la giusta è la più lunga in ${longest}/${QUIZ.length}`);
+const cc = {}; QUIZ.forEach(q => cc[q.g] = (cc[q.g] || 0) + 1);
+console.log(`${n} controlli, ${bad.length} errori · ${STRUCT.length} strutture, ${Object.keys(J.lm).length} punti, ${Object.keys(PASS).length} aperture, ${Object.keys(TR).length} contenuti, ${LESSONS.length} lezioni (${LESSONS.reduce((a, l) => a + l.steps.length, 0)} passi), ${CASES.length} casi, ${MANUAL.length} capitoli, ${QUIZ.length} domande ${JSON.stringify(cc)}, giusta più lunga ${longest}`);
+bad.slice(0, 60).forEach(b => console.log('✗', b)); process.exit(bad.length ? 1 : 0);
