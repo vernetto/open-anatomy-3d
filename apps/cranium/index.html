@@ -6,6 +6,7 @@
 <title>Dentro il cranio – ossa, suture, fosse e fori in 3D</title>
 <link rel="stylesheet" href="kit.css">
 <style>
+html{color-scheme:dark}
 #main:has(.xp),#main:has(.pr){padding:10px 12px 12px}
 .xp{display:grid;grid-template-columns:minmax(230px,270px) minmax(0,1fr) minmax(290px,350px);gap:12px;height:100%;min-height:520px}
 .xp>.card{overflow:auto;min-height:0}
@@ -43,8 +44,8 @@ body:has(#cap.show) #main:has(.xp){padding-bottom:104px}
 .ps li{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:.92rem;line-height:1.35}
 .ps i,.lg i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:4px;display:inline-block}
 .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
-.cnl{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
-.cnl button{margin:0;text-align:left;font-size:.84rem;padding:6px 8px}
+.cnl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.cnl button{margin:0;text-align:left;font-size:.8rem;padding:6px 6px;min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .gp{position:relative;max-width:700px;margin:auto}
 .gp img{width:100%;display:block;border-radius:10px;background:#fff}
 .gp button{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;padding:0;background:#ff6f5eee;color:#19100e;font-weight:800;border:2px solid #fff;box-shadow:0 0 0 1px #12191e}
