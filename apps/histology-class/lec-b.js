@@ -70,7 +70,8 @@ LECT.push(L('l8', '🖐️', ['La cute', 'The skin'], ['Epidermide, derma e anne
       ['Sotto il *derma reticolare*, connettivo denso irregolare, robusto ed elastico.', 'Below, the *reticular dermis*, dense irregular connective tissue, tough and elastic.', 'rdermis'],
       ['Nel derma corrono i vasi: per questo un taglio che lo raggiunge sanguina.', 'Vessels run in the dermis: that is why a cut reaching it bleeds.', 'vessel']]),
     S('sk_follicle', [
-      ['I *follicoli piliferi* sono tasche di epidermide che scendono nel derma. In fondo c\'è il bulbo, dove il pelo cresce.', '*Hair follicles* are pockets of epidermis reaching down into the dermis. At the bottom is the bulb, where hair grows.', 'bulb'],
+      ['I *follicoli piliferi* sono tasche di epidermide che scendono nel derma. Qui la cute è capovolta: la superficie, con l\'epidermide scura, è in basso.', '*Hair follicles* are pockets of epidermis reaching down into the dermis. Here the skin is upside down: the surface, with its dark epidermis, is at the bottom.', 'epi'],
+      ['Il pelo nasce nel *bulbo*, in fondo al follicolo: è più in profondità, fuori da questa foto. Quello che vedete è il fusto che esce.', 'Hair is born in the *bulb*, at the deep end of the follicle, outside this photo. What you see is the shaft coming out.', 'hair'],
       ['Accanto ci sono le ghiandole sebacee e il muscolo erettore del pelo.', 'Beside them are the sebaceous glands and the arrector pili muscle.', 'hair']]),
     S('sk_glands', [
       ['Le ghiandole *sudoripare eccrine* sono gomitoli di tubuli nel derma profondo: producono il sudore che raffredda il corpo.', '*Eccrine sweat glands* are coiled tubules deep in the dermis: they make the sweat that cools the body.', 'eccr'],

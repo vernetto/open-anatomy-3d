@@ -30,6 +30,7 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Blood and urine tests | `/labs/` | `apps/labs/` (`index.html` + `content.js` tests and tubes, `panels.js` reports, `trends.js` repeated tests and ordering, `teach.js` lessons/cases/quiz/manual + `kit.js`/`kit.css`; test: `apps/labs/tests/t1.mjs`) |
 | Diagnostic imaging | `/imaging/` | `apps/imaging/` (`engine.js` + `mods.js` techniques, `img1.js`/`img2.js` computer-drawn images, `cases.js`, `teach.js` + `kit.js`/`kit.css`; test: `apps/imaging/tests/t1.mjs`) |
 | Histology for nurses | `/histology/` | `apps/histology/` (`slides.js` atlas texts and labels, `data.js` label positions and Wikimedia Commons credits, `teach.js` lessons/cases/quiz/manual, views in `index.html` + `kit.js`/`kit.css`; 94 freely licensed micrographs in `img/` with author and licence in each card and in the Atlas credits list; test: `apps/histology/tests/t1.mjs`) |
+| Histology class | `/histology-class/` | `apps/histology-class/` (narrated lectures on the `/histology/` photos: `lec-a.js`/`lec-b.js` lectures and questions, `journey.js` opening question, explain-it-yourself prompt and mental image for each part, `finds.js` structures to find with checked positions, `viaggio.js` journey steps, collection, spaced warm-up and mystery slide, engine in `index.html`; tests: `apps/histology-class/tests/t1.mjs`, `t2.mjs`, `t3.mjs`, `finds.mjs` contact sheet) |
 
 ## Build e deploy
 

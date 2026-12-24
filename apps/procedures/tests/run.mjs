@@ -19,6 +19,7 @@ await send('Runtime.enable'); await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1000, deviceScaleFactor: 1, mobile: false });
 const api = {
   sleep, errors,
+  async size(width, height) { await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 }); await sleep(200); },
   async open(q) { await send('Page.navigate', { url: pathToFileURL(process.env.PAGE || path.join(root, 'index.html')).href + (q ? '?' + q : '') }); await sleep(2500); },
   async ev(expr) { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || JSON.stringify(r.exceptionDetails)); return r.result.value; },
   async shot(name, full = true) { const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: full }); writeFileSync(path.join(out, name + '.png'), Buffer.from(r.data, 'base64')); },

@@ -50,6 +50,7 @@ const LBL = {
 };
 /* nomi diversi della stessa sigla in una foto precisa */
 const LBLX = {
+  'sk_follicle.epi': ['Epidermide pigmentata', 'Pigmented epidermis'],
   'mu_skel_x.peri': ['Perimisio', 'Perimysium'], 'ne_nerve.peri': ['Perinevrio', 'Perineurium'], 'ne_nerve.endo': ['Endonevrio', 'Endoneurium'],
   'mu_skel_str.nucleus': ['Nucleo periferico', 'Peripheral nucleus'], 'marrow2.eos': ['Mielocita eosinofilo', 'Eosinophil myelocyte'],
   'mu_smooth_teased.cell': ['Fibrocellula liscia isolata', 'Single smooth muscle cell'], 'pa_islet.septum': ['Setto connettivale', 'Connective septum'],
@@ -246,7 +247,7 @@ const SLIDES = [
     d: ['Le creste dell\'*epidermide* affondano nel *derma papillare* lasso; più in basso il *derma reticolare* con fasci di collagene spessi e i *vasi* del plesso profondo.', 'The *epidermal* ridges dip into the loose *papillary dermis*; deeper, the *reticular dermis* with thick collagen bundles and the *vessels* of the deep plexus.'],
     nu: ['Nella lesione da pressione di categoria 2 si perde l\'epidermide e si scopre il derma rosa; dalla categoria 3 si arriva al grasso dell\'ipoderma.', 'In a category 2 pressure injury the epidermis is lost and pink dermis shows; from category 3 the wound reaches the subcutaneous fat.'] },
   { k: 'sk_follicle', g: 'sk', n: ['Follicoli piliferi', 'Hair follicles'], st: 'he', m: '40×',
-    d: ['I *fusti* dei peli (bastoncelli scuri) escono da tubi di epitelio, i follicoli; in fondo il *bulbo* dove le cellule si moltiplicano.', 'Hair *shafts* (dark rods) emerge from epithelial tubes, the follicles; at the bottom the *bulb* where cells multiply.'],
+    d: ['I *fusti* dei peli (bastoncelli scuri) escono da tubi di epitelio, i follicoli. Qui la cute è capovolta: la superficie, con l\'*epidermide* pigmentata, è in basso; il *bulbo*, dove il pelo nasce, è più in profondità, fuori dalla foto.', 'Hair *shafts* (dark rods) emerge from epithelial tubes, the follicles. Here the skin is upside down: the surface, with its pigmented *epidermis*, is at the bottom; the *bulb*, where hair is born, lies deeper, outside the photo.'],
     nu: ['La tricotomia pre-operatoria si fa solo se serve, con clipper e non con il rasoio: le microlesioni del rasoio aumentano le infezioni del sito chirurgico.', 'Preoperative hair removal only if needed, with clippers not razors: razor micro-cuts increase surgical site infections.'] },
   { k: 'sk_glands', g: 'sk', n: ['Ghiandole sudoripare eccrine e apocrine', 'Eccrine and apocrine sweat glands'], st: 'he', m: '100×',
     d: ['Le *eccrine* (a sinistra) sono gomitoli di tubuli piccoli, ovunque nel corpo: regolano la temperatura. Le *apocrine* (a destra) hanno lumi ampi, stanno in ascelle e inguine e sboccano nei follicoli.', '*Eccrine* glands (left) are coils of small tubules found all over: they regulate temperature. *Apocrine* glands (right) have wide lumens, sit in armpits and groin and open into follicles.'],
