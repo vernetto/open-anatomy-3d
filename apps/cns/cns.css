@@ -105,3 +105,5 @@ button:focus-visible,.stage:focus-visible,a:focus-visible{outline:3px solid var(
 body:has(#cap.show) #main.full{padding-bottom:86px}
 @media (min-width:2000px){.two.x{grid-template-columns:minmax(0,1fr) 540px}}
 @media (max-width:820px){.two.x>.c{height:56vh}body:has(#cap.show) #main.full{padding-bottom:150px}}
+@media (max-width:1000px){.lay{grid-template-columns:1fr!important}}
+@media (max-width:820px){.lay .list{max-height:210px;overflow-y:auto}}

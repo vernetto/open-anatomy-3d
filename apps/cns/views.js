@@ -283,10 +283,15 @@ APP.views.quiz = {
     if ($('zNext')) $('zNext').onclick = () => { Z.k++; Z.a = null; Z.o = shuf([0, 1, 2, 3]); render(); }; if ($('zEnd')) $('zEnd').onclick = () => { Z = null; render(); }; }
 };
 
+/* Manuale e casi: stessi del kit, con gli *asterischi* resi come evidenziazione */
+const stars = h => h.replace(/\*([^*<>]+?)\*/g, '<span class="hl">$1</span>');
+APP.views.manual = { html: () => stars(renderManual()), bind: bindManual };
+APP.views.cases = { html: () => stars(renderCases()), bind: bindCases };
+
 /* ---------- inizio ---------- */
 APP.views.home = {
   html() { const H = [['latb', X('Emisfero', 'Hemisphere')], ['cor', X('Sezione', 'Section')], ['bsa', X('Tronco', 'Brainstem')], ['cbp', X('Cervelletto', 'Cerebellum')], ['xs', X('Midollo', 'Cord')]];
-    const links = [['/skull/', ['Dentro il cranio', 'Inside the skull']], ['/nerves/', ['Nervi, midollo e riflessi', 'Nerves, spinal cord and reflexes']], ['/histology/', ['Istologia', 'Histology']], ['/imaging/', ['Diagnostica per immagini', 'Medical imaging']], ['/body/', ['Corpo in 3D, con l\'encefalo', '3D body, with the brain']]].filter(l => l[0] !== '/skull/' || window.HAS_SKULL);
+    const links = [['/cranium/', ['Dentro il cranio', 'Inside the skull']], ['/nerves/', ['Nervi, midollo e riflessi', 'Nerves, spinal cord and reflexes']], ['/histology/', ['Istologia', 'Histology']], ['/imaging/', ['Diagnostica per immagini', 'Medical imaging']], ['/body/', ['Corpo in 3D, con l\'encefalo', '3D body, with the brain']]];
     return `<div class="wrap"><div class="hero">${H.map(h => `<button data-hp="${h[0]}"><img src="img/${h[0]}.jpg" alt="${esc(t(PH[h[0]].t))}"><span>${h[1]}</span></button>`).join('')}</div></div>` + renderHome() +
     `<div class="wrap"><h3 style="margin-top:18px">${X('Per approfondire', 'Explore further')}</h3><p class="lnk">${links.map(l => `<a href="${l[0]}">${t(l[1])} →</a>`).join('')}</p>
     <details id="cred"><summary>${X('Autori e licenze delle immagini', 'Image authors and licences')} (${PHOTOS.length})</summary><p class="small muted">${X('Unica modifica: ridimensionamento e compressione. Puntini e colori sono sovrapposti dall\'app, non dentro il file.', 'Only change: resizing and compression. Dots and colours are overlaid by the app, not inside the file.')}</p><div class="cred">${PHOTOS.map(p => `<p><b>${esc(t(p.t))}</b><br><a href="${esc(CRED[p.k].p)}" target="_blank" rel="noopener">${esc(CRED[p.k].f)}</a><br>${creditHtml(p.k)}</p>`).join('')}</div></details></div>`; },

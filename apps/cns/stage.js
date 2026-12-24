@@ -26,7 +26,7 @@ class Stage{
   if(k!==this.k){this.k=k;this.z=1;this.cx=this.cy=.5;this.pan.classList.remove('soft');this.img.src='img/'+k+'.jpg'}
   this.img.alt=this.opt.blind?(IT()?'Foto della prova':'Exam photo'):t(p.t)+'. '+t(p.d);this.ratio=c.w/c.h;
   this.el.querySelector('.badge').textContent=t({photo:['Fotografia','Photograph'],micro:['Al microscopio','Micrograph'],scan:['TC / risonanza','CT / MRI'],draw:['Disegno','Drawing']}[p.type]);
-  this.fit();this.refresh();
+  this.pins.innerHTML='';this.fit();this.refresh();
  }
  refresh(){
   const p=PH[this.k],o=this.opt;if(!p)return;let h='';
