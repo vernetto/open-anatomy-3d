@@ -95,6 +95,17 @@ h3{font-size:1.02rem;margin:0 0 6px}
 table.credits{width:100%;border-collapse:collapse;font-size:.85rem}
 table.credits td{border-top:1px solid var(--line);padding:6px;vertical-align:top}
 table.credits img{width:90px;border-radius:6px}
+#vset{position:fixed;right:14px;top:56px;z-index:50;width:min(380px,calc(100vw - 28px));background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:14px 16px;box-shadow:0 12px 40px #000a;display:none}
+#vset.show{display:block}
+#vset h3{display:flex;align-items:center;gap:8px}
+#vset h3 button{margin-left:auto;padding:2px 9px}
+#vset label{display:block;font-size:.85rem;color:var(--mute);margin:12px 0 4px}
+#vset .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#vset input[type=range]{flex:1;accent-color:var(--acc)}
+#vset select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 8px}
+#vset .pre button{padding:3px 9px;font-size:.85rem}
+#vset .pre button.on{background:var(--acc);border-color:var(--acc);color:#1b0f16;font-weight:700}
+#vset .sw{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);font-size:.95rem;margin:0}
 kbd{background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.8rem}
 @media (max-width:980px){.player{grid-template-columns:1fr}.side{max-height:none}.trans{max-height:320px}.hero{grid-template-columns:1fr}}
 </style>
@@ -104,10 +115,11 @@ kbd{background:var(--card2);border:1px solid var(--line);border-radius:5px;paddi
   <div class="logo" onclick="go('#/')"><span style="font-size:1.4rem">🔬</span><h1 id="ttl"></h1></div>
   <span class="sp"></span>
   <span class="stat" id="stA"></span><span class="stat" id="stL"></span>
-  <button id="bVoice" onclick="toggleVoice()"></button>
+  <button id="bVoice" onclick="openVset()" title="Voce / Voice"></button>
   <button id="bLang" onclick="toggleLang()"></button>
 </div>
 <div id="main"></div>
+<div id="vset" role="dialog"></div>
 <script src="../histology/slides.js"></script>
 <script src="../histology/data.js"></script>
 <script src="lec-a.js"></script>
@@ -151,16 +163,18 @@ function updTop() {
   $('ttl').textContent = t(UI.title); document.title = IT() ? 'Istologia in aula – lezioni frontali con verifiche' : 'Histology class – narrated lectures with checks';
   $('stA').textContent = `✓ ${P_.n} ${t(UI.answers)} · ${P_.n ? Math.round(P_.ok * 100 / P_.n) : 0}% ${t(UI.right)}`;
   $('stL').textContent = `🎓 ${LECT.filter(passed).length}/${LECT.length} ${t(UI.lessons)}`;
-  $('bVoice').textContent = t(voiceOn ? UI.voiceOn : UI.voiceOff); $('bLang').textContent = IT() ? 'EN' : 'IT';
+  $('bVoice').textContent = t(voiceOn ? UI.voiceOn : UI.voiceOff) + ' · ' + fmtRate(rate) + ' ⚙️'; $('bLang').textContent = IT() ? 'EN' : 'IT';
 }
 function toggleLang() { lang = IT() ? 'en' : 'it'; try { localStorage.setItem('hclass-lang', lang); } catch (e) {} document.documentElement.lang = lang; updTop(); route(); }
 function toggleVoice() { voiceOn = !voiceOn; store.set('voice', voiceOn); updTop(); if (PL && PL.playing) playBeat(PL.i); }
 
 /* ================= voce ================= */
 const synth = window.speechSynthesis || null;
-let voiceOn = store.get('voice', true), rate = store.get('rate', 1), vGen = 0, vTimer = 0;
+let voiceOn = store.get('voice', true), rate = Math.min(2, Math.max(0.5, +store.get('rate', 1) || 1)), vGen = 0, vTimer = 0;
+const fmtRate = r => (Math.round(r * 100) / 100).toString().replace('.', IT() ? ',' : '.') + '×';
 function pickVoice() {
   if (!synth) return null;
+  const ch = store.get('vname-' + lang, ''); if (ch) { const v = synth.getVoices().find(x => x.name === ch); if (v) return v; }
   const vs = synth.getVoices().filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(lang)); if (!vs.length) return null;
   const pref = IT() ? ['Isabella', 'Elsa', 'Diego', 'Google italiano', 'Alice', 'Federica'] : ['Libby', 'Sonia', 'Ryan', 'Google UK English Female', 'Samantha', 'Aria', 'Jenny'];
   for (const p of pref) { const v = vs.find(x => x.name.includes(p) && /natural|online|google/i.test(x.name)); if (v) return v; }
@@ -216,7 +230,7 @@ let PL = null, onKey = null;
 function go(h) { if (location.hash === h) route(); else location.hash = h; }
 window.addEventListener('hashchange', route);
 window.addEventListener('resize', () => { if (PL) showBeat(PL.i, true); });
-document.addEventListener('keydown', e => { if (onKey && !e.ctrlKey && !e.metaKey && !e.altKey) onKey(e); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('vset').classList.remove('show'); if (e.target.closest && e.target.closest('#vset')) return; if (onKey && !e.ctrlKey && !e.metaKey && !e.altKey) onKey(e); });
 function route() {
   stopVoice(); PL = null; onKey = null;
   const p = (location.hash || '#/').slice(2).split('/'); $('main').scrollTop = 0;
@@ -269,7 +283,7 @@ function viewPlayer(l, pi, start) {
   <div class="player"><div><div class="stage" id="stage"><div id="stageIn"></div><div class="third" id="third">${t(UI.part)} ${pi + 1} · ${esc(t(p.t))}</div><div class="subs" id="subs"></div></div>
     <div class="ctrl"><button id="bPrev" title="←">⏮</button><button id="bPlay" class="pri" style="min-width:52px" title="${IT() ? 'spazio' : 'space'}">▶</button><button id="bNext" title="→">⏭</button>
       <div class="bar" id="bar">${beats.map(() => '<span></span>').join('')}</div><span class="small muted" id="cnt"></span>
-      <select id="rate" title="${IT() ? 'velocità' : 'speed'}">${[0.85, 1, 1.15, 1.3].map(r => `<option value="${r}" ${r === rate ? 'selected' : ''}>${r}×</option>`).join('')}</select>
+      <button id="bRate" onclick="openVset()" title="${IT() ? 'voce e velocità' : 'voice and speed'}">🎙️ ${fmtRate(rate)}</button>
       <button id="bCC" title="CC">CC</button></div>
     <div class="cred" id="cred"></div></div>
   <div class="side"><div class="card trans" id="trans"></div></div></div></div>`;
@@ -278,7 +292,6 @@ function viewPlayer(l, pi, start) {
   $('trans').onclick = e => { const x = e.target.closest('p[data-i]'); if (x) { PL.playing = true; playBeat(+x.dataset.i); } };
   $('bar').onclick = e => { const r = $('bar').getBoundingClientRect(); PL.playing = true; playBeat(Math.floor((e.clientX - r.left) / r.width * beats.length)); };
   $('bPlay').onclick = togglePlay; $('bPrev').onclick = () => { PL.playing = true; playBeat(Math.max(0, PL.i - 1)); }; $('bNext').onclick = () => { PL.playing = true; playBeat(Math.min(beats.length - 1, PL.i + 1)); };
-  $('rate').onchange = e => { rate = +e.target.value; store.set('rate', rate); if (PL.playing) playBeat(PL.i); };
   let cc = store.get('cc', true); const setCC = () => { $('subs').style.opacity = cc ? 1 : 0; $('bCC').classList.toggle('pri', cc); }; setCC();
   $('bCC').onclick = () => { cc = !cc; store.set('cc', cc); setCC(); };
   onKey = e => { if (e.key === ' ') { e.preventDefault(); togglePlay(); } else if (e.key === 'ArrowRight') $('bNext').click(); else if (e.key === 'ArrowLeft') $('bPrev').click(); };
@@ -429,7 +442,38 @@ function viewCredits() {
 }
 
 document.documentElement.lang = lang;
-if (synth) synth.onvoiceschanged = () => {};
+/* ================= pannello voce ================= */
+const langName = c => { try { return new Intl.DisplayNames([lang], { type: 'language' }).of(c); } catch (e) { return c; } };
+function restartVoice() { updTop(); if ($('bRate')) $('bRate').textContent = '🎙️ ' + fmtRate(rate); if (PL && PL.playing) playBeat(PL.i); }
+function openVset() { const p = $('vset'); if (p.classList.contains('show')) { p.classList.remove('show'); return; } renderVset(); p.classList.add('show'); }
+function renderVset() {
+  const p = $('vset'), all = synth ? synth.getVoices().slice() : [], cur = pickVoice(), chosen = store.get('vname-' + lang, '');
+  const mine = all.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(lang)), other = all.filter(v => !mine.includes(v));
+  const byName = (a, b) => (a.lang + a.name).localeCompare(b.lang + b.name);
+  const opt = v => `<option value="${esc(v.name)}" ${chosen === v.name ? 'selected' : ''}>${esc(v.name)} — ${esc(langName(v.lang))}${v.localService === false ? ' ☁️' : ''}</option>`;
+  const PRE = [0.75, 1, 1.25, 1.5, 1.75, 2];
+  p.innerHTML = `<h3>🎙️ ${IT() ? 'Voce narrante' : 'Narrator voice'}<button onclick="openVset()" aria-label="close">✕</button></h3>
+    <label class="sw"><input type="checkbox" id="vOn" ${voiceOn ? 'checked' : ''}> ${IT() ? 'Voce attiva (senza voce i sottotitoli avanzano a tempo)' : 'Voice on (without voice subtitles advance on a timer)'}</label>
+    <label>${IT() ? 'Velocità' : 'Speed'}: <b id="vRv" style="color:var(--ink)">${fmtRate(rate)}</b></label>
+    <div class="row"><span class="small muted">0,5×</span><input type="range" id="vRate" min="0.5" max="2" step="0.05" value="${rate}"><span class="small muted">2×</span></div>
+    <div class="row pre" style="margin-top:6px">${PRE.map(r => `<button data-r="${r}" class="${Math.abs(r - rate) < .001 ? 'on' : ''}">${fmtRate(r)}</button>`).join('')}</div>
+    <label>${IT() ? 'Voce' : 'Voice'} (${all.length} ${IT() ? 'disponibili' : 'available'})</label>
+    ${all.length ? `<select id="vName"><option value="">${IT() ? 'Automatica' : 'Automatic'}${cur && !chosen ? ' — ' + esc(cur.name) : ''}</option>
+      ${mine.length ? `<optgroup label="${esc(langName(lang))}">${mine.sort(byName).map(opt).join('')}</optgroup>` : ''}
+      ${other.length ? `<optgroup label="${IT() ? 'Altre lingue' : 'Other languages'}">${other.sort(byName).map(opt).join('')}</optgroup>` : ''}</select>`
+      : `<p class="small muted">${IT() ? 'Questo browser non offre voci di sintesi.' : 'This browser offers no speech voices.'}</p>`}
+    <div class="row" style="margin-top:12px"><button id="vTest">▶ ${IT() ? 'Prova la voce' : 'Test the voice'}</button><span class="small muted">${IT() ? 'Le voci ☁️ sono online. La scelta vale per la lingua attuale.' : '☁️ voices are online. The choice applies to the current language.'}</span></div>`;
+  const setRate = r => { rate = Math.min(2, Math.max(0.5, Math.round(r * 100) / 100)); store.set('rate', rate); $('vRv').textContent = fmtRate(rate); $('vRate').value = rate;
+    p.querySelectorAll('.pre button').forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.r - rate) < .001)); };
+  $('vOn').onchange = e => { voiceOn = e.target.checked; store.set('voice', voiceOn); restartVoice(); };
+  $('vRate').oninput = e => setRate(+e.target.value); $('vRate').onchange = () => restartVoice();
+  p.querySelectorAll('.pre button').forEach(b => b.onclick = () => { setRate(+b.dataset.r); restartVoice(); });
+  if ($('vName')) $('vName').onchange = e => { store.set('vname-' + lang, e.target.value); restartVoice(); };
+  $('vTest').onclick = () => { if (PL) { PL.playing = false; updCtrl(); } const on = voiceOn; voiceOn = true;
+    speak(IT() ? 'Ecco come suona questa voce, alla velocità scelta. Le cellule caliciformi producono muco.' : 'This is how this voice sounds, at the chosen speed. Goblet cells produce mucus.'); voiceOn = on; };
+}
+document.addEventListener('click', e => { const p = $('vset'); if (p.classList.contains('show') && !p.contains(e.target) && !e.target.closest('#bVoice,#bRate')) p.classList.remove('show'); });
+if (synth) synth.onvoiceschanged = () => { if ($('vset').classList.contains('show')) renderVset(); };
 route();
 </script>
 </body>

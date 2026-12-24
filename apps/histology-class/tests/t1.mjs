@@ -33,6 +33,20 @@ export default async ({ open, ev, shot, sleep, errors }) => {
   await ev(`document.querySelector('#trans p[data-i="2"]').click()`); await sleep(2600);
   ok(await ev(`document.querySelectorAll('#stage .mk').length`) > 0, 'etichetta evidenziata sulla foto');
   await shot('hclass-player', false);
+  // pannello voce
+  await ev(`document.getElementById('bRate').click()`); await sleep(300);
+  ok(await ev(`document.getElementById('vset').classList.contains('show')`), 'pannello voce aperto dal lettore');
+  await ev(`document.querySelector('#vset .pre button[data-r="2"]').click()`); await sleep(200);
+  ok(await ev(`rate === 2 && localStorage.getItem('hclass-rate') === '2' && /2×/.test(document.getElementById('bRate').textContent)`), 'velocità 2× applicata e salvata');
+  ok(await ev(`document.getElementById('vRate').max === '2' && document.getElementById('vRate').min === '0.5'`), 'cursore velocità 0,5–2×');
+  console.log('     voci nel browser di test:', await ev(`speechSynthesis.getVoices().length`), '· menu:', await ev(`!!document.getElementById('vName')`));
+  await ev(`speechSynthesis.getVoices = () => [{name:'Microsoft Isabella Online (Natural)',lang:'it-IT',localService:false},{name:'Google italiano',lang:'it-IT',localService:false},{name:'Microsoft Elsa',lang:'it-IT',localService:true},{name:'Google UK English Female',lang:'en-GB',localService:false},{name:'Microsoft Katja',lang:'de-DE',localService:true}]; renderVset()`); await sleep(200);
+  ok(await ev(`document.querySelectorAll('#vName option').length === 6 && document.querySelectorAll('#vName optgroup').length === 2`), 'menu con tutte le voci, prima quelle della lingua');
+  await ev(`const s=document.getElementById('vName'); s.value='Microsoft Katja'; s.dispatchEvent(new Event('change'))`);
+  ok(await ev(`pickVoice().name === 'Microsoft Katja' && JSON.parse(localStorage.getItem('hclass-vname-it')) === 'Microsoft Katja'`), 'voce scelta liberamente (anche di altra lingua) e salvata');
+  await shot('hclass-voice', false);
+  await ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`); await sleep(100);
+  ok(!(await ev(`document.getElementById('vset').classList.contains('show')`)), 'Esc chiude il pannello');
   await ev(`go('#/l/l1/p/1')`); await sleep(1200); await shot('hclass-board', false);
   // verifica di una parte: rispondo sempre alla prima opzione
   await ev(`go('#/l/l5/q/2')`); await sleep(500);
