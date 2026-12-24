@@ -34,5 +34,5 @@ const FINDS = {
   'l10-2': [['li_liver', 'cv', .385, .28, .07], ['pa_islet2', 'islet', .45, .45, .25]],
   'l11-0': [['ki_cortex', 'glom', .42, .43, .14], ['ki_corpuscle', 'glom', .5, .42, .19]],
   'l11-1': [['ki_medulla', 'tubule', .457, .574, .06]],
-  'l11-2': [['th_thyroid', 'colloid', .21, .49, .08], ['pa_islet', 'septum', .77, .48, .05]]
+  'l11-2': [['th_thyroid', 'colloid', .21, .49, .08], ['pa_islet', 'septum', .81, .47, .05]]
 };

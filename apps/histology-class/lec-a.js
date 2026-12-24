@@ -151,7 +151,7 @@ LECT.push(L('l3', '🕸️', ['I tessuti connettivi', 'Connective tissues'], ['C
       ['È il tessuto del *derma*: resiste alle trazioni da qualsiasi lato. Per questo la cute è così robusta.', 'It is the tissue of the *dermis*: it resists pulling from any side. That is why skin is so tough.', 'fibro']]),
     S('ct_dense_reg', [
       ['Nel *connettivo denso regolare* le fibre corrono tutte parallele, con file di fibroblasti schiacciati tra loro.', 'In *dense regular* connective tissue the fibres all run parallel, with rows of flattened fibroblasts between them.', 'coll'],
-      ['È il tessuto di *tendini e legamenti*: fortissimi in una direzione. Ma hanno pochi vasi, e per questo guariscono lentamente.', 'It is the tissue of *tendons and ligaments*: very strong in one direction. But they have few vessels, so they heal slowly.', 'fibro']]),
+      ['È il tessuto di *tendini e legamenti*: fortissimi in una direzione. Ma hanno pochi vasi, e per questo guariscono lentamente.', 'It is the tissue of *tendons and ligaments*: very strong in one direction. But they have few vessels, so they heal slowly.', 'coll']]),
     S('ct_reticular', [
       ['Il *connettivo reticolare* forma l\'impalcatura di linfonodi, milza e midollo osseo, dove le cellule devono muoversi liberamente.', '*Reticular* connective tissue forms the framework of lymph nodes, spleen and bone marrow, where cells must move freely.', 'retic']])
   ], [

@@ -84,6 +84,47 @@
 .credlist{font-size:.8rem;columns:2 320px;column-gap:24px}
 .credlist p{margin:0 0 6px;break-inside:avoid}
 @media (max-width:700px){#main .grid[style*="1.6fr"]{grid-template-columns:1fr!important}}
+.big{font-size:1.15rem;line-height:1.4}.huge{font-size:2.4rem;line-height:1.2}.ctr{text-align:center}
+h3.big{font-size:1.2rem;margin:4px 0 12px}
+#tabs [data-tab=room]{display:none}
+button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.hm .sec{margin:26px 0 10px;font-size:1.1rem}
+.hero,.rmh{border-radius:18px;background-size:cover;background-position:center;overflow:hidden;border:1px solid var(--line)}
+.hero>div{padding:44px 28px 30px;background:linear-gradient(90deg,#0b1115f2 0%,#0b1115cc 45%,#0b111522 100%);min-height:240px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hero h2{font-size:1.7rem;line-height:1.2;max-width:20em;margin:0 0 8px}.hero p{max-width:32em;font-size:1.08rem;margin:0 0 16px}
+.warm,.today{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin-top:14px}
+.today{margin:0}.today img{width:min(42%,380px);aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.rc{padding:0 0 10px;overflow:hidden;text-align:left;display:flex;flex-direction:column;border-radius:14px;transition:transform .15s}
+.rc:hover{transform:translateY(-3px)}.rc img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.rc b{padding:8px 10px 4px;font-size:.92rem;flex:1}.rc.nx{border:2px solid var(--acc2)}.rc.ok{border-color:var(--ok)}
+.dots{display:flex;gap:5px;align-items:center;padding:0 10px;min-height:20px}.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--mute)}.dots i.dn{background:var(--ok);border-color:var(--ok)}
+.prac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.prac button{text-align:left}
+summary{cursor:pointer}
+.rm{max-width:900px}.rmh>div{padding:14px 18px;background:linear-gradient(90deg,#0b1115ee,#0b111566);display:flex;gap:14px;align-items:center;flex-wrap:wrap}.rmh h2{margin:0;flex:1}
+.steps{display:flex;gap:6px;margin:12px 0}.steps button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;min-width:0}.steps b{font-size:.78rem;font-weight:600}
+.steps .cur{border-color:var(--acc2);background:#2b2a1d}.steps .dn span{color:var(--ok)}
+.opt.mine{border-color:var(--acc2);background:#2b2a1d;opacity:1}
+.hst{position:relative;margin:0 auto;border-radius:12px;overflow:hidden;background:#000}.hst.on{cursor:crosshair}.hst img{width:100%;height:100%;display:block}
+.hring,.hdot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.hring{width:44px;height:44px;border:3px solid var(--acc2);box-shadow:0 0 0 2px #000a,inset 0 0 0 2px #000a}
+.hring span{position:absolute;left:46px;top:6px;white-space:nowrap;background:#0b1115e6;padding:1px 8px;border-radius:7px;font-size:.82rem}.hring span.lf{left:auto;right:46px}
+.hdot{width:16px;height:16px;background:var(--blue);border:2px solid #fff}
+textarea{width:100%;background:var(--card2);color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.rev{border-left:4px solid var(--acc2)}.rev .ans{font-size:1.08rem;margin:6px 0}
+.ideas label{display:flex;gap:10px;align-items:flex-start;padding:7px 0}.ideas input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--ok)}
+.keep{background:#251f33;border:1px solid var(--pur);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:1.08rem}
+.twg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.twg button{padding:6px;display:flex;flex-direction:column;gap:6px}.twg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.look{border:1px solid var(--acc2);border-radius:12px;padding:12px 14px}.look h5{margin:0;color:var(--acc2);font-size:.85rem}.look p{margin:6px 0 10px}
+.lookq{color:var(--acc2);margin:0 0 8px}
+.qimg.full{max-height:none;width:100%;cursor:zoom-out}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}.party i{position:absolute;top:-40px;border-radius:50%;opacity:.85;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) scale(.7);opacity:0}}
+@media (max-width:900px){.map{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){#main{padding:12px 10px 90px}#top{padding:8px 10px}#tabs{order:9;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}#tabs button{flex:0 0 auto}#ttl{white-space:normal;font-size:.95rem}
+.map,.prac{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero>div{padding:22px 16px;background:#0b1115c9}.hero h2{font-size:1.35rem}.today{flex-direction:column;align-items:stretch}.today img{width:100%}.steps b{font-size:.66rem}.twg{gap:7px}.g2{grid-template-columns:minmax(0,1fr)}
+.rmh h2{flex:1 0 100%;order:-1;font-size:1.15rem}.alay .slist{order:3}.alay>*{min-width:0}#cmpSel{max-width:100%}#main .lay{grid-template-columns:minmax(0,1fr)!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -94,6 +135,7 @@
 <script src="data.js"></script>
 <script src="slides.js"></script>
 <script src="teach.js"></script>
+<script src="rooms.js"></script>
 <script>
 const urlLang = new URLSearchParams(location.search).get('lang');
 if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('histology-lang', urlLang); } catch (e) {}
@@ -112,27 +154,18 @@ const pinsOf = k => PINS[k] || [];
 const NPINS = Object.values(PINS).reduce((s, a) => s + a.length, 0);
 
 const S = { sl: 'ep_cub', grp: 'ep', pin: null, z: 1, cx: .5, cy: .5, lbl: 1, mode: 'explore', task: null, mk: null, fmsg: null, cmp: '', creds: 0,
-  lay: 'simple', shape: 'squam', ker: 0, inj: 'id', fat: 15, nlen: 8, ang: 90, ph: 0 };
+  lay: 'simple', shape: 'squam', ker: 0, inj: 'id', fat: 15, nlen: 8, ang: 90, ph: 0, open: null, lookOn: 1 };
 function setSlide(k) { if (!SL[k]) return; S.sl = k; S.grp = SL[k].g; S.pin = null; S.z = 1; S.cx = .5; S.cy = .5; S.mode = 'explore'; S.task = null; S.mk = null; S.fmsg = null; }
 const md = s => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
 
 const APP = {
   key: 'histology', icon: '🔬', title: ['Istologia per infermieri', 'Histology for nurses'],
-  tabs: { atlas: ['Atlante', 'Atlas'], id: ['Riconosci il tessuto', 'Identify the tissue'], epi: ['Classifica gli epiteli', 'Classify epithelia'], blood: ['Formula leucocitaria', 'Differential count'], skin: ['Cute e iniezioni', 'Skin and injections'] },
-  order: ['atlas', 'id', 'epi', 'blood', 'skin'],
-  intro: [`I quattro tessuti del corpo — epiteliale, connettivo, muscolare e nervoso — e gli organi che costruiscono, visti su ${SLIDES.length} micrografie vere con licenza libera e ${NPINS} strutture indicate. Un microscopio virtuale con zoom e spostamento, l'esercizio «trova la struttura», il gioco del riconoscimento, la classificazione degli epiteli, la formula leucocitaria sullo striscio e gli strati della cute per le iniezioni. Undici lezioni con voce narrante, casi clinici, un quiz lungo con spiegazioni e un manuale: sempre con un occhio a quello che serve in reparto.`,
-    `The body's four tissues — epithelial, connective, muscle and nervous — and the organs they build, seen on ${SLIDES.length} real, freely licensed micrographs with ${NPINS} labelled structures. A virtual microscope with zoom and pan, a "find the structure" exercise, an identification game, epithelium classification, a differential count on a blood smear and the skin layers for injections. Eleven voice-narrated lessons, clinical cases, a long quiz with explanations and a manual: always with an eye on what matters on the ward.`],
-  cards: [['atlas', [`${SLIDES.length} micrografie vere, microscopio virtuale, ${NPINS} strutture e l'esercizio «trova la struttura»`, `${SLIDES.length} real micrographs, a virtual microscope, ${NPINS} structures and "find the structure"`]],
-    ['id', ['Un vetrino senza nome: che tessuto o organo è?', 'An unnamed slide: which tissue or organ is it?']],
-    ['epi', ['Strati e forma: costruisci un epitelio e scopri dove si trova', 'Layers and shape: build an epithelium and see where it lives']],
-    ['blood', ['Classifica i globuli bianchi di uno striscio e interpreta la formula', 'Classify the white cells of a smear and interpret the count']],
-    ['skin', ['Intradermica, sottocutanea, intramuscolare: dove arriva l\'ago; guarigione delle ferite', 'Intradermal, subcutaneous, intramuscular: where the needle ends; wound healing']],
-    ['cases', ['Biopsia, neutropenia febbrile, iniezioni, ferite, Barrett, celiachia, intubazione', 'Biopsy, febrile neutropenia, injections, wounds, Barrett\'s, coeliac disease, intubation']],
-    ['quiz', [`${QUIZ.length} domande con spiegazione, molte su immagini vere`, `${QUIZ.length} questions with explanations, many on real images`]], ['manual', [`Manuale di formazione in ${MANUAL.length} capitoli`, `Training manual in ${MANUAL.length} chapters`]]],
+  tabs: { atlas: ['Atlante', 'Atlas'], room: ['Stanza', 'Room'], id: ['Riconosci il tessuto', 'Identify the tissue'], twins: ['Sosia', 'Look-alikes'], epi: ['Classifica gli epiteli', 'Classify epithelia'], blood: ['Formula leucocitaria', 'Differential count'], skin: ['Cute e iniezioni', 'Skin and injections'] },
+  order: ['atlas', 'room', 'id', 'twins', 'epi', 'blood', 'skin'],
   foot: ['Micrografie da Wikimedia Commons con licenza libera (CC0, pubblico dominio, CC BY, CC BY-SA): autori e licenze nella scheda di ogni immagine e nell\'elenco dei crediti dell\'Atlante. Le etichette sono posizionate a scopo didattico e possono essere approssimative; casi inventati. Non sostituisce i protocolli del tuo servizio.',
     'Micrographs from Wikimedia Commons under free licences (CC0, public domain, CC BY, CC BY-SA): authors and licences on each image card and in the Atlas credits list. Labels are placed for teaching and may be approximate; invented cases. It does not replace your department\'s protocols.'],
   action(k, v) {
-    if (k === 'sl') setSlide(v);
+    if (k === 'sl') { setSlide(v); S.open = v; }
     else if (k === 'pin') { S.pin = v || null; S.lbl = 1; if (v) { const p = pinsOf(S.sl).find(q => q[0] === v); if (p && S.z > 1) { S.cx = p[1]; S.cy = p[2]; clampView(); } } }
     else if (k === 'z') { S.z = +v; const p = S.pin && pinsOf(S.sl).find(q => q[0] === S.pin); if (p) { S.cx = p[1]; S.cy = p[2]; } clampView(); }
     else if (k === 'grp') S.grp = v;
@@ -146,6 +179,8 @@ const APP = {
 };
 
 /* ================================================================ ATLANTE */
+/* «guarda prima, poi leggi»: la scheda si apre dopo aver osservato; lezioni e casi la mostrano subito */
+const lookWait = () => S.lookOn && S.mode !== 'find' && !S.pin && !L.on && S.open !== S.sl && !PX.look[S.sl];
 function clampView() { const h = .5 / S.z; S.cx = clamp(S.cx, h, 1 - h); S.cy = clamp(S.cy, h, 1 - h); }
 const OBJ = [[1, '4×'], [2, '10×'], [4, '40×']];
 function atlasHTML() {
@@ -153,10 +188,12 @@ function atlasHTML() {
   const objName = OBJ.slice().reverse().find(o => S.z >= o[0] - .01)[1];
   const legend = ps.length ? `<h3 style="margin-top:12px">${IT() ? 'Strutture' : 'Structures'}</h3><div class="legendp">${ps.map(p => p[0]).filter((c, i, a) => a.indexOf(c) === i).map(c => `<button data-pn="${c}" class="${S.pin === c ? 'on' : ''}"><b></b>${esc(pinName(S.sl, c))}</button>`).join('')}</div>` : '';
   const findBox = S.mode === 'find' && S.task ? `<div class="task">🎯 ${IT() ? 'Clicca su' : 'Click on'}: <b>${esc(pinName(S.sl, S.task))}</b></div>${S.fmsg ? `<div class="msg ${S.fmsg[0]}">${S.fmsg[1]}</div>` : ''}` : '';
+  const wait = lookWait(), body = wait ? `<div class="look"><h5>👁 ${IT() ? 'Prima guarda' : 'Look first'}</h5><p class="big">${esc(t(LOOK[S.sl]))}</p><p class="small muted">${IT() ? 'Ingrandisci, spostati, datti una risposta. Poi confrontala con la scheda.' : 'Zoom, move around, give yourself an answer. Then compare it with the card.'}</p><button class="pri big" id="lkGo">${IT() ? 'Ho la mia risposta: leggi la scheda' : 'I have my answer: read the card'} →</button></div>`
+    : `${LOOK[S.sl] && S.mode !== 'find' ? `<div class="lookq small">👁 ${esc(t(LOOK[S.sl]))}</div>` : ''}<div class="md">${md(t(s.d))}</div>${s.nu ? `<div class="nurse"><h5>🩺 ${IT() ? 'In reparto' : 'On the ward'}</h5>${md(t(s.nu))}</div>` : ''}${legend}`;
   return `<div class="wrap" style="max-width:1400px"><div class="alay">
     <div class="card slist"><div class="gchips">${GROUPS.map(g => `<button class="${g.id === S.grp ? 'on' : ''}" data-grp="${g.id}">${g.ic} ${esc(t(g.n))}</button>`).join('')}</div>
       <div class="lst">${list.map(x => `<button class="it ${x.k === S.sl ? 'on' : ''}" data-sl="${x.k}"><img src="${TH(x.k)}" alt="" loading="lazy">${esc(t(x.n))}</button>`).join('')}</div></div>
-    <div><div class="stage ${S.mode === 'find' ? 'find' : ''}" id="stage" style="aspect-ratio:${cr.w}/${cr.h}"><img class="main" id="mimg" src="${IMG(S.sl)}" alt="${esc(t(s.n))}"><div id="pins"></div><div class="mini" id="mini" style="display:${S.z > 1 ? 'block' : 'none'}"><img src="${TH(S.sl)}" alt=""><b id="miniB"></b></div></div>
+    <div>${findBox}<div class="stage ${S.mode === 'find' ? 'find' : ''}" id="stage" style="aspect-ratio:${cr.w}/${cr.h}"><img class="main" id="mimg" src="${IMG(S.sl)}" alt="${esc(t(s.n))}"><div id="pins"></div><div class="mini" id="mini" style="display:${S.z > 1 ? 'block' : 'none'}"><img src="${TH(S.sl)}" alt=""><b id="miniB"></b></div></div>
       <div class="zbar"><span class="objn" id="objn">${objName}</span>${OBJ.map(o => `<button data-z="${o[0]}" class="${Math.abs(S.z - o[0]) < .01 ? 'on' : ''}">${IT() ? 'Obiettivo' : 'Objective'} ${o[1]}</button>`).join('')}
         <button id="zm" aria-label="zoom -">−</button><button id="zp" aria-label="zoom +">+</button><span class="sp"></span>
         <button id="tLbl">${S.lbl ? (IT() ? '🏷 Nascondi etichette' : '🏷 Hide labels') : (IT() ? '🏷 Mostra etichette' : '🏷 Show labels')}</button>
@@ -166,8 +203,8 @@ function atlasHTML() {
       <div class="row" style="margin-top:10px"><label class="small muted">${IT() ? 'Confronta con' : 'Compare with'}:</label><select id="cmpSel"><option value="">—</option>${GROUPS.map(g => `<optgroup label="${esc(t(g.n))}">${SLIDES.filter(x => x.g === g.id && x.k !== S.sl).map(x => `<option value="${x.k}" ${S.cmp === x.k ? 'selected' : ''}>${esc(t(x.n))}</option>`).join('')}</optgroup>`).join('')}</select></div>
       ${S.cmp && SL[S.cmp] ? `<div class="cmp2"><figure><img src="${IMG(S.sl)}" alt=""><figcaption>${esc(t(s.n))}</figcaption></figure><figure><img src="${IMG(S.cmp)}" alt="" data-open="${S.cmp}" style="cursor:pointer"><figcaption>${esc(t(SL[S.cmp].n))} · ${esc(t(ST[SL[S.cmp].st]))}</figcaption></figure></div>` : ''}
     </div>
-    <div class="card info">${findBox}<h2>${esc(t(s.n))}</h2><div class="meta">${esc(t(ST[s.st]))} · ${IT() ? 'ingrandimento originale circa' : 'original magnification about'} ${s.m}</div>
-      <div class="md">${md(t(s.d))}</div>${s.nu ? `<div class="nurse"><h5>🩺 ${IT() ? 'In reparto' : 'On the ward'}</h5>${md(t(s.nu))}</div>` : ''}${legend}
+    <div class="card info"><h2>${esc(t(s.n))}</h2><div class="meta">${esc(t(ST[s.st]))} · ${IT() ? 'ingrandimento originale circa' : 'original magnification about'} ${s.m}</div>
+      ${body}
       <div class="cred">📷 «${esc(cr.t)}» — ${esc(cr.a)} · ${esc(cr.l)} · <a href="${cr.u}" target="_blank" rel="noopener">Wikimedia Commons</a></div>
       <button style="margin-top:10px" id="credAll">${IT() ? 'Crediti di tutte le immagini' : 'Credits for all images'}</button></div>
   </div>${S.creds ? creditsHTML() : ''}</div>`;
@@ -181,7 +218,7 @@ function placeView() {
   img.style.transform = `translate(${(.5 - S.cx * S.z) * 100}%,${(.5 - S.cy * S.z) * 100}%) scale(${S.z})`;
   const pe = $('pins'); const ps = pinsOf(S.sl);
   let h = '';
-  if (S.lbl && S.mode !== 'find') ps.forEach(([c, x, y]) => {
+  if (S.lbl && S.mode !== 'find' && !lookWait()) ps.forEach(([c, x, y]) => {
     const sx = (x - S.cx) * S.z + .5, sy = (y - S.cy) * S.z + .5; if (sx < -.02 || sx > 1.02 || sy < -.02 || sy > 1.02) return;
     h += `<div class="pin ${S.pin === c ? 'on' : ''} ${sx > .62 ? 'r' : ''}" style="left:${sx * 100}%;top:${sy * 100}%" data-pc="${c}"><i></i>${!S.pin || S.pin === c ? `<span>${esc(pinName(S.sl, c))}</span>` : ''}</div>`; });
   if (S.mk) { const sx = (S.mk[0] - S.cx) * S.z + .5, sy = (S.mk[1] - S.cy) * S.z + .5; h += `<div class="mark ${S.mk[2]}" style="left:${sx * 100}%;top:${sy * 100}%"></div>`; }
@@ -203,6 +240,7 @@ function atlasBind() {
   document.querySelectorAll('[data-sl]').forEach(b => b.onclick = () => { setSlide(b.dataset.sl); render(); });
   document.querySelectorAll('[data-pn]').forEach(b => b.onclick = () => { APP.action('pin', S.pin === b.dataset.pn ? '' : b.dataset.pn); placeView(); document.querySelectorAll('[data-pn]').forEach(x => x.classList.toggle('on', x.dataset.pn === S.pin)); say(pinName(S.sl, b.dataset.pn)); });
   document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { S.z = +b.dataset.z; placeView(); });
+  if ($('lkGo')) $('lkGo').onclick = () => { PX.look[S.sl] = 1; savePX('look'); render(); };
   $('zp').onclick = () => zoomAt(S.z * 1.5, .5, .5); $('zm').onclick = () => zoomAt(S.z / 1.5, .5, .5);
   $('tLbl').onclick = () => { S.lbl = S.lbl ? 0 : 1; render(); };
   const tf = $('tFind'); if (tf) tf.onclick = () => { if (S.mode === 'find') { S.mode = 'explore'; S.task = null; S.mk = null; S.fmsg = null; } else { S.mode = 'find'; S.pin = null; newTask(); say((IT() ? 'Clicca su: ' : 'Click on: ') + pinName(S.sl, S.task)); } render(); };
@@ -227,15 +265,17 @@ function atlasBind() {
   placeView();
 }
 function stageClick(p) {
-  if (S.mode !== 'find' || !S.task) return;
+  if (S.mode !== 'find' || !S.task || S.fmsg) return;
   const ix = (p[0] - .5) / S.z + S.cx, iy = (p[1] - .5) / S.z + S.cy, cr = CREDITS[S.sl];
-  const m = Math.min(cr.w, cr.h), hit = pinsOf(S.sl).filter(q => q[0] === S.task).some(q => Math.hypot((q[1] - ix) * cr.w, (q[2] - iy) * cr.h) / m < 0.12);
+  const m = Math.min(cr.w, cr.h), hit = pinsOf(S.sl).filter(q => q[0] === S.task).some(q => Math.hypot((q[1] - ix) * cr.w, (q[2] - iy) * cr.h) / m < 0.12) || hitPin(S.sl, S.task, ix, iy, 0);
   S.mk = [ix, iy, hit ? 'ok' : 'no'];
-  if (hit) { const sc = store.get('found', 0) + 1; store.set('found', sc); S.fmsg = ['ok', (IT() ? '✓ Giusto! ' : '✓ Right! ') + `<button id="fNext">${IT() ? 'Un\'altra →' : 'Another →'}</button>`, 1]; }
-  else S.fmsg = ['no', (IT() ? '✗ Non è qui. Riprova, oppure ' : '✗ Not here. Try again, or ') + `<button id="fShow">${IT() ? 'mostrami dov\'è' : 'show me where'}</button>`, 0];
+  const win = () => store.set('found', store.get('found', 0) + 1), next = `<button class="pri" id="fNext">${IT() ? 'Un\'altra' : 'Another'} →</button>`;
+  chime(hit ? 'ok' : 'soft'); if (hit) win();
+  S.fmsg = hit ? ['ok', `✨ ${IT() ? 'Proprio lì!' : 'Exactly there!'} ${next}`, 1]
+    : ['no', `${IT() ? 'Qui accanto al segno ce n\'è una di sicuro. Dove hai toccato vedi la stessa struttura?' : 'The label shows one for certain. Do you see the same structure where you tapped?'}<div class="row" style="margin-top:6px"><button id="fSame">${IT() ? 'Sì, è la stessa' : 'Yes, the same'}</button><button class="pri" id="fNext">${IT() ? 'No, ma ora la riconosco' : 'No, but now I can see it'} →</button></div>`, 1];
   render();
-  const n = $('fNext'); if (n) n.onclick = () => { newTask(); render(); say((IT() ? 'Clicca su: ' : 'Click on: ') + pinName(S.sl, S.task)); };
-  const sh = $('fShow'); if (sh) sh.onclick = () => { S.fmsg = ['no', `${IT() ? 'Eccola.' : 'Here it is.'} <button id="fNext2">${IT() ? 'Un\'altra →' : 'Another →'}</button>`, 1]; S.mk = null; render(); const n2 = $('fNext2'); if (n2) n2.onclick = () => { newTask(); render(); }; };
+  const again = () => { newTask(); render(); say((IT() ? 'Clicca su: ' : 'Click on: ') + pinName(S.sl, S.task)); };
+  $('fNext').onclick = again; if ($('fSame')) $('fSame').onclick = () => { win(); chime('ok'); again(); };
 }
 APP.views.atlas = { html: atlasHTML, bind: atlasBind };
 window.addEventListener('resize', () => { if (tab === 'atlas') placeView(); });
@@ -485,27 +525,11 @@ function skinBind() {
 APP.views.skin = { html: skinHTML, bind: skinBind };
 
 /* ================================================================ QUIZ con immagine e spiegazione */
-let qz2 = null;
-function quizHTML() {
-  const best = store.get('quizBest', null);
-  if (!qz2) return `<div class="wrap"><div class="card" style="max-width:780px"><h2>Quiz</h2><p>${QUIZ.length} ${IT() ? 'domande in ordine casuale, ognuna con la spiegazione; ' : 'questions in random order, each with an explanation; '}${QUIZ.filter(q => q.img).length} ${IT() ? 'su micrografie vere.' : 'on real micrographs.'} ${best != null ? `${IT() ? 'Miglior risultato' : 'Best score'}: <b>${best}/${QUIZ.length}</b>` : ''}</p><button class="pri big" id="qStart">${IT() ? 'Inizia il quiz' : 'Start the quiz'}</button></div></div>`;
-  if (qz2.k >= qz2.order.length) { store.set('quizBest', Math.max(best || 0, qz2.score));
-    return `<div class="wrap"><div class="card"><h2>${IT() ? 'Risultato' : 'Result'}: ${qz2.score}/${QUIZ.length}</h2>${qz2.wrong.length ? `<h3>${IT() ? 'Da rivedere' : 'To review'}</h3><ul>${qz2.wrong.map(i => `<li style="margin-bottom:6px">${esc(t(QUIZ[i].q))} <b>${esc(t(QUIZ[i].o[QUIZ[i].c]))}</b><br><span class="small muted">${md(t(QUIZ[i].f))}</span></li>`).join('')}</ul>` : `<p>${IT() ? 'Tutto giusto!' : 'All correct!'}</p>`}<button class="pri" id="qStart">${IT() ? 'Ricomincia' : 'Again'}</button></div></div>`; }
-  const q = QUIZ[qz2.order[qz2.k]];
-  return `<div class="wrap"><div class="card" style="max-width:780px"><div class="row" style="justify-content:space-between"><span class="muted">${qz2.k + 1}/${QUIZ.length}</span><span class="pill">${qz2.score} ✓</span></div>
-    <div class="prog" style="margin:8px 0 12px"><i style="width:${qz2.k / QUIZ.length * 100}%"></i></div><h3>${esc(t(q.q))}</h3>${q.img ? `<img class="qimg" src="${IMG(q.img)}" alt="" data-zoom="${q.img}">` : ''}
-    ${q.o.map((o, j) => `<button class="opt ${qz2.a != null ? (j === q.c ? 'good' : j === qz2.a ? 'bad' : '') : ''}" data-qo="${j}">${esc(t(o))}</button>`).join('')}
-    ${qz2.a != null ? `<div class="fb">${qz2.a === q.c ? '✓ ' : '✗ '}${md(t(q.f))}</div><div class="row" style="margin-top:10px"><button class="pri" id="qNext">${IT() ? 'Avanti →' : 'Next →'}</button>${q.img ? `<button data-open="${q.img}">${IT() ? 'Apri nell\'atlante' : 'Open in atlas'}</button>` : ''}</div>` : ''}</div></div>`;
-}
-function quizBind() {
-  const s = $('qStart'); if (s) s.onclick = () => { qz2 = { order: QUIZ.map((_, i) => i).sort(() => Math.random() - .5), k: 0, a: null, score: 0, wrong: [] }; render(); };
-  document.querySelectorAll('[data-qo]').forEach(b => b.onclick = () => { if (qz2.a != null) return; qz2.a = +b.dataset.qo; const i = qz2.order[qz2.k]; if (qz2.a === QUIZ[i].c) qz2.score++; else qz2.wrong.push(i); render(); });
-  const n = $('qNext'); if (n) n.onclick = () => { qz2.k++; qz2.a = null; render(); };
-  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { setSlide(b.dataset.open); go('atlas'); });
-}
-APP.views.quiz = { html: quizHTML, bind: quizBind };
+/* il quiz a giri è in percorso.js */
+let qz2 = null, quizHTML, quizBind;
 </script>
 <script src="kit.js"></script>
+<script src="percorso.js"></script>
 <script>startApp();</script>
 </body>
 </html>
