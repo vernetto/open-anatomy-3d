@@ -33,7 +33,7 @@ window.Care = (() => {
 .cx-ok{border-left:4px solid var(--ok);background:#16291f;padding:9px 12px;border-radius:9px;margin:8px 0}
 .cx-tip{border-left:4px solid var(--acc2);background:var(--card2);padding:9px 12px;border-radius:9px;margin:8px 0}
 label.cx-r{display:block;margin:8px 0}label.cx-r span{display:flex;justify-content:space-between}label.cx-r input[type=range]{width:100%;accent-color:var(--acc)}
-.wrap input[type=range]{accent-color:var(--acc)}.wrap .card+.card{margin-top:0}.stack>*+*{margin-top:12px!important}`;
+.wrap .row button:disabled{opacity:.42;cursor:default}.wrap input[type=range]{accent-color:var(--acc)}.wrap .card+.card{margin-top:0}.stack>*+*{margin-top:12px!important}`;
   document.head.append(css);
 
   /* ---------- fonti ---------- */

@@ -1,0 +1,18 @@
+/* Prove del BLSD: node apps/bls/tests/run.mjs  (dist/ servita su BASE) */
+import { run, playDrill } from '../../guide/tests/care.mjs';
+await run('bls', async ({ p, ck, ev, shot }) => {
+  await ev(() => doActions('tab=act;rs=rec')); let d = await playDrill(ev, 'recog'); ck(d.ok === 10, 'serie riconoscere');
+  await p.click('[data-sub="order"]'); for (let i = 0; i < 11; i++) await p.click(`#or-chain [data-s="${i}"]`); ck(await ev(() => store.get('ex-chain')) === 100, 'passi in ordine'); await shot('passi');
+  /* un minuto finto: eventi veri della tastiera, orologio simulato */
+  const play = (iv, hold, mode) => ev(([iv, hold, mode]) => { const real = performance.now.bind(performance); let T = real(); performance.now = () => T; V.mode = mode; V.met = 0; Cpr.reset(); go('comp'); const k = (t, c, key) => dispatchEvent(new KeyboardEvent(t, { code: c, key, bubbles: true, cancelable: true }));
+    const D = ty => (c, key) => document.body.dispatchEvent(new KeyboardEvent(ty, { code: c, key, bubbles: true, cancelable: true })), dn = D('keydown'), up = D('keyup'); for (let i = 0; i < 60; i++) { if (Cpr.S.need) { for (let j = 0; j < 2; j++) { dn('KeyB', 'b'); up('KeyB', 'b'); T += 1200; } } dn('Space', ' '); T += hold; up('Space', ' '); T += iv - hold; } performance.now = real; return Cpr.S.res && { ...Cpr.S.res, n: Cpr.S.n }; }, [iv, hold, mode]);
+  let r = await play(545, 200, 'co'); ck(r && r.p === 100, 'ritmo 110: ' + JSON.stringify(r)); await p.waitForTimeout(400); await shot('risultato');
+  r = await play(545, 200, '30'); ck(r && r.p === 100 && r.gaps === 0, '30:2 ' + JSON.stringify(r)); r = await play(800, 200, 'co'); ck(r && r.r < 80 && r.p < 60, 'troppo lento ' + JSON.stringify(r)); r = await play(400, 200, 'co'); ck(r && r.p < 70, 'troppo veloce ' + JSON.stringify(r)); r = await play(545, 480, 'co'); ck(r && r.l < .1 && r.p < 80, 'senza rilascio ' + JSON.stringify(r));
+  /* tastiera e clic veri */
+  await p.waitForTimeout(300); await ev(() => { V.mode = 'co'; Cpr.reset(); go('comp'); }); for (let i = 0; i < 6; i++) { await p.keyboard.down('Space'); await p.waitForTimeout(120); if (i === 3) await shot('spinta'); await p.keyboard.up('Space'); await p.waitForTimeout(300); } ck(await ev(() => Cpr.S.n) === 6, 'barra spaziatrice vera'); await p.locator('#cprB').click(); ck(await ev(() => Cpr.S.n) === 7, 'clic'); await shot('comprimi');
+  /* DAE: percorso giusto con clic veri, poi gli errori */
+  const at = async (x, y) => { const b = await p.locator('#aedF').boundingBox(); await p.mouse.click(b.x + x * b.width / 740, b.y + y * b.height / 440); };
+  await ev(() => doActions('tab=aed;as=pads;aed=-1')); await p.click('[data-ae="on"]'); await at(258, 152); await at(472, 262); ck(await ev(() => Aed.A.st) === 2, 'elettrodi posati'); await shot('dae-analisi'); await p.click('[data-ae="clear"]'); await p.click('[data-ae="clear"]'); await p.click('[data-ae="shock"]'); await p.click('[data-ae="cpr"]'); ck(await ev(() => store.get('ex-aed')) === 100, 'DAE completo'); await shot('dae-fine');
+  await p.click('[data-ae="new"]'); await p.click('[data-ae="on"]'); await at(370, 200); ck(await p.locator('#main .cx-warn').count() === 1, 'elettrodo al centro respinto'); await at(258, 152); await at(472, 262); await p.click('[data-ae="clear"]'); await p.click('[data-ae="shock"]'); ck(await ev(() => Aed.A.st) === 3 && await p.locator('#main .cx-warn').count() === 1, 'scarica con il parente che tocca bloccata'); await shot('dae-errore');
+  await p.click('[data-sub="drill"]'); d = await playDrill(ev, 'aedx'); ck(d.ok === 8, 'imprevisti'); await shot('imprevisti');
+});
