@@ -1,0 +1,1 @@
+window.OAG_DATA = {"app": "ventricular-ap", "side": "left", "before": ["pacemaker"], "next": [["calcium", ["*Puntata 3 di 3*: dalla corrente alla contrazione", "*Episode 3 of 3*: from current to contraction"]], ["ecg", ["QRS, ST e T visti da fuori", "QRS, ST and T seen from outside"]]]};

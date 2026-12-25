@@ -1,0 +1,1 @@
+window.OAG_DATA = {"app": "anatomy", "side": "left", "before": [], "next": [["histology", ["gli stessi tessuti al microscopio", "the same tissues under the microscope"]], ["skeleton", ["ossa e articolazioni in 3D", "bones and joints in 3D"]], ["body", ["gli organi in 3D", "the organs in 3D"]]]};

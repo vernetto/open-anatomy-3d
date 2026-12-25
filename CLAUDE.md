@@ -16,6 +16,7 @@ Struttura, build e deploy: README.md.
   (`npm ci` lì; le usa anche `tools/rene3d.mjs`).
 - Il sito del corso (`infermieristica-aosta`) non ospita più queste app: le linka qui con `?lang=it`.
   Le versioni nuove si pubblicano solo qui.
+- Percorso guidato: `apps/guide/` (vedi README). `kit.js` ha 9 copie identiche: si modificano tutte insieme.
 - Prova in Chrome headless: `python3 -m http.server 8812 -d dist` e
   `$(find ~/.cache/ms-playwright/chromium_headless_shell-1228 -type f -name chrome-headless-shell) --no-sandbox --screenshot=out.png --window-size=1100,800 --virtual-time-budget=8000 http://localhost:8812/<app>/`.
 - Trailer dei commit: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.

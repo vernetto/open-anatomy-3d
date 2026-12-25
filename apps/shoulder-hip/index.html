@@ -76,6 +76,7 @@ details summary{cursor:pointer;font-weight:600;margin:6px 0}
   <div class="row"><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">⏹</button></div></div>
 <div id="lbl"></div>
 <script src="content.js"></script>
+<script src="why.js"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
@@ -854,7 +855,7 @@ function bindLeft() {
   const op = $('opS'); if (op) op.oninput = () => { trasp(op.value); op.previousElementSibling.querySelector('b').textContent = Math.round(boneOp * 100) + ' %'; };
   q('[data-str]').forEach(b => b.onclick = () => { hl([b.dataset.str]); refreshLeft(); });
   const bn = $('bNurse'); if (bn) bn.onclick = () => { const L2 = NURSING[S.j].map(([a, b, p]) => (IT() ? a : b) + '. ' + t(p)); let k = 0; const nx = () => { if (k >= L2.length) return caption(''); say(L2[k], { head: t(UI.tabs.care) + ` · ${k + 1}/${L2.length}`, cb: () => { k++; setTimeout(nx, 400); } }); }; nx(); };
-  q('[data-case]').forEach(b => b.onclick = () => { const c = CASES.find(x => x.id === b.dataset.case); caseS = { c, s: 0, a: null, score: 0, ord: c.steps.map(st => sh(st.o.map((_, i) => i))) }; esegui(c.do, true); say(t(c.intro)); refreshLeft(); });
+  q('[data-case]').forEach(b => b.onclick = () => openCase(b.dataset.case));
   bindCase(); bindQuiz();
 }
 let animT = null;
@@ -868,6 +869,7 @@ function renderCase() {
     <p><b>${s + 1}/${c.steps.length}. ${esc(t(st.q))}</b></p>${ord.map(i => `<button class="opt ${caseS.a != null ? (i === st.c ? 'good' : i === caseS.a ? 'bad' : '') : ''}" data-ca="${i}">${esc(t(st.o[i]))}</button>`).join('')}
     ${caseS.a != null ? `<div class="fb small">${esc(t(st.f))}</div><div class="row"><button id="caNext" class="on">${IT() ? 'Avanti →' : 'Next →'}</button>${st.go ? `<button id="caShow">${IT() ? 'Mostramelo' : 'Show me'}</button>` : ''}</div>` : ''}</div>`;
 }
+function openCase(id) { const c = CASES.find(x => x.id === id); caseS = { c, s: 0, a: null, score: 0, ord: c.steps.map(st => sh(st.o.map((_, i) => i))) }; esegui(c.do, true); say(t(c.intro)); refreshLeft(); }
 function bindCase() {
   if (!caseS) return; const b = $('caBack'); if (b) b.onclick = () => { caseS = null; refreshLeft(); };
   $('lBody').querySelectorAll('[data-ca]').forEach(x => x.onclick = () => { if (caseS.a != null) return; caseS.a = +x.dataset.ca; const st = caseS.c.steps[caseS.s]; if (caseS.a === st.c) caseS.score++; say(t(st.f)); refreshLeft(); });
@@ -877,14 +879,17 @@ function bindCase() {
 function renderQuiz() {
   const best = store.get('quizBest', null);
   if (!quiz) return `<div class="card"><h3>Quiz</h3><p class="small">${QUIZ.length} ${IT() ? 'domande su spalla e anca, in ordine casuale.' : 'questions on shoulder and hip, in random order.'} ${best != null ? `${IT() ? 'Miglior risultato' : 'Best'}: <b>${best}/${QUIZ.length}</b>` : ''}</p><button id="qStart" class="on">${IT() ? 'Inizia' : 'Start'}</button></div>`;
-  if (quiz.k >= quiz.order.length) { store.set('quizBest', Math.max(best || 0, quiz.score));
-    return `<div class="card"><h3>${IT() ? 'Risultato' : 'Result'}: ${quiz.score}/${QUIZ.length}</h3>${quiz.wrong.length ? `<p class="lab">${IT() ? 'Da rivedere' : 'To review'}</p><ul class="small">${quiz.wrong.map(i => `<li>${esc(t(QUIZ[i].q))} <b>${esc(t(QUIZ[i].o[QUIZ[i].c]))}</b></li>`).join('')}</ul>` : `<p>${IT() ? 'Tutto giusto!' : 'All correct!'}</p>`}<button id="qStart" class="on">${IT() ? 'Ricomincia' : 'Again'}</button></div>`; }
+  if (quiz.k >= quiz.order.length) { if (!quiz.rev) store.set('quizBest', Math.max(best || 0, quiz.score));
+    return `<div class="card"><h3>${IT() ? 'Risultato' : 'Result'}: ${quiz.score}/${quiz.order.length}</h3>${quiz.wrong.length ? `<p class="lab">${IT() ? 'Da rivedere' : 'To review'}</p><ul class="small">${quiz.wrong.map(i => `<li>${esc(t(QUIZ[i].q))} <b>${esc(t(QUIZ[i].o[QUIZ[i].c]))}</b><br><span class="muted">${esc(t(QUIZ[i].f))}</span></li>`).join('')}</ul>` : `<p>${IT() ? 'Tutto giusto!' : 'All correct!'}</p>`}${quiz.wrong.length ? `<button id="qRev" class="on">🔁 ${IT() ? 'Rifai solo quelle sbagliate' : 'Retry only the wrong ones'} (${quiz.wrong.length})</button> ` : ''}<button id="qStart">${IT() ? 'Ricomincia' : 'Again'}</button></div>`; }
   const qi = quiz.order[quiz.k], qq = QUIZ[qi], ord = quiz.opt[quiz.k];
-  return `<div class="card"><div class="row" style="justify-content:space-between"><span class="muted small">${quiz.k + 1}/${QUIZ.length}</span><span class="pill">${quiz.score} ✓</span></div><p><b>${esc(t(qq.q))}</b></p>
-    ${ord.map(i => `<button class="opt ${quiz.a != null ? (i === qq.c ? 'good' : i === quiz.a ? 'bad' : '') : ''}" data-qo="${i}">${esc(t(qq.o[i]))}</button>`).join('')}${quiz.a != null ? `<button id="qNext" class="on">${IT() ? 'Avanti →' : 'Next →'}</button>` : ''}</div>`;
+  return `<div class="card"><div class="row" style="justify-content:space-between"><span class="muted small">${quiz.k + 1}/${quiz.order.length}</span><span class="pill">${quiz.score} ✓</span></div><p><b>${esc(t(qq.q))}</b></p>
+    ${ord.map(i => `<button class="opt ${quiz.a != null ? (i === qq.c ? 'good' : i === quiz.a ? 'bad' : '') : ''}" data-qo="${i}">${esc(t(qq.o[i]))}</button>`).join('')}${quiz.a != null ? `<p class="small" role="status"><b>${quiz.a === qq.c ? (IT() ? 'Giusto.' : 'Right.') : (IT() ? 'Non è così.' : 'Not quite.')}</b> ${esc(t(qq.f))}</p><button id="qLes">🎧 ${IT() ? 'Rivedi' : 'Review'}: ${esc(t(LESSONS[qq.l].t))}</button> <button id="qNext" class="on">${IT() ? 'Avanti →' : 'Next →'}</button>` : ''}</div>`;
 }
 function bindQuiz() {
-  const s = $('qStart'); if (s) s.onclick = () => { const order = sh(QUIZ.map((_, i) => i)); quiz = { order, opt: order.map(i => sh(QUIZ[i].o.map((_, k) => k))), k: 0, a: null, score: 0, wrong: [] }; refreshLeft(); };
+  const begin = (order, rev) => { quiz = { order, opt: order.map(i => sh(QUIZ[i].o.map((_, k) => k))), k: 0, a: null, score: 0, wrong: [], rev }; refreshLeft(); };
+  const s = $('qStart'); if (s) s.onclick = () => begin(sh(QUIZ.map((_, i) => i)));
+  const rv = $('qRev'); if (rv) rv.onclick = () => begin(sh(quiz.wrong), true);
+  const ql = $('qLes'); if (ql) ql.onclick = () => startLesson(LESSONS[QUIZ[quiz.order[quiz.k]].l].id);
   $('lBody').querySelectorAll('[data-qo]').forEach(b => b.onclick = () => { if (quiz.a != null) return; quiz.a = +b.dataset.qo; const i = quiz.order[quiz.k]; if (quiz.a === QUIZ[i].c) quiz.score++; else quiz.wrong.push(i); refreshLeft(); });
   const n = $('qNext'); if (n) n.onclick = () => { quiz.k++; quiz.a = null; refreshLeft(); };
 }
@@ -905,7 +910,7 @@ const startJ = new URLSearchParams(location.search).get('j') === 'hip' || locati
 S.j = startJ; buildSoft(); renderTop(); refreshLeft();
 const c0 = CAM[S.j]; controls.target.copy(c0.tgt()); camera.position.copy(c0.tgt()).add(new THREE.Vector3(0, .08, 1).normalize().multiplyScalar(c0.d));
 $('ld').remove(); requestAnimationFrame(tick);
-window.spallaAnca = { esegui, parla, lezione: startLesson, L, playTest, elenco: () => ({ lezioni: LESSONS.map(l => l.id), lesioni: INJURIES.map(x => x.id), impianti: IMPLANTS.map(x => x.id), test: TESTS.map(x => x.id), strutture: Object.keys(STRUCT) }), P, M, S, LM };
+window.spallaAnca = { caso: id => { stopLesson(true); const c = CASES.find(x => x.id === id); S.j = c.j || S.j; renderTop(); setTab('care'); openCase(id); }, esegui, parla, lezione: startLesson, L, playTest, elenco: () => ({ lezioni: LESSONS.map(l => l.id), lesioni: INJURIES.map(x => x.id), impianti: IMPLANTS.map(x => x.id), test: TESTS.map(x => x.id), strutture: Object.keys(STRUCT) }), P, M, S, LM };
 window.__ready = true;
 </script>
 </body>

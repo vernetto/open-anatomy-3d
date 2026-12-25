@@ -1,0 +1,1 @@
+window.OAG_DATA = {"app": "histology", "side": "left", "before": ["anatomy"], "next": [["anatomy", ["gli organi interi, modulo per modulo", "whole organs, module by module"]], ["pressure", ["che cosa succede alla pelle sotto pressione", "what happens to skin under pressure"]], ["kidney", ["il glomerulo al lavoro", "the glomerulus at work"]]]};

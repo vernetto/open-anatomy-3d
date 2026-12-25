@@ -1,0 +1,1 @@
+window.OAG_DATA = {"app": "krebs", "side": "left", "before": ["digestion"], "next": [["digestion", ["da dove arriva il glucosio", "where the glucose comes from"]], ["lung", ["da dove arriva l'ossigeno, dove va la CO₂", "where oxygen comes from and CO₂ goes"]], ["labs", ["lattati e chetoni: quando il ciclo non basta", "lactate and ketones: when the cycle cannot cope"]]]};

@@ -43,328 +43,388 @@
   .panel + .panel { margin-top: 32px; }
   .panel[hidden] { display: none; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tabs a b { font-weight: inherit; }
+  .lg { float: right; display: flex; gap: 6px; }
+  .lg button { font: inherit; font-size: .9rem; color: var(--mute); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; cursor: pointer; }
+  .lg button[aria-pressed=true] { color: #1a1608; background: var(--acc2); border-color: var(--acc2); font-weight: 600; }
+  .lg button:focus-visible, .path a:focus-visible { outline: 2px solid var(--acc2); outline-offset: 2px; }
+  .how { color: var(--mute); max-width: 50em; margin: 0 0 22px; }
+  .paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+  .path { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; }
+  .path h2 { margin: 0 0 4px; font-size: 1.25rem; } .path p { margin: 0 0 12px; color: var(--mute); font-size: .95rem; }
+  .path ol { list-style: none; margin: 0 0 14px; padding: 0; }
+  .path li a { display: flex; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 9px; color: inherit; text-decoration: none; }
+  .path li a:hover { background: #202a32; } .path .n { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--line); display: grid; place-items: center; font-size: .82rem; font-weight: 700; }
+  .path .nm { flex: 1; min-width: 0; } .path .pc { font-size: .8rem; color: var(--acc2); white-space: nowrap; }
+  .path li.done .n { background: #2f7a50; } .path li.next .n { background: var(--acc2); color: #1a1608; }
+  .path .start { margin-top: auto; align-self: flex-start; background: var(--acc); color: #1a0d0a; font-weight: 700; text-decoration: none; border-radius: 10px; padding: 9px 16px; }
+  .card .lang b { color: #6fd39a; }
   footer { color: var(--mute); font-size: .85rem; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
   footer a { color: var(--acc2); }
 </style>
 </head>
 <body>
 <main>
+  <div class="lg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="it">Italiano</button></div>
   <h1>Open Anatomy 3D</h1>
   <p class="byline">by <a href="mailto:publicpierre@gmail.com">Pierluigi Vernetto</a></p>
-  <p class="lead">Interactive anatomy models and physiology animations that run in your browser. Rotate the models, move the joints, follow short narrated lessons while things move, and test yourself with a quiz. Free, no install, no login. Made for nursing students, open to everyone.</p>
+  <p class="lead" data-it="Modelli di anatomia interattivi e animazioni di fisiologia nel browser. Giri i modelli, segui percorsi a tappe con lezioni narrate, provi, e verifichi con domande spiegate. Gratis, senza installare nulla e senza registrarti. Fatto per studenti di infermieristica, aperto a tutti.">Interactive anatomy models and physiology animations that run in your browser. Rotate the models, move the joints, follow step-by-step paths with narrated lessons, try things out, and check yourself with explained questions. Free, no install, no login. Made for nursing students, open to everyone.</p>
   <div class="tabs" role="tablist" aria-label="Sections">
-    <a role="tab" id="tab-models" href="#models" aria-controls="p-models">3D models <span>9</span></a>
-    <a role="tab" id="tab-physiology" href="#physiology" aria-controls="p-physiology">Physiology animations <span>6</span></a>
-    <a role="tab" id="tab-biochemistry" href="#biochemistry" aria-controls="p-biochemistry">Biochemistry <span>1</span></a>
-    <a role="tab" id="tab-games" href="#games" aria-controls="p-games">Games and simulations <span>14</span></a>
+    <a role="tab" id="tab-paths" href="#paths" aria-controls="p-paths"><b data-it="Percorsi">Learning paths</b></a>
+    <a role="tab" id="tab-models" href="#models" aria-controls="p-models"><b data-it="Ossa e corpo">Bones and body</b> <span>8</span></a>
+    <a role="tab" id="tab-physiology" href="#physiology" aria-controls="p-physiology"><b data-it="Organi al lavoro">Organs at work</b> <span>10</span></a>
+    <a role="tab" id="tab-nervous" href="#nervous" aria-controls="p-nervous"><b data-it="Testa e sistema nervoso">Head and nervous system</b> <span>5</span></a>
+    <a role="tab" id="tab-ward" href="#ward" aria-controls="p-ward"><b data-it="In reparto">On the ward</b> <span>8</span></a>
   </div>
+  <section class="panel" id="p-paths" role="tabpanel" aria-labelledby="tab-paths">
+    <p class="how" data-it="Scegli un percorso e segui i numeri: ogni modulo prepara il successivo. Dentro ogni modulo il pulsante 🧭 mostra le tappe, che cosa provare e le domande per capire se hai capito. Nulla è bloccato: puoi saltare dove vuoi.">Choose a path and follow the numbers: each module prepares the next. Inside every module the 🧭 button shows the stages, what to try and the questions that check your understanding. Nothing is locked: jump wherever you like.</p>
+    <div class="paths">
+    <article class="path" data-path="0">
+      <h2 data-it="Le basi">First steps</h2><p data-it="Comincia da qui se parti da zero: parole, tessuti, ossa e organi.">Start here if you are new: words, tissues, bones and organs.</p>
+      <ol><li><a href="/anatomy/" data-app="anatomy"><span class="n">1</span><span class="nm">Anatomy sprint</span><span class="pc" data-pc="anatomy"></span></a></li><li><a href="/histology/" data-app="histology"><span class="n">2</span><span class="nm">Histology for nurses</span><span class="pc" data-pc="histology"></span></a></li><li><a href="/skeleton/" data-app="skeleton"><span class="n">3</span><span class="nm">Human Skeleton 3D</span><span class="pc" data-pc="skeleton"></span></a></li><li><a href="/body/" data-app="body"><span class="n">4</span><span class="nm">Human Body 3D</span><span class="pc" data-pc="body"></span></a></li></ol>
+      <a class="start" data-start="0" href="/anatomy/">Start →</a>
+    </article>
+    <article class="path" data-path="1">
+      <h2 data-it="Il cuore">The heart</h2><p data-it="Dalla cellula che si accende al paziente con dolore al petto.">From one cell that sparks to a patient with chest pain.</p>
+      <ol><li><a href="/pacemaker/" data-app="pacemaker"><span class="n">1</span><span class="nm">Who sparks the heart?</span><span class="pc" data-pc="pacemaker"></span></a></li><li><a href="/ventricular-ap/" data-app="ventricular-ap"><span class="n">2</span><span class="nm">The heart that pushes</span><span class="pc" data-pc="ventricular-ap"></span></a></li><li><a href="/calcium/" data-app="calcium"><span class="n">3</span><span class="nm">Calcium calls calcium</span><span class="pc" data-pc="calcium"></span></a></li><li><a href="/ecg/" data-app="ecg"><span class="n">4</span><span class="nm">ECG for everyone</span><span class="pc" data-pc="ecg"></span></a></li><li><a href="/ecg-advanced/" data-app="ecg-advanced"><span class="n">5</span><span class="nm">ECG for everyone, advanced</span><span class="pc" data-pc="ecg-advanced"></span></a></li><li><a href="/heart/" data-app="heart"><span class="n">6</span><span class="nm">Heart 3D</span><span class="pc" data-pc="heart"></span></a></li></ol>
+      <a class="start" data-start="1" href="/pacemaker/">Start →</a>
+    </article>
+    <article class="path" data-path="2">
+      <h2 data-it="Respiro, rene ed esami">Breath, kidney and tests</h2><p data-it="Come si tengono in equilibrio ossigeno e liquidi, e come lo si legge nei numeri.">How oxygen and fluids are kept in balance, and how to read it in the numbers.</p>
+      <ol><li><a href="/lung/" data-app="lung"><span class="n">1</span><span class="nm">Lung 3D</span><span class="pc" data-pc="lung"></span></a></li><li><a href="/kidney/" data-app="kidney"><span class="n">2</span><span class="nm">Kidney and fluids</span><span class="pc" data-pc="kidney"></span></a></li><li><a href="/labs/" data-app="labs"><span class="n">3</span><span class="nm">Blood and urine tests</span><span class="pc" data-pc="labs"></span></a></li><li><a href="/imaging/" data-app="imaging"><span class="n">4</span><span class="nm">Diagnostic imaging</span><span class="pc" data-pc="imaging"></span></a></li></ol>
+      <a class="start" data-start="2" href="/lung/">Start →</a>
+    </article>
+    <article class="path" data-path="3">
+      <h2 data-it="Digestione ed energia">Digestion and energy</h2><p data-it="Da un boccone all'energia di una cellula.">From a mouthful to the energy of a cell.</p>
+      <ol><li><a href="/digestion/" data-app="digestion"><span class="n">1</span><span class="nm">Digestion: the journey of a mouthful</span><span class="pc" data-pc="digestion"></span></a></li><li><a href="/krebs/" data-app="krebs"><span class="n">2</span><span class="nm">The Krebs cycle</span><span class="pc" data-pc="krebs"></span></a></li></ol>
+      <a class="start" data-start="3" href="/digestion/">Start →</a>
+    </article>
+    <article class="path" data-path="4">
+      <h2 data-it="Testa e sistema nervoso">Head and nervous system</h2><p data-it="La scatola, che cosa contiene e i fili che ne escono.">The box, what is inside, and the wires that come out.</p>
+      <ol><li><a href="/skull/" data-app="skull"><span class="n">1</span><span class="nm">Rebuild the skull</span><span class="pc" data-pc="skull"></span></a></li><li><a href="/cranium/" data-app="cranium"><span class="n">2</span><span class="nm">Inside the skull</span><span class="pc" data-pc="cranium"></span></a></li><li><a href="/foramina/" data-app="foramina"><span class="n">3</span><span class="nm">The film of the skull openings</span><span class="pc" data-pc="foramina"></span></a></li><li><a href="/cns/" data-app="cns"><span class="n">4</span><span class="nm">The central nervous system</span><span class="pc" data-pc="cns"></span></a></li><li><a href="/nerves/" data-app="nerves"><span class="n">5</span><span class="nm">Nerves and spinal cord</span><span class="pc" data-pc="nerves"></span></a></li></ol>
+      <a class="start" data-start="4" href="/skull/">Start →</a>
+    </article>
+    <article class="path" data-path="5">
+      <h2 data-it="Ossa e movimento">Bones and movement</h2><p data-it="Articolazioni, fratture, e come muovere un paziente senza farsi male.">Joints, fractures, and how to move a patient without getting hurt.</p>
+      <ol><li><a href="/skeleton/" data-app="skeleton"><span class="n">1</span><span class="nm">Human Skeleton 3D</span><span class="pc" data-pc="skeleton"></span></a></li><li><a href="/vertebrae/" data-app="vertebrae"><span class="n">2</span><span class="nm">Name that vertebra</span><span class="pc" data-pc="vertebrae"></span></a></li><li><a href="/knee/" data-app="knee"><span class="n">3</span><span class="nm">Knee 3D</span><span class="pc" data-pc="knee"></span></a></li><li><a href="/foot/" data-app="foot"><span class="n">4</span><span class="nm">Foot 3D</span><span class="pc" data-pc="foot"></span></a></li><li><a href="/shoulder-hip/" data-app="shoulder-hip"><span class="n">5</span><span class="nm">Shoulder and hip 3D</span><span class="pc" data-pc="shoulder-hip"></span></a></li><li><a href="/handling/" data-app="handling"><span class="n">6</span><span class="nm">Spine and patient handling</span><span class="pc" data-pc="handling"></span></a></li></ol>
+      <a class="start" data-start="5" href="/skeleton/">Start →</a>
+    </article>
+    <article class="path" data-path="6">
+      <h2 data-it="In reparto">On the ward</h2><p data-it="Le abilità del tirocinio, fino a un paziente da capire da solo.">The skills of placement, ending with a patient to work out by yourself.</p>
+      <ol><li><a href="/procedures/" data-app="procedures"><span class="n">1</span><span class="nm">Access and procedures</span><span class="pc" data-pc="procedures"></span></a></li><li><a href="/catheter/" data-app="catheter"><span class="n">2</span><span class="nm">Virtual Catheter Trainer</span><span class="pc" data-pc="catheter"></span></a></li><li><a href="/pressure/" data-app="pressure"><span class="n">3</span><span class="nm">Pressure injuries</span><span class="pc" data-pc="pressure"></span></a></li><li><a href="/handling/" data-app="handling"><span class="n">4</span><span class="nm">Spine and patient handling</span><span class="pc" data-pc="handling"></span></a></li><li><a href="/birth/" data-app="birth"><span class="n">5</span><span class="nm">Childbirth</span><span class="pc" data-pc="birth"></span></a></li><li><a href="/labs/" data-app="labs"><span class="n">6</span><span class="nm">Blood and urine tests</span><span class="pc" data-pc="labs"></span></a></li><li><a href="/patient/" data-app="patient"><span class="n">7</span><span class="nm">Mystery Patient</span><span class="pc" data-pc="patient"></span></a></li></ol>
+      <a class="start" data-start="6" href="/procedures/">Start →</a>
+    </article>
+    </div>
+  </section>
   <section class="panel" id="p-models" role="tabpanel" aria-labelledby="tab-models">
-    <h2 class="sr">3D models</h2>
+    <h2 class="sr" data-it="Ossa e corpo">Bones and body</h2>
   <div class="grid">
-    <a class="card" href="/skeleton/">
+    <a class="card" href="/anatomy/" data-app="anatomy">
+      <img src="/img/anatomy.jpg" alt="Anatomy sprint: the hub with 13 module tiles, from body organisation and skin to heart, lungs, kidney and reproduction, with XP, level and daily streak" width="1200" height="630" loading="lazy">
+      <div>
+        <h2 data-it="Anatomia lampo">Anatomy sprint</h2>
+        <p data-it="Tutta l'anatomia e la fisiologia per infermieri in 13 moduli rapidi: schede narrate con illustrazioni libere, un consiglio pratico e una domanda su ognuna, quattro giochi per modulo, quiz con spiegazioni e ripasso degli errori.">All of anatomy and physiology for nurses in 13 quick modules. Voice-narrated flash cards on freely licensed illustrations, with a nursing tip and an instant check on each; four games per module, a 20-question quiz with explanations, XP, levels, streaks and a review deck of what you got wrong.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="anatomy"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="/histology/" data-app="histology">
+      <img src="/img/histology.jpg" alt="Histology for nurses: six real micrographs, from ciliated airway epithelium and a neutrophil to bone osteons, striated muscle, cerebellum and a glomerulus" width="1200" height="630" loading="lazy">
+      <div>
+        <h2 data-it="Istologia per infermieri">Histology for nurses</h2>
+        <p data-it="I quattro tessuti e gli organi che formano, su 94 micrografie vere con 200 strutture indicate. Dieci stanze da esplorare, un corso di undici lezioni, microscopio virtuale, giochi, casi e quiz con ripasso nel tempo.">The four basic tissues and the organs they build, on 94 real micrographs with 200 labelled structures. Ten rooms to explore, each with a question to guess at, a voice-narrated lesson, a structure hunt, your own explanation and a short check; or a course that plays eleven lessons one after another. A virtual microscope, look-alike pairs and an identify-the-tissue game, epithelia to build, a white-cell count on a real blood smear, skin layers and where the needle ends for each injection, wound healing. Cases on biopsies, neutropenia and wounds, and a quiz with spaced review.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="histology"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="/skeleton/" data-app="skeleton">
       <img src="/img/skeleton.jpg" alt="Human Skeleton 3D: the whole skeleton with bone names" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Human Skeleton 3D</h2>
-        <p>The whole skeleton: 277 structures plus 931 detail parts. Bend the joints, open the skull, simulate fractures, try the knee lab, follow narrated lessons, take quizzes, write scripts. Optional AI assistant with your own Anthropic or OpenAI key, kept only in your browser.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Scheletro 3D">Human Skeleton 3D</h2>
+        <p data-it="Lo scheletro intero: 277 strutture e 931 parti di dettaglio. Pieghi le articolazioni, apri il cranio, simuli fratture, segui lezioni narrate e quiz. Un percorso in 7 tappe divide le lezioni lunghe in blocchi brevi.">The whole skeleton: 277 structures plus 931 detail parts. Bend the joints, open the skull, simulate fractures, try the knee lab, follow narrated lessons, take quizzes, write scripts. Optional AI assistant with your own Anthropic or OpenAI key, kept only in your browser.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="skeleton"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/body/">
+    <a class="card" href="/body/" data-app="body">
       <img src="/img/body.jpg" alt="Human Body 3D: the body with the muscles" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Human Body 3D</h2>
-        <p>2212 structures: muscles in layers, organs, heart and vessels, nervous and lymphatic systems, skeleton. Origin, insertion, action and innervation of every muscle, ten narrated lessons on the organs, sections, scalpel, quiz. Optional AI assistant with your own key.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Corpo umano 3D">Human Body 3D</h2>
+        <p data-it="2212 strutture: muscoli a strati, organi, cuore e vasi, sistema nervoso e linfatico. Dieci lezioni narrate sugli organi, sezioni, bisturi e quiz, con un percorso per apparati.">2212 structures: muscles in layers, organs, heart and vessels, nervous and lymphatic systems, skeleton. Origin, insertion, action and innervation of every muscle, ten narrated lessons on the organs, sections, scalpel, quiz. Optional AI assistant with your own key.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="body"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/heart/">
-      <img src="/img/heart.jpg" alt="Heart 3D: the beating heart in section with ECG and pressure traces" width="1200" height="630" loading="lazy">
+    <a class="card" href="/vertebrae/" data-app="vertebrae">
+      <img src="/img/vertebrae.jpg" alt="Name that vertebra: a 3D vertebra to identify, with the answer choices" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Heart 3D</h2>
-        <p>A beating heart with live pressures, valves, heart sounds, 12-lead ECG and pressure traces. Choose among 18 arrhythmias (with CPR and defibrillation), infarctions and valve diseases and see what happens. 12 narrated lessons, quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Riconosci la vertebra">Name that vertebra</h2>
+        <p data-it="Un gioco con vertebre vere in 3D, dall'atlante al sacro. Prima impari tre indizi per ogni regione, poi giochi dieci round. Ogni risposta apre una scheda con una nota clinica.">An osteology game with real 3D vertebrae, from the atlas to the sacrum. Rotate each bone, look at its body, processes, facets and foramina, and guess which one it is. Every answer opens a card with the key features and a clinical note. Ten rounds or free exploration.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="vertebrae"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/lung/">
-      <img src="/img/lung.jpg" alt="Lung 3D: the breathing chest in section with pressure, flow and volume traces" width="1200" height="630" loading="lazy">
-      <div>
-        <h2>Lung 3D</h2>
-        <p>A breathing chest, from the ribs down to the alveolus, with live pressures, volumes, blood gases and breath sounds. 15 conditions from asthma to tension pneumothorax and pulmonary embolism; give oxygen, drugs or a chest drain and see what changes. 12 narrated lessons, quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
-      </div>
-    </a>
-    <a class="card" href="/knee/">
+    <a class="card" href="/knee/" data-app="knee">
       <img src="/img/knee.jpg" alt="Knee 3D: the knee joint with ligament tension" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Knee 3D</h2>
-        <p>Bones, cartilage, menisci and ligaments with kinematics computed from the contact surfaces. 17 lessons, 38 simulated injuries (ACL, menisci, Schatzker fractures, dislocations), 10 clinical tests such as Lachman and pivot shift, quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Ginocchio 3D">Knee 3D</h2>
+        <p data-it="Ossa, cartilagine, menischi e legamenti con il movimento calcolato dalle superfici. 17 lezioni, 38 lesioni simulate, 10 test clinici, quiz e un percorso in 6 tappe.">Bones, cartilage, menisci and ligaments with kinematics computed from the contact surfaces. 17 lessons, 38 simulated injuries (ACL, menisci, Schatzker fractures, dislocations), 10 clinical tests such as Lachman and pivot shift, quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="knee"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/shoulder-hip/">
-      <img src="/img/shoulder-hip.jpg" alt="Shoulder and hip 3D: a displaced femoral neck fracture, with the shortening and external rotation of the leg measured on the model" width="1200" height="630" loading="lazy">
-      <div>
-        <h2>Shoulder and hip 3D</h2>
-        <p>Two joints, opposite strategies: the mobile shoulder with its rotator cuff and scapulohumeral rhythm, the deep, stable hip. Anterior dislocation, impingement and cuff tears, humerus and clavicle fractures; femoral neck fractures by Garden grade with the vessels that tear, trochanteric fractures, the leg that shortens and turns out. Screws, nails, hemiarthroplasty, total hip and reverse shoulder, and a game on the moves that dislocate a hip prosthesis. 16 narrated lessons, clinical tests, nursing care, cases and a quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
-      </div>
-    </a>
-    <a class="card" href="/cranium/">
-      <img src="/img/cranium.jpg" alt="Inside the skull: the vault is lifted off and the three cranial fossae are seen from above, each bone in its colour, with the names of the main openings" width="1200" height="630" loading="lazy">
-      <div>
-        <h2>Inside the skull</h2>
-        <p>Lift the vault, cut the skull in half, turn it over, take it apart: 200 structures, from the 22 bones and the sutures to the sella, the three fossae, orbit, nose and sinuses. Who passes here? 38 openings with their nerves and vessels, and the 12 cranial nerves traced the other way round. 16 narrated lessons, find it on the skull, a practical exam, nerve matching, cases and a 99-question quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
-      </div>
-    </a>
-    <a class="card" href="/foramina/">
-      <img src="/img/foramina.jpg" alt="The film of the skull openings: the jugular foramen lit up, with three yellow nerves and the blue internal jugular vein running through it" width="1200" height="630" loading="lazy">
-      <div>
-        <h2>The film of the skull openings</h2>
-        <p>Sit back: a voice tells the story of 23 foramina, canals and fissures while the camera flies into a 3D skull and every nerve and vessel is seen running through its opening. One odd image to remember for each, a question with a pause after every chapter, a grand tour at the end. Stop at any time and turn the skull. Then 261 questions both ways, with mistakes coming back, and a table with columns to cover.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
-      </div>
-    </a>
-    <a class="card" href="/foot/">
+    <a class="card" href="/foot/" data-app="foot">
       <img src="/img/foot.jpg" alt="Foot 3D: skeleton of the foot with the pressure map under the sole" width="1200" height="630">
       <div>
-        <h2>Foot 3D</h2>
-        <p>The three arches, the subtalar joint, the windlass mechanism and the gait cycle; flatfoot and hallux valgus, and how they feed each other. 15 narrated lessons, clinical exam, quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Piede 3D">Foot 3D</h2>
+        <p data-it="I tre archi, la sottoastragalica, l'argano e il passo; piede piatto e alluce valgo, e come si alimentano a vicenda. 15 lezioni narrate, esame clinico, quiz.">The three arches, the subtalar joint, the windlass mechanism and the gait cycle; flatfoot and hallux valgus, and how they feed each other. 15 narrated lessons, clinical exam, quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="foot"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="/shoulder-hip/" data-app="shoulder-hip">
+      <img src="/img/shoulder-hip.jpg" alt="Shoulder and hip 3D: a displaced femoral neck fracture, with the shortening and external rotation of the leg measured on the model" width="1200" height="630" loading="lazy">
+      <div>
+        <h2 data-it="Spalla e anca 3D">Shoulder and hip 3D</h2>
+        <p data-it="Due articolazioni, due strategie opposte. Lussazioni, cuffia, fratture di omero e femore secondo Garden, protesi e movimenti che le lussano. 16 lezioni narrate, test clinici, assistenza, casi e quiz.">Two joints, opposite strategies: the mobile shoulder with its rotator cuff and scapulohumeral rhythm, the deep, stable hip. Anterior dislocation, impingement and cuff tears, humerus and clavicle fractures; femoral neck fractures by Garden grade with the vessels that tear, trochanteric fractures, the leg that shortens and turns out. Screws, nails, hemiarthroplasty, total hip and reverse shoulder, and a game on the moves that dislocate a hip prosthesis. 16 narrated lessons, clinical tests, nursing care, cases and a quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="shoulder-hip"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
   </div>
   </section>
   <section class="panel" id="p-physiology" role="tabpanel" aria-labelledby="tab-physiology">
-    <h2 class="sr">Physiology animations</h2>
+    <h2 class="sr" data-it="Organi al lavoro">Organs at work</h2>
   <div class="grid">
-    <a class="card" href="/kidney/">
-      <img src="/img/kidney.jpg" alt="Kidney and fluids: the kidney section, the nephron and the live numbers for filtration and urine output" width="1200" height="630" loading="lazy">
-      <div>
-        <h2>Kidney &amp; fluids</h2>
-        <p>From the kidney down to one nephron, with the physiology worked out live: move blood pressure, ADH, aldosterone or add a diuretic and watch filtration, urine output, sodium and potassium answer. Animated filtration at the glomerulus, transporters you can click, eight narrated lessons, five clinical cases and a quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
-      </div>
-    </a>
-    <a class="card" href="/pacemaker/">
+    <a class="card" href="/pacemaker/" data-app="pacemaker">
       <img src="/img/pacemaker.jpg" alt="Who sparks the heart? Cartoon ion channels in the membrane of a pacemaker cell" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Who sparks the heart?</h2>
-        <p>How the sinoatrial node fires on its own: the funny channel, T- and L-type calcium channels and potassium channels as cartoon characters, with the membrane potential drawn live. Sympathetic and vagal control, ivabradine. 8 narrated chapters and a “find the culprit” game.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Chi accende il cuore?">Who sparks the heart?</h2>
+        <p data-it="Come il nodo del seno si accende da solo: i canali ionici sono personaggi e il potenziale si disegna dal vivo. 8 capitoli narrati e un gioco. Prima puntata di tre.">How the sinoatrial node fires on its own: the funny channel, T- and L-type calcium channels and potassium channels as cartoon characters, with the membrane potential drawn live. Sympathetic and vagal control, ivabradine. 8 narrated chapters and a “find the culprit” game.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="pacemaker"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/ventricular-ap/">
+    <a class="card" href="/ventricular-ap/" data-app="ventricular-ap">
       <img src="/img/ventricular-ap.jpg" alt="The heart that pushes: five ion channels in the membrane of a ventricular muscle cell" width="1200" height="630" loading="lazy">
       <div>
-        <h2>The heart that pushes</h2>
-        <p>The action potential of ventricular muscle, phase 0 to 4: fast sodium channels, the notch, the calcium plateau, potassium rectifiers, the refractory period and drugs that prolong the QT. 9 narrated chapters and a game.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Il cuore che spinge">The heart that pushes</h2>
+        <p data-it="Il potenziale d'azione del muscolo del ventricolo, dalla fase 0 alla 4, il periodo refrattario e i farmaci che allungano il QT. 9 capitoli narrati e un gioco. Seconda puntata di tre.">The action potential of ventricular muscle, phase 0 to 4: fast sodium channels, the notch, the calcium plateau, potassium rectifiers, the refractory period and drugs that prolong the QT. 9 narrated chapters and a game.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="ventricular-ap"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/calcium/">
+    <a class="card" href="/calcium/" data-app="calcium">
       <img src="/img/calcium.jpg" alt="Calcium calls calcium: the title screen with a cartoon heart" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Calcium calls calcium</h2>
-        <p>Excitation–contraction coupling in eight steps: gap junctions, T tubules, L-type channels, calcium-induced calcium release, troponin, cross-bridges, calcium removal and relaxation. Plus a bedside bonus on calcium channel blockers, digoxin and adrenaline. Ordering game and quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Calcio chiama calcio">Calcium calls calcium</h2>
+        <p data-it="Dalla corrente alla contrazione in otto passi: tubuli T, calcio che chiama calcio, troponina, rilasciamento. Con i farmaci al letto del paziente. Terza puntata di tre.">Excitation–contraction coupling in eight steps: gap junctions, T tubules, L-type channels, calcium-induced calcium release, troponin, cross-bridges, calcium removal and relaxation. Plus a bedside bonus on calcium channel blockers, digoxin and adrenaline. Ordering game and quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="calcium"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/ecg/">
+    <a class="card" href="/ecg/" data-app="ecg">
       <img src="/img/ecg.jpg" alt="ECG for everyone: a cartoon heart next to its ECG trace" width="1200" height="630" loading="lazy">
       <div>
-        <h2>ECG for everyone</h2>
-        <p>Learn to read an ECG from zero: one beat in slow motion, the paper grid, a 4-question method, and the best-known abnormalities from bradycardia to ventricular fibrillation. A cartoon heart and its trace in sync, then a 10-question detective game.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="ECG per tutti">ECG for everyone</h2>
+        <p data-it="Imparare a leggere un ECG da zero: un battito al rallentatore, la carta, un metodo in 4 domande e le anomalie più note. Poi un gioco da detective in 10 domande.">Learn to read an ECG from zero: one beat in slow motion, the paper grid, a 4-question method, and the best-known abnormalities from bradycardia to ventricular fibrillation. A cartoon heart and its trace in sync, then a 10-question detective game.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="ecg"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/ecg-advanced/">
+    <a class="card" href="/ecg-advanced/" data-app="ecg-advanced">
       <img src="/img/ecg-advanced.jpg" alt="ECG for everyone, advanced: heart, trace and rhythm lab" width="1200" height="630" loading="lazy">
       <div>
-        <h2>ECG for everyone, advanced</h2>
-        <p>The longer ECG course in 11 chapters: conduction system, leads and electrodes, P wave, PR, QRS, ST, T and QT, a 5-step reading method and a gallery of abnormal rhythms, with a rhythm lab and the detective game.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="ECG per tutti, avanzato">ECG for everyone, advanced</h2>
+        <p data-it="Il corso più lungo, in 11 capitoli: derivazioni, onda P, PR, QRS, ST, T e QT, un metodo in 5 passi, una galleria di ritmi e un laboratorio. Da fare dopo «ECG per tutti».">The longer ECG course in 11 chapters: conduction system, leads and electrodes, P wave, PR, QRS, ST, T and QT, a 5-step reading method and a gallery of abnormal rhythms, with a rhythm lab and the detective game.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="ecg-advanced"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-  </div>
-  </section>
-  <section class="panel" id="p-biochemistry" role="tabpanel" aria-labelledby="tab-biochemistry">
-    <h2 class="sr">Biochemistry</h2>
-  <div class="grid">
-    <a class="card" href="/krebs/">
-      <img src="/img/krebs.jpg" alt="The Krebs cycle: cartoon molecules around the wheel, with the NADH, FADH2, GTP and CO2 tally" width="1200" height="630" loading="lazy">
+    <a class="card" href="/heart/" data-app="heart">
+      <img src="/img/heart.jpg" alt="Heart 3D: the beating heart in section with ECG and pressure traces" width="1200" height="630" loading="lazy">
       <div>
-        <h2>The Krebs cycle, animated</h2>
-        <p>The citric acid cycle inside the mitochondrion, step by step: cartoon molecules travel around the wheel, enzymes chomp, electron taxis carry NADH and FADH₂ away. 13 narrated chapters with subtitles, a clinical section on lactate and thiamine, an ordering game, a quiz and a bilingual glossary: hover a term in the subtitles or a character on stage to see its definition.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Laboratorio del cuore">Heart 3D</h2>
+        <p data-it="Un cuore che batte con pressioni, valvole, toni, ECG a 12 derivazioni. 18 aritmie, infarti e valvulopatie da provocare. 12 lezioni narrate in un percorso di 6 tappe.">A beating heart with live pressures, valves, heart sounds, 12-lead ECG and pressure traces. Choose among 18 arrhythmias (with CPR and defibrillation), infarctions and valve diseases and see what happens. 12 narrated lessons, quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="heart"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-  </div>
-  </section>
-  <section class="panel" id="p-games" role="tabpanel" aria-labelledby="tab-games">
-    <h2 class="sr">Games and simulations</h2>
-  <div class="grid">
-    <a class="card" href="/cns/">
-      <img src="/img/cns.jpg" alt="The central nervous system: a photograph of the left hemisphere of a real human brain, with dots and names on the main gyri" width="1200" height="630" loading="lazy">
+    <a class="card" href="/lung/" data-app="lung">
+      <img src="/img/lung.jpg" alt="Lung 3D: the breathing chest in section with pressure, flow and volume traces" width="1200" height="630" loading="lazy">
       <div>
-        <h2>The central nervous system</h2>
-        <p>Brain, brainstem, cerebellum and spinal cord on photographs of real human specimens, sections, slides and scans. Tap a dot to learn where a structure is, what it does and what happens if it is damaged, or hide the names and test yourself. See which area works when you speak or keep your balance, follow a pathway and cut it, trace the CSF, explore strokes and haemorrhages. Narrated tour, cases, 127 questions and a practical exam on the photos.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Laboratorio del polmone">Lung 3D</h2>
+        <p data-it="Un torace che respira, dalle coste all'alveolo, con pressioni, volumi, emogas e rumori. 15 malattie: dai ossigeno, farmaci o un drenaggio e guardi che cosa cambia. 12 lezioni narrate.">A breathing chest, from the ribs down to the alveolus, with live pressures, volumes, blood gases and breath sounds. 15 conditions from asthma to tension pneumothorax and pulmonary embolism; give oxygen, drugs or a chest drain and see what changes. 12 narrated lessons, quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="lung"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/vertebrae/">
-      <img src="/img/vertebrae.jpg" alt="Name that vertebra: a 3D vertebra to identify, with the answer choices" width="1200" height="630" loading="lazy">
+    <a class="card" href="/kidney/" data-app="kidney">
+      <img src="/img/kidney.jpg" alt="Kidney and fluids: the kidney section, the nephron and the live numbers for filtration and urine output" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Name that vertebra</h2>
-        <p>An osteology game with real 3D vertebrae, from the atlas to the sacrum. Rotate each bone, look at its body, processes, facets and foramina, and guess which one it is. Every answer opens a card with the key features and a clinical note. Ten rounds or free exploration.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Rene e liquidi">Kidney &amp; fluids</h2>
+        <p data-it="Dal rene a un solo nefrone, con la fisiologia calcolata dal vivo: cambi pressione, ADH, aldosterone o diuretico e guardi filtrazione, diuresi, sodio e potassio. Lezioni, casi e quiz.">From the kidney down to one nephron, with the physiology worked out live: move blood pressure, ADH, aldosterone or add a diuretic and watch filtration, urine output, sodium and potassium answer. Animated filtration at the glomerulus, transporters you can click, eight narrated lessons, five clinical cases and a quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="kidney"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/skull/">
-      <img src="/img/skull.jpg" alt="Rebuild the skull: the skull outline with the bones to drag from the tray" width="1200" height="630" loading="lazy">
-      <div>
-        <h2>Rebuild the skull</h2>
-        <p>A puzzle of the cranial bones, in lateral and frontal view: drag each bone from the tray to its place, with names and guide outlines or without. Then explore the sutures and landmarks (bregma, lambda, pterion, asterion) and take a quiz by clicking the right bone.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
-      </div>
-    </a>
-    <a class="card" href="/patient/">
-      <img src="/img/patient.jpg" alt="Mystery Patient: the start screen of the emergency room simulation" width="1200" height="630" loading="lazy">
-      <div>
-        <h2>Mystery Patient</h2>
-        <p>An emergency room simulation: a patient arrives with one of 28 conditions. Examine, ask, order tests with realistic delays, treat, and make the diagnosis before time runs out. Debriefing with a score.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
-      </div>
-    </a>
-    <a class="card" href="/catheter/">
-      <img src="/img/catheter.jpg" alt="Virtual Catheter Trainer: a male urethra in sagittal section with the catheter in the bladder, the resistance gauge and the resistance profile" width="1200" height="630" loading="lazy">
-      <div>
-        <h2>Virtual Catheter Trainer</h2>
-        <p>Urinary catheterisation in men and women, step by step: choose the equipment and the catheter, prepare the patient, follow the aseptic sequence, find the meatus, then push the catheter with the mouse and feel each resistance on a live gauge: penoscrotal and bulbar curves, the sphincter, the prostate. Never force. Scored assessment at the end.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
-      </div>
-    </a>
-    <a class="card" href="/procedures/">
-      <img src="/img/procedures.jpg" alt="Access and procedures: a needle in the median cubital vein seen from the side, and a nasogastric tube reaching the stomach in a sagittal section" width="1200" height="630" loading="lazy">
-      <div>
-        <h2>Access &amp; procedures</h2>
-        <p>Anatomy through the nurse's hands: venepuncture, radial arterial blood gas, ventrogluteal intramuscular injection and nasogastric tube on real 3D anatomy with transparent skin. Move the needle or the tube and see every layer you cross: veins, fat, muscle, the artery and the nerve you must avoid. Equipment with photos, sequences, scored assessment.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
-      </div>
-    </a>
-    <a class="card" href="/pressure/">
-      <img src="/img/pressure.jpg" alt="Pressure injuries: a patient lying on the side at 90 degrees with the load points coloured by pressure, the pressure–time curve and the skin damage list" width="1200" height="630" loading="lazy">
-      <div>
-        <h2>Pressure injuries</h2>
-        <p>A small, very hands-on nursing manual: where the body presses in seven positions, a 24-hour shift simulator where pressure, time, the surface and the Braden score decide the skin, skin sections for stages 1–4, deep tissue injury and unstageable, a blanching test, SSKIN, dressing choice, voice-guided lessons, clinical cases and a quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
-      </div>
-    </a>
-    <a class="card" href="/digestion/">
+    <a class="card" href="/digestion/" data-app="digestion">
       <img src="/img/digestion.jpg" alt="Digestion: a mouthful travelling through the gut, with time, pH, nutrients digested and absorbed and fluid flow" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Digestion: the journey of a mouthful</h2>
-        <p>Follow a mouthful from mouth to anus with time, pH, digestion and absorption of each nutrient and the fluid that passes. Swallowing and dysphagia, peristalsis, segmentation and paralytic ileus, a test tube with nine enzymes, and stomas: ileostomy and colostomy, how a stoma should look, cutting the baseplate and changing the pouch. Voice-guided lessons, cases and a quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Digerente: il viaggio del boccone">Digestion: the journey of a mouthful</h2>
+        <p data-it="Segui un boccone dalla bocca all'ano con tempi, pH, digestione e assorbimento. Deglutizione, peristalsi, nove enzimi in provetta, e le stomie: come devono essere e come si cambia la placca.">Follow a mouthful from mouth to anus with time, pH, digestion and absorption of each nutrient and the fluid that passes. Swallowing and dysphagia, peristalsis, segmentation and paralytic ileus, a test tube with nine enzymes, and stomas: ileostomy and colostomy, how a stoma should look, cutting the baseplate and changing the pouch. Voice-guided lessons, cases and a quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="digestion"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/labs/">
-      <img src="/img/labs.jpg" alt="Blood and urine tests: a lab report of a young man in diabetic ketoacidosis, with the abnormal values flagged, a urine dipstick and the explanation of potassium" width="1200" height="630" loading="lazy">
+    <a class="card" href="/krebs/" data-app="krebs">
+      <img src="/img/krebs.jpg" alt="The Krebs cycle: cartoon molecules around the wheel, with the NADH, FADH2, GTP and CO2 tally" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Blood and urine tests</h2>
-        <p>Read a lab report like a detective: 22 patients from anaemia to septic shock, ketoacidosis and a haemolysed potassium. Tap each value to learn what it measures and why it is abnormal here, decide what is wrong and follow the reasoning step by step. Markers repeated over hours after a heart attack and in sepsis or bleeding, ordering the right tests and filling the tubes in the right order, with voice-guided lessons, cases and a quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Il ciclo di Krebs">The Krebs cycle, animated</h2>
+        <p data-it="Il ciclo dell'acido citrico nel mitocondrio, passo per passo, con molecole a fumetti. 13 capitoli narrati, una parte clinica su lattato e tiamina, giochi, quiz e glossario.">The citric acid cycle inside the mitochondrion, step by step: cartoon molecules travel around the wheel, enzymes chomp, electron taxis carry NADH and FADH₂ away. 13 narrated chapters with subtitles, a clinical section on lactate and thiamine, an ordering game, a quiz and a bilingual glossary: hover a term in the subtitles or a character on stage to see its definition.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="krebs"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/imaging/">
-      <img src="/img/imaging.jpg" alt="Diagnostic imaging: a computer-drawn head CT with a brain haemorrhage, the window settings and the nursing question" width="1200" height="630" loading="lazy">
+  </div>
+  </section>
+  <section class="panel" id="p-nervous" role="tabpanel" aria-labelledby="tab-nervous">
+    <h2 class="sr" data-it="Testa e sistema nervoso">Head and nervous system</h2>
+  <div class="grid">
+    <a class="card" href="/skull/" data-app="skull">
+      <img src="/img/skull.jpg" alt="Rebuild the skull: the skull outline with the bones to drag from the tray" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Diagnostic imaging</h2>
-        <p>Fifteen techniques from MRI to thermography, for nurses who want to understand what they see. Over eighty demonstration images to adjust like on the monitor: CT windows, MRI sequences, ultrasound gain, Doppler aliasing, PET scale, subtraction angiography. Tours of where to look, normal versus abnormal, find-the-finding exercises, patient preparation and nursing care, doses compared with natural background, cases and a quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Rimonta il cranio">Rebuild the skull</h2>
+        <p data-it="Un puzzle con le ossa del cranio, di lato e di fronte: ogni osso va dal vassoio al suo posto. Poi suture, punti di riferimento e un quiz da cliccare.">A puzzle of the cranial bones, in lateral and frontal view: drag each bone from the tray to its place, with names and guide outlines or without. Then explore the sutures and landmarks (bregma, lambda, pterion, asterion) and take a quiz by clicking the right bone.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="skull"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/histology/">
-      <img src="/img/histology.jpg" alt="Histology for nurses: six real micrographs, from ciliated airway epithelium and a neutrophil to bone osteons, striated muscle, cerebellum and a glomerulus" width="1200" height="630" loading="lazy">
+    <a class="card" href="/cranium/" data-app="cranium">
+      <img src="/img/cranium.jpg" alt="Inside the skull: the vault is lifted off and the three cranial fossae are seen from above, each bone in its colour, with the names of the main openings" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Histology for nurses</h2>
-        <p>The four basic tissues and the organs they build, on 94 real micrographs with 200 labelled structures. Ten rooms to explore, each with a question to guess at, a voice-narrated lesson, a structure hunt, your own explanation and a short check; or a course that plays eleven lessons one after another. A virtual microscope, look-alike pairs and an identify-the-tissue game, epithelia to build, a white-cell count on a real blood smear, skin layers and where the needle ends for each injection, wound healing. Cases on biopsies, neutropenia and wounds, and a quiz with spaced review.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Dentro il cranio">Inside the skull</h2>
+        <p data-it="Sollevi la volta, tagli il cranio a metà, lo smonti: 200 strutture, 38 aperture con nervi e vasi, i 12 nervi cranici. 16 lezioni narrate, esame pratico, casi e 99 domande.">Lift the vault, cut the skull in half, turn it over, take it apart: 200 structures, from the 22 bones and the sutures to the sella, the three fossae, orbit, nose and sinuses. Who passes here? 38 openings with their nerves and vessels, and the 12 cranial nerves traced the other way round. 16 narrated lessons, find it on the skull, a practical exam, nerve matching, cases and a 99-question quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="cranium"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/anatomy/">
-      <img src="/img/anatomy.jpg" alt="Anatomy sprint: the hub with 13 module tiles, from body organisation and skin to heart, lungs, kidney and reproduction, with XP, level and daily streak" width="1200" height="630" loading="lazy">
+    <a class="card" href="/foramina/" data-app="foramina">
+      <img src="/img/foramina.jpg" alt="The film of the skull openings: the jugular foramen lit up, with three yellow nerves and the blue internal jugular vein running through it" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Anatomy sprint</h2>
-        <p>All of anatomy and physiology for nurses in 13 quick modules. Voice-narrated flash cards on freely licensed illustrations, with a nursing tip and an instant check on each; four games per module, a 20-question quiz with explanations, XP, levels, streaks and a review deck of what you got wrong.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Il film dei fori">The film of the skull openings</h2>
+        <p data-it="Una voce racconta 23 fori, canali e fessure mentre la telecamera vola dentro un cranio 3D. Un'immagine strana da ricordare per ognuno, poi 261 domande nei due sensi.">Sit back: a voice tells the story of 23 foramina, canals and fissures while the camera flies into a 3D skull and every nerve and vessel is seen running through its opening. One odd image to remember for each, a question with a pause after every chapter, a grand tour at the end. Stop at any time and turn the skull. Then 261 questions both ways, with mistakes coming back, and a table with columns to cover.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="foramina"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/birth/">
-      <img src="/img/birth.jpg" alt="Childbirth: a fetal head passing through a real female pelvis rebuilt from CT, with station and diameters" width="1200" height="630" loading="lazy">
+    <a class="card" href="/cns/" data-app="cns">
+      <img src="/img/cns.jpg" alt="The central nervous system: a photograph of the left hemisphere of a real human brain, with dots and names on the main gyri" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Childbirth: the passage through the pelvis</h2>
-        <p>A real female pelvis rebuilt from CT (TotalSegmentator, CC BY 4.0) and a fetal head going through it: engagement, descent, internal rotation, extension, restitution and the shoulders, with station and diameters measured on the model. Occiput posterior, brow and face, birth positions, fetal skull and fontanelles, stages of labour, care and emergencies, with voice-guided lessons, cases and a quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Il sistema nervoso centrale">The central nervous system</h2>
+        <p data-it="Encefalo, tronco, cervelletto e midollo su fotografie di preparati umani veri. Aree, vie, liquor, ictus. Visita narrata, casi, 127 domande e un esame pratico sulle foto.">Brain, brainstem, cerebellum and spinal cord on photographs of real human specimens, sections, slides and scans. Tap a dot to learn where a structure is, what it does and what happens if it is damaged, or hide the names and test yourself. See which area works when you speak or keep your balance, follow a pathway and cut it, trace the CSF, explore strokes and haemorrhages. Narrated tour, cases, 127 questions and a practical exam on the photos.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="cns"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/nerves/">
+    <a class="card" href="/nerves/" data-app="nerves">
       <img src="/img/nerves.jpg" alt="Nerves and spinal cord: front and back body map with a right Brown-Séquard lesion at T6, the cord cross-section and the tracts" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Nerves and spinal cord</h2>
-        <p>Cut the cord or a nerve at a chosen level and see what no longer moves or feels: dermatomes and myotomes, cord syndromes, ten peripheral nerves, six reflexes with the hammer and spinal shock, disc herniation by root and stroke by arterial territory, with voice-guided lessons, cases and a quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Nervi e midollo">Nerves and spinal cord</h2>
+        <p data-it="Tagli il midollo o un nervo e vedi che cosa non si muove e non si sente più: dermatomi, riflessi, ernia del disco, ictus per arteria. Lezioni narrate, casi e quiz.">Cut the cord or a nerve at a chosen level and see what no longer moves or feels: dermatomes and myotomes, cord syndromes, ten peripheral nerves, six reflexes with the hammer and spinal shock, disc herniation by root and stroke by arterial territory, with voice-guided lessons, cases and a quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="nerves"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
-    <a class="card" href="/handling/">
+  </div>
+  </section>
+  <section class="panel" id="p-ward" role="tabpanel" aria-labelledby="tab-ward">
+    <h2 class="sr" data-it="In reparto">On the ward</h2>
+  <div class="grid">
+    <a class="card" href="/procedures/" data-app="procedures">
+      <img src="/img/procedures.jpg" alt="Access and procedures: a needle in the median cubital vein seen from the side, and a nasogastric tube reaching the stomach in a sagittal section" width="1200" height="630" loading="lazy">
+      <div>
+        <h2 data-it="Accessi e procedure">Access &amp; procedures</h2>
+        <p data-it="Prelievo venoso, emogas radiale, iniezione ventrogluteale e sondino nasogastrico su anatomia vera in 3D: muovi l'ago e vedi ogni strato che attraversi. Con una tutor e una valutazione.">Anatomy through the nurse's hands: venepuncture, radial arterial blood gas, ventrogluteal intramuscular injection and nasogastric tube on real 3D anatomy with transparent skin. Move the needle or the tube and see every layer you cross: veins, fat, muscle, the artery and the nerve you must avoid. Equipment with photos, sequences, scored assessment.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="procedures"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="/catheter/" data-app="catheter">
+      <img src="/img/catheter.jpg" alt="Virtual Catheter Trainer: a male urethra in sagittal section with the catheter in the bladder, the resistance gauge and the resistance profile" width="1200" height="630" loading="lazy">
+      <div>
+        <h2 data-it="Simulatore di cateterismo">Virtual Catheter Trainer</h2>
+        <p data-it="Il cateterismo vescicale nell'uomo e nella donna, passo per passo: materiale, asepsi, poi il catetere che avanza con la resistenza misurata dal vivo. Mai forzare. Valutazione finale.">Urinary catheterisation in men and women, step by step: choose the equipment and the catheter, prepare the patient, follow the aseptic sequence, find the meatus, then push the catheter with the mouse and feel each resistance on a live gauge: penoscrotal and bulbar curves, the sphincter, the prostate. Never force. Scored assessment at the end.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="catheter"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="/pressure/" data-app="pressure">
+      <img src="/img/pressure.jpg" alt="Pressure injuries: a patient lying on the side at 90 degrees with the load points coloured by pressure, the pressure–time curve and the skin damage list" width="1200" height="630" loading="lazy">
+      <div>
+        <h2 data-it="Lesioni da pressione">Pressure injuries</h2>
+        <p data-it="Dove preme il corpo in sette posture, un turno di 24 ore da simulare, gli stadi da 1 a 4, SSKIN e la scelta della medicazione. Lezioni guidate, casi e quiz.">A small, very hands-on nursing manual: where the body presses in seven positions, a 24-hour shift simulator where pressure, time, the surface and the Braden score decide the skin, skin sections for stages 1–4, deep tissue injury and unstageable, a blanching test, SSKIN, dressing choice, voice-guided lessons, clinical cases and a quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="pressure"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="/handling/" data-app="handling">
       <img src="/img/handling.jpg" alt="Spine and patient handling: the 3D skeleton of a carer pulling a patient up a low bed, with the L5–S1 disc compression gauge above the NIOSH action limit" width="1200" height="630" loading="lazy">
       <div>
-        <h2>Spine and patient handling</h2>
-        <p>The 3D skeleton of a carer moving, transferring and lifting patients: a live model shows how hard the L5–S1 disc is squeezed against the NIOSH limits, the wrong way and the right way, with sliders, handling aids, voice-guided lessons, cases and a quiz.</p>
-        <p class="lang">English and Italian</p>
-        <span class="go">Open →</span>
+        <h2 data-it="Colonna e movimentazione">Spine and patient handling</h2>
+        <p data-it="Lo scheletro 3D di un operatore che sposta e solleva pazienti: il modello mostra quanto si schiaccia il disco L5–S1, nel modo sbagliato e in quello giusto.">The 3D skeleton of a carer moving, transferring and lifting patients: a live model shows how hard the L5–S1 disc is squeezed against the NIOSH limits, the wrong way and the right way, with sliders, handling aids, voice-guided lessons, cases and a quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="handling"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="/labs/" data-app="labs">
+      <img src="/img/labs.jpg" alt="Blood and urine tests: a lab report of a young man in diabetic ketoacidosis, with the abnormal values flagged, a urine dipstick and the explanation of potassium" width="1200" height="630" loading="lazy">
+      <div>
+        <h2 data-it="Esami del sangue e delle urine">Blood and urine tests</h2>
+        <p data-it="Leggere un referto come un detective: 22 pazienti, dal più semplice al più difficile. Ogni valore spiega che cosa misura e perché è alterato. Provette, ordine del prelievo, casi e quiz.">Read a lab report like a detective: 22 patients from anaemia to septic shock, ketoacidosis and a haemolysed potassium. Tap each value to learn what it measures and why it is abnormal here, decide what is wrong and follow the reasoning step by step. Markers repeated over hours after a heart attack and in sepsis or bleeding, ordering the right tests and filling the tubes in the right order, with voice-guided lessons, cases and a quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="labs"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="/imaging/" data-app="imaging">
+      <img src="/img/imaging.jpg" alt="Diagnostic imaging: a computer-drawn head CT with a brain haemorrhage, the window settings and the nursing question" width="1200" height="630" loading="lazy">
+      <div>
+        <h2 data-it="Diagnostica per immagini">Diagnostic imaging</h2>
+        <p data-it="Quindici tecniche, dalla risonanza alla termografia, per capire quello che vedi. Oltre ottanta immagini da regolare come al monitor, preparazione del paziente, dosi, casi e quiz.">Fifteen techniques from MRI to thermography, for nurses who want to understand what they see. Over eighty demonstration images to adjust like on the monitor: CT windows, MRI sequences, ultrasound gain, Doppler aliasing, PET scale, subtraction angiography. Tours of where to look, normal versus abnormal, find-the-finding exercises, patient preparation and nursing care, doses compared with natural background, cases and a quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="imaging"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="/birth/" data-app="birth">
+      <img src="/img/birth.jpg" alt="Childbirth: a fetal head passing through a real female pelvis rebuilt from CT, with station and diameters" width="1200" height="630" loading="lazy">
+      <div>
+        <h2 data-it="Parto">Childbirth: the passage through the pelvis</h2>
+        <p data-it="Un bacino femminile vero, ricostruito da TC, e la testa del feto che lo attraversa. Posizioni, fontanelle, tempi del travaglio, assistenza ed emergenze, con lezioni, casi e quiz.">A real female pelvis rebuilt from CT (TotalSegmentator, CC BY 4.0) and a fetal head going through it: engagement, descent, internal rotation, extension, restitution and the shoulders, with station and diameters measured on the model. Occiput posterior, brow and face, birth positions, fetal skull and fontanelles, stages of labour, care and emergencies, with voice-guided lessons, cases and a quiz.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="birth"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="/patient/" data-app="patient">
+      <img src="/img/patient.jpg" alt="Mystery Patient: the start screen of the emergency room simulation" width="1200" height="630" loading="lazy">
+      <div>
+        <h2 data-it="Paziente misterioso">Mystery Patient</h2>
+        <p data-it="Un pronto soccorso simulato: arriva un paziente con una di 28 malattie. Visiti, chiedi esami, curi e fai la diagnosi. Turni in ordine di difficoltà e un punteggio finale.">An emergency room simulation: a patient arrives with one of 28 conditions. Examine, ask, order tests with realistic delays, treat, and make the diagnosis before time runs out. Debriefing with a score.</p>
+        <p class="lang"><span data-it="Italiano e inglese">English and Italian</span> <b data-pc="patient"></b></p>
+        <span class="go" data-it="Apri →">Open →</span>
       </div>
     </a>
   </div>
   </section>
   <footer>
-    Teaching tools, not medical advice. Anatomy from <a href="https://www.z-anatomy.com">Z-Anatomy</a> (CC BY-SA 4.0), derived from BodyParts3D © The Database Center for Life Science (CC BY-SA 2.1 JP). Female pelvis from the <a href="https://zenodo.org/records/10047263">TotalSegmentator</a> CT dataset (Wasserthal et al., CC BY 4.0). Rendering with three.js (MIT).
+    <span data-it="Strumenti didattici, non consigli medici. I tuoi progressi restano solo in questo browser.">Teaching tools, not medical advice. Your progress stays in this browser only.</span> Anatomy from <a href="https://www.z-anatomy.com">Z-Anatomy</a> (CC BY-SA 4.0), derived from BodyParts3D © The Database Center for Life Science (CC BY-SA 2.1 JP). Female pelvis from the <a href="https://zenodo.org/records/10047263">TotalSegmentator</a> CT dataset (Wasserthal et al., CC BY 4.0). Rendering with three.js (MIT).
   </footer>
 </main>
+<script src="/guide/names.js"></script>
 <script>
-{ // schede: la sezione si sceglie con l'ancora (#models, #physiology, #biochemistry, #games); senza JavaScript si vedono tutte
+{ /* schede: la sezione si sceglie con l'ancora; senza JavaScript si vedono tutte. Le ancore di prima restano valide. */
+  const OLD={biochemistry:'physiology',games:'ward'};
   const tabs=[...document.querySelectorAll('[role=tab]')], ids=tabs.map(t=>t.hash.slice(1));
-  const show=id=>{ if(!ids.includes(id)) id=ids[0];
+  const show=id=>{ id=OLD[id]||id; if(!ids.includes(id)) id=ids[0];
     tabs.forEach(t=>{const on=t.hash==='#'+id; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1;});
     ids.forEach(k=>document.getElementById('p-'+k).hidden=k!==id); };
   tabs.forEach((t,i)=>{ t.addEventListener('click',e=>{e.preventDefault(); history.replaceState(null,'',t.hash); show(t.hash.slice(1));});
@@ -372,6 +432,25 @@
       const n=tabs[(i+d+tabs.length)%tabs.length]; n.focus(); n.click();}); });
   addEventListener('hashchange',()=>show(location.hash.slice(1)));
   show(location.hash.slice(1));
+
+  /* lingua: inglese se non scelto altrimenti; ?lang=it o la scelta salvata. Ogni collegamento porta la lingua nel modulo. */
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  let L=new URLSearchParams(location.search).get('lang')||get('oa-lang'); if(L!=='it') L='en';
+  const N=window.OAG_NAMES||{}, all=[...document.querySelectorAll('[data-it]')]; all.forEach(e=>e.dataset.en=e.innerHTML);
+  const st=k=>{try{return JSON.parse(get('oag-'+k))||{}}catch(e){return {}}};
+  const draw=()=>{ const it=L==='it'; document.documentElement.lang=L;
+    document.title='Open Anatomy 3D – '+(it?'anatomia interattiva nel browser':'interactive anatomy models in your browser');
+    all.forEach(e=>{ if(it) e.textContent=e.dataset.it; else e.innerHTML=e.dataset.en; });
+    document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+    document.querySelectorAll('[data-app]').forEach(a=>{ a.href='/'+a.dataset.app+'/?lang='+L; const n=a.querySelector('.nm'); if(n&&N[a.dataset.app]) n.textContent=N[a.dataset.app][it?0:1]; });
+    document.querySelectorAll('[data-pc]').forEach(e=>{ const s=st(e.dataset.pc); e.textContent=s.pct>=100?'✓':s.pct?s.pct+' %':s.seen?(it?'aperto':'opened'):''; });
+    document.querySelectorAll('.path').forEach(p=>{ const li=[...p.querySelectorAll('li')], ap=x=>x.querySelector('a').dataset.app;
+      const s=li.map(x=>st(ap(x))), last=s.reduce((m,x,i)=>x.seen||x.pct?i:m,-1);
+      let nx=s.findIndex(x=>x.pct&&x.pct<100); if(nx<0) nx=last<0?0:Math.min(last+1,li.length-1);
+      li.forEach((x,i)=>{ x.className=s[i].pct>=100?'done':i===nx?'next':''; });
+      const b=p.querySelector('.start'); b.href=li[nx].querySelector('a').href; b.textContent=last<0?(it?'Inizia →':'Start →'):(it?'Continua →':'Continue →'); }); };
+  document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>{ L=b.dataset.l; set('oa-lang',L); const u=new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null,'',u); draw(); });
+  addEventListener('pageshow',draw); draw();
 }
 </script>
 </body>

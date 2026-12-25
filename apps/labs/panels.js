@@ -444,3 +444,5 @@ const PANELS = [
       ['3. Regola del 15: 15 g di zucchero, 15 minuti, ricontrollo; ripetere finché sopra 70, poi uno spuntino.', '3. Rule of 15: 15 g of sugar, 15 minutes, recheck; repeat until above 70, then a snack.']],
     nurse: ['Trattare subito, documentare, avvisare il medico per rivedere lo schema insulinico. Prima di ogni dose di insulina rapida verificare glicemia e quanto il paziente mangerà. Educazione: riconoscere i sintomi, portare sempre zucchero con sé.', 'Treat at once, document, inform the doctor to review the insulin regimen. Before each rapid insulin dose check glucose and how much the patient will eat. Teaching: recognise the symptoms, always carry sugar.'] }
 ];
+// dal più semplice al più difficile (a parità di livello resta l'ordine scritto qui)
+PANELS.sort((a, b) => a.lv - b.lv);

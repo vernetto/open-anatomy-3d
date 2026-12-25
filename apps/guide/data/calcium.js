@@ -1,0 +1,1 @@
+window.OAG_DATA = {"app": "calcium", "side": "left", "before": ["pacemaker", "ventricular-ap"], "next": [["ecg", ["dopo le cellule, il tracciato", "after the cells, the trace"]], ["heart", ["pressioni, valvole e infarto", "pressures, valves and infarction"]]]};

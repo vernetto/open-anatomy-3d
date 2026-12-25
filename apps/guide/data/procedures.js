@@ -1,0 +1,1 @@
+window.OAG_DATA = {"app": "procedures", "up": 92, "before": ["skeleton"], "next": [["catheter", ["l'altra procedura che farai ogni giorno", "the other procedure you will do every day"]], ["labs", ["che cosa raccontano i campioni prelevati", "what your samples tell you"]], ["imaging", ["controllare il sondino in radiografia", "checking the tube on X-ray"]]]};

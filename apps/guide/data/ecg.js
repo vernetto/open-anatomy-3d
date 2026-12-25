@@ -1,0 +1,1 @@
+window.OAG_DATA = {"app": "ecg", "side": "left", "before": ["pacemaker"], "next": [["ecg-advanced", ["*Il passo dopo*: derivazioni, PR, QT e più ritmi", "*The next step*: leads, PR, QT and more rhythms"]], ["heart", ["che cosa fa il muscolo durante ogni ritmo", "what the muscle does in each rhythm"]]]};

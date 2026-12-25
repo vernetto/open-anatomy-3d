@@ -29,7 +29,7 @@ h1 small{display:block;font:italic 400 13px Spectral,serif;color:var(--mute);let
 .btn.on{background:var(--acc);border-color:var(--acc);color:#1a0d0a}
 .seg{display:flex;gap:4px;flex-wrap:wrap}
 #search{height:38px;width:230px;border-radius:9px;border:1px solid var(--line);background:#1b242bcc;color:var(--ink);padding:0 12px;font:16px Manrope}
-#panel{position:fixed;left:12px;top:70px;bottom:12px;width:330px;background:var(--panel);border:1px solid var(--line);border-radius:14px;z-index:4;display:flex;flex-direction:column;backdrop-filter:blur(8px)}
+#panel{position:fixed;left:12px;top:calc(var(--hd,58px) + 12px);bottom:12px;width:330px;background:var(--panel);border:1px solid var(--line);border-radius:14px;z-index:4;display:flex;flex-direction:column;backdrop-filter:blur(8px)}
 .tabs{display:flex;border-bottom:1px solid var(--line)}
 .tabs button{flex:1;background:none;border:0;color:var(--mute);font:600 13.5px Manrope;height:44px;cursor:pointer;border-bottom:2px solid transparent}
 .tabs button.on{color:var(--ink);border-color:var(--acc)}
@@ -2599,6 +2599,10 @@ function lessonSpeak(){
 function lessonPause(){ if(!LES) return;
   if(LES.paused){ LES.paused=false; lsUI(); if(recMode()){ if(!AUD.src||AUD.readyState<1) return lessonGo(LES.c,LES.i); AUD.playbackRate=+$('#lsRate').value; AUD.play().catch(()=>{}); clearInterval(LES.tick); LES.tick=setInterval(recTick,120); const a=LES.L.chapters[LES.c].steps[LES.i].a.filter(x=>x[0]==='loop'); LES.gen++; lessonActions(a); } else lessonSpeak(); }
   else { LES.paused=true; LES.gen++; clearTimeout(LES.timer); clearTimeout(LES.loop); if('speechSynthesis' in window) speechSynthesis.cancel(); try{ AUD.pause(); }catch(e){} lsUI(); } }
+/* la barra in alto può andare su due righe: il pannello comincia sempre sotto */
+{ const hd=()=>{ const h=$('header').offsetHeight, p=$('#panel'); document.documentElement.style.setProperty('--hd',h+'px');
+  let mosso=null; try{ mosso=localStorage.getItem('scheletro.pos.pannello'); }catch(e){}
+  if(innerWidth>=760&&!mosso&&p.classList.contains('free')){ p.style.top=h+12+'px'; p.style.height=innerHeight-h-24+'px'; } }; hd(); new ResizeObserver(hd).observe($('header')); }
 function lessonEnd(){ if(!LES) return; stopMedia(); LES.gen++; const q=LES.L.quiz;
   $('#lsSub').innerHTML='Lezione finita. '+(q?`<button type="button" class="btn" data-cmd="${esc(q)}">Fai il quiz</button> `:'')+'<button type="button" class="btn" id="lsAgain">Ricomincia</button>';
   $$('#lsDots button').forEach(b=>{b.classList.remove('on');b.classList.add('done')}); }

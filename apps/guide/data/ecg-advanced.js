@@ -1,0 +1,1 @@
+window.OAG_DATA = {"app": "ecg-advanced", "side": "left", "before": ["ecg"], "next": [["heart", ["infarto, aritmie e arresto in 3D", "infarction, arrhythmias and arrest in 3D"]], ["patient", ["STEMI e fibrillazione al letto", "STEMI and fibrillation at the bedside"]]]};

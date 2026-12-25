@@ -33,6 +33,7 @@
 <div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">✕</button></div>
 <div id="toast"></div><div id="set"></div>
 <script src="content.js"></script>
+<script src="why.js"></script>
 <script>
 const urlLang = new URLSearchParams(location.search).get('lang');
 if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('handling-lang', urlLang); } catch (e) {}

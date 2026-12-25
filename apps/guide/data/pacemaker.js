@@ -1,0 +1,1 @@
+window.OAG_DATA = {"app": "pacemaker", "side": "left", "before": [], "next": [["ventricular-ap", ["*Puntata 2 di 3*: che cosa succede nel muscolo", "*Episode 2 of 3*: what happens in the muscle"]], ["ecg", ["vedere questa corrente sulla carta", "see this current on paper"]], ["heart", ["il cuore intero in 3D", "the whole heart in 3D"]]]};

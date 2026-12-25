@@ -181,7 +181,7 @@ window.VCT = window.VCT || {};
         h('h3', {}, 'Scenario clinico'), scenSel,
         h('label', { class: 'skip' }, h('input', { type: 'checkbox', id: 'skipprep' }), ' ', 'Salta la preparazione e vai direttamente alla procedura (catetere corretto già scelto)'),
         h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: () => start(sex, mode, scenSel.value, $('#skipprep').checked) }, 'Inizia')),
-        h('p', { class: 'small' }, 'Fase 1 del progetto: comandi con mouse, rotella o frecce e indicatore grafico della resistenza. Fase 2: dispositivo aptico 3D Systems Touch / Phantom Omni collegato tramite bridge locale (vedi documentazione).'),
+        h('p', { class: 'small' }, 'Avanzi con mouse, rotella o frecce. La barra mostra la resistenza: se sale di colpo fermati, non spingere, e cerca la causa.'),
         h('p', { class: 'warn small' }, 'Strumento didattico con anatomia schematica. Forze e resistenze sono simulate e da validare con professionisti esperti. Non sostituisce l\'esercitazione su manichino né la supervisione in tirocinio.')),
       historyCard());
   }

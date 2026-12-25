@@ -102,17 +102,20 @@ let qz = null;
 function renderQuiz() {
   const best = store.get('quizBest', null);
   if (!qz) return `<div class="wrap"><div class="card"><h2>${tabName('quiz')}</h2><p>${QUIZ.length} ${IT() ? 'domande in ordine casuale.' : 'questions in random order.'} ${best != null ? `${IT() ? 'Miglior risultato' : 'Best score'}: <b>${best}/${QUIZ.length}</b>` : ''}</p><button class="pri big" id="qStart">${IT() ? 'Inizia il quiz' : 'Start the quiz'}</button></div></div>`;
-  if (qz.k >= qz.order.length) { store.set('quizBest', Math.max(best || 0, qz.score));
-    return `<div class="wrap"><div class="card"><h2>${IT() ? 'Risultato' : 'Result'}: ${qz.score}/${QUIZ.length}</h2>${qz.wrong.length ? `<h3>${IT() ? 'Da rivedere' : 'To review'}</h3><ul>${qz.wrong.map(i => `<li>${t(QUIZ[i].q)} <b>${t(QUIZ[i].o[QUIZ[i].c])}</b></li>`).join('')}</ul>` : `<p>${IT() ? 'Tutto giusto!' : 'All correct!'}</p>`}<button class="pri" id="qStart">${IT() ? 'Ricomincia' : 'Again'}</button></div></div>`; }
+  if (qz.k >= qz.order.length) { if (!qz.rev) store.set('quizBest', Math.max(best || 0, qz.score));
+    return `<div class="wrap"><div class="card"><h2>${IT() ? 'Risultato' : 'Result'}: ${qz.score}/${qz.order.length}</h2>${qz.wrong.length ? `<h3>${IT() ? 'Da rivedere' : 'To review'}</h3><ul>${qz.wrong.map(i => `<li>${t(QUIZ[i].q)} <b>${t(QUIZ[i].o[QUIZ[i].c])}</b>${QUIZ[i].f ? `<br><span class="small muted">${t(QUIZ[i].f)}</span>` : ''}</li>`).join('')}</ul>` : `<p>${IT() ? 'Tutto giusto!' : 'All correct!'}</p>`}${qz.wrong.length ? `<button class="pri" id="qRev">🔁 ${IT() ? 'Rifai solo quelle sbagliate' : 'Retry only the wrong ones'} (${qz.wrong.length})</button> ` : ''}<button id="qStart">${IT() ? 'Ricomincia' : 'Again'}</button></div></div>`; }
   const q = QUIZ[qz.order[qz.k]];
-  return `<div class="wrap"><div class="card" style="max-width:760px"><div class="row" style="justify-content:space-between"><span class="muted">${qz.k + 1}/${QUIZ.length}</span><span class="pill">${qz.score} ✓</span></div>
-    <div class="prog" style="margin:8px 0 12px"><i style="width:${qz.k / QUIZ.length * 100}%"></i></div><h3>${t(q.q)}</h3>
+  return `<div class="wrap"><div class="card" style="max-width:760px"><div class="row" style="justify-content:space-between"><span class="muted">${qz.k + 1}/${qz.order.length}</span><span class="pill">${qz.score} ✓</span></div>
+    <div class="prog" style="margin:8px 0 12px"><i style="width:${qz.k / qz.order.length * 100}%"></i></div><h3>${t(q.q)}</h3>
     ${q.o.map((o, j) => `<button class="opt ${qz.a != null ? (j === q.c ? 'good' : j === qz.a ? 'bad' : '') : ''}" data-qo="${j}">${t(o)}</button>`).join('')}
+    ${qz.a != null && q.f ? `<div class="fb" role="status" style="margin-top:8px"><b>${qz.a === q.c ? (IT() ? 'Giusto.' : 'Right.') : (IT() ? 'Non è così.' : 'Not quite.')}</b> ${t(q.f)}${q.l != null && LESSONS[q.l] ? `<br><button id="qLes" style="margin-top:8px">🎧 ${IT() ? 'Rivedi la lezione' : 'Review the lesson'}: ${t(LESSONS[q.l].t)}</button>` : ''}</div>` : ''}
     ${qz.a != null ? `<button class="pri" id="qNext" style="margin-top:8px">${IT() ? 'Avanti →' : 'Next →'}</button>` : ''}</div></div>`;
 }
 function bindQuiz() {
   const s = $('qStart'); if (s) s.onclick = () => { qz = { order: QUIZ.map((_, i) => i).sort(() => Math.random() - .5), k: 0, a: null, score: 0, wrong: [] }; render(); };
   document.querySelectorAll('[data-qo]').forEach(b => b.onclick = () => { if (qz.a != null) return; qz.a = +b.dataset.qo; const i = qz.order[qz.k]; if (qz.a === QUIZ[i].c) qz.score++; else qz.wrong.push(i); render(); });
+  const rv = $('qRev'); if (rv) rv.onclick = () => { qz = { order: qz.wrong.slice().sort(() => Math.random() - .5), k: 0, a: null, score: 0, wrong: [], rev: true }; render(); };
+  const ql = $('qLes'); if (ql) ql.onclick = () => startLesson(QUIZ[qz.order[qz.k]].l);
   const n = $('qNext'); if (n) n.onclick = () => { qz.k++; qz.a = null; render(); };
 }
 

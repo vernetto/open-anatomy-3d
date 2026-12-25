@@ -1,0 +1,11 @@
+window.OAG_DATA = {
+  app: 'handling', adapter: 'kit', min: 40, t: ['Colonna e movimentazione', 'Spine and patient handling'],
+  goals: [['spiegare perché la distanza pesa più dei chili', 'explain why distance matters more than kilos'], ['scegliere letto, telo, tavoletta o sollevatore', 'choose bed height, sheet, board or hoist'], ['tenere il disco sotto i 3400 newton in ogni manovra', 'keep the disc under 3400 newtons in every task']],
+  before: ['skeleton'], next: [['pressure', ['spostare il paziente senza stirargli la pelle', 'moving patients without shearing their skin']], ['shoulder-hip', ['la spalla del paziente dopo un ictus', 'the patient\'s shoulder after a stroke']], ['nerves', ['che cosa schiaccia un\'ernia', 'what a slipped disc squeezes']]],
+  stages: [
+    { t: ['Perché il disco soffre', 'Why the disc suffers'], g: ['Vedere la leva: muscoli vicini, carico lontano.', 'See the lever: muscles near, load far.'], les: ['h1'], pick: q => q.l === 0, n: 4 },
+    { t: ['Vicino e con le gambe', 'Close and with the legs'], g: ['Usare gambe e distanza a proprio favore.', 'Make legs and distance work for you.'], les: ['h2'], act: [{ s: ['*Sfida*: solleva la cassa restando *sotto 3400 N*. Muovi distanza e ginocchia', '*Challenge*: lift the box while staying *under 3400 N*. Change distance and knees'], cmd: 'tab=lab;task=box;tech=bad;free=1' }], pick: q => q.l === 1, n: 2 },
+    { t: ['Nel letto', 'In bed'], g: ['Igiene e spostamento verso la testata senza tirare.', 'Washing and moving up the bed without pulling.'], les: ['h3'], act: [{ s: ['*Sfida*: porta il paziente verso la testata sotto 3400 N. Alza il letto e scegli l\'ausilio', '*Challenge*: move the patient up the bed under 3400 N. Raise the bed and choose the aid'], cmd: 'tab=lab;task=boost;tech=bad;free=1' }], pick: q => q.l === 2, n: 3, cases: ['j1'] },
+    { t: ['Trasferire e rialzare', 'Transferring and getting up'], g: ['Carrozzina, caduta, sollevatore: valutare prima di muovere.', 'Wheelchair, fall, hoist: assess before moving.'], les: ['h4'], act: [{ s: ['*Sfida*: dal letto alla carrozzina sotto 3400 N, senza torsione', '*Challenge*: bed to wheelchair under 3400 N, without twisting'], cmd: 'tab=lab;task=transfer;tech=bad;free=1' }], pick: q => q.l === 3, n: 6, cases: ['j2', 'j3'] }
+  ]
+};

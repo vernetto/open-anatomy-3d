@@ -545,13 +545,14 @@ function playLine(){const sc=SC[S.scene],l=sc.lines[S.line];
  if(S.line>S.ran){S.ran=S.line;run(l.do);if(l.q)setTimeout(()=>{if(Tk===S.token)bubble(S.A[l.q.a],l.q[S.lang],3400)},900/S.speed)}
  sub(l[S.lang]);
  speak(l[S.lang],()=>{if(my!==S.seq||!S.playing)return;setTimeout(()=>{if(my!==S.seq||!S.playing)return;S.line++;playLine()},420/S.speed)})}
-function goScene(i){S.token++;S.seq++;hush();S.scene=i;S.line=0;S.ran=-1;S.game=null;SC[i].setup();chapUI();sub(SC[i].t[S.lang]);
+const ch0=()=>{try{return Math.min(SC.length-1,Math.max(0,+localStorage.getItem('krebs-chapter')||0))}catch(e){return 0}};
+function goScene(i){if(S.started)try{localStorage.setItem('krebs-chapter',i>=SC.length-1?0:i)}catch(e){}S.token++;S.seq++;hush();S.scene=i;S.line=0;S.ran=-1;S.game=null;SC[i].setup();chapUI();sub(SC[i].t[S.lang]);
  if(S.playing){const Tk=S.token;setTimeout(()=>{if(Tk===S.token&&S.playing)playLine()},200)}}
 function play(){ac();if(S.playing)return;S.playing=true;ui();playLine()}
 function pause(){S.playing=false;S.seq++;hush();ui()}
 function ui(){$('#playB').textContent=S.playing?T().pause:T().play}
 function chapUI(){const d=$('#dots');d.innerHTML=SC.map((s,i)=>`<button class="dot ${i===S.scene?'on':i<S.scene?'done':''}" data-i="${i}" title="${esc(s.t[S.lang])}" aria-label="${esc(s.t[S.lang])}">${i+1}</button>`).join('');
- d.querySelectorAll('.dot').forEach(b=>b.onclick=()=>{ac();$('#startOv').classList.add('hidden');goScene(+b.dataset.i)});
+ d.querySelectorAll('.dot').forEach(b=>b.onclick=()=>{ac();S.started=1;$('#startOv').classList.add('hidden');goScene(+b.dataset.i)});
  $('#chapT').textContent=SC[S.scene].t[S.lang];$('#chapN').textContent=`${T().chap} ${S.scene+1} ${T().of} ${SC.length}`}
 function applyLang(){const t=T();document.documentElement.lang=S.lang;$('#h1').textContent=t.h1;$('#lead').textContent=t.lead;$('#startB').textContent=t.start;$('#startP').textContent=t.startP;
  $('#lVoice').textContent=t.voice;$('#lTone').textContent=t.tone;$('#lSpeed').textContent=t.speed;$('#sndB').textContent=`${t.snd}: ${S.muted?t.no:t.yes}`;
@@ -561,10 +562,11 @@ function applyLang(){const t=T();document.documentElement.lang=S.lang;$('#h1').t
 function setLang(l){if(l===S.lang)return;S.lang=l;save();applyLang();if(!$('#quiz').classList.contains('hidden'))showQ();goScene(S.scene)}
 
 $('#bIt').onclick=()=>setLang('it');$('#bEn').onclick=()=>setLang('en');
-$('#startB').onclick=()=>{ac();$('#startOv').classList.add('hidden');S.playing=true;ui();goScene(0)};
+$('#startB').onclick=()=>{ac();$('#startOv').classList.add('hidden');S.started=1;S.playing=true;ui();goScene(0)};
+{const c=ch0();if(c>0){const b=document.createElement('button');b.className='big';b.id='resumeB';b.style.marginTop='12px';const lab=()=>{b.textContent=(S.lang==='it'?'↻ Riprendi dal capitolo ':'↻ Resume from chapter ')+(c+1)};lab();b.onclick=()=>{ac();$('#startOv').classList.add('hidden');S.started=1;S.playing=true;ui();goScene(c)};$('#startB').after(b);new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}}
 $('#playB').onclick=()=>{$('#startOv').classList.add('hidden');S.playing?pause():play()};
-$('#prevB').onclick=()=>{ac();$('#startOv').classList.add('hidden');goScene(Math.max(0,S.line>0?S.scene:S.scene-1))};
-$('#nextB').onclick=()=>{ac();$('#startOv').classList.add('hidden');if(S.scene<SC.length-1)goScene(S.scene+1)};
+$('#prevB').onclick=()=>{ac();S.started=1;$('#startOv').classList.add('hidden');goScene(Math.max(0,S.line>0?S.scene:S.scene-1))};
+$('#nextB').onclick=()=>{ac();S.started=1;$('#startOv').classList.add('hidden');if(S.scene<SC.length-1)goScene(S.scene+1)};
 $('#voice').onchange=e=>{S.voice[S.lang]=e.target.value;save();if(S.playing){S.seq++;hush();setTimeout(playLine,150)}};
 $('#tone').onchange=e=>{S.tone=e.target.value;save();if(S.playing){S.seq++;hush();setTimeout(playLine,150)}};
 $('#speed').onchange=e=>{S.speed=+e.target.value;save()};

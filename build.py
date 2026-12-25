@@ -23,7 +23,7 @@ Modifiche fatte dal build:
   di Infermieristica di Aosta linka le app con ?lang=it);
 - meta Open Graph / Twitter e canonical per le anteprime nei social.
 """
-import os, shutil, subprocess, sys, tempfile
+import hashlib, os, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APPS_DIR = os.path.join(ROOT, 'apps')
@@ -217,6 +217,10 @@ ANIM = {
                          desc='The longer ECG course: conduction system, leads and electrodes, the paper grid, P wave, PR, QRS, ST and T, QT, a 5-step reading method and a gallery of abnormal rhythms, with a rhythm lab and a detective game. English and Italian.'),
 }
 
+GUIDA = os.path.join(APPS_DIR, 'guide')
+# impronta dei file del percorso: cambia l'indirizzo quando cambiano, così il browser non usa copie vecchie
+VERS = hashlib.md5(b''.join(open(os.path.join(d, f), 'rb').read() for d, _, fs in sorted(os.walk(GUIDA)) for f in sorted(fs) if f.endswith('.js') and 'tests' not in d)).hexdigest()[:8]
+
 LANG_BTN = ('<a href="{href}" lang="{lang}" style="position:fixed;right:12px;bottom:12px;z-index:9999;'
             'font:700 14px/1 system-ui,sans-serif;padding:9px 13px;border-radius:999px;background:#1d2a33;color:#fff;'
             'text-decoration:none;box-shadow:0 3px 10px #0005" title="{title}">{label}</a>')
@@ -247,6 +251,16 @@ def traduci(key, s):
     return s
 
 
+def guida(key, s):
+    """Percorso guidato (apps/guide/): dati del modulo + motore, in fondo alla pagina."""
+    dati = os.path.join(APPS_DIR, 'guide', 'data', key + '.js')
+    if not os.path.exists(dati):
+        sys.exit(f'{key}: manca apps/guide/data/{key}.js')
+    tag = '\n'.join(f'<script src="../guide/{f}?v={VERS}"></script>' for f in ('names.js', f'data/{key}.js', 'adapters.js', 'guide.js'))
+    j = s.rfind('</body>')
+    return s[:j] + tag + '\n' + s[j:] if j >= 0 else s + '\n' + tag + '\n'
+
+
 def build_anim(key):
     a = ANIM[key]
     it = open(os.path.join(TR, key + '.it.html'), encoding='utf8').read()
@@ -261,8 +275,10 @@ def build_anim(key):
             s = s[:i] + meta(key, dict(meta_a, img=key + '.jpg')) + s[i:]
         else:
             s = s[:i] + f'\n<link rel="canonical" href="{URL}/{key}/it">\n' + s[i:]
+        if meta_a:  # /<app>/?lang=it → versione italiana
+            s = s[:i] + "\n<script>if(new URLSearchParams(location.search).get('lang')==='it')location.replace('it.html')</script>" + s[i:]
         j = s.rfind('</body>')
-        s = s[:j] + btn + '\n' + s[j:]
+        s = guida(key, s[:j] + btn + '\n' + s[j:])
         open(os.path.join(d, nome), 'w', encoding='utf8').write(s)
     print(f'{key}: {len(en.encode()) // 1024} KB → dist/{key}/index.html (+ it.html)')
 
@@ -317,7 +333,7 @@ def build(key):
     if i < 0:
         sys.exit(f'{key}: manca <title>')
     i += len('</title>')
-    s = s[:i] + meta(key, a) + lingua(a) + s[i:]
+    s = guida(key, s[:i] + meta(key, a) + lingua(a) + s[i:])
     open(out, 'w', encoding='utf8').write(s)
     print(f'{key}: {len(s.encode()) // 1024} KB → dist/{key}/index.html')
 
@@ -326,6 +342,7 @@ def sito():
     """Home, immagini, favicon e intestazioni da site/."""
     os.makedirs(DIST, exist_ok=True)
     shutil.copytree(os.path.join(ROOT, 'site'), DIST, dirs_exist_ok=True)
+    shutil.copytree(GUIDA, os.path.join(DIST, 'guide'), dirs_exist_ok=True, ignore=shutil.ignore_patterns('tests', '*.md'))
 
 
 if len(sys.argv) == 1:

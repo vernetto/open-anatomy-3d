@@ -52,6 +52,23 @@ Aggiornare un'app: sostituire i suoi sorgenti in `apps/<app>/`, poi build e depl
 voce in `APPS`. Nuova app: cartella in `apps/`, voce in `APPS` (o `ANIM` per un'animazione tradotta), immagine
 1200×630 in `site/img/`, scheda in `site/index.html` (e il numero nella scheda della sezione).
 
+### Percorso guidato (`apps/guide/`)
+
+Un solo motore dà a ogni modulo un percorso a tappe (leggi o ascolta → prova → domande con spiegazione → casi) e i
+collegamenti agli altri moduli. `build.py` lo copia in `dist/guide/` e lo aggiunge in fondo a ogni pagina.
+
+- `guide.js`: motore e interfaccia (shadow DOM, pulsante 🧭); progressi in `localStorage` `oag-<app>`, letti dalla home.
+- `adapters.js`: come si avviano lezioni, comandi e casi in ogni tipo di modulo, e come si capisce che sono finiti.
+- `names.js`: nomi dei moduli. `data/<app>.js`: tappe, obiettivi, domande `[domanda, [giusta per prima, …], spiegazione]`,
+  `pick` per prendere domande dal quiz del modulo; senza `stages` restano solo i moduli collegati. Un modulo nuovo
+  deve avere il suo file, altrimenti il build si ferma.
+- `apps/<app>/why.js` (nerves, digestion, birth, handling, pressure, labs, shoulder-hip): spiegazione e lezione di ogni
+  domanda di `QUIZ`, **nello stesso ordine**: aggiungendo una domanda va aggiunta la riga.
+- Prove: `python3 -m http.server 8812 -d dist`, poi `node apps/guide/tests/tutti.mjs [app …]` (`LANG_=en`, `W=390`,
+  `SHOT=cartella`) e `node apps/guide/tests/flussi.mjs`.
+
+La home (`site/index.html`) è in inglese con i testi italiani in `data-it`; i percorsi fra moduli sono nella prima scheda.
+
 Traduzioni delle animazioni di fisiologia: blocchi `@@ / testo italiano / == / testo inglese` in
 `apps/physiology/<app>.en.txt` e `comune.en.txt`; se un testo italiano non si trova più, il build si ferma.
 

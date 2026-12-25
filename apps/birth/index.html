@@ -30,6 +30,7 @@ table.t td.num{text-align:right;font-variant-numeric:tabular-nums}
 <div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">✕</button></div>
 <div id="toast"></div><div id="set"></div>
 <script src="content.js"></script>
+<script src="why.js"></script>
 <script>
 const urlLang = new URLSearchParams(location.search).get('lang');
 if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('birth-lang', urlLang); } catch (e) {}
@@ -219,7 +220,7 @@ function renderLabour() {
       <tr><td><b>${IT() ? 'Distocia di spalla' : 'Shoulder dystocia'}</b></td><td>${IT() ? 'aiuto, McRoberts, pressione sovrapubica; mai sul fondo' : 'help, McRoberts, suprapubic pressure; never fundal'}</td></tr>
       <tr><td><b>${IT() ? 'Prolasso del cordone' : 'Cord prolapse'}</b></td><td>${IT() ? 'sollevare la parte presentata, genupettorale, cesareo urgente' : 'lift the presenting part, knee-chest, emergency caesarean'}</td></tr>
       <tr><td><b>${IT() ? 'Emorragia post-partum' : 'Postpartum haemorrhage'}</b></td><td>${IT() ? '≥ 500 ml; 4 T; massaggio dell\'utero, vescica vuota, accessi, uterotonici' : '≥ 500 ml; 4 Ts; uterine massage, empty bladder, IV access, uterotonics'}</td></tr></table>
-      <div style="margin-top:10px">${lessonBtn(5)}</div></div>
+      <div style="margin-top:10px">${lessonBtn(5)} ${lessonBtn(6)}</div></div>
   </div></div>`;
 }
 function bindLabour() { document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { B.stance = b.dataset.st; B.t = .72; go('passage'); }); }
