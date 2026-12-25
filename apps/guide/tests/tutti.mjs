@@ -8,7 +8,7 @@ const { chromium } = createRequire(process.env.PW || '/mnt/d/pierre/github/zacza
 const ms = homedir() + '/.cache/ms-playwright/', dir = readdirSync(ms).filter(d => d.startsWith('chromium_headless_shell')).sort().pop();
 const exe = ms + dir + '/' + readdirSync(ms + dir).find(d => d.startsWith('chrome')) + '/chrome-headless-shell';
 const LG = process.env.LANG_ || 'it', BASE = process.env.BASE || 'http://localhost:8812', SHOT = process.env.SHOT;
-const all = readdirSync(new URL('../data/', import.meta.url)).map(f => f.replace('.js', ''));
+const all = readdirSync(new URL('../data/', import.meta.url)).map(f => f.replace('.js', '')).concat(['lung/oxygen', 'cns/glasgow', 'pressure/wounds', 'kidney/balance']);
 const apps = process.argv.length > 2 ? process.argv.slice(2) : all;
 const b = await chromium.launch({ executablePath: exe, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist'], env: { ...process.env, GALLIUM_DRIVER: 'd3d12' } });
 let bad = 0;
@@ -19,7 +19,7 @@ async function one(app) {
     await p.goto(`${BASE}/${app}/?lang=${LG}`, { waitUntil: 'load', timeout: 45000 });
     await p.waitForFunction(() => window.OAGuide && document.querySelector('#oa-guide'), null, { timeout: 30000 });
     await p.waitForTimeout(1500);
-    if (SHOT) await p.screenshot({ path: `${SHOT}/${app}-${LG}.png` });
+    if (SHOT) await p.screenshot({ path: `${SHOT}/${app.replace('/', '_')}-${LG}.png` });
     const r = await p.evaluate(() => { const G = OAGuide, A = G.adapter, out = [], ls = new Set(), links = [...(G.data.next || []).map(x => x[0]), ...(G.data.before || [])];
       if (links.some(l => !OAG_NAMES[l])) out.push('collegamento ignoto');
       G.stages.forEach((s, i) => { for (const st of G.stepsOf(i)) { if (ls.has(st.k)) out.push('passo doppio ' + st.k); ls.add(st.k);
@@ -33,7 +33,7 @@ async function one(app) {
       const st = G.stepsOf(0); for (const s of st) { G.run(s); await w(500);
         if (s.ty === 'read') G.act('readok'); else if (s.ty === 'q') { let g = 0, wrong = 0; while (G.quiz && G.quiz.l.length && g++ < 40) { const q = G.quiz.l[0]; if (!wrong) { G.answer(q.o.findIndex((_, j) => j !== q.c)); wrong = 1; } else G.answer(q.c); G.act('qnext'); } if (!G.quiz || G.quiz.first !== G.quiz.n - 1) o.push('conteggio domande'); G.act('qend'); } else G.act('ok'); }
       if (!G.stageDone(0)) o.push('tappa 1 non completata'); if (G.stages.some(s => (s.q || s.pick)) && G.stepsOf(0).some(s => s.ty === 'q') && G.state.wrong.length !== 1) o.push('errori da ripassare: ' + G.state.wrong.length); return o; }));
-    if (SHOT && r.n) await p.screenshot({ path: `${SHOT}/${app}-${LG}-2.png` });
+    if (SHOT && r.n) await p.screenshot({ path: `${SHOT}/${app.replace('/', '_')}-${LG}-2.png` });
     const e = [...r.out, ...er]; if (e.length) bad++; console.log(e.length ? '✗' : '✓', app, `${r.n} tappe, ${r.steps} passi, vista ${r.view}`, e.join(' | '));
   } catch (e) { bad++; console.log('✗', app, e.message.split('\n')[0], er.join(' | ')); }
   await c.close();
