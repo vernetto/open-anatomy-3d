@@ -231,6 +231,8 @@ APPS.update({
                            'ABO and Rh compatibility in the test tube, the bedside identity check, recognising a transfusion reaction and what to do first.'),
     'glucose': pratica('glucose', 'Glicemia, insulina e ipoglicemia', 'Glucose, insulin and hypoglycaemia',
                        'Measure capillary glucose and judge whether to trust it, see how meals, insulin and exercise shape the curve, choose injection sites and needles, rescue four patients with hypoglycaemia.'),
+    'syncope': pratica('syncope', 'Svenimento nell\'anziano', 'Fainting in older people',
+                       'Why an older person faints after a meal, in the heat or on standing; first response for six people, red flags that point to the heart, rhythm strips, the lying and standing blood pressure test and the meal diary.'),
     'trach': pratica('trach', 'Tracheostomia e aspirazione', 'Tracheostomy and suctioning',
                      'Follow the air through a tracheostomy tube, suction with time and oxygen saturation running, and act in order when the tube is blocked.',
                      extra=['apps/nasogastric/js/core.js', 'apps/nasogastric/js/anat.js']),

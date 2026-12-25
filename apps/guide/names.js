@@ -11,6 +11,7 @@ window.OAG_NAMES = {
   nasogastric: ['Sondino nasogastrico', 'Nasogastric tube'],
   vitals: ['Parametri vitali e NEWS2', 'Vital signs and NEWS2'], dosage: ['Dosaggi e infusioni', 'Doses and infusions'], hands: ['Mani, guanti e isolamenti', 'Hands, gloves and isolation'], meds: ['Somministrare i farmaci', 'Giving medicines'],
   cannula: ['Accesso venoso e infusione', 'Venous access and infusion'], bls: ['BLSD: rianimazione e defibrillatore', 'BLS and AED'], transfusion: ['Trasfusione sicura', 'Safe transfusion'], trach: ['Tracheostomia e aspirazione', 'Tracheostomy and suctioning'],
+  syncope: ['Svenimento nell\'anziano', 'Fainting in older people'],
   glucose: ['Glicemia, insulina e ipoglicemia', 'Glucose, insulin and hypoglycaemia'],
   catheter: ['Simulatore di cateterismo', 'Virtual Catheter Trainer'], patient: ['Paziente misterioso', 'Mystery Patient'], vertebrae: ['Riconosci la vertebra', 'Name that vertebra'], skull: ['Rimonta il cranio', 'Rebuild the skull']
 };
