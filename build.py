@@ -265,6 +265,8 @@ LANG_BTN = ('<a href="{href}" lang="{lang}" style="position:fixed;right:12px;bot
 # laboratori: pagine di esercizio dentro un modulo già esistente (/lung/oxygen/), sorgenti in apps/<modulo>/<lab>/ (lab.js, app.js),
 # scheletro unico apps/guide/lab.html; kit.js e kit.css sono quelli pubblicati con labs, quindi va costruito anche labs
 LABS = {
+    'cns/glasgow': ('Glasgow, pupille e forza', 'Glasgow, pupils and movement',
+                    'Examine a person with reduced consciousness: watch, speak, apply pressure, shine a light, then score eyes, voice and movement yourself.'),
     'lung/oxygen': ('Quale ossigeno?', 'Which oxygen device?',
                     'Nasal cannulae, simple mask, Venturi and reservoir mask: change flow and breathing rate, see how much oxygen really arrives, and choose the right device for the target saturation.'),
 }
