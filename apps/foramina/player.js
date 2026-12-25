@@ -31,7 +31,7 @@ const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + 
 
 /* ---------- voce ---------- */
 let synth = window.speechSynthesis || null;             // let: le prove la sostituiscono con una voce finta
-let voiceOn = store.get('voice', true), rate = clamp(store.get('rate', 1), .6, 1.6);
+let voiceOn = store.get('voice', true), rate = window.OAVoice ? OAVoice.rate : 1;   // voce e velocità: ../guide/voice.js
 const langVoices = () => synth ? synth.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith(lang)) : [];
 function pickVoice() {
   const vs = langVoices(); if (!vs.length) return null; const ch = store.get('voice-' + lang, ''), c = ch && vs.find(x => x.name === ch); if (c) return c;
@@ -165,7 +165,7 @@ function side(k) { $('card').hidden = k !== 'card'; $('idx').hidden = k !== 'idx
 function tlAt(e) { const r = $('tl').getBoundingClientRect(), T = clamp((e.clientX - r.left) / r.width, 0, .9999) * BE.total; let i = BE.findIndex(b => T < b.t0 + b.dur); return i < 0 ? BE.length - 1 : i; }
 function bindPlayer() {
   $('bPlay').onclick = toggle; $('bBack').onclick = () => step(-1); $('bFwd').onclick = () => step(1); $('bPrev').onclick = () => stepScene(-1); $('bNext').onclick = () => stepScene(1); $('free').onclick = play; $('again').onclick = () => { seek(0, true); }; $('toTest').onclick = () => go('tests');
-  $('rate').onchange = e => { rate = +e.target.value; store.set('rate', rate); drawIndex(); ui(); if (P.on) phrase(); };
+  if (window.OAVoice) { let r0 = rate, n0 = OAVoice.name; OAVoice.on(r => { const n = OAVoice.name; if (r === r0 && n === n0) return; r0 = r; n0 = n; rate = r; drawIndex(); ui(); if (P.on) phrase(); }); }
   $('tl').onclick = e => { const i = tlAt(e); $('home').hidden = true; seek(i); }; $('tl').onmousemove = e => { const b = BE[tlAt(e)]; $('tip').hidden = false; $('tip').textContent = sceneName(b.sc); const r = $('tl').getBoundingClientRect(); $('tip').style.left = clamp(e.clientX - r.left, 60, r.width - 60) + 'px'; }; $('tl').onmouseleave = () => { $('tip').hidden = true; };
   $('sCard').onclick = () => side('card'); $('sIdx').onclick = () => side('idx');
   $('bFull').onclick = () => { const d = document; if (d.fullscreenElement) d.exitFullscreen(); else if ($('cine').requestFullscreen) $('cine').requestFullscreen().catch(() => document.body.classList.toggle('wide')); else document.body.classList.toggle('wide'); };

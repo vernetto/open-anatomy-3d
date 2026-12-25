@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paziente misterioso</title>
+<script src="../guide/voice.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
@@ -23,6 +24,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible,select:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{padding-bottom:64px} /* posto per i pulsanti in basso a sinistra */
 </style>
 </head>
 <body>
@@ -171,7 +173,7 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
       <button class="qb" id="bT" data-i="bT">🌡️ Temperatura</button>
       <button class="qb" id="bW" data-i="bW">⏩ Attendi 15 min</button>
       <button class="qb" id="bSnd">🔔 Bip: sì</button>
-      <button class="qb" id="bVoice" data-i="bVoice">🗣️ Voci e tono</button>
+      <button class="qb" id="bVoice" data-i="bVoice">🗣️ Voce</button>
     </div>
   </section>
 
@@ -233,7 +235,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1p
     <div class="opts">
       <div class="opt"><label data-i="diff">Difficoltà</label><div class="seg" id="segDiff"><button data-d="easy" class="on" data-i="easy">Facile</button><button data-d="real" data-i="real">Realistica</button></div></div>
       <div class="opt"><label for="selDz" data-i="pathol">Patologia</label><select id="selDz"></select></div>
-      <div class="opt"><label data-i="voices">Voci</label><button class="qb" id="bVoice2" type="button" data-i="pickvoice">Scegli voce e tono</button></div>
+      <div class="opt"><label data-i="voices">Voci</label><button class="qb" id="bVoice2" type="button" data-i="pickvoice">Scegli la voce</button></div>
     </div>
     <p class="small" data-i="discl"></p>
     <button class="qb pri" id="bStart" style="font-size:18px" data-i="start">Prendi in carico il paziente →</button>
@@ -259,14 +261,11 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1p
 
 <div class="ov" id="ovVoice" hidden style="z-index:25">
   <div class="box">
-    <h2 style="font-size:32px" data-i="vT">Voci e tono</h2>
+    <h2 style="font-size:32px" data-i="vT">Voce</h2>
     <div class="opts">
       <div class="opt"><label for="vOn" data-i="vOnL">Voce attiva</label><input type="checkbox" id="vOn" style="width:24px;height:24px"></div>
-      <div class="opt"><label for="vP" data-i="vPL">Voce del paziente</label><select id="vP"></select><button class="qb" id="vTestP" type="button" data-i="try">▶ Prova</button></div>
-      <div class="opt"><label for="vR" data-i="vRL">Voce dell'accompagnatore</label><select id="vR"></select><button class="qb" id="vTestR" type="button" data-i="try">▶ Prova</button></div>
-      <div class="opt"><label for="vTone" data-i="toneL">Tono</label><select id="vTone"></select></div>
+      <div class="opt"><button class="qb" type="button" data-oa-voice></button></div>
     </div>
-    <p class="small" id="vNote"></p>
     <p class="small" data-i="vAuto"></p>
     <button class="qb pri" id="vClose" type="button" data-i="done">Fatto</button>
   </div>
@@ -1305,36 +1304,27 @@ function beep(sp){if(speed>0)tone(380+(clamp(sp,70,100)-70)*14,.07,.035,'sine')}
 function alarm(){tone(880,.18,.06,'square');tone(660,.18,.06,'square',.22);tone(880,.18,.06,'square',.44)}
 function ding(){tone(1046,.25,.06);tone(1568,.35,.05,'sine',.12)}
 function fanfare(){[523,659,784,1046].forEach((f,i)=>tone(f,.3,.07,'triangle',i*.14))}
-const TONI={brillante:[1.12,1.06],naturale:[1,1],calmo:[.95,.88],grave:[.78,.94],acuto:[1.35,1.05],lento:[1,.75]};
-const FEM=/elsa|isabella|alice|federica|paola|emma|bianca|carla|giulia|silvia|chiara|lucia|anna|martina|valentina|female|donna|google italiano|samantha|victoria|karen|zira|susan|hazel|serena|moira|tessa|fiona|kate|libby|sonia|aria|jenny|michelle|google uk english female|google us english/i,MAS=/(?<!fe)male|diego|cosimo|luca|giorgio|marco|roberto|andrea|matteo|pietro|giuseppe|riccardo|uomo|daniel|alex\b|david|mark|george|fred|arthur|oliver|ryan|guy|thomas|rishi|google uk english male/i;
-let voices=[];
-const isIt=v=>(v.lang||'').toLowerCase().startsWith(lang);
-function loadV(){try{voices=speechSynthesis.getVoices().slice().sort((a,b)=>(isIt(b)-isIt(a))||a.name.localeCompare(b.name));fillVoiceSel()}catch(e){}}
-function fillVoiceSel(){const it=voices.filter(isIt),ot=voices.filter(v=>!isIt(v));
- const o=`<option value="">${LL('Automatica (in base al sesso)','Automatic (by sex)')}</option>`+(it.length?`<optgroup label="${LL('Italiano','English')}">${it.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}</option>`).join('')}</optgroup>`:'')+(ot.length?`<optgroup label="${LL('Altre lingue (accento straniero)','Other languages (foreign accent)')}">${ot.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</optgroup>`:'');
- $('#vP').innerHTML=o;$('#vR').innerHTML=o;$('#vP').value=opt['vP_'+lang]||'';$('#vR').value=opt['vR_'+lang]||'';
- $('#vNote').textContent=it.length?LL(`${it.length} ${it.length>1?'voci italiane disponibili':'voce italiana disponibile'} in questo browser. Altre voci si aggiungono dalle impostazioni di sintesi vocale del sistema operativo.`,`${it.length} English ${it.length>1?'voices':'voice'} available in this browser. More voices can be added in the operating system's text-to-speech settings.`):voices.length?LL(`Nessuna voce italiana in questo browser: puoi sceglierne un'altra (avrà un accento straniero) oppure leggere i fumetti.`,`No English voice in this browser: you can pick another one (it will have a foreign accent) or read the speech bubbles.`):LL(`Il browser non offre la sintesi vocale: il paziente parlerà solo con i fumetti.`,`This browser has no speech synthesis: the patient will speak only in speech bubbles.`)}
-if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+const FEM=/elsa|isabella|alice|federica|paola|emma|bianca|carla|giulia|silvia|chiara|lucia|anna|martina|valentina|female|donna|google italiano|samantha|victoria|karen|zira|susan|hazel|serena|moira|tessa|fiona|kate|libby|sonia|aria|jenny|michelle|ava\b|maisie|natasha|clara|google uk english female|google us english/i,MAS=/(?<!fe)male|diego|cosimo|luca|giorgio|marco|roberto|andrea|matteo|pietro|giuseppe|riccardo|uomo|daniel|alex\b|david|mark|george|fred|arthur|oliver|ryan|guy|thomas|andrew|brian|william|rishi|google uk english male/i;
 const P=()=>st||{sex:'F',age:45};
 const compSex=()=>/^(La |L'amica)/.test(D?.comp||'')?'F':'M';
 const loc=()=>lang==='en'?'en-GB':'it-IT';
-function autoVoice(sex,avoid){const it=voices.filter(isIt);if(!it.length)return null;const re=sex==='F'?FEM:MAS;return it.find(v=>re.test(v.name)&&v!==avoid)||it.find(v=>v!==avoid)||it[0]}
-function voiceFor(who){const sex=who==='r'?compSex():P().sex;let v=voices.find(x=>x.name===(who==='r'?opt['vR_'+lang]:opt['vP_'+lang]));const auto=!v;
- if(!v)v=autoVoice(sex,who==='r'?voiceFor('p').v:null);return{v,auto,sex}}
+window.OA_VOICE_NOTE=['Qui è la voce del paziente; chi lo accompagna ne ha un\'altra.','Here it is the patient\'s voice; the companion has another one.'];
+/* voce e velocità: ../guide/voice.js. La voce scelta lì è quella del paziente; senza scelta, e per l'accompagnatore, si va per sesso */
+function autoVoice(sex,avoid){const it=OAVoice.list(lang),re=sex==='F'?FEM:MAS;return it.find(v=>re.test(v.name)&&v!==avoid)||it.find(v=>v!==avoid)||it[0]||null}
+function voiceFor(who){const sex=who==='r'?compSex():P().sex,c=OAVoice.chosen(lang);if(who!=='r'&&c)return{v:c,auto:false,sex};return{v:autoVoice(sex,who==='r'?voiceFor('p').v:null),auto:true,sex}}
 function speak(t,who,queue){who=who||'p';if(!opt.voice||!('speechSynthesis' in window))return;
  const clean=String(t).replace(/\([^)]*\)/g,'').replace(/[«»*]/g,'').replace(/\.\.\./g,', ').replace(/^[^:]{1,20}: /,'').trim();if(!clean||!/[a-zà-ù]/i.test(clean))return;
- try{const {v,auto,sex}=voiceFor(who);if(!v)return;const u=new SpeechSynthesisUtterance(clean);u.voice=v;u.lang=v.lang;
-  const T=TONI[opt.tone]||TONI.naturale;let p=T[0],r=T[1];
-  if(auto&&!(sex==='F'?FEM:MAS).test(v.name))p*=sex==='F'?1.2:.78;
-  if(who==='p'&&P().age>70)r*=.92;u.pitch=clamp(p,.1,2);u.rate=clamp(r,.5,2);
+ try{const {v,auto,sex}=voiceFor(who);const u=new SpeechSynthesisUtterance(clean);u.lang=loc();if(v){u.voice=v;u.own=true}
+  if(v&&auto&&!(sex==='F'?FEM:MAS).test(v.name))u.pitch=sex==='F'?1.2:.78;
+  if(who==='p'&&P().age>70)u.rel=.92;
   if(!queue)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function saveOpt(){try{localStorage.setItem('pm-opt',JSON.stringify({voice:opt.voice,snd:opt.snd,vP_it:opt.vP_it,vR_it:opt.vR_it,vP_en:opt.vP_en,vR_en:opt.vR_en,tone:opt.tone}))}catch(e){}}
+function saveOpt(){try{localStorage.setItem('pm-opt',JSON.stringify({voice:opt.voice,snd:opt.snd}))}catch(e){}}
 try{Object.assign(opt,JSON.parse(localStorage.getItem('pm-opt')||'{}'))}catch(e){}
 
 /* ---------- lingua ---------- */
 const UI={brand:['Paziente misterioso','Mystery patient'],nopat:['Nessun paziente in carico','No patient yet'],cond:['Condizioni','Condition'],
  hrL:['FC','HR'],rrL:['FR','RR'],bpL:['PA NIBP','BP NIBP'],tL:['Temperatura','Temperature'],
- bBP:['🩺 Misura pressione','🩺 Measure BP'],bT:['🌡️ Temperatura','🌡️ Temperature'],bW:['⏩ Attendi 15 min','⏩ Wait 15 min'],bVoice:['🗣️ Voci e tono','🗣️ Voices and tone'],
+ bBP:['🩺 Misura pressione','🩺 Measure BP'],bT:['🌡️ Temperatura','🌡️ Temperature'],bW:['⏩ Attendi 15 min','⏩ Wait 15 min'],bVoice:['🗣️ Voce','🗣️ Voice'],
  tEx:['Esame obiettivo','Physical exam'],tQa:['Domande','Questions'],tLab:['Esami','Tests'],tTx:['Terapie','Treatments'],tRep:['Referti','Reports'],tLog:['Diario','Log'],
  bDx:['🧠 Formula la diagnosi','🧠 Make a diagnosis'],bEnd:['🏁 Termina il caso','🏁 End the case'],
  intro:[()=>`Arriva un paziente in pronto soccorso. Non sai che cosa ha: il sistema ha scelto a caso età, sesso e una patologia tra ${DZ.length} possibili. Hai a disposizione quello che avresti al letto del malato: osservarlo, toccarlo, auscultarlo, fargli domande, chiedere esami e somministrare terapie. Il tempo scorre accelerato: i farmaci fanno effetto in pochi secondi reali, ma anche la malattia corre.`,
@@ -1343,23 +1333,20 @@ const UI={brand:['Paziente misterioso','Mystery patient'],nopat:['Nessun pazient
  how2:["<b>Chiedi</b>Il paziente risponde se è cosciente; altrimenti parla l'accompagnatore.",'<b>Ask</b>The patient answers if conscious; otherwise whoever came with them speaks.'],
  how3:["<b>Esami</b>Ogni esame ha il suo tempo di risposta. Glicemia in 1 minuto, laboratorio in un'ora.",'<b>Tests</b>Each test has its own turnaround time. Glucose in 1 minute, lab in an hour.'],
  how4:['<b>Tratta</b>Terapie giuste lo migliorano, quelle sbagliate possono peggiorarlo. Il paziente è stabile dopo 60 minuti di condizioni buone.','<b>Treat</b>The right treatments improve the patient, wrong ones can make things worse. The patient is stable after 60 minutes in good condition.'],
- diff:['Difficoltà','Difficulty'],easy:['Facile (barra condizioni)','Easy (condition bar)'],real:['Realistica','Realistic'],pathol:['Patologia','Condition'],voices:['Voci','Voices'],pickvoice:['🗣️ Scegli voce e tono','🗣️ Choose voice and tone'],
+ diff:['Difficoltà','Difficulty'],easy:['Facile (barra condizioni)','Easy (condition bar)'],real:['Realistica','Realistic'],pathol:['Patologia','Condition'],voices:['Voci','Voices'],pickvoice:['🗣️ Scegli la voce','🗣️ Choose the voice'],
  discl:['Simulazione didattica semplificata: tempi, dosi ed effetti sono schematici. Nella realtà le terapie si somministrano su prescrizione medica e secondo i protocolli del reparto.','Simplified teaching simulation: timings, doses and effects are schematic. In real life treatments are given on medical prescription and according to local protocols.'],
  start:['Prendi in carico il paziente →','Take on the patient →'],dxT:['Qual è la tua diagnosi?','What is your diagnosis?'],
  dxP:["Scegli l'ipotesi principale. Verrà valutata a fine caso; puoi cambiarla finché il caso è aperto.",'Choose your main hypothesis. It will be assessed at the end; you can change it while the case is open.'],
- dxOk:['Registra diagnosi','Record diagnosis'],cancel:['Annulla','Cancel'],go:['Procedi','Proceed'],vT:['Voci e tono','Voices and tone'],vOnL:['Voce attiva','Voice on'],
+ dxOk:['Registra diagnosi','Record diagnosis'],cancel:['Annulla','Cancel'],go:['Procedi','Proceed'],vT:['Voce','Voice'],vOnL:['Voce attiva','Voice on'],
  vPL:['Voce del paziente',"Patient's voice"],vRL:["Voce dell'accompagnatore","Companion's voice"],toneL:['Tono','Tone'],try:['▶ Prova','▶ Try'],
- vAuto:["In automatico la voce viene scelta in base al sesso del paziente e dell'accompagnatore, quando il browser offre voci sia maschili sia femminili. Le scelte sono salvate separatamente per l'italiano e per l'inglese.",'In automatic mode the voice matches the sex of the patient and the companion, when the browser offers both male and female voices. Choices are saved separately for Italian and English.'],
- done:['Fatto','Done'],o2air:['aria','air']};
-const TONEN={brillante:['Brillante','Bright'],naturale:['Naturale','Natural'],calmo:['Calmo','Calm'],grave:['Grave','Deep'],acuto:['Acuto','High'],lento:['Lento (per capire bene)','Slow (easy to follow)']};
+vAuto:['La voce scelta è quella del paziente; se non ne scegli una, si adatta al suo sesso. L\'accompagnatore ne ha sempre un\'altra.','The voice you choose is the patient\'s; if you choose none, it matches their sex. The companion always has a different one.'], done:['Fatto','Done'],o2air:['aria','air']};
 function pcard(){if(!st)return;$('#pcard').innerHTML=`<b>${esc(st.name)}</b><span>${st.age} ${LL('anni','years')} · ${st.sex==='F'?LL('donna','woman'):LL('uomo','man')} · ${st.weight} kg</span><span>${LL('Arrivo','Arrival')}: ${hhmm(0)}</span><span class="tri">Triage: ${esc(G(D.tri))}${D.comp?` ${LL(`Accompagnat${st.sex==='F'?'a':'o'}`,'With')}: ${esc(tr(D.comp).toLowerCase())}.`:''}</span>`}
 function applyLang(){document.documentElement.lang=lang;
  $$('[data-i]').forEach(e=>{const u=UI[e.dataset.i];if(!u)return;const x=u[lang==='en'?1:0];e.innerHTML=typeof x==='function'?x():x});
  $('#bLang').textContent=lang==='en'?'IT':'EN';$('#bLang').title=lang==='en'?'Passa all\'italiano':'Switch to English';
  $$('#segLang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
- $('#vTone').innerHTML=Object.entries(TONEN).map(([k,v])=>`<option value="${k}">${v[lang==='en'?1:0]}</option>`).join('');$('#vTone').value=opt.tone;
  document.title=UI.brand[lang==='en'?1:0];$('#scene').setAttribute('aria-label',LL('Il paziente nel letto','The patient in bed'));
- fillDz();sndLbl();fillVoiceSel();pcard();badge2();if(st){paint();renderTab()}}
+ fillDz();sndLbl();pcard();badge2();if(st){paint();renderTab()}}
 function badge2(){if(st)badge()}
 function setLang(l){lang=l;try{localStorage.setItem('pm-lang',l)}catch(e){}if('speechSynthesis' in window)speechSynthesis.cancel();applyLang()}
 $('#bLang').onclick=()=>setLang(lang==='en'?'it':'en');
@@ -1381,13 +1368,10 @@ $('#bW').onclick=()=>{ac();if(st&&!st.over){advance(15);renderTab();toast(tr(`Tr
 const sndLbl=()=>{$('#bSnd').textContent=`🔔 ${LL('Bip','Beep')}: ${opt.snd?LL('sì','on'):LL('no','off')}`};
 $('#bSnd').onclick=()=>{opt.snd=!opt.snd;sndLbl();saveOpt()};
 sndLbl();
-let vWasSp=0;function openVoice(){$('#vOn').checked=opt.voice;$('#vTone').value=opt.tone;fillVoiceSel();vWasSp=speed;if(st&&!st.over)setSpeed(0);$('#ovVoice').hidden=false}
+let vWasSp=0;function openVoice(){$('#vOn').checked=opt.voice;vWasSp=speed;if(st&&!st.over)setSpeed(0);$('#ovVoice').hidden=false}
 $('#bVoice').onclick=openVoice;$('#bVoice2').onclick=openVoice;
 $('#vClose').onclick=()=>{$('#ovVoice').hidden=true;if(st&&!st.over&&$('#ovStart').hidden)setSpeed(vWasSp)};
 $('#vOn').onchange=e=>{opt.voice=e.target.checked;if(!opt.voice&&'speechSynthesis' in window)speechSynthesis.cancel();saveOpt()};
-$('#vP').onchange=e=>{opt['vP_'+lang]=e.target.value;saveOpt()};$('#vR').onchange=e=>{opt['vR_'+lang]=e.target.value;saveOpt()};$('#vTone').onchange=e=>{opt.tone=e.target.value;saveOpt()};
-$('#vTestP').onclick=()=>{const on=opt.voice;opt.voice=true;speak(LL(`Buongiorno infermiere, non mi sento molto bene.`,`Good morning nurse, I don't feel very well.`),'p');opt.voice=on};
-$('#vTestR').onclick=()=>{const on=opt.voice;opt.voice=true;speak(LL(`Sono qui con lui da stamattina, mi dica cosa posso fare.`,`I've been with him since this morning, tell me what I can do.`),'r');opt.voice=on};
 $('#bDx').onclick=()=>{if(!st||st.over)return;pausedBy=speed;setSpeed(0);$('#selDx').value=st.dx||'';$('#ovDx').hidden=false};
 $('#bDxNo').onclick=()=>{$('#ovDx').hidden=true;setSpeed(pausedBy)};
 $('#bDxOk').onclick=()=>{const v=$('#selDx').value;$('#ovDx').hidden=true;setSpeed(pausedBy);if(v){st.dx=v;log(`${LL('Diagnosi formulata','Diagnosis made')}: ${tr(DZI[v].name)}`,'ev');toast(`Diagnosi registrata: verrà valutata a fine caso.`)}};

@@ -23,8 +23,8 @@ window.NG = window.NG || {};
     const S = window.speechSynthesis; if (!S) return false; S.cancel();
     const d = document.createElement('div'); d.innerHTML = html;
     const u = new SpeechSynthesisUtterance(d.textContent.replace(/≤/g, NG.lang === 'it' ? ' minore o uguale a ' : ' at or below ').replace(/>/g, NG.lang === 'it' ? ' maggiore di ' : ' above ').replace(/\bpH\b/g, NG.lang === 'it' ? 'pi acca' : 'p H').replace(/\bCh\b/g, 'Charrière'));
-    u.lang = NG.lang === 'it' ? 'it-IT' : 'en-GB'; const v = S.getVoices().find(v => v.lang.replace('_', '-').startsWith(u.lang.slice(0, 2))); if (v) u.voice = v;
-    u.onend = () => end && end(); u.onerror = () => end && end(); S.speak(u); return true;
+    u.lang = NG.lang === 'it' ? 'it-IT' : 'en-GB';   // quale voce e a che velocità: ../guide/voice.js
+    u.onend = () => end && end(); u.onerror = e => e.error !== 'interrupted' && e.error !== 'canceled' && end && end(); S.speak(u); return true;
   };
   NG.hush = () => window.speechSynthesis && speechSynthesis.cancel();
 })();

@@ -66,9 +66,10 @@ button:hover,a.b:hover{border-color:#ffd166}button:focus-visible,a:focus-visible
 h2,h3,h4,p,ol,ul{margin:0}h2{font-size:1.35rem;line-height:1.25}h3{font-size:1.08rem;line-height:1.3}
 .m{color:#b3c0c8}.s{font-size:.86rem}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .bar{height:6px;border-radius:6px;background:#2b3943;overflow:hidden}.bar i{display:block;height:100%;background:#6fd39a}
-.pill{position:fixed;z-index:2147483000;bottom:14px;right:14px;border-radius:999px;padding:10px 16px;background:#ffd166;color:#1a1608;border:0;font-weight:700;box-shadow:0 4px 18px #0008}
-.left .pill,.left .panel{right:auto;left:14px}
-.up .pill,.up .panel{bottom:var(--up,84px)}
+.pills{position:fixed;z-index:2147483000;bottom:14px;right:14px;display:flex;gap:8px}.left .pills{flex-direction:row-reverse}.col .pills{flex-direction:column-reverse;align-items:flex-start}.pill.vo{padding:10px 13px;background:#22303a;color:#eef1ee;border:1px solid #6b7f8c}
+.pill{border-radius:999px;padding:10px 16px;background:#ffd166;color:#1a1608;border:0;font-weight:700;box-shadow:0 4px 18px #0008}
+.left .pills,.left .panel{right:auto;left:14px}
+.up .pills,.up .panel{bottom:var(--up,84px)}
 .panel{position:fixed;z-index:2147483000;bottom:14px;right:14px;width:min(var(--w,380px),calc(100vw - 28px));max-height:min(70vh,640px);display:flex;flex-direction:column;background:#141d24;border:1px solid #3a4b57;border-radius:16px;box-shadow:0 12px 40px #000a}
 .hd{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #2b3943}.hd .g{flex:1;min-width:0}.hd button{padding:4px 10px}
 .bd{overflow:auto;padding:14px;display:grid;gap:12px}
@@ -89,6 +90,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   ['keydown', 'keyup', 'keypress'].forEach(e => host.addEventListener(e, ev => { if (e === 'keydown' && ev.key === 'Escape') { if (view === 'hello') { P.seen = 1; save(); view = 'pill'; } else open = false; draw(); } ev.stopPropagation(); }));
   if (D.width) R.style.setProperty('--w', D.width + 'px');
   if (D.side === 'left') R.classList.add('left');
+  if (D.col) R.classList.add('col');
   if (D.up) { R.classList.add('up'); R.style.setProperty('--up', D.up + 'px'); }
 
   let open = false, view = 'pill', si = clampS(P.si), quiz = null, running = null;
@@ -107,7 +109,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
 
   /* pannello */
   function panelHtml() {
-    const hd = (title, back) => `<div class="hd">${back ? `<button data-a="${back}" aria-label="${X('Indietro', 'Back')}">←</button>` : '<span>🧭</span>'}<div class="g"><b>${title}</b></div><button data-a="min" aria-label="${X('Riduci', 'Minimise')}">–</button></div>`;
+    const hd = (title, back) => `<div class="hd">${back ? `<button data-a="${back}" aria-label="${X('Indietro', 'Back')}">←</button>` : '<span>🧭</span>'}<div class="g"><b>${title}</b></div>${window.OAVoice ? `<button data-a="voice" title="${X('Voce e velocità', 'Voice and speed')}" aria-label="${X('Voce e velocità', 'Voice and speed')}">🎙️</button>` : ''}<button data-a="min" aria-label="${X('Riduci', 'Minimise')}">–</button></div>`;
     if (view === 'links') return hd(X('Moduli collegati', 'Related modules')) + `<div class="bd">${before()}${others()}<a class="b" href="/?lang=${LG}">⌂ ${X('Tutti i moduli', 'All modules')}</a></div>`;
     if (view === 'read') { const s = stages[si]; return hd(esc(t(s.t)), 'stage') + `<div class="bd">${s.read.map(r => `<div><h3>${esc(t(r[0]))}</h3><p>${rich(t(r[1]))}</p></div>`).join('')}<button class="go" data-a="readok">${X('Ho letto, avanti →', 'Read it, next →')}</button></div>`; }
     if (view === 'quiz') return quizHtml(hd);
@@ -136,7 +138,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
     const fs = R.querySelector('.bd'), top = fs ? fs.scrollTop : 0, was = R.dataset.v;
     if (view === 'hello') R.innerHTML = helloHtml();
     else if (open) R.innerHTML = `<section class="panel" aria-label="${X('Percorso guidato', 'Guided path')}">${panelHtml()}</section>`;
-    else R.innerHTML = `<button class="pill" data-a="open" title="${stages.length ? X('Percorso guidato', 'Guided path') : X('Moduli collegati', 'Related modules')}">🧭 ${!stages.length ? (D.small ? '' : X('Moduli collegati', 'Related modules')) : running ? X('In corso', 'In progress') : pct() >= 100 ? X('Percorso ✓', 'Path ✓') : X('Percorso', 'Path') + ' · ' + pct() + '%'}</button>`;
+    else R.innerHTML = `<div class="pills">${window.OAVoice ? `<button class="pill vo" data-a="voice" title="${X('Voce e velocità', 'Voice and speed')}" aria-label="${X('Voce e velocità', 'Voice and speed')}">🎙️</button>` : ''}<button class="pill" data-a="open" title="${stages.length ? X('Percorso guidato', 'Guided path') : X('Moduli collegati', 'Related modules')}">🧭 ${!stages.length ? (D.small ? '' : X('Moduli collegati', 'Related modules')) : running ? X('In corso', 'In progress') : pct() >= 100 ? X('Percorso ✓', 'Path ✓') : X('Percorso', 'Path') + ' · ' + pct() + '%'}</button></div>`;
     const v = view + open + si + (quiz ? quiz.l.length : ''); R.dataset.v = v;
     if (v === was && R.querySelector('.bd')) R.querySelector('.bd').scrollTop = top;
     drawHome();
@@ -152,6 +154,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   function advance() { running = null; open = true; view = 'stage'; draw(); }
   function openStage(i) { si = clampS(i); P.si = si; save(); running = null; view = 'stage'; open = true; draw(); }
   function act(a) {
+    if (a === 'voice') return OAVoice.open();
     if (a === 'open') { open = true; if (!stages.length) view = 'links'; else if (view === 'pill') { const n = nextStage(); if (n < 0) view = 'end'; else return openStage(n); } }
     else if (a === 'min') open = false;
     else if (a === 'start') { P.seen = 1; const n = nextStage(); return openStage(n < 0 ? 0 : n); }

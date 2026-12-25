@@ -23,15 +23,12 @@ let tab = 'home';
 
 /* ---------- voce e sottotitoli ---------- */
 const synth = window.speechSynthesis || null;
-let voiceOn = store.get('voice', true), rate = clamp(store.get('rate', 1), 0.6, 1.6);
+let voiceOn = store.get('voice', true), rate = 1;   // voce e velocità: ../guide/voice.js
+if (window.OAVoice) OAVoice.on(r => { rate = r; });
 let queue = [], speaking = false, capTimer = 0, uid = 0;
 const langVoices = () => synth ? synth.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith(lang)) : [];
 function pickVoice() {
-  const vs = langVoices(); if (!vs.length) return null;
-  const ch = store.get('voice-' + lang, ''); if (ch) { const v = vs.find(x => x.name === ch); if (v) return v; }
-  const pref = IT() ? ['Isabella', 'Elsa', 'Google italiano', 'Alice'] : ['Libby', 'Sonia', 'Google UK English Female', 'Samantha'];
-  for (const p of pref) { const v = vs.find(x => x.name.includes(p)); if (v) return v; }
-  return vs[0];
+  return langVoices()[0] || null;
 }
 function caption(s, head) {
   $('capTxt').innerHTML = s ? esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>') : '';
@@ -177,18 +174,12 @@ function bindHome() {
 
 /* ---------- impostazioni voce ---------- */
 function drawSet() {
-  const vs = langVoices(), cur = pickVoice();
-  $('set').innerHTML = `<h3>${IT() ? 'Voce' : 'Voice'}</h3>${vs.length ? `<select id="vSel" style="width:100%">${vs.map(v => `<option ${cur && v.name === cur.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>` : `<p class="small muted">${t(UI.noVoice)}</p>`}
-    <label class="small" style="display:block;margin-top:10px">${IT() ? 'Velocità' : 'Speed'}: <b id="rv">${rate.toFixed(1)}</b></label><input type="range" id="rSel" min="0.6" max="1.6" step="0.1" value="${rate}" style="width:100%">
-    <div class="row" style="margin-top:10px"><button id="vTest">▶ ${IT() ? 'Prova' : 'Test'}</button><button id="vReset">${IT() ? 'Azzera progressi' : 'Reset progress'}</button><button id="vClose">✕</button></div>`;
-  const s = $('vSel'); if (s) s.onchange = () => store.set('voice-' + lang, s.value);
-  $('rSel').oninput = e => { rate = +e.target.value; store.set('rate', rate); $('rv').textContent = rate.toFixed(1); };
-  $('vTest').onclick = () => say(IT() ? 'Ciao, sono la tua tutor.' : 'Hi, I am your tutor.');
+  $('set').innerHTML = `<h3>${IT() ? 'Voce e progressi' : 'Voice and progress'}</h3><button data-oa-voice></button>
+    <div class="row" style="margin-top:10px"><button id="vReset">${IT() ? 'Azzera progressi' : 'Reset progress'}</button><button id="vClose">✕</button></div>`;
   $('vReset').onclick = () => { if (confirm(IT() ? 'Azzerare tutti i progressi?' : 'Reset all progress?')) { ['lessons', 'cases', 'manual', 'quizBest'].forEach(k => localStorage.removeItem(APP.key + '-' + k)); render(); } };
   $('vClose').onclick = () => $('set').classList.remove('open');
 }
 $('bSet').onclick = () => { $('set').classList.toggle('open'); if ($('set').classList.contains('open')) drawSet(); };
-if (synth) synth.onvoiceschanged = () => { if ($('set').classList.contains('open')) drawSet(); };
 
 /* ---------- navigazione ---------- */
 const BASEVIEWS = ({ home: { html: renderHome, bind: bindHome }, cases: { html: renderCases, bind: bindCases }, quiz: { html: renderQuiz, bind: bindQuiz }, manual: { html: renderManual, bind: bindManual } });

@@ -6,9 +6,9 @@ window.VAP = window.VAP || {};
 (function () {
   const t = VAP.t, L = VAP.L;
   const synth = window.speechSynthesis || null;
-  let on = true, rate = 1, voiceName = '';
-  try { const c = JSON.parse(localStorage.getItem('vap-tutor') || '{}'); if (c.on === false) on = false; if (c.rate) rate = c.rate; if (c.voice) voiceName = c.voice; } catch (e) {}
-  const save = () => { try { localStorage.setItem('vap-tutor', JSON.stringify({ on, rate, voice: voiceName })); } catch (e) {} };
+  let on = true;   // voce e velocità: ../guide/voice.js
+  try { const c = JSON.parse(localStorage.getItem('vap-tutor') || '{}'); if (c.on === false) on = false; } catch (e) {}
+  const save = () => { try { localStorage.setItem('vap-tutor', JSON.stringify({ on })); } catch (e) {} };
 
   const NAME = L('Giulia, la tua tutor', 'Giulia, your clinical tutor');
 
@@ -37,19 +37,12 @@ window.VAP = window.VAP || {};
 
   /* ---------- voce ---------- */
   function voices() { return synth ? synth.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(VAP.lang)) : []; }
-  function pickVoice() {
-    const vs = voices(); if (!vs.length) return null;
-    const named = vs.find(v => v.name === voiceName); if (named) return named;
-    const score = v => (/natural|online|neural/i.test(v.name) ? 8 : 0) + (/google/i.test(v.name) ? 4 : 0) + (/premium|enhanced/i.test(v.name) ? 5 : 0)
-      + (/isabella|elsa|alice|federica|paola|giulia|sonia|aria|jenny|libby|sonia|serena|emma|samantha|karen/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
-    return vs.slice().sort((a, b) => score(b) - score(a))[0];
-  }
+  const pickVoice = () => voices()[0] || null;
 
   /* ---------- interfaccia: avatar + fumetto ---------- */
   const box = document.createElement('div'); box.id = 'tutor'; box.className = on ? '' : 'muted';
   box.innerHTML = `<div class="tu-bubble" id="tuBubble"><div class="tu-name" id="tuName"></div><div class="tu-text" id="tuText"></div>
-      <div class="tu-ctl"><button type="button" id="tuOn"></button><button type="button" id="tuRep"></button><button type="button" id="tuStop"></button><button type="button" id="tuSet">⚙</button><button type="button" id="tuHide" title="–">–</button></div>
-      <div class="tu-set" id="tuSetBox" hidden><label><span id="tuVoiceL"></span> <select id="tuVoice"></select></label><label><span id="tuRateL"></span> <input type="range" id="tuRate" min="0.7" max="1.4" step="0.05"></label></div></div>
+      <div class="tu-ctl"><button type="button" id="tuOn"></button><button type="button" id="tuRep"></button><button type="button" id="tuStop"></button><button type="button" data-oa-voice></button><button type="button" id="tuHide" title="–">–</button></div></div>
     <button type="button" class="tu-av" id="tuAv"><span class="tu-face">👩‍⚕️</span><span class="tu-mute" id="tuMute"></span></button>`;
   document.body.appendChild(box);
   const $ = id => document.getElementById(id);
@@ -59,15 +52,9 @@ window.VAP = window.VAP || {};
     $('tuName').textContent = t(NAME);
     $('tuRep').textContent = '↻ ' + t(L('Ripeti', 'Repeat'));
     $('tuStop').textContent = '■ ' + t(L('Basta così', 'Stop'));
-    $('tuSet').title = t(L('Voce e velocità', 'Voice and speed'));
-    $('tuVoiceL').textContent = t(L('Voce', 'Voice')); $('tuRateL').textContent = t(L('Velocità', 'Speed'));
     $('tuAv').title = t(L('La tua tutor: clicca per vedere o nascondere che cosa ha detto', 'Your tutor: click to show or hide what she said'));
     $('tuMute').textContent = on ? '🔊' : '🔇';
     $('tuOn').textContent = on ? '🔇 ' + t(L('Silenzia', 'Mute')) : '🔊 ' + t(L('Attiva la voce', 'Turn voice on'));
-    $('tuRate').value = rate;
-    const sel = $('tuVoice'), vs = voices(), cur = pickVoice();
-    sel.innerHTML = vs.length ? vs.map(v => `<option ${cur && v.name === cur.name ? 'selected' : ''}>${v.name.replace(/[<&]/g, '')}</option>`).join('') : `<option>${t(L('nessuna voce disponibile', 'no voice available'))}</option>`;
-    if (!synth) $('tuSet').hidden = true;
   }
   if (synth) synth.onvoiceschanged = labels;
   let hideTimer = 0;
@@ -75,7 +62,7 @@ window.VAP = window.VAP || {};
     $('tuText').textContent = text; box.classList.add('talk'); clearTimeout(hideTimer);
     if (!collapsed) box.classList.add('open');
   }
-  function idleHide() { clearTimeout(hideTimer); hideTimer = setTimeout(() => { if (!speaking && !box.matches(':hover') && $('tuSetBox').hidden) box.classList.remove('open'); }, 9000); }
+  function idleHide() { clearTimeout(hideTimer); hideTimer = setTimeout(() => { if (!speaking && !box.matches(':hover')) box.classList.remove('open'); }, 9000); }
   function speakNext() {
     if (!queue.length) { speaking = false; box.classList.remove('talk'); current = null; idleHide(); return; }
     const item = queue.shift(); current = item;
@@ -87,7 +74,7 @@ window.VAP = window.VAP || {};
       if (current !== item) return;
       if (i >= parts.length) return speakNext();
       const u = new SpeechSynthesisUtterance(parts[i++].trim()); const v = pickVoice();
-      if (v) u.voice = v; u.lang = v ? v.lang : (VAP.lang === 'it' ? 'it-IT' : 'en-GB'); u.rate = rate;
+      if (v) u.voice = v; u.lang = v ? v.lang : (VAP.lang === 'it' ? 'it-IT' : 'en-GB');
       u.onend = one; u.onerror = one; synth.speak(u);
     };
     one();
@@ -142,9 +129,6 @@ window.VAP = window.VAP || {};
   $('tuRep').onclick = () => { if (last) { const l = last; lastSaid = {}; say(l, { prio: 'replace' }); } };
   $('tuStop').onclick = stop;
   $('tuHide').onclick = () => { collapsed = true; box.classList.remove('open'); };
-  $('tuSet').onclick = () => { $('tuSetBox').hidden = !$('tuSetBox').hidden; labels(); };
-  $('tuVoice').onchange = e => { voiceName = e.target.value; save(); const l = last; if (l) say(l, { prio: 'replace', repeatMs: 0 }); };
-  $('tuRate').oninput = e => { rate = +e.target.value; save(); };
   labels();
 
   VAP.tutor = { say, stop, react, setHint, praise, labels, forSpeech, get on() { return on; }, get speaking() { return speaking; } };

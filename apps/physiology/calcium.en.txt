@@ -48,18 +48,6 @@ aria-label="Play o pausa"
 ==
 aria-label="Play or pause"
 @@
-<label>Velocità <select id="speed"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select></label>
-==
-<label>Speed <select id="speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option></select></label>
-@@
-<label>Voce <select id="voice"></select></label>
-==
-<label>Voice <select id="voice"></select></label>
-@@
-<label>Tono <select id="tone"></select></label>
-==
-<label>Tone <select id="tone"></select></label>
-@@
 <label><input type="checkbox" id="sfx" checked> Effetti</label>
 ==
 <label><input type="checkbox" id="sfx" checked> Sound effects</label>

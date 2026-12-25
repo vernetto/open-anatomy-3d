@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ciclo di Krebs animato</title>
+<script src="../guide/voice.js"></script>
 <meta name="claude:search" content="Animated, narrated lesson on the Krebs (citric acid) cycle for nursing students, in Italian and English. Cartoon molecules with eyes travel around a wheel inside the mitochondrion, enzymes chomp, electron taxis carry NADH and FADH2, with voice narration, subtitles, chapters and a clinical section on lactate and thiamine. Ends with an ordering mini-game and a quiz. Terms in the subtitles and characters on stage show glossary definitions on hover, and a full bilingual glossary sits below the player.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -82,9 +83,7 @@ select{font:16px Nunito;height:42px;border-radius:10px;border:2px solid var(--li
  <div class="dots" id="dots"></div>
 </div>
 <div class="set">
- <label><span id="lVoice">Voce</span> <select id="voice"></select></label>
- <label><span id="lTone">Tono</span> <select id="tone"></select></label>
- <label><span id="lSpeed">Velocità</span> <select id="speed"><option value="0.75">0,75×</option><option value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
+ <button type="button" data-oa-voice></button><span style="display:none"><span id="lVoice"></span><select id="voice"></select><span id="lTone"></span><select id="tone"></select><span id="lSpeed"></span><select id="speed"><option value="1">1</option></select></span>
  <button class="btn" id="sndB">Effetti: sì</button>
 </div>
 <p class="note" id="vnote"></p>
@@ -527,7 +526,7 @@ const langV=()=>allV().filter(v=>(v.lang||'').toLowerCase().replace('_','-').sta
 function fillVoices(){const sel=$('#voice'),vs=langV();sel.innerHTML='';
  vs.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=`${v.name} (${v.lang})`;sel.appendChild(o)});
  const o=document.createElement('option');o.value='';o.textContent=T().onlySubs;sel.appendChild(o);
- let p=S.voice[S.lang];if(p!==''&&!vs.find(v=>v.voiceURI===p)){const best=vs.find(v=>/google|natural|neural|premium|enhanced|siri/i.test(v.name))||vs[0];p=best?best.voiceURI:''}
+ let p=S.voice[S.lang];if(p!==''&&!vs.find(v=>v.voiceURI===p)){const best=vs.find(v=>/google|natural|neural|premium|enhanced|siri/i.test(v.name))||vs[0];p=best?best.voiceURI:''}if(vs[0])p=vs[0].voiceURI;
  sel.value=p||'';$('#vnote').textContent=vs.length?'':T().noVoice}
 const curV=()=>{const u=$('#voice').value;return u?allV().find(v=>v.voiceURI===u):null};
 function hush(){try{speechSynthesis.cancel()}catch(e){}}
@@ -569,7 +568,7 @@ $('#prevB').onclick=()=>{ac();S.started=1;$('#startOv').classList.add('hidden');
 $('#nextB').onclick=()=>{ac();S.started=1;$('#startOv').classList.add('hidden');if(S.scene<SC.length-1)goScene(S.scene+1)};
 $('#voice').onchange=e=>{S.voice[S.lang]=e.target.value;save();if(S.playing){S.seq++;hush();setTimeout(playLine,150)}};
 $('#tone').onchange=e=>{S.tone=e.target.value;save();if(S.playing){S.seq++;hush();setTimeout(playLine,150)}};
-$('#speed').onchange=e=>{S.speed=+e.target.value;save()};
+if(window.OAVoice)OAVoice.on(r=>{S.speed=r;});   // voce e velocità: ../guide/voice.js
 $('#sndB').onclick=()=>{S.muted=!S.muted;save();applyLang()};
 document.addEventListener('keydown',e=>{if(e.target.closest('select,.qcard,.chip'))return;if(e.code==='Space'){e.preventDefault();$('#playB').click()}else if(e.key==='ArrowRight')$('#nextB').click();else if(e.key==='ArrowLeft')$('#prevB').click()});
 if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=fillVoices;

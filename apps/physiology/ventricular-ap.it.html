@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Il cuore che spinge</title>
+<script src="../guide/voice.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -140,9 +141,7 @@ label.s select{font-size:15px;padding:0 8px;max-width:210px}
     <button id="prev" aria-label="Capitolo precedente">⏮</button>
     <button id="play">▶ Play</button>
     <button id="next" aria-label="Capitolo successivo">⏭</button>
-    <label class="s">Velocità <select id="speed"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
-    <label class="s">Voce <select id="voice"></select></label>
-    <label class="s">Tono <select id="tone"><option value="brillante" selected>Brillante</option><option value="calmo">Calmo</option><option value="cartone">Cartone animato</option><option value="profondo">Profondo</option></select></label>
+    <button type="button" data-oa-voice></button><span style="display:none"><select id="speed"><option value="1" selected>1</option></select><select id="voice"></select><select id="tone"><option value="calmo" selected></option></select></span>
     <button id="snd" aria-pressed="true">🔊 Suoni</button>
   </div>
   <p id="novoice" hidden>Nessuna voce italiana trovata nel browser: i sottotitoli scorrono a tempo.</p>
@@ -476,7 +475,7 @@ $('#prev').addEventListener('click',()=>{ac();goChapter(ci-1);});
 $('#next').addEventListener('click',()=>{ac();goChapter(ci+1);});
 $('#start').addEventListener('click',()=>{ac();$('#ov').hidden=true;goChapter(0);play();});
 $('#toQuiz').addEventListener('click',()=>{ac();goChapter(CHS.length-1);});
-$('#speed').addEventListener('change',e=>{speed=+e.target.value;if(playing)runStep();});
+if(window.OAVoice)OAVoice.on(r=>{speed=r;});   // voce e velocità: ../guide/voice.js
 $('#tone').addEventListener('change',()=>{if(playing)runStep();});
 $('#voice').addEventListener('change',e=>{vUser=e.target.value==='-1'?'-1':(voices[+e.target.value]||{}).name||null;if(playing)runStep();});
 $('#snd').addEventListener('click',e=>{sOn=!sOn;e.currentTarget.textContent=sOn?'🔊 Suoni':'🔇 Suoni';e.currentTarget.setAttribute('aria-pressed',sOn);});

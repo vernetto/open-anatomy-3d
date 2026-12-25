@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Corpo umano 3D</title>
+<script src="../guide/voice.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Spectral:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -163,7 +164,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
  <div class="lsHead" title="Trascina per spostare; angolo in basso a destra per ridimensionare"><b id="lsTitle"></b><span id="lsStep"></span><button class="btn mini sp" id="lsMin" title="Riduci">▁</button><button class="btn mini" id="lsPos" title="Rimetti al suo posto">⤢</button><button class="btn x2" id="lsX" aria-label="Chiudi lezione">✕</button></div>
  <div id="lsSub"></div><div id="lsDots"></div>
  <div class="lsCtl"><button type="button" class="btn" id="lsPrev">Indietro</button><button type="button" class="btn on" id="lsPlay">Pausa</button><button type="button" class="btn" id="lsNext">Avanti</button>
-  <label>Voce <select id="lsVoice"></select></label><label>Tono <select id="lsTone"><option value="brillante" selected>brillante</option><option value="calmo">calmo</option><option value="profondo">profondo</option></select></label><label>Velocità <select id="lsRate"><option value="0.85">lenta</option><option value="1" selected>normale</option><option value="1.15">veloce</option><option value="1.3">molto veloce</option></select></label></div>
+  <button type="button" class="btn" data-oa-voice translate="no"></button><span hidden style="display:none"><select id="lsVoice"></select><select id="lsTone"><option value="calmo" selected></option></select></span></div>
 </div>
 <div id="quiz" role="dialog" aria-live="polite"><button class="btn x" id="qzX" aria-label="Chiudi quiz">✕</button><div id="qzHead"></div><div id="qzText"></div><div id="qzMsg"></div><button type="button" class="btn" id="qzSkip">Salta</button></div>
 <div id="help" role="dialog" aria-modal="true" aria-label="Guida"><div class="hbox"><button class="btn x" id="hX" aria-label="Chiudi guida">✕</button><h2>Guida ai comandi</h2><div id="hBody"></div></div></div>

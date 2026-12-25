@@ -41,18 +41,6 @@ aria-label="Capitolo successivo"
 ==
 aria-label="Next chapter"
 @@
-<label class="s">Velocità <select id="speed"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
-==
-<label class="s">Speed <select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
-@@
-<label class="s">Voce <select id="voice"></select></label>
-==
-<label class="s">Voice <select id="voice"></select></label>
-@@
-<label class="s">Tono <select id="tone"><option value="brillante" selected>Brillante</option><option value="calmo">Calmo</option><option value="cartone">Cartone animato</option><option value="profondo">Profondo</option></select></label>
-==
-<label class="s">Tone <select id="tone"><option value="brillante" selected>Bright</option><option value="calmo">Calm</option><option value="cartone">Cartoon</option><option value="profondo">Deep</option></select></label>
-@@
 <button id="snd" aria-pressed="true">🔊 Suoni</button>
 ==
 <button id="snd" aria-pressed="true">🔊 Sounds</button>
@@ -172,18 +160,6 @@ title="Previous chapter"
 title="Capitolo successivo"
 ==
 title="Next chapter"
-@@
-<label>Velocità voce<select id="speed"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select></label>
-==
-<label>Voice speed<select id="speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option></select></label>
-@@
-<label>Voce<select id="voice"></select></label>
-==
-<label>Voice<select id="voice"></select></label>
-@@
-<label>Tono<select id="tone"><option value="brillante" selected>brillante</option><option value="normale">normale</option><option value="calmo">calmo</option><option value="profondo">profondo</option><option value="cartone">cartone animato</option><option value="robot">robot</option></select></label>
-==
-<label>Tone<select id="tone"><option value="brillante" selected>bright</option><option value="normale">normal</option><option value="calmo">calm</option><option value="profondo">deep</option><option value="cartone">cartoon</option><option value="robot">robot</option></select></label>
 @@
 title="Effetti sonori"
 ==

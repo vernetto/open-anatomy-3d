@@ -65,6 +65,8 @@ collegamenti agli altri moduli. `build.py` lo copia in `dist/guide/` e lo aggiun
   deve avere il suo file, altrimenti il build si ferma.
 - `apps/<app>/why.js` (nerves, digestion, birth, handling, pressure, labs, shoulder-hip): spiegazione e lezione di ogni
   domanda di `QUIZ`, **nello stesso ordine**: aggiungendo una domanda va aggiunta la riga.
+- `voice.js`: voce e velocità uguali in tutti i moduli (pulsante 🎙️ e pannello con tutte le voci del browser); scelta in `localStorage` `oa-voice`.
+  Prova: `node apps/guide/tests/voci.mjs [app …]`.
 - Prove: `python3 -m http.server 8812 -d dist`, poi `node apps/guide/tests/tutti.mjs [app …]` (`LANG_=en`, `W=390`,
   `SHOT=cartella`) e `node apps/guide/tests/flussi.mjs`.
 

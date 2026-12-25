@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spalla e anca 3D</title>
+<script src="../guide/voice.js"></script>
 <style>
 :root{--bg:#0f1820;--pn:#17222bcc;--pn2:#1d2a34;--ln:#2c3b47;--tx:#e9eef2;--mu:#9fb0bd;--ac:#ff7a5c;--ok:#4cc38a;--wa:#f4b740;--bad:#ef5350;--gold:#f0c060}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#22323e,#0d151c 75%);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -679,7 +680,8 @@ async function playTest(id, speak = true) {
 
 /* ================= voce ================= */
 const synth = window.speechSynthesis || null;
-let rate = clamp(store.get('rate', 1), .6, 1.6), pitch = store.get('pitch', 1);
+let rate = 1;   // voce e velocità: ../guide/voice.js
+if (window.OAVoice) OAVoice.on(r => { rate = r; });
 const voices = () => synth ? synth.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith(lang)) : [];
 function pickVoice() { const vs = voices(); if (!vs.length) return null; const ch = store.get('voice-' + lang, ''); const v0 = vs.find(v => v.name === ch); if (v0) return v0;
   for (const p of IT() ? ['Isabella', 'Elsa', 'Google italiano', 'Alice'] : ['Libby', 'Sonia', 'Google UK English Female', 'Samantha']) { const v = vs.find(x => x.name.includes(p)); if (v) return v; } return vs[0]; }
@@ -691,7 +693,7 @@ function say(text, { cb = null, head = '', keepLesson = false } = {}) {
   const done = () => { if (g !== sayGen) return; if (cb) cb(); else capTimer = setTimeout(() => { if (g === sayGen && !L.on) caption(''); }, 1800); };
   const v = pickVoice();
   if (!synth || !v) { capTimer = setTimeout(done, Math.max(2600, clean.length * 62) / rate); return; }
-  const u = new SpeechSynthesisUtterance(clean); u.voice = v; u.lang = v.lang; u.rate = rate; u.pitch = pitch;
+  const u = new SpeechSynthesisUtterance(clean); u.voice = v; u.lang = v.lang; u.rate = rate;
   let fired = false; const end = () => { if (fired) return; fired = true; done(); }; u.onend = end; u.onerror = end;
   // alcuni browser perdono onend sulle frasi lunghe: rete di sicurezza
   setTimeout(() => { if (!fired && g === sayGen && !synth.speaking) end(); }, clean.length * 110 / rate + 4000);
@@ -796,10 +798,9 @@ function refreshLeft() {
   $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
   const B = $('lBody'), j = S.j; let h = '';
   if (tab === 'les') {
-    const done = store.get('lessons', []), vs = voices(), cur = pickVoice();
+    const done = store.get('lessons', []);
     h += `<p class="small muted">${IT() ? 'Lezioni parlate: il modello si muove mentre la voce spiega. Puoi girarlo quando vuoi.' : 'Spoken lessons: the model moves while the voice explains. You can turn it at any time.'}</p>
-      <details><summary>${IT() ? 'Voce' : 'Voice'}</summary>${vs.length ? `<select id="vSel" style="width:100%">${vs.map(v => `<option ${cur && cur.name === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>` : `<p class="small muted">${IT() ? 'Nessuna voce italiana installata: i sottotitoli scorrono a tempo.' : 'No English voice installed: subtitles run on a timer.'}</p>`}
-      <div class="sl"><label>${IT() ? 'Velocità' : 'Speed'} <b id="rv">${rate.toFixed(1)}</b></label><input id="rSel" type="range" min=".6" max="1.6" step=".1" value="${rate}"></div><button id="vTest">${IT() ? 'Prova' : 'Test'}</button></details>`;
+      <button data-oa-voice></button>`;
     for (const jj of j === 'sh' ? ['sh', 'hip'] : ['hip', 'sh']) { h += `<h4>${t(UI[jj])}</h4>`; for (const l of LESSONS.filter(x => x.j === jj)) h += `<button class="item" data-les="${l.id}">${done.includes(l.id) ? '✓ ' : ''}${esc(t(l.t))}<small>${l.min} min</small></button>`; }
   }
   if (tab === 'mov') {
@@ -838,9 +839,6 @@ function refreshLeft() {
 function bindLeft() {
   const B = $('lBody'), q = s => B.querySelectorAll(s);
   q('[data-les]').forEach(b => b.onclick = () => startLesson(b.dataset.les));
-  const vs = $('vSel'); if (vs) vs.onchange = () => store.set('voice-' + lang, vs.value);
-  const rs = $('rSel'); if (rs) rs.oninput = () => { rate = +rs.value; store.set('rate', rate); $('rv').textContent = rate.toFixed(1); };
-  const vt = $('vTest'); if (vt) vt.onclick = () => say(IT() ? 'Ciao, ti accompagno nella spalla e nell\'anca.' : 'Hi, I will guide you through the shoulder and the hip.');
   q('input[data-k]').forEach(i => i.oninput = () => { P[i.dataset.k] = +i.value; i.previousElementSibling.querySelector('b').textContent = i.value + '°'; mov.anim = false; });
   const ma = $('mAnim'); if (ma) ma.onclick = () => { mov.anim = !mov.anim; if (mov.anim) animate(); refreshLeft(); };
   const mz = $('mZero'); if (mz) mz.onclick = () => { mov.anim = false; tween(S.j === 'sh' ? { shF: 0, shA: 0, shR: 0, el: 0 } : { hF: 0, hA: 0, hR: 0, kn: 0 }, 900).then(refreshLeft); };

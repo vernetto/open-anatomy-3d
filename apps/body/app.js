@@ -620,7 +620,7 @@ function lessonGo(c,i){ if(!LES) return; const L=LES.L;
   lessonActions(L.chapters[c].steps[i].a); LES.sents=splitSent(I18N.tr(L.chapters[c].steps[i].s)); LES.si=0; lessonSpeak(); }
 function lessonSpeak(){ if(!LES||LES.paused) return; const g=LES.gen; const s=LES.sents[LES.si];
   if(s==null){ LES.timer=setTimeout(()=>{ if(LES&&LES.gen===g&&!LES.paused) lessonGo(LES.c,LES.i+1); },900); return; }
-  $('#lsSub').textContent=s; const vn=$('#lsVoice').value, v=itVoices().find(x=>x.name===vn)||itVoices()[0], pref=VPREF[$('#lsTone').value]||VPREF.brillante, sp=+$('#lsRate').value;
+  $('#lsSub').textContent=s; const vn=$('#lsVoice').value, v=itVoices().find(x=>x.name===vn)||itVoices()[0], pref=VPREF[$('#lsTone').value]||VPREF.brillante, sp=OAVoice.rate;
   const words=s.split(/\s+/).length, est=Math.max(1800,words/(2.6*sp)*1000+400); const next=()=>{ if(!LES||LES.gen!==g||LES.paused) return; LES.si++; lessonSpeak(); };
   if(v&&'speechSynthesis' in window){ const u=new SpeechSynthesisUtterance(s); u.lang=TTSL(); u.voice=v; u.pitch=pref.pitch; u.rate=pref.rate*sp; let done=false;
     u.onend=()=>{ if(done) return; done=true; clearTimeout(LES&&LES.timer); next(); }; u.onerror=e=>{ if(done||e.error==='interrupted'||e.error==='canceled') return; done=true; next(); };
@@ -692,8 +692,8 @@ function capInit(){ if(CAPF) return; const c=$('#scCap'); CAPF=makeFloating(c,c.
 function scCaption(txt){ capInit(); const c=$('#scCap'); if(txt){ $('#scCapT').textContent=txt; const was=c.classList.contains('on'); c.classList.add('on'); if(!was) CAPF.show(); } else { c.classList.remove('on'); CAPOFF=false; c.classList.remove('off'); } }
 function scSpeak(txt,run){ txt=I18N.tr(txt); scCaption(txt); return new Promise(res=>{ let done=false; const fin=()=>{ if(done) return; done=true; clearTimeout(tm); res(); }; run.wake=()=>{ try{ speechSynthesis.cancel(); }catch(e){} fin(); };
     const est=Math.max(1500,txt.split(/\s+/).length/2.6*1000/SC.voiceRate+500); let tm=setTimeout(fin,est*2.5+3000); const vs=itVoices(); if(!vs.length){ clearTimeout(tm); tm=setTimeout(fin,est); return; }
-    const vn=SC.voice||$('#lsVoice').value; const v=vs.find(x=>x.name===vn)||vs.find(x=>vn&&x.name.toLowerCase().includes(vn.toLowerCase()))||vs[0]; const pref=VPREF[$('#lsTone').value]||VPREF.brillante;
-    const u=new SpeechSynthesisUtterance(txt); u.lang=TTSL(); u.voice=v; u.pitch=pref.pitch; u.rate=pref.rate*SC.voiceRate; u.onend=fin; u.onerror=fin; try{ speechSynthesis.cancel(); }catch(e){} speechSynthesis.speak(u); }); }
+    const vn=SC.voice||$('#lsVoice').value; const sv=SC.voice&&OAVoice.list(EN?'en':'it').find(x=>x.name.toLowerCase().includes(SC.voice.toLowerCase())), v=sv||vs[0]; const pref=VPREF[$('#lsTone').value]||VPREF.brillante;
+    const u=new SpeechSynthesisUtterance(txt); u.lang=TTSL(); u.voice=v; u.own=!!sv; u.rel=SC.voiceRate; u.onend=fin; u.onerror=fin; try{ speechSynthesis.cancel(); }catch(e){} speechSynthesis.speak(u); }); }
 async function scExecLine(t,run){ const low=t.toLowerCase(); let m;
   if(m=t.match(/^(?:di|dì|leggi|narra)\s*[:"«]\s*(.+?)["»]?\s*$/i)) return scSpeak(m[1],run);
   if(m=t.match(/^(?:scrivi|sottotitolo|titolo)\s*[:"«]\s*(.+?)["»]?\s*$/i)){ scCaption(m[1]); return; }

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Riconosci la vertebra</title>
+<script src="../guide/voice.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -87,11 +88,9 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;padding:6p
   <h1 id="h1">🦴 Riconosci la vertebra</h1>
   <div class="stats"><span id="sRound">Round –</span><span id="sScore">0 punti</span><span id="sStreak">🔥 0</span><button id="bVoice" aria-expanded="false">🔊 Voce</button><button id="bLang">EN</button></div>
   <div id="vpanel" class="hidden"><h3 id="vpT">Voce narrante</h3>
-   <label id="vlV">Voce<select id="vSel"></select></label>
-   <label id="vlT">Tono<select id="vTone"><option value="brillante">Brillante</option><option value="naturale">Naturale</option><option value="calmo">Calmo</option><option value="profondo">Profondo</option><option value="cartone">Cartone animato</option></select></label>
-   <label id="vlR">Velocità <b id="vRateV">1.0×</b><input type="range" id="vRate" min="0.7" max="1.4" step="0.05" value="1"></label>
-   <div class="row"><button id="vTest">▶ Prova</button><button id="vStop">■ Stop</button><button id="vClose" class="primary">Chiudi</button></div>
-   <p class="note" id="vNote"></p></div>
+   <button data-oa-voice></button>
+   <div class="row"><button id="vStop">■ Stop</button><button id="vClose" class="primary">Chiudi</button></div>
+  </div>
 </header>
 <main>
   <div id="viewer">
@@ -513,28 +512,11 @@ let ac;function beep(fs,dur=.12,type='sine'){try{ac=ac||new AudioContext();let t
 let bt;function say(t,mood){const b=$('#bubble');b.textContent=t;b.classList.add('show');clearTimeout(bt);bt=setTimeout(()=>b.classList.remove('show'),4200);
   $('#mouth').setAttribute('d',mood==='ko'?'M21 29 Q27 24 33 29':mood==='ok'?'M19 25 Q27 34 35 25':'M21 26 Q27 31 33 26');}
 setInterval(()=>{const dx=Math.random()*2-1;$('#eyeL').setAttribute('cx',21+dx);$('#eyeR').setAttribute('cx',35+dx);},1300);
-const TONES={brillante:[1.15,1.05],naturale:[1,1],calmo:[.95,.9],profondo:[.78,.95],cartone:[1.5,1.08]};
-const VS={voice_it:'',voice_en:'',tone:'brillante',rate:1};try{Object.assign(VS,JSON.parse(localStorage.getItem('vertVoce')||'{}'));if(VS.voice&&!VS.voice_it)VS.voice_it=VS.voice;}catch(e){}
-const saveVS=()=>{try{localStorage.setItem('vertVoce',JSON.stringify(VS));}catch(e){}};
-const vScore=x=>(new RegExp('^'+LANG,'i').test(x.lang)?100:0)+(/natural|neural|online|premium|enhanced|google/i.test(x.name)?20:0)+(/elsa|isabella|federica|alice|paola|diego|giuseppe|sonia|ryan|libby|aria|jenny|guy|serena|daniel/i.test(x.name)?5:0)+(x.localService?0:2);
-let VOICES=[];
-function fillVoices(){if(!('speechSynthesis' in window)){$('#vNote').textContent=tx('noTTS');return;}
-  VOICES=speechSynthesis.getVoices().slice().sort((a,b)=>vScore(b)-vScore(a));
-  const mine=VOICES.filter(x=>new RegExp('^'+LANG,'i').test(x.lang));
-  $('#vSel').innerHTML=VOICES.map((x,i)=>`<option value="${i}">${esc(x.name)} (${esc(x.lang)})${i===0&&mine.length?' ★':''}</option>`).join('')||'<option>—</option>';
-  let i=VOICES.findIndex(x=>x.name===VS['voice_'+LANG]);if(i<0)i=0;$('#vSel').value=String(i);
-  $('#vTone').value=VS.tone;$('#vRate').value=VS.rate;$('#vRateV').textContent=(+VS.rate).toFixed(2).replace(/0$/,'')+'×';
-  $('#vNote').textContent=mine.length?tx('vFound')(mine.length):tx('vNone');}
-if('speechSynthesis' in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;}
-function speak(t){try{speechSynthesis.cancel();const vo=VOICES[+$('#vSel').value];const [pi,ra]=TONES[VS.tone]||TONES.brillante;
+function speak(t){try{speechSynthesis.cancel();
   const parts=t.replace(/→/g,',').match(/[^.!?;:]+[.!?;:]*/g)||[t];
-  for(const ph of parts){const s=ph.trim();if(!s)continue;const u=new SpeechSynthesisUtterance(s);u.lang=vo?vo.lang:(EN()?'en-GB':'it-IT');if(vo)u.voice=vo;u.pitch=pi;u.rate=ra*VS.rate;speechSynthesis.speak(u);}}catch(e){}}
-$('#bVoice').onclick=()=>{const p=$('#vpanel');p.classList.toggle('hidden');$('#bVoice').setAttribute('aria-expanded',!p.classList.contains('hidden'));fillVoices();};
+  for(const ph of parts){const s=ph.trim();if(!s)continue;const u=new SpeechSynthesisUtterance(s);u.lang=EN()?'en-GB':'it-IT';speechSynthesis.speak(u);}}catch(e){}}
+$('#bVoice').onclick=()=>{const p=$('#vpanel');p.classList.toggle('hidden');$('#bVoice').setAttribute('aria-expanded',!p.classList.contains('hidden'));};
 $('#vClose').onclick=()=>{$('#vpanel').classList.add('hidden');$('#bVoice').setAttribute('aria-expanded','false');};
-$('#vSel').onchange=()=>{const vo=VOICES[+$('#vSel').value];VS['voice_'+LANG]=vo?vo.name:'';saveVS();speak(tx('vHi'));};
-$('#vTone').onchange=()=>{VS.tone=$('#vTone').value;saveVS();speak(tx('vTone2'));};
-$('#vRate').oninput=()=>{VS.rate=+$('#vRate').value;$('#vRateV').textContent=VS.rate.toFixed(2).replace(/0$/,'')+'×';saveVS();};
-$('#vTest').onclick=()=>speak(tx('vTest'));
 $('#vStop').onclick=()=>{try{speechSynthesis.cancel();}catch(e){}};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
@@ -543,9 +525,8 @@ let loadState={k:'loading0',mb:null};
 function setLoad(){const m=$('#loadMsg');if(!m)return;m.textContent=loadState.k==='loading'?tx('loading')(loadState.mb):tx(loadState.k);}
 function applyStatic(){document.documentElement.lang=LANG;document.title=tx('doc');$('#h1').textContent=tx('h1');
   $('#bVoice').textContent=tx('voice');$('#bLang').textContent=tx('langBtn');$('#bLang').title=tx('langTitle');
-  $('#vpT').textContent=tx('vt');$('#vlV').firstChild.textContent=tx('vv');$('#vlT').firstChild.textContent=tx('vtone');$('#vlR').firstChild.textContent=tx('vrate')+' ';
-  [...$('#vTone').options].forEach((o,i)=>o.textContent=tx('tones')[i]);
-  $('#vTest').textContent=tx('test');$('#vStop').textContent=tx('stop');$('#vClose').textContent=tx('close');
+  $('#vpT').textContent=tx('vt');
+  $('#vStop').textContent=tx('stop');$('#vClose').textContent=tx('close');
   document.querySelectorAll('.vbar [data-v]').forEach((b,i)=>b.textContent=tx('views')[i]);$('#bLab').textContent=tx('labels');
   $('.tip').textContent=tx('tip');$('.credit').textContent=tx('credit');}
 function intro(){const ready=!!IDX;

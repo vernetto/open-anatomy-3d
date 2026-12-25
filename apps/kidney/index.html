@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rene e liquidi – dal rene al nefrone</title>
+<script src="../guide/voice.js"></script>
 <style>
 :root{
   --bg:#0c1216; --card:#151c22; --card2:#1b242b; --line:#2a343d; --ink:#e8e3d8; --mute:#9aa6ae;
@@ -248,11 +249,8 @@ details.grp:not([open]){margin-bottom:8px}
 <div id="voicePanel" role="dialog">
   <h3 id="vpTitle">Voce del tutor</h3>
   <div class="ctl"><label style="cursor:pointer"><span id="vpOnLb">Voce attiva</span><input type="checkbox" id="vpOn" style="width:auto"></label></div>
-  <div class="ctl"><label for="vpVoice"><span id="vpVoiceLb">Voce</span></label><select id="vpVoice"></select>
-    <div class="hint" id="vpHint"></div></div>
-  <div class="ctl"><label for="vpRate"><span id="vpRateLb">Velocità</span><b id="vpRateV">×1</b></label>
-    <input type="range" id="vpRate" min="0.6" max="1.6" step="0.1" value="1"></div>
-  <div class="row2"><button id="vpTest">▶ Prova</button><button id="vpClose">OK</button></div>
+  <div class="ctl"><button data-oa-voice></button></div>
+  <div class="row2"><button id="vpClose">OK</button></div>
 </div>
 
 <dialog id="dlg"><button class="close" id="dlgClose">✕</button><div class="dlgb" id="dlgBody"></div></dialog>
@@ -1257,7 +1255,8 @@ const synth = window.speechSynthesis || null;
 let voiceOn = localStorage.getItem('kidney-voice') !== '0';
 let queue = [], speaking = false, capTimer = 0;
 
-let rate = clamp(+localStorage.getItem('kidney-rate') || 1, 0.6, 1.6);   // velocità della narrazione (anche dei sottotitoli)
+let rate = 1;   // velocità della narrazione (anche dei sottotitoli): la dà ../guide/voice.js
+if (window.OAVoice) OAVoice.on(r => { rate = r; });
 const langVoices = () => synth ? synth.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith(lang)) : [];
 function pickVoice() {
   if (!synth) return null;
@@ -2687,43 +2686,25 @@ $('btnReset').onclick = () => {
   syncAll(); buildCases(); toast(L('Tutto rimesso ai valori normali.', 'Everything back to normal values.'));
 };
 /* ---------- pannello della voce: accesa/spenta, quale voce, velocità ---------- */
-function fillVoices() {
-  const vs = langVoices(), cur = pickVoice(), sel = $('vpVoice');
-  sel.innerHTML = vs.length ? vs.map(v => `<option value="${v.name.replace(/"/g, '&quot;')}" ${cur && v.name === cur.name ? 'selected' : ''}>${v.name.replace(/</g, '&lt;')}${v.localService ? '' : ' ☁'}</option>`).join('')
-                            : `<option>${L('nessuna voce italiana installata', 'no English voice installed')}</option>`;
-  sel.disabled = !vs.length;
-  $('vpHint').textContent = vs.length ? L(`${vs.length} voci disponibili in questo browser. ☁ = voce online.`, `${vs.length} voices available in this browser. ☁ = online voice.`)
-    : L('Senza voci la lezione va avanti lo stesso, con i sottotitoli a tempo.', 'Without voices the lesson still runs, with timed subtitles.');
-}
 function syncVoiceUI() {
   $('btnVoice').textContent = voiceOn ? '🔊' : '🔇';
   $('btnVoice').classList.toggle('on', !voiceOn);
   $('vpOn').checked = voiceOn;
-  $('vpRate').value = rate; $('vpRateV').textContent = '×' + fmt(rate, 1);
   $('vpTitle').textContent = L('Voce del tutor', 'Tutor voice');
   $('vpOnLb').textContent = L('Voce attiva', 'Voice on');
-  $('vpVoiceLb').textContent = L('Voce', 'Voice');
-  $('vpRateLb').textContent = L('Velocità', 'Speed');
-  $('vpTest').textContent = '▶ ' + L('Prova', 'Try it');
 }
 $('btnVoice').onclick = e => {
   e.stopPropagation();
   const open = $('voicePanel').classList.toggle('open');
   $('btnVoice').setAttribute('aria-expanded', open);
-  if (open) { fillVoices(); syncVoiceUI(); }
+  if (open) syncVoiceUI();
 };
 $('vpOn').onchange = e => {
   voiceOn = e.target.checked; localStorage.setItem('kidney-voice', voiceOn ? '1' : '0');
   syncVoiceUI(); if (!voiceOn) shutUp();
 };
-$('vpVoice').onchange = e => { localStorage.setItem('kidney-voice-' + lang, e.target.value); };
-$('vpRate').oninput = e => { rate = +e.target.value; localStorage.setItem('kidney-rate', rate); $('vpRateV').textContent = '×' + fmt(rate, 1); };
-$('vpTest').onclick = () => {
-  if (!voiceOn) { voiceOn = true; localStorage.setItem('kidney-voice', '1'); syncVoiceUI(); }
-  say(L('Ciao, sono la voce che ti accompagna nelle lezioni sul rene.', 'Hello, I am the voice that will guide you through the kidney lessons.'), { prio: 'replace' });
-};
 $('vpClose').onclick = () => { $('voicePanel').classList.remove('open'); $('btnVoice').setAttribute('aria-expanded', 'false'); };
-document.addEventListener('click', e => { if (!$('voicePanel').contains(e.target) && e.target !== $('btnVoice')) $('vpClose').onclick(); });
+document.addEventListener('click', e => { if (!$('voicePanel').contains(e.target) && !(e.target.closest && e.target.closest('#oa-voice')) && e.target !== $('btnVoice')) $('vpClose').onclick(); });
 $('btnQuiz').onclick = startQuiz;
 $('btnCtl').onclick = () => $('left').classList.toggle('open');
 $('btnRo').onclick = () => $('right').classList.toggle('open');

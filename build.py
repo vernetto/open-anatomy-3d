@@ -263,6 +263,7 @@ def guida(key, s):
     if not os.path.exists(dati):
         sys.exit(f'{key}: manca apps/guide/data/{key}.js')
     tag = '\n'.join(f'<script src="../guide/{f}?v={VERS}"></script>' for f in ('names.js', f'data/{key}.js', 'adapters.js', 'guide.js'))
+    s = s.replace('src="../guide/voice.js"', f'src="../guide/voice.js?v={VERS}"')  # voce comune, in <head>
     j = s.rfind('</body>')
     return s[:j] + tag + '\n' + s[j:] if j >= 0 else s + '\n' + tag + '\n'
 

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anatomia lampo – 13 moduli narrati per infermieri</title>
+<script src="../guide/voice.js"></script>
 <style>
 :root{--bg:#0c1216;--card:#151c22;--card2:#1b242b;--line:#2a343d;--ink:#e8e3d8;--mute:#9aa6ae;--acc:#ff6f5e;--acc2:#f2c66d;--ok:#5ec98b;--blue:#6fb6ff;--pur:#b07ad8;--mc:#ff6f5e}
 *{box-sizing:border-box}
@@ -259,7 +260,8 @@ const REV = {
 
 /* ================= voce ================= */
 const synth = window.speechSynthesis || null;
-let voiceOn = store.get('voice', true), rate = clamp(store.get('rate', 1), 0.6, 1.6), vGen = 0, vTimer = 0;
+let voiceOn = store.get('voice', true), rate = 1, vGen = 0, vTimer = 0;
+if (window.OAVoice) OAVoice.on(r => { rate = r; });   // voce e velocità: ../guide/voice.js
 const langVoices = () => synth ? synth.getVoices().filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(lang)) : [];
 function pickVoice() {
   const vs = langVoices(); if (!vs.length) return null;
@@ -302,18 +304,11 @@ function updTop() {
   $('bLang').textContent = IT() ? 'EN' : 'IT'; $('bLang').title = IT() ? 'Switch to English' : 'Passa all\'italiano';
 }
 function renderSet() {
-  const vs = langVoices(), cur = pickVoice();
   $('set').innerHTML = `<div class="row" style="justify-content:space-between"><b>${IT() ? 'Impostazioni' : 'Settings'}</b><button id="setX">✕</button></div>
-  <label>${IT() ? 'Voce narrante' : 'Narrator voice'}</label>
-  ${vs.length ? `<select id="setV">${vs.map(v => `<option ${cur && v.name === cur.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>` : `<div class="small muted">${t(UI.noVoice)}</div>`}
-  <label>${IT() ? 'Velocità' : 'Speed'}: <b id="setRv">${rate.toFixed(1)}×</b></label><input type="range" id="setR" min="0.6" max="1.6" step="0.1" value="${rate}">
-  <div class="row" style="margin-top:10px"><button id="setTest">▶ ${IT() ? 'Prova' : 'Test'}</button><button id="setCred">${t(UI.credits)}</button></div>
-  <p class="small muted" style="margin:10px 0 0">${IT() ? 'Le voci "Natural" di Edge o quelle di Google suonano meglio. I progressi restano solo in questo browser.' : 'Edge "Natural" voices or Google voices sound best. Progress is stored only in this browser.'}</p>
+  <div class="row" style="margin-top:10px"><button data-oa-voice></button><button id="setCred">${t(UI.credits)}</button></div>
+  <p class="small muted" style="margin:10px 0 0">${IT() ? 'I progressi restano solo in questo browser.' : 'Progress is stored only in this browser.'}</p>
   <button id="setReset" class="small" style="margin-top:8px">${IT() ? 'Azzera i progressi' : 'Reset progress'}</button>`;
   $('setX').onclick = () => $('set').classList.remove('show');
-  if ($('setV')) $('setV').onchange = e => store.set('voice-' + lang, e.target.value);
-  $('setR').oninput = e => { rate = +e.target.value; store.set('rate', rate); $('setRv').textContent = rate.toFixed(1) + '×'; };
-  $('setTest').onclick = () => sayOne(IT() ? 'Ciao! Sono la voce che ti accompagnerà nei moduli di anatomia.' : 'Hello! I am the voice that will guide you through the anatomy modules.');
   $('setCred').onclick = () => { $('set').classList.remove('show'); go('#/credits'); };
   $('setReset').onclick = () => { if (!confirm(IT() ? 'Cancellare XP, stelle e record?' : 'Delete XP, stars and records?')) return; Object.keys(localStorage).filter(k => k.startsWith('anatomy-') && !/lang|voice|rate/.test(k)).forEach(k => localStorage.removeItem(k)); updTop(); route(); };
 }

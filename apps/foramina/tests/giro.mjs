@@ -54,7 +54,7 @@ export default async ({ open, ev, shot, size, sleep, mouse, errors }) => {
       /* domanda del ripasso: pausa vera prima della risposta */
       await ev(`synth=mkFake({});voiceOn=true;seek(SCN.find(s=>s.k==='c2-rip').i0+1,true)`); await until('!document.getElementById("cnt").hidden', 9000); const t0 = Date.now(); ok(await ev('document.querySelectorAll("#card .wait").length>0'), 'la scheda svela la risposta durante la domanda'); await until('BE[P.i].x.all', 9000); const dt = Date.now() - t0; ok(dt > 3300 && dt < 5500, `pausa per rispondere ${dt} ms`); await ev('pause()');
       /* velocità */
-      await ev(`synth=mkFake({});window.R=document.getElementById('rate');R.value='1.5';R.onchange({target:R});seek(SCN.find(s=>s.k==='ovale').i0,true)`); await sleep(900); ok((await ev('SPK[SPK.length-1].rate')) === 1.5, 'velocità non passata alla voce'); await ev(`R.value='1';R.onchange({target:R});pause()`);
+      await ev(`synth=mkFake({});OAVoice.set({rate:1.5},true);seek(SCN.find(s=>s.k==='ovale').i0,true)`); await sleep(900); ok((await ev('SPK[SPK.length-1].rate')) === 1.5, 'velocità non passata alla voce'); await ev(`OAVoice.set({rate:1},true);pause()`);
     }
     if (PART.includes('comandi')) {
       await open('lang=' + lg); await until('!!window.READY', 60000); await ev('voiceOn=false'); const C = s => ev(`document.querySelector('${s}').click()`);

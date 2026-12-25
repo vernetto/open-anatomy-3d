@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scheletro umano 3D</title>
+<script src="../guide/voice.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Spectral:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -276,7 +277,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:22px}
  <div id="lsSub"></div>
  <div id="lsDots"></div>
  <div class="lsCtl"><button type="button" class="btn" id="lsPrev">Indietro</button><button type="button" class="btn on" id="lsPlay">Pausa</button><button type="button" class="btn" id="lsNext">Avanti</button>
-  <label>Voce <select id="lsVoice"></select></label><label>Tono <select id="lsTone"><option value="brillante" selected>brillante</option><option value="calmo">calmo</option><option value="profondo">profondo</option></select></label><label>Velocità <select id="lsRate"><option value="0.85">lenta</option><option value="1" selected>normale</option><option value="1.15">veloce</option></select></label></div>
+  <button type="button" class="btn" data-oa-voice translate="no"></button><span hidden style="display:none"><select id="lsVoice"></select><select id="lsTone"><option value="calmo" selected></option></select></span></div>
 </div>
 <div id="script" role="dialog" aria-label="Console degli script">
  <div class="scHead"><b>Console script</b><span id="scState">pronta</span><button class="btn x" id="scX" aria-label="Chiudi console">✕</button></div>
@@ -2567,7 +2568,7 @@ async function playRec(){
   if(!LES||LES.gen!==g) return;
   if(AUD.src!==url){ AUD.src=url; await new Promise(r=>AUD.addEventListener('loadedmetadata',r,{once:true})); if(!LES||LES.gen!==g) return; }
   try{ AUD.currentTime=st.t0; }catch(e){}
-  AUD.playbackRate=+$('#lsRate').value;
+  AUD.playbackRate=OAVoice.rate;
   try{ await AUD.play(); }catch(e){ $('#lsSub').textContent='Tocca «Riprendi» per avviare l\'audio.'; LES.paused=true; lsUI(); return; }
   if(!LES||LES.gen!==g) return;
   LES.tick=setInterval(recTick,120);
@@ -2585,7 +2586,7 @@ function lessonSpeak(){
   if(!LES||LES.paused) return; const g=LES.gen; const s=LES.sents[LES.si];
   if(s==null){ LES.timer=setTimeout(()=>{ if(LES&&LES.gen===g&&!LES.paused) lessonGo(LES.c,LES.i+1); },900); return; }
   $('#lsSub').textContent=s;
-  const vn=$('#lsVoice').value, v=itVoices().find(x=>x.name===vn)||itVoices()[0], pref=VPREF[$('#lsTone').value]||VPREF.brillante, sp=+$('#lsRate').value;
+  const vn=$('#lsVoice').value, v=itVoices().find(x=>x.name===vn)||itVoices()[0], pref=VPREF[$('#lsTone').value]||VPREF.brillante, sp=OAVoice.rate;
   const words=s.split(/\s+/).length, est=Math.max(1800,words/(2.6*sp)*1000+400);
   const next=()=>{ if(!LES||LES.gen!==g||LES.paused) return; LES.si++; lessonSpeak(); };
   if(v&&'speechSynthesis' in window){
@@ -2597,7 +2598,7 @@ function lessonSpeak(){
   } else { LES.timer=setTimeout(next,est); }
 }
 function lessonPause(){ if(!LES) return;
-  if(LES.paused){ LES.paused=false; lsUI(); if(recMode()){ if(!AUD.src||AUD.readyState<1) return lessonGo(LES.c,LES.i); AUD.playbackRate=+$('#lsRate').value; AUD.play().catch(()=>{}); clearInterval(LES.tick); LES.tick=setInterval(recTick,120); const a=LES.L.chapters[LES.c].steps[LES.i].a.filter(x=>x[0]==='loop'); LES.gen++; lessonActions(a); } else lessonSpeak(); }
+  if(LES.paused){ LES.paused=false; lsUI(); if(recMode()){ if(!AUD.src||AUD.readyState<1) return lessonGo(LES.c,LES.i); AUD.playbackRate=OAVoice.rate; AUD.play().catch(()=>{}); clearInterval(LES.tick); LES.tick=setInterval(recTick,120); const a=LES.L.chapters[LES.c].steps[LES.i].a.filter(x=>x[0]==='loop'); LES.gen++; lessonActions(a); } else lessonSpeak(); }
   else { LES.paused=true; LES.gen++; clearTimeout(LES.timer); clearTimeout(LES.loop); if('speechSynthesis' in window) speechSynthesis.cancel(); try{ AUD.pause(); }catch(e){} lsUI(); } }
 /* la barra in alto può andare su due righe: il pannello comincia sempre sotto */
 { const hd=()=>{ const h=$('header').offsetHeight, p=$('#panel'); document.documentElement.style.setProperty('--hd',h+'px');
@@ -2609,7 +2610,7 @@ function lessonEnd(){ if(!LES) return; stopMedia(); LES.gen++; const q=LES.L.qui
 function lessonStop(silent){ if(!LES) return false; stopMedia(); LES.gen++;
   const mw=LES.micWas; LES=null; $('#lesson').classList.remove('on'); JHL=null; paint(); if(mw&&!silent){ wantCont=true; try{startRec()}catch(e){} } return true; }
 $('#lsVoice').addEventListener('change',()=>{ $('#lsTone').disabled=$('#lsVoice').value==='__rec'; if(LES&&!LES.paused) lessonGo(LES.c,LES.i); });
-$('#lsRate').addEventListener('change',()=>{ AUD.playbackRate=+$('#lsRate').value; });
+OAVoice.on(r=>{ AUD.playbackRate=r; });   // voce e velocità: ../guide/voice.js
 document.addEventListener('click',e=>{ const t=e.target;
   if(t.dataset?.lc!=null) lessonGo(+t.dataset.lc,0);
   else if(t.id==='lsPlay') lessonPause(); else if(t.id==='lsPrev') lessonGo(LES.c,LES.i-1); else if(t.id==='lsNext') lessonGo(LES.c,LES.i+1);
@@ -2728,8 +2729,8 @@ function scSpeak(txt,run){
   return new Promise(res=>{ let done=false; const fin=()=>{ if(done) return; done=true; clearTimeout(tm); res(); }; run.wake=()=>{ try{ speechSynthesis.cancel(); }catch(e){} fin(); };
     const words=txt.split(/\s+/).length, est=Math.max(1500,words/2.6*1000/SC.voiceRate+500); let tm=setTimeout(fin,est*2.5+3000);
     const vs=itVoices(); if(!vs.length||!('speechSynthesis' in window)){ clearTimeout(tm); tm=setTimeout(fin,est); return; }
-    const vn=SC.voice||$('#lsVoice').value; const v=vs.find(x=>x.name===vn)||vs.find(x=>vn&&x.name.toLowerCase().includes(vn.toLowerCase()))||vs[0];
-    const pref=VPREF[$('#lsTone').value]||VPREF.brillante; const u=new SpeechSynthesisUtterance(txt); u.lang=TTSL(); u.voice=v; u.pitch=pref.pitch; u.rate=pref.rate*SC.voiceRate;
+    const vn=SC.voice||$('#lsVoice').value; const sv=SC.voice&&OAVoice.list(EN?'en':'it').find(x=>x.name.toLowerCase().includes(SC.voice.toLowerCase())), v=sv||vs[0];
+    const pref=VPREF[$('#lsTone').value]||VPREF.brillante; const u=new SpeechSynthesisUtterance(txt); u.lang=TTSL(); u.voice=v; u.own=!!sv; u.rel=SC.voiceRate;
     u.onend=fin; u.onerror=fin; try{ speechSynthesis.cancel(); }catch(e){} speechSynthesis.speak(u); });
 }
 const scNumArg=s=>{ const m=s.match(/(\d+(?:[.,]\d+)?)/); return m?parseFloat(m[1].replace(',','.')):null; };

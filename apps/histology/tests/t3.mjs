@@ -30,6 +30,6 @@ export default async ({ open, ev, shot: shot0, size, sleep }) => {
   await ev('history.back()'); await sleep(400); ok(await has('.album'), 'indietro'); await ev(`go('#/mystery')`); await sleep(300); ok(await has('#mOut'), 'misterioso'); await clk('.opt'); await clk('#bGo'); 
   ok(await ev(`[...document.querySelectorAll('#tabs button')].filter(b=>b.offsetWidth).length`) === 7, 'sette voci');
   // lingua a metà lezione: stesso punto; impostazioni
-  await ev(`go('#/w/l5/2/2')`); await sleep(100); await ev(`PL.playing=false;stopVoice();PL.i=2`); await clk('#bLang'); await sleep(200); ok(await ev(`lang==='en'&&PL&&PL.l.id==='l5'&&PL.pi===1&&PL.i>=2`), 'lingua', await ev('PL&&[PL.l.id,PL.pi,PL.i]')); await clk('#bRate'); ok(await ev(`document.getElementById('set').classList.contains('open')&&!!document.getElementById('vTest')`), 'pannello voce'); await clk('[data-r="2"]'); ok(await ev('rate===2&&store.get("rate")===2'), 'velocità');
+  await ev(`go('#/w/l5/2/2')`); await sleep(100); await ev(`PL.playing=false;stopVoice();PL.i=2`); await clk('#bLang'); await sleep(200); ok(await ev(`lang==='en'&&PL&&PL.l.id==='l5'&&PL.pi===1&&PL.i>=2`), 'lingua', await ev('PL&&[PL.l.id,PL.pi,PL.i]')); await clk('#bRate'); ok(await ev(`!!document.querySelector('#oa-voice')`), 'pannello voce'); await ev('OAVoice.set({rate:2},true);OAVoice.close()'); ok(await ev('rate===2'), 'velocità');
   console.log(n + ' controlli delle lezioni');
 };

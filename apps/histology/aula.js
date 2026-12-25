@@ -125,7 +125,7 @@ function viewPlayer(l, pi, start, run) {
   <div class="player"><div><div class="stage" id="stage"><div id="stageIn"></div><div class="third" id="third">${t(CUI.part)} ${pi + 1} · ${esc(t(p.t))}</div><div class="subs" id="subs"></div></div>
     <div class="ctrl"><button id="bPrev" title="←">⏮</button><button id="bPlay" class="pri" style="min-width:52px" title="${IT() ? 'spazio' : 'space'}">▶</button><button id="bNext" title="→">⏭</button>
       <div class="bar" id="bar">${beats.map(() => '<span></span>').join('')}</div><span class="small muted" id="cnt"></span>
-      <button id="bRate" onclick="openVset()" title="${IT() ? 'voce e velocità' : 'voice and speed'}">🎙️ ${fmtRate(rate)}</button>
+      <button id="bRate" data-oa-voice></button>
       <button id="bCC" title="CC">CC</button><button id="bFind" ${run ? 'hidden' : ''} title="${IT() ? 'Pausa «trova tu» durante la lezione' : 'Pause to find structures during the lecture'}">👆 ${IT() ? 'Trova tu' : 'Find it'}</button></div>
     <div class="cred" id="cred"></div></div>
   <div class="side"><div class="card trans" id="trans"></div></div></div></div>`;

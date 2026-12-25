@@ -1,1 +1,1 @@
-window.OAG_DATA = {"app": "foramina", "side": "left", "before": ["cranium"], "next": [["cranium", ["esplorare ossa, nervi e casi", "explore bones, nerves and cases"]], ["cns", ["da dove vengono i nervi che escono", "where the emerging nerves come from"]]]};
+window.OAG_DATA = {"app": "foramina", "up": 112, "side": "left", "before": ["cranium"], "next": [["cranium", ["esplorare ossa, nervi e casi", "explore bones, nerves and cases"]], ["cns", ["da dove vengono i nervi che escono", "where the emerging nerves come from"]]]};

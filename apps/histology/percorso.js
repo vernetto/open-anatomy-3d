@@ -273,35 +273,24 @@ render = function () {
 /* cambio lingua e voce senza perdere il punto della lezione */
 const beatHash = () => { if (tab === 'class' && PL) history.replaceState(null, '', `#/${PL.run ? 'w/' + PL.l.id : 'l/' + PL.l.id + '/p'}/${PL.pi + 1}/${PL.i}`); };
 const baseLang = $('bLang').onclick; $('bLang').onclick = () => { beatHash(); baseLang(); };
-const restartVoice = () => { $('bVoice').textContent = t(voiceOn ? UI.voiceOn : UI.voiceOff); if ($('bRate')) $('bRate').textContent = '🎙️ ' + fmtRate(rate); if (PL && PL.playing) playBeat(PL.i); };
+const restartVoice = () => { $('bVoice').textContent = t(voiceOn ? UI.voiceOn : UI.voiceOff); if (PL && PL.playing) playBeat(PL.i); };
 const baseVoice = $('bVoice').onclick; $('bVoice').onclick = () => { if (tab !== 'class') return baseVoice(); voiceOn = !voiceOn; store.set('voice', voiceOn); if (!voiceOn) stopVoice(); restartVoice(); };
 
 /* ---------- impostazioni: voce, suoni, «guarda prima», azzeramento completo ---------- */
-rate = clamp(+store.get('rate', cst.get('rate', 1)) || 1, .5, 2);
-const chosenVoice = () => store.get('voice-' + lang, cst.get('vname-' + lang, '')), basePick = pickVoice;
-pickVoice = function () { const c = chosenVoice(), v = c && synth && synth.getVoices().find(x => x.name === c); return v || basePick(); };
-const langName = c => { try { return new Intl.DisplayNames([lang], { type: 'language' }).of(c); } catch (e) { return c; } };
-const openVset = () => $('bSet').click();
 drawSet = function () {
-  const all = synth ? synth.getVoices().slice() : [], cur = pickVoice(), ch = chosenVoice(), mine = all.filter(v => (v.lang || '').toLowerCase().startsWith(lang)), other = all.filter(v => !mine.includes(v)), by = (a, b) => (a.lang + a.name).localeCompare(b.lang + b.name);
-  const opt = v => `<option value="${esc(v.name)}" ${ch === v.name ? 'selected' : ''}>${esc(v.name)} — ${esc(langName(v.lang))}${v.localService === false ? ' ☁️' : ''}</option>`, chk = (id, on, x) => `<label class="chk"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}>${x}</label>`;
+  const chk = (id, on, x) => `<label class="chk"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}>${x}</label>`;
   $('set').innerHTML = `<div class="row" style="justify-content:space-between"><h3 style="margin:0">⚙ ${IT() ? 'Voce e impostazioni' : 'Voice and settings'}</h3><button id="vClose" aria-label="${IT() ? 'Chiudi' : 'Close'}">✕</button></div>
-    ${all.length ? `<select id="vSel" style="width:100%;margin-top:10px"><option value="">${IT() ? 'Automatica' : 'Automatic'}${cur && !ch ? ' — ' + esc(cur.name) : ''}</option>${mine.length ? `<optgroup label="${esc(langName(lang))}">${mine.sort(by).map(opt).join('')}</optgroup>` : ''}${other.length ? `<optgroup label="${IT() ? 'Altre lingue' : 'Other languages'}">${other.sort(by).map(opt).join('')}</optgroup>` : ''}</select>` : `<p class="small muted">${t(UI.noVoice)}</p>`}
-    <label class="small" style="display:block;margin-top:10px">${IT() ? 'Velocità' : 'Speed'}: <b id="rv">${fmtRate(rate)}</b></label><input type="range" id="rSel" min="0.5" max="2" step="0.05" value="${rate}" style="width:100%"><div class="row">${[.75, 1, 1.25, 1.5, 2].map(x => `<button class="small" data-r="${x}">${fmtRate(x)}</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button data-oa-voice></button></div>
     ${chk('sSnd', soundOn, IT() ? 'Suoni' : 'Sounds')}${chk('sLook', S.lookOn, IT() ? 'Nell\'atlante: prima guarda, poi leggi' : 'In the atlas: look first, then read')}
-    <div class="row" style="margin-top:12px"><button id="vTest">▶ ${IT() ? 'Prova la voce' : 'Test the voice'}</button><button id="vReset">${IT() ? 'Azzera progressi' : 'Reset progress'}</button></div>`;
-  const setR = x => { rate = clamp(x, .5, 2); store.set('rate', rate); $('rv').textContent = fmtRate(rate); $('rSel').value = rate; };
-  if ($('vSel')) $('vSel').onchange = e => { store.set('voice-' + lang, e.target.value); restartVoice(); };
-  $('rSel').oninput = e => setR(+e.target.value); $('rSel').onchange = restartVoice; $('set').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { setR(+b.dataset.r); restartVoice(); });
+    <div class="row" style="margin-top:12px"><button id="vReset">${IT() ? 'Azzera progressi' : 'Reset progress'}</button></div>`;
   $('vClose').onclick = () => $('set').classList.remove('open');
-  $('vTest').onclick = () => { if (PL) { PL.playing = false; updCtrl(); } say(IT() ? 'Ecco come suona questa voce. Le cellule caliciformi producono muco.' : 'This is how this voice sounds. Goblet cells produce mucus.'); };
   $('sSnd').onchange = e => { soundOn = e.target.checked; store.set('sound', soundOn); chime('ok'); };
   $('sLook').onchange = e => { S.lookOn = e.target.checked; store.set('lookOn', S.lookOn); if (tab === 'atlas') render(); };
   $('vReset').onclick = () => { if (!confirm(IT() ? 'Azzerare tutti i progressi?' : 'Reset all progress?')) return;
     ['lessons', 'cases', 'manual', 'quizBest', 'idBest', 'fcBest', 'found', 'room', 'qround', ...Object.keys(PX)].forEach(k => localStorage.removeItem(APP.key + '-' + k)); ['res', 'seen', 'guess', 'taught', 'notes', 'found', 'myst', 'cpos', 'fin', 'rev', 'sched', 'n', 'ok'].forEach(k => localStorage.removeItem('hclass-' + k));
     [PX, P_, X_].forEach(o => Object.keys(o).forEach(k => o[k] = typeof o[k] === 'number' ? 0 : {})); qz2 = null; tw = null; hunt = null; if (tab === 'class') go('#/corso'); else render(); };
 };
-document.addEventListener('click', e => { if (!e.target.isConnected || e.target.closest('#set,#bSet,#bRate')) return; $('set').classList.remove('open'); });
+document.addEventListener('click', e => { if (!e.target.isConnected || e.target.closest('#set,#bSet,#oa-voice')) return; $('set').classList.remove('open'); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('set').classList.remove('open'); });
 
 /* ---------- una volta sola: unisce i progressi delle vecchie «Istologia» e «Istologia in aula» ---------- */

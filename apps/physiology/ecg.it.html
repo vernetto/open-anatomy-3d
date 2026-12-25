@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ECG per tutti: il cuore ha la corrente</title>
+<script src="../guide/voice.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff8ef;--ink:#2a1d1f;--mut:#7a6a6c;--card:#fff;--line:#f0dcd0;--P:#2f6fed;--PR:#9b51e0;--QRS:#e5383b;--ST:#f2994a;--T:#16a34a;--acc:#e5383b}
@@ -111,9 +112,7 @@ table.rec tr.hide{opacity:.12}
   <div id="dots"></div>
 </div>
 <div class="controls" style="margin-top:10px">
-  <label>Velocità voce<select id="speed"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select></label>
-  <label>Voce<select id="voice"></select></label>
-  <label>Tono<select id="tone"><option value="brillante" selected>brillante</option><option value="normale">normale</option><option value="calmo">calmo</option><option value="profondo">profondo</option><option value="cartone">cartone animato</option><option value="robot">robot</option></select></label>
+  <button type="button" data-oa-voice></button><span style="display:none"><select id="speed"><option value="1" selected>1</option></select><select id="voice"></select><select id="tone"><option value="normale" selected></option></select></span>
   <button class="big sec" id="snd" title="Effetti sonori">🔊</button>
 </div>
 <div id="notice"></div>
@@ -501,7 +500,7 @@ function loadVoices(){
 }
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else loadVoices();
 $('#voice').addEventListener('change',e=>{voiceSel=e.target.value});
-const speedMul=()=>parseFloat($('#speed').value);
+const speedMul=()=>window.OAVoice?OAVoice.rate:1;   // voce e velocità: ../guide/voice.js
 const estimate=t=>(t.split(/\s+/).length*370+700)/speedMul();
 let speakTok=0;
 function speak(text,done){
