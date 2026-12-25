@@ -1,7 +1,7 @@
 window.OAG_DATA = {
   app: 'digestion', adapter: 'kit', min: 60, t: ['Digerente', 'Digestion'],
   goals: [['seguire un boccone e dire che cosa gli succede in ogni tratto', 'follow a mouthful and say what happens to it in each part'], ['spiegare perché vomito, diarrea e stomie disidratano', 'explain why vomiting, diarrhoea and stomas dehydrate'], ['curare una stomia e riconoscere quando avvisare', 'care for a stoma and know when to call']],
-  before: ['anatomy'], next: [['krebs', ['dove finiscono i nutrienti assorbiti', 'where the absorbed nutrients end up']], ['kidney', ['l\'altra metà del bilancio dei liquidi', 'the other half of fluid balance']], ['labs', ['fegato e pancreas negli esami', 'liver and pancreas in the tests']]],
+  before: ['anatomy'], next: [['stoma', ['la cura pratica della stomia, dalla sacca alla pelle', 'practical stoma care, from pouch to skin']], ['krebs', ['dove finiscono i nutrienti assorbiti', 'where the absorbed nutrients end up']], ['kidney', ['l\'altra metà del bilancio dei liquidi', 'the other half of fluid balance']], ['labs', ['fegato e pancreas negli esami', 'liver and pancreas in the tests']]],
   stages: [
     { t: ['Il viaggio', 'The journey'], g: ['Vedere tempi e compiti di ogni tratto.', 'See the time and job of each part.'], les: ['d1'], act: [{ s: ['Prova: scegli un pasto grasso e guarda quanto resta nello stomaco', 'Try: choose a fatty meal and see how long it stays in the stomach'] }], pick: q => q.l === 0, n: 3 },
     { t: ['Inghiottire e spingere', 'Swallowing and pushing'], g: ['Capire la deglutizione sicura, la peristalsi e la stipsi.', 'Understand safe swallowing, peristalsis and constipation.'], les: ['d2'], pick: q => q.l === 1, n: 5, cases: ['c3'] },
