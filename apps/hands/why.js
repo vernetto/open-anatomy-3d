@@ -1,0 +1,30 @@
+/* Spiegazioni del quiz: [lezione da rivedere, italiano, inglese], nello stesso ordine di QUIZ. */
+Care.why([
+  [0, 'Tra la porta e la persona puoi toccare maniglie e tende: il momento è subito prima del contatto.', 'Between the door and the person you may touch handles and curtains: the moment is right before contact.'],
+  [0, 'Gli oggetti attorno alla persona portano gli stessi germi.', 'Objects around the person carry the same germs.'],
+  [0, 'È il momento 2: i guanti non lo sostituiscono.', 'It is moment 2: gloves do not replace it.'],
+  [0, 'I guanti possono avere microfori e ci si contamina sfilandoli.', 'Gloves may have tiny holes and you contaminate yourself taking them off.'],
+  [0, 'I germi della pelle diventano pericolosi quando entrano in vena, in vescica o in una ferita.', 'Skin germs become dangerous when they enter a vein, the bladder or a wound.'],
+  [1, 'È il tempo indicato dall\'OMS: se il gel si asciuga prima, ne hai usato poco.', 'This is the time stated by WHO: if the rub dries sooner, you used too little.'],
+  [1, 'Lo sporco protegge i germi dall\'alcol: servono acqua e sapone.', 'Dirt shields germs from alcohol: soap and water are needed.'],
+  [1, 'Compresi risciacquo e asciugatura.', 'Rinsing and drying included.'],
+  [1, 'Sono anche le parti che toccano di più.', 'They are also the parts that touch the most.'],
+  [1, 'Ospitano più germi anche dopo l\'igiene delle mani, e possono bucare i guanti.', 'They host more germs even after hand hygiene, and may tear gloves.'],
+  [2, 'I guanti per ultimi, sopra i polsini del camice.', 'Gloves last, over the gown cuffs.'],
+  [2, 'Sono la parte più contaminata: tenendoli sporcheresti tutto il resto.', 'They are the most contaminated part: keeping them on would soil everything else.'],
+  [2, 'Il davanti è la parte esposta agli schizzi.', 'The front is the part exposed to splashes.'],
+  [2, 'Mani pulite prima di avvicinarle al viso.', 'Clean hands before bringing them near your face.'],
+  [2, 'Bocca e naso restano coperti finché ci sono oggetti sporchi in giro.', 'Mouth and nose stay covered while there are dirty items around.'],
+  [3, 'Non puoi sapere chi è infetto: la protezione di base vale per tutti.', 'You cannot know who is infected: basic protection applies to all.'],
+  [3, 'Le particelle sottili restano sospese nell\'aria. Pertosse, parotite e rosolia viaggiano con goccioline più grosse.', 'Fine particles stay suspended in the air. Whooping cough, mumps and rubella travel in larger droplets.'],
+  [3, 'Le goccioline grosse sono fermate dalla mascherina chirurgica.', 'Large droplets are stopped by a surgical mask.'],
+  [3, 'I germi stanno su persona, letto e oggetti: si proteggono mani e divisa.', 'Germs are on the person, bed and objects: protect hands and uniform.'],
+  [1, 'L\'alcol non elimina le spore: il lavaggio le trascina via.', 'Alcohol does not kill spores: washing carries them away.'],
+  [3, 'Trattiene le particelle alla fonte. La valvola del respiratore le lascerebbe uscire.', 'It holds particles back at the source. A respirator valve would let them out.'],
+  [3, 'Aspettare l\'esito significa esporre tutti per ore o giorni.', 'Waiting for the result means exposing everyone for hours or days.'],
+  [3, 'Si entra in una cavità normalmente sterile. Per le altre bastano guanti puliti.', 'You enter a normally sterile cavity. Clean gloves are enough for the others.'],
+  [3, 'Pelle integra e nessun liquido: mani pulite, senza guanti.', 'Intact skin and no fluids: clean hands, no gloves.'],
+  [3, 'E ogni volta igiene delle mani, prima e dopo.', 'And hand hygiene every time, before and after.'],
+  [3, 'Dopo 24 ore di antibiotico efficace il rischio di contagio cala molto.', 'After 24 hours of effective antibiotics the risk of contagion falls sharply.']
+]);
+Care.mix();
