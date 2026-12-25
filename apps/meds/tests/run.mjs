@@ -1,0 +1,16 @@
+/* Prove di Somministrare i farmaci: node apps/meds/tests/run.mjs  (dist/ servita su BASE) */
+import { run, playDrill } from '../../guide/tests/care.mjs';
+await run('meds', async ({ p, ck, ev, shot }) => {
+  /* 200 situazioni per tipo: c'è l'errore voluto e nessun altro */
+  const bad = await ev(() => { const o = [], T = x => JSON.stringify(x); for (const e of Object.keys(ERR)) for (let i = 0; i < 200; i++) { const c = mkCase(e), f = [];
+    if (c.name !== c.band.name || c.dob !== c.band.dob || c.id !== c.band.id) f.push('pat'); if (T(c.pack.n) !== T(c.d.n)) f.push('drug'); if (c.dose != null && c.pack.s !== c.dose) f.push('dose'); if (c.route && T(c.pack.r) !== T(c.route)) f.push('route'); if (c.given) f.push('time'); if (+c.pack.exp.slice(3) < 2026) f.push('exp'); if (c.d.al && T(c.band.al) === T(c.d.al)) f.push('all'); if (c.dose == null || !c.route || !c.sign) f.push('inc'); if (c.d.lim && T(c.obs) === T(c.d.lim[1])) f.push('obs');
+    if (f.join() !== (e === 'ok' ? '' : e)) o.push(e + ': ' + f.join()); if (/undefined/.test(docs(c, true))) o.push('testo ' + e); } return [...new Set(o)]; }); bad.forEach(b => ck(false, b));
+  await ev(() => doActions('tab=check;demo=')); for (let i = 0; i < 4; i++) { const d = await playDrill(ev, 'errors'); ck(d.ok === 10, 'serie errori ' + d.ok); } await ev(() => { Care.drills.errors.reset(); render(); }); await p.locator('#dr-errors [data-o]').first().click(); await shot('errore');
+  await ev(() => doActions('demo=pat')); await shot('demo'); await p.click('#dmX'); ck(await p.locator('#dr-errors').count() === 1, 'dalla dimostrazione all\'esercizio');
+  await ev(() => go('path')); for (let i = 0; i < 10; i++) await p.click(`#or-path [data-s="${i}"]`); ck(await ev(() => store.get('ex-path')) === 100, 'percorso'); await shot('percorso');
+  /* ago: tre vie raggiungibili in ogni persona, con angolo ammesso; ago corto nella persona robusta */
+  const r = await ev(() => { const o = []; for (const nr of ['id', 'sc', 'im']) for (const bd of [0, 1, 2]) { let ok = 0; Object.assign(V, { nr, bd }); for (V.len = 4; V.len <= 40; V.len++) for (V.ang = 5; V.ang <= 90; V.ang += 5) { V.ins = V.len; if (needleOk()) ok++; } if (!ok) o.push(nr + bd); } Object.assign(V, { nr: 'im', bd: 2, len: 25, ang: 90, ins: 25 }); if (needleOk() || layer(depth()) !== 'sc') o.push('ago corto'); return o; }); ck(!r.length, 'ago: ' + r);
+  for (const [nr, len, ang, ins] of [['id', 13, 10, 5], ['sc', 13, 45, 13], ['im', 30, 90, 30]]) { await ev(a => doActions(`tab=route;rs=needle;bd=1;nr=${a[0]};len=${a[1]};ang=${a[2]};ins=0`), [nr, len, ang]); await ev(v => { const e = document.querySelector('[data-sl="ins"]'); e.value = v; e.oninput(); }, ins); ck(await p.locator('#main .cx-ok').count() === 1, 'via ' + nr); await shot('ago-' + nr); } ck(await ev(() => store.get('ex-needle')) === 100, 'vie registrate');
+  await ev(() => doActions('rs=curve')); await shot('curve');
+  await ev(() => doActions('tab=sites;sq=0;site=vg')); await p.locator('#bdF [data-st="dg"]').click(); ck(await p.locator('#main .cx-warn').count() === 1, 'sede dal disegno'); await shot('sedi'); await p.click('[data-sub="q"]'); const d = await playDrill(ev, 'sites'); ck(d.ok === 8, 'serie sedi');
+});

@@ -1,0 +1,30 @@
+/* Spiegazioni del quiz: [lezione da rivedere, italiano, inglese], nello stesso ordine di QUIZ. */
+Care.why([
+  [0, 'La persona dice i suoi dati, tu li confronti con braccialetto e prescrizione.', 'The person states their details, you compare them with wristband and prescription.'],
+  [0, 'Look-alike, sound-alike: si scambiano facilmente.', 'Look-alike, sound-alike: easily mixed up.'],
+  [0, 'La via non si deduce: lo stesso farmaco può averne più di una, con dosi diverse.', 'The route is not guessed: the same drug may have several, with different doses.'],
+  [0, 'Quando lo prendi, quando lo prepari, quando lo riponi o lo butti.', 'When you pick it, when you prepare it, when you put it away or discard it.'],
+  [0, 'Gli altri sono effetti indesiderati: fastidiosi, ma non allergie.', 'The others are side effects: unpleasant, but not allergies.'],
+  [1, 'Prima è una bugia possibile, dopo ore è un rischio di doppia dose.', 'Before, it may be untrue; hours later, it risks a double dose.'],
+  [1, 'Un farmaco incustodito può essere perso, dimenticato o preso da un altro.', 'An unattended drug can be lost, forgotten or taken by someone else.'],
+  [1, 'Può essere solo un altro produttore, oppure un errore: lo sai solo controllando.', 'It may just be another maker, or an error: you only know by checking.'],
+  [1, 'Chi non ha preparato non può sapere che cosa c\'è nella siringa.', 'Whoever did not prepare it cannot know what is in the syringe.'],
+  [1, 'Il rifiuto informato è un diritto. Nascondere il farmaco rompe la fiducia e la legge.', 'Informed refusal is a right. Hiding the drug breaks trust and the law.'],
+  [2, 'Così l\'ago percorre la via più breve fino al muscolo.', 'This way the needle takes the shortest path to the muscle.'],
+  [2, 'Se non compare, la punta è troppo profonda.', 'If it does not appear, the tip is too deep.'],
+  [2, 'La punta si ferma nel grasso: assorbimento più lento e a volte irritazione.', 'The tip stops in the fat: slower absorption and sometimes irritation.'],
+  [2, 'Entra direttamente nel sangue: per questo l\'errore in vena è il più pericoloso.', 'It goes straight into the blood: that is why intravenous errors are the most dangerous.'],
+  [2, 'Assorbimento incompleto e passaggio nel fegato ne riducono la quota utile.', 'Incomplete absorption and passage through the liver reduce the useful share.'],
+  [2, 'Il rivestimento o la struttura rilasciano poco alla volta: rompendoli il freno sparisce.', 'The coating or structure releases little by little: break it and the brake is gone.'],
+  [3, 'Muscolo superficiale e facile da scoprire; piccoli volumi.', 'A superficial muscle, easy to expose; small volumes.'],
+  [3, 'Sotto i 12 mesi il deltoide è poco sviluppato.', 'Under 12 months the deltoid is poorly developed.'],
+  [3, 'Il nervo sciatico attraversa la natica, vicino a questa sede.', 'The sciatic nerve crosses the buttock, near this site.'],
+  [3, 'Il massaggio rompe i capillari e allarga il livido.', 'Massage breaks capillaries and spreads the bruise.'],
+  [3, 'Reincappucciare è una delle cause più frequenti di puntura accidentale.', 'Recapping is one of the most frequent causes of needlestick injury.'],
+  [0, 'Altrimenti ognuno interpreta a modo suo quanto e quando.', 'Otherwise everyone interprets how much and when in their own way.'],
+  [0, 'La condizione fa parte della prescrizione.', 'The condition is part of the prescription.'],
+  [1, 'È l\'unico farmaco che agisce insieme su vie aeree, bronchi e pressione.', 'It is the only drug that acts on airway, bronchi and blood pressure together.'],
+  [1, 'Prima la sicurezza della persona, poi la carta.', 'The person\'s safety first, then the paperwork.'],
+  [1, 'Preparare per più persone insieme moltiplica gli scambi.', 'Preparing for several people together multiplies mix-ups.']
+]);
+Care.mix();

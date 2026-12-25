@@ -220,6 +220,8 @@ APPS.update({
                       'Doses, dilutions, mL per hour and drops per minute with ever-new numbers and worked solutions; draw up a syringe, set a pump and a roller clamp, see what a decimal-point error does.'),
     'hands': pratica('hands', 'Mani, guanti e isolamenti', 'Hands, gloves and isolation',
                      'The five moments in an interactive room, fluorescent contamination, putting on and taking off protective equipment in the right order, standard, contact, droplet and airborne precautions.'),
+    'meds': pratica('meds', 'Somministrare i farmaci', 'Giving medicines',
+                    'Compare prescription, wristband and package and find the error; the safe path from prescription to record; needle angle and depth for each route, injection sites.'),
 })
 
 # Animazioni di Fisiologia (lezione del 19/11): originale italiano → /<app>/it.html, versione inglese → /<app>/
