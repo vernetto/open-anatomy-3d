@@ -233,6 +233,34 @@ APPS.update({
                        'Measure capillary glucose and judge whether to trust it, see how meals, insulin and exercise shape the curve, choose injection sites and needles, rescue four patients with hypoglycaemia.'),
     'syncope': pratica('syncope', 'Svenimento nell\'anziano', 'Fainting in older people',
                        'Why an older person faints after a meal, in the heat or on standing; first response for six people, red flags that point to the heart, rhythm strips, the lying and standing blood pressure test and the meal diary.'),
+    'delirium': pratica('delirium', 'Delirium, demenza e cadute', 'Delirium, dementia and falls',
+                            'Tell delirium from dementia and depression with the 4AT, make a room safe, prevent falls and find alternatives to restraint, assess a person after a fall.'),
+    'sepsis': pratica('sepsis', 'Sepsi: accorgersi in tempo', 'Sepsis: noticing in time',
+                          'A patient who gets worse hour by hour: spot the change, call, and do the first things in order: lactate, cultures, antibiotic, fluids.'),
+    'stroke': pratica('stroke', 'Ictus: le prime ore', 'Stroke: the first hours',
+                          'Recognise a stroke, fix the onset time, follow the stroke pathway, screen swallowing before the first sip, position and monitor.'),
+    'surgery': pratica('surgery', 'Prima e dopo l\'intervento', 'Before and after surgery',
+                           'Preparation, the surgical safety checklist, recovery room, then bleeding, pain, clots and the first time out of bed.'),
+    'dysphagia': pratica('dysphagia', 'Disfagia e pasto assistito', 'Dysphagia and assisted meals',
+                             'Water swallow test, food and fluid textures, posture at the table, mouth care and the signs of aspiration.'),
+    'heart-lung': pratica('heart-lung', 'Scompenso cardiaco e BPCO', 'Heart failure and COPD',
+                              'Weight, oedema and breathlessness day by day, inhaler technique, target oxygen saturation and when to call.'),
+    'anaphylaxis': pratica('anaphylaxis', 'Anafilassi e crisi convulsiva', 'Anaphylaxis and seizures',
+                               'Two emergencies against the clock: recognise them and act in the right order.'),
+    'central-line': pratica('central-line', 'PICC, port e catetere centrale', 'PICC, port and central line',
+                                'Dressing, flushing, occlusion, infection and air embolism in central venous access.'),
+    'chest-drain': pratica('chest-drain', 'Drenaggio toracico', 'Chest drain',
+                               'Read the chambers, recognise an air leak, and know what to do if the drain disconnects or comes out.'),
+    'stoma': pratica('stoma', 'Stomie: la cura pratica', 'Stoma care in practice',
+                         'Change the pouch, recognise sore skin and complications, teach the person to manage alone.'),
+    'palliative': pratica('palliative', 'Cure palliative', 'Palliative care',
+                              'Symptoms, comfort, the last days of life and talking with the person and the family.'),
+    'mental-health': pratica('mental-health', 'Salute mentale: ascolto e sicurezza', 'Mental health: listening and safety',
+                                 'De-escalation, listening, asking about suicidal thoughts safely and building a safe environment.'),
+    'child': pratica('child', 'Il bambino e il neonato', 'Children and newborns',
+                         'Vital signs by age, weight-based doses, dehydration, warning signs and talking with parents.'),
+    'triage': pratica('triage', 'Triage: chi passa prima', 'Triage: who goes first',
+                          'A full waiting room: assign priorities, reassess, and explain the wait.'),
     'trach': pratica('trach', 'Tracheostomia e aspirazione', 'Tracheostomy and suctioning',
                      'Follow the air through a tracheostomy tube, suction with time and oxygen saturation running, and act in order when the tube is blocked.',
                      extra=['apps/nasogastric/js/core.js', 'apps/nasogastric/js/anat.js']),
@@ -424,7 +452,7 @@ def sito():
 if len(sys.argv) == 1:
     shutil.rmtree(DIST, ignore_errors=True)
 sito()
-for k in (sys.argv[1:] or list(APPS) + list(ANIM)):
+for k in (sys.argv[1:] or [k for k in APPS if os.path.isdir(os.path.join(ROOT, 'apps', k)) or APPS[k].get('img') != k + '.jpg'] + list(ANIM)):
     if k not in APPS and k not in ANIM:
         sys.exit(f'app sconosciuta: {k} (app: {", ".join(list(APPS) + list(ANIM))})')
     build_anim(k) if k in ANIM else build(k)
