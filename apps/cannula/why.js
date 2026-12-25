@@ -1,0 +1,32 @@
+/* Spiegazioni del quiz: [lezione da rivedere, italiano, inglese], nello stesso ordine di QUIZ. */
+Care.why([
+  [0, 'Numero basso, diametro grande: il flusso cresce molto con il raggio.', 'Low number, large diameter: flow rises steeply with radius.'],
+  [0, 'Rosa 20, blu 22, verde 18, giallo 24.', 'Pink 20, blue 22, green 18, yellow 24.'],
+  [0, 'Così il sangue le scorre attorno e la parete si irrita meno.', 'Blood flows around it and the wall is less irritated.'],
+  [0, 'Vena dritta, lontana dalle pieghe, e la mano che lavora resta libera.', 'A straight vein, away from creases, and the working hand stays free.'],
+  [0, 'Dura vuol dire sclerotica o trombizzata.', 'Hard means sclerosed or thrombosed.'],
+  [0, 'Le vene non pulsano. Si palpa sempre prima di pungere.', 'Veins do not pulse. Always palpate before puncturing.'],
+  [0, 'Se si chiude la fistola, la persona perde il suo accesso alla dialisi. Neanche la pressione va misurata lì.', 'If the fistula clots, the person loses their dialysis access. Do not measure blood pressure there either.'],
+  [0, 'Il sangue vi scorre più lento. Se in emergenza la si mette lì, si sposta appena possibile.', 'Blood flows more slowly there. If placed there in an emergency, move it as soon as possible.'],
+  [0, 'Dopo due fallimenti un occhio fresco riesce meglio, e la persona soffre meno.', 'After two failures a fresh pair of eyes does better, and the person suffers less.'],
+  [1, 'La vena è a pochi millimetri: con un angolo ripido la si attraversa.', 'The vein is a few millimetres deep: a steep angle goes right through it.'],
+  [1, 'Il bisello in alto taglia la pelle meglio e riduce il rischio di toccare la parete opposta.', 'Bevel up cuts the skin better and lowers the risk of touching the far wall.'],
+  [1, 'Si abbassa per non bucare la parete opposta, si avanza per portare dentro anche la cannula.', 'Lower it to avoid piercing the far wall, advance it to bring the cannula in too.'],
+  [1, 'La punta dell\'ago sporge di un paio di millimetri dalla cannula.', 'The needle tip sticks out a couple of millimetres beyond the cannula.'],
+  [1, 'Un pezzo di plastica nel sangue è un\'embolia. Se fallisce, cannula nuova.', 'A piece of plastic in the blood is an embolism. If it fails, use a new cannula.'],
+  [1, 'Con il laccio chiuso la pressione spinge il sangue fuori dalla cannula.', 'With the tourniquet on, pressure pushes blood out of the cannula.'],
+  [1, 'Agisce mentre evapora; bagnata, brucia ed è meno efficace.', 'It works as it evaporates; when wet it stings and is less effective.'],
+  [1, 'Il dito, anche con il guanto pulito, riporta germi sul punto.', 'A finger, even in a clean glove, brings germs back to the site.'],
+  [1, 'Il CDC accetta guanti puliti se il punto non viene più toccato dopo l\'antisettico.', 'The CDC accepts clean gloves if the site is not touched after the antiseptic.'],
+  [1, 'Subito, da chi lo ha usato. Mai reincappucciare.', 'At once, by whoever used it. Never recap.'],
+  [2, 'Si controlla ogni turno. Si cambia se è bagnata, staccata o sporca.', 'Check it every shift. Change it if damp, loose or soiled.'],
+  [2, 'La flebite è calda e rossa, l\'ematoma è viola.', 'Phlebitis is warm and red, a haematoma is purple.'],
+  [2, 'Stesso meccanismo, conseguenze diverse: dalle bolle alla necrosi.', 'Same mechanism, different consequences: from blisters to necrosis.'],
+  [2, 'Due segni bastano: è già flebite iniziale.', 'Two signs are enough: it is already early phlebitis.'],
+  [2, 'È il grado più alto: togli e avvisa subito il medico.', 'It is the highest grade: remove it and tell the doctor at once.'],
+  [2, 'Poi si aspira. Lavare spingerebbe altro farmaco nei tessuti.', 'Then aspirate. Flushing would push more drug into the tissues.'],
+  [2, 'E ogni volta che la persona dice che brucia o tira.', 'And whenever the person says it burns or feels tight.'],
+  [2, 'Ogni giorno in più è un giorno di rischio senza beneficio.', 'Each extra day is a day of risk without benefit.'],
+  [2, 'Può essere fuori vena o chiusa da un trombo: forzare fa danno in entrambi i casi.', 'It may be out of the vein or blocked by a clot: forcing it does harm either way.']
+]);
+Care.mix();

@@ -222,6 +222,9 @@ APPS.update({
                      'The five moments in an interactive room, fluorescent contamination, putting on and taking off protective equipment in the right order, standard, contact, droplet and airborne precautions.'),
     'meds': pratica('meds', 'Somministrare i farmaci', 'Giving medicines',
                     'Compare prescription, wristband and package and find the error; the safe path from prescription to record; needle angle and depth for each route, injection sites.'),
+    'cannula': pratica('cannula', 'Accesso venoso e infusione', 'Venous access and infusion',
+                       'Choose vein and gauge, insert a cannula in a real 3D arm, follow the procedure in order, recognise phlebitis, infiltration and extravasation.',
+                       extra=['apps/procedures/js/vendor/three.min.js', 'apps/procedures/js/model.arm.js', 'apps/procedures/js/engine3d.js']),
 })
 
 # Animazioni di Fisiologia (lezione del 19/11): originale italiano → /<app>/it.html, versione inglese → /<app>/
