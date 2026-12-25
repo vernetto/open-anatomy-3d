@@ -50,7 +50,7 @@ qui l'utente usa la propria chiave Anthropic o OpenAI, salvata solo nel suo brow
 Aggiornare un'app: sostituire i suoi sorgenti in `apps/<app>/`, poi build e deploy. Se il build si ferma con
 «trovato N volte invece di 1», il codice dell'app è cambiato nel punto che `build.py` modifica: va adattata la
 voce in `APPS`. Nuova app: cartella in `apps/`, voce in `APPS` (o `ANIM` per un'animazione tradotta), immagine
-1200×630 in `site/img/`, scheda in `site/index.html` (e il numero nella scheda della sezione).
+1200×630 in `site/img/` e miniatura in `site/img/t/`, riga nel gruppo giusto di `site/index.html`.
 
 ### Percorso guidato (`apps/guide/`)
 
@@ -67,7 +67,8 @@ collegamenti agli altri moduli. `build.py` lo copia in `dist/guide/` e lo aggiun
 - Prove: `python3 -m http.server 8812 -d dist`, poi `node apps/guide/tests/tutti.mjs [app …]` (`LANG_=en`, `W=390`,
   `SHOT=cartella`) e `node apps/guide/tests/flussi.mjs`.
 
-La home (`site/index.html`) è in inglese con i testi italiani in `data-it`; i percorsi fra moduli sono nella prima scheda.
+La home (`site/index.html`) è in inglese con i testi italiani in `data-it`: una pagina sola, ogni modulo una volta,
+in 7 gruppi per parte del corpo, con ricerca (`data-k` = parole in più). Miniature 192×128 in `site/img/t/`.
 
 Traduzioni delle animazioni di fisiologia: blocchi `@@ / testo italiano / == / testo inglese` in
 `apps/physiology/<app>.en.txt` e `comune.en.txt`; se un testo italiano non si trova più, il build si ferma.

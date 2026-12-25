@@ -13,7 +13,7 @@
   const read = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   const raw = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const P = Object.assign({ done: {}, wrong: [], right: [], seen: 0, si: 0, pct: 0 }, read(KEY, {}));
-  const save = () => { if (stages.length) P.pct = pct(); try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+  const save = () => { P.at = Date.now(); if (stages.length) P.pct = pct(); try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const rich = s => esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>');
 
@@ -108,7 +108,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   /* pannello */
   function panelHtml() {
     const hd = (title, back) => `<div class="hd">${back ? `<button data-a="${back}" aria-label="${X('Indietro', 'Back')}">←</button>` : '<span>🧭</span>'}<div class="g"><b>${title}</b></div><button data-a="min" aria-label="${X('Riduci', 'Minimise')}">–</button></div>`;
-    if (view === 'links') return hd(X('Moduli collegati', 'Related modules')) + `<div class="bd">${before()}${others()}<a class="b" href="/?lang=${LG}#paths">⌂ ${X('Tutti i percorsi', 'All learning paths')}</a></div>`;
+    if (view === 'links') return hd(X('Moduli collegati', 'Related modules')) + `<div class="bd">${before()}${others()}<a class="b" href="/?lang=${LG}">⌂ ${X('Tutti i moduli', 'All modules')}</a></div>`;
     if (view === 'read') { const s = stages[si]; return hd(esc(t(s.t)), 'stage') + `<div class="bd">${s.read.map(r => `<div><h3>${esc(t(r[0]))}</h3><p>${rich(t(r[1]))}</p></div>`).join('')}<button class="go" data-a="readok">${X('Ho letto, avanti →', 'Read it, next →')}</button></div>`; }
     if (view === 'quiz') return quizHtml(hd);
     if (view === 'map') return hd(X('Le tappe', 'The stages')) + `<div class="bd"><div class="bar"><i style="width:${pct()}%"></i></div><div class="st">${stages.map((s, i) => `<button data-s="${i}" class="${stageDone(i) ? 'ok' : i === nextStage() ? 'now' : ''}"><span class="ic">${stageDone(i) ? '✓' : i + 1}</span><span><b>${esc(t(s.t))}</b><br><span class="s m">${rich(t(s.g))}</span></span></button>`).join('')}</div>
