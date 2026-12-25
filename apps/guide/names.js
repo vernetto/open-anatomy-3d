@@ -10,6 +10,6 @@ window.OAG_NAMES = {
   birth: ['Parto', 'Childbirth'], handling: ['Colonna e movimentazione', 'Spine and patient handling'], pressure: ['Lesioni da pressione', 'Pressure injuries'], procedures: ['Accessi e procedure', 'Access and procedures'],
   nasogastric: ['Sondino nasogastrico', 'Nasogastric tube'],
   vitals: ['Parametri vitali e NEWS2', 'Vital signs and NEWS2'], dosage: ['Dosaggi e infusioni', 'Doses and infusions'], hands: ['Mani, guanti e isolamenti', 'Hands, gloves and isolation'], meds: ['Somministrare i farmaci', 'Giving medicines'],
-  cannula: ['Accesso venoso e infusione', 'Venous access and infusion'], glucose: ['Glicemia, insulina e ipoglicemia', 'Glucose, insulin and hypoglycaemia'], bls: ['BLSD: rianimazione e defibrillatore', 'BLS and AED'], transfusion: ['Trasfusione sicura', 'Safe transfusion'], trach: ['Tracheostomia e aspirazione', 'Tracheostomy and suctioning'],
+  cannula: ['Accesso venoso e infusione', 'Venous access and infusion'], bls: ['BLSD: rianimazione e defibrillatore', 'BLS and AED'], transfusion: ['Trasfusione sicura', 'Safe transfusion'], trach: ['Tracheostomia e aspirazione', 'Tracheostomy and suctioning'],
   catheter: ['Simulatore di cateterismo', 'Virtual Catheter Trainer'], patient: ['Paziente misterioso', 'Mystery Patient'], vertebrae: ['Riconosci la vertebra', 'Name that vertebra'], skull: ['Rimonta il cranio', 'Rebuild the skull']
 };
