@@ -265,6 +265,8 @@ LANG_BTN = ('<a href="{href}" lang="{lang}" style="position:fixed;right:12px;bot
 # laboratori: pagine di esercizio dentro un modulo già esistente (/lung/oxygen/), sorgenti in apps/<modulo>/<lab>/ (lab.js, app.js),
 # scheletro unico apps/guide/lab.html; kit.js e kit.css sono quelli pubblicati con labs, quindi va costruito anche labs
 LABS = {
+    'kidney/balance': ('Bilancio idrico delle 24 ore', '24-hour fluid balance',
+                       'Keep a fluid balance chart for a whole day: decide what counts, weigh the pads, work out what the pump really gave, add it up and decide when to call.'),
     'pressure/wounds': ('Ferite chirurgiche, drenaggi e ulcere', 'Surgical wounds, drains and leg ulcers',
                         'Keep a suction drain working, tell venous from arterial and neuropathic ulcers, work out the ankle-brachial index and change a dressing without contaminating the field.'),
     'cns/glasgow': ('Glasgow, pupille e forza', 'Glasgow, pupils and movement',
