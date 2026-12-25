@@ -26,6 +26,7 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Virtual Catheter Trainer | `/catheter/` | `apps/catheter/` (sources, with haptic bridge; see its README) |
 | Access & procedures | `/procedures/` | `apps/procedures/` (sources, with syringe firmware; see its README) |
 | Vital signs and NEWS2 | `/vitals/` | `apps/vitals/` (`data.js` thresholds, people and lessons, `teach.js` cases/quiz/manual, `why.js`, `app.js` views; shell `kit.js`/`kit.css` copied by `build.py` from `apps/labs/`, shared pieces in `apps/guide/care.js`; test on the built site: `node apps/vitals/tests/run.mjs`) |
+| Doses and infusions | `/dosage/` | `apps/dosage/` (`data.js` problem generators and lessons, `teach.js`, `why.js`, `app.js` views; shell `kit.js`/`kit.css` copied by `build.py` from `apps/labs/`, shared pieces in `apps/guide/care.js`; test on the built site: `node apps/dosage/tests/run.mjs`) |
 | Pressure injuries | `/pressure/` | `apps/pressure/` (`index.html` + `content.js` with all bilingual texts; test: `PAGE=apps/pressure/index.html node apps/procedures/tests/run.mjs apps/pressure/tests/t1.mjs`) |
 | Nerves and spinal cord | `/nerves/` | `apps/nerves/` (`index.html` + `content.js`; shared shell `kit.js`/`kit.css`, same copy in `apps/handling/`; test: `apps/nerves/tests/t1.mjs`) |
 | Spine and patient handling | `/handling/` | `apps/handling/` (`index.html` + `content.js` + `kit.js`/`kit.css`; loads `../skeleton/skeleton.glb` and `rig.json` from the Skeleton app; test: `apps/handling/tests/t1.mjs`) |

@@ -1,0 +1,22 @@
+/* Prove di Dosaggi e infusioni: node apps/dosage/tests/run.mjs  (dist/ servita su BASE) */
+import { run, playDrill } from '../../guide/tests/care.mjs';
+await run('dosage', async ({ p, ck, ev, shot }) => {
+  /* 300 problemi per tipo: numeri finiti, positivi, risposta leggibile, passi senza buchi; l'ultimo numero dei passi contiene la risposta */
+  const bad = await ev(() => { const o = []; for (const [k, g] of Object.entries(GEN)) for (let i = 0; i < 300; i++) { const q = g(); if (!(q.num > 0) || !isFinite(q.num)) o.push(k + ' numero ' + q.num); const s = JSON.stringify([q.q, q.steps]); if (/undefined|NaN|\{|\[object/.test(s.replace(/[[\]]/g, ''))) o.push(k + ' testo ' + s.slice(0, 160)); if (String(+q.num.toFixed(3)) !== String(q.num) && Math.abs(q.num - +q.num.toFixed(3)) > .001) o.push(k + ' ' + q.num); const n = [0, 1].map(l => q.steps.some(x => x[l].includes(nn(q.num, 3)[l]) || x[l].includes(nn(q.num, 2)[l]) || x[l].includes(nn(q.num, 1)[l]))); if (!n[0] || !n[1]) o.push(k + ' la soluzione non mostra ' + q.num + ' ' + JSON.stringify(q.steps)); } return [...new Set(o)].slice(0, 8); }); bad.forEach(b => ck(false, b));
+  /* controlli a mano su valori noti */
+  ck(await ev(() => nn(1.5).join('/')) === '1,5/1.5', 'virgola e punto');
+  for (const id of ['base', 'dose', 'flow', 'adv']) { await ev(id => doActions('tab=calc;set=' + SETS.findIndex(s => s.id === id)), id); for (let i = 0; i < 3; i++) { const d = await playDrill(ev, id); ck(d.ok === d.n, 'serie ' + id + ' ' + JSON.stringify(d)); } }
+  await ev(() => { doActions('tab=calc;set=1'); Care.drills.dose.reset(); render(); }); const q = await ev(() => Care.drills.dose.state.q.num); await p.fill('#dr-dose input', String(q * 10)); await p.keyboard.press('Enter'); ck(/10 (volte|times)/.test(await p.textContent('#dr-dose .fb')), 'virgola spostata segnalata: ' + await p.textContent('#dr-dose .fb')); await shot('calc-errore');
+  /* siringa */
+  for (let i = 0; i < await ev(() => SYP.length); i++) { await ev(i => { doActions('tab=syringe;sy=' + i); }, i); const [s, v] = await ev(() => [bestS(), syV()]); await p.click(`[data-sz="${s}"]`); await ev(v => { const r = $('syR'); r.value = v; r.oninput(); }, v); await p.click('#syC'); ck(await p.locator('#syF .cx-ok').count() === 1, 'siringa ' + i + ': ' + await p.textContent('#syF')); if (i === 3) await shot('siringa'); }
+  await ev(() => doActions('tab=syringe;sy=0;syr=2')); const bx = await p.locator('#syPl rect').first().boundingBox(); await p.mouse.move(bx.x + 6, bx.y + 40); await p.mouse.down(); await p.mouse.move(bx.x + 340, bx.y + 40, { steps: 5 }); await p.mouse.up(); ck(await ev(() => V.sy.p) > 1, 'trascinare lo stantuffo'); await p.click('#syC'); ck(await p.locator('#syF .cx-tip').count() === 1, 'errore siringa');
+  /* pompa: giusta e con la virgola persa */
+  await ev(() => { doActions('tab=flow;sub=pump'); PU.q = GEN.ui(); PU.q.num = 2.4; PU.fb = null; PU.buf = ''; PU.run = 0; render(); }); for (const k of ['2', ',', '4']) await p.click(`[data-k="${k}"]`); await p.click('#puGo'); ck(await p.locator('#main .cx-ok').count() === 1, 'pompa giusta'); await p.waitForTimeout(300); await shot('pompa');
+  await p.click('#puGo'); await p.click('[data-k="C"]'); for (const k of ['2', '4']) await p.click(`[data-k="${k}"]`); await p.click('#puGo'); ck(/Dieci|Ten/.test(await p.textContent('#main .cx-warn')), 'pompa dieci volte'); await p.click('#puN');
+  /* gravità: tutte le prescrizioni raggiungibili con il morsetto, poi conteggio */
+  ck(await ev(() => { GR.c = 100; const mx = gRate(); GR.c = 0; for (let i = 0; i < 60; i++) { GR.q = null; if (grav().r > mx) return false; } return true; }), 'velocità raggiungibili');
+  await ev(() => { doActions('tab=flow;sub=drops'); GR.res = null; for (GR.c = 0; GR.c < 100 && gRate() < grav().r; GR.c++); render(); }); await p.click('#grT'); await p.waitForTimeout(600); await shot('gocce'); await p.waitForFunction(() => !GR.cnt, null, { timeout: 40000 }); await p.click('#grOk'); ck(await p.locator('#main .cx-ok').count() === 1, 'morsetto');
+  /* virgola */
+  for (let i = 0; i < 4; i++) { await ev(i => doActions(`tab=comma;csub=effect;com=${i};cshow=1`), i); await shot('virgola' + i); } ck(await ev(() => COMMA.every(c => { let m = 0; for (let i = 0; i <= 200; i++) m = Math.max(m, level(c, 1, c.top * i / 200)); return m > .85 && m <= 1.01; })), 'curva normalizzata');
+  await ev(() => doActions('csub=write')); const w = await playDrill(ev, 'write'); ck(w.ok === w.n, 'scrittura');
+});

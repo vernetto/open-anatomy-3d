@@ -216,6 +216,10 @@ def pratica(key, it, en, desc, **k):
 APPS.update({
     'vitals': pratica('vitals', 'Parametri vitali e NEWS2', 'Vital signs and NEWS2',
                       'Inflate the cuff and listen for the Korotkoff sounds, count pulse and breaths, read saturation and temperature, choose a pain scale, work out the NEWS2 score and decide who to call.'),
+    'dosage': pratica('dosage', 'Dosaggi e infusioni', 'Doses and infusions',
+                      'Doses, dilutions, mL per hour and drops per minute with ever-new numbers and worked solutions; draw up a syringe, set a pump and a roller clamp, see what a decimal-point error does.'),
+    'hands': pratica('hands', 'Mani, guanti e isolamenti', 'Hands, gloves and isolation',
+                     'The five moments in an interactive room, fluorescent contamination, putting on and taking off protective equipment in the right order, standard, contact, droplet and airborne precautions.'),
 })
 
 # Animazioni di Fisiologia (lezione del 19/11): originale italiano → /<app>/it.html, versione inglese → /<app>/

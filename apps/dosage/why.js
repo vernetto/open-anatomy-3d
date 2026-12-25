@@ -1,0 +1,33 @@
+/* Spiegazioni del quiz: [lezione da rivedere, italiano, inglese], nello stesso ordine di QUIZ. */
+Care.why([
+  [0, '0,25 × 1000 = 250 mg.', '0.25 × 1000 = 250 mg.'],
+  [0, '150 ÷ 1000 = 0,15 mg: verso l\'unità più grande si divide.', '150 ÷ 1000 = 0.15 mg: towards the larger unit you divide.'],
+  [0, '5 g ogni 100 mL, per 5 volte 100 mL.', '5 g per 100 mL, five times 100 mL.'],
+  [0, '7,5 ÷ 5 = 1,5 compresse.', '7.5 ÷ 5 = 1.5 tablets.'],
+  [0, 'Rompendola liberi tutta insieme la dose pensata per molte ore.', 'Breaking it releases at once the dose meant for many hours.'],
+  [0, 'Servono più pezzi piccoli per fare la stessa quantità: 1 g = 1000 mg.', 'You need more small pieces for the same amount: 1 g = 1000 mg.'],
+  [1, '40 ÷ 4 = 10 mg/mL; 25 ÷ 10 = 2,5 mL.', '40 ÷ 4 = 10 mg/mL; 25 ÷ 10 = 2.5 mL.'],
+  [1, 'Ha tacche da 0,01 mL. In quella da 5 mL le tacche sono da 0,2: 0,4 si legge male e l\'errore pesa di più.', 'It has 0.01 mL marks. In the 5 mL syringe marks are 0.2 apart: 0.4 is hard to read and an error weighs more.'],
+  [1, 'È lì che finisce il liquido. L\'altro bordo farebbe leggere di più.', 'That is where the liquid ends. The other edge would read more.'],
+  [1, 'Diluire cambia la concentrazione, non la quantità di farmaco.', 'Diluting changes the concentration, not the amount of drug.'],
+  [1, '30 × 20 = 600 mg al giorno; 600 ÷ 3 = 200 mg.', '30 × 20 = 600 mg per day; 600 ÷ 3 = 200 mg.'],
+  [1, 'La polvere occupa spazio: 9 mL di solvente possono dare 10 mL di soluzione.', 'Powder takes up space: 9 mL of solvent may give 10 mL of solution.'],
+  [2, '1000 ÷ 8 = 125.', '1000 ÷ 8 = 125.'],
+  [2, '30 minuti sono 0,5 ore: 100 ÷ 0,5 = 200.', '30 minutes is 0.5 hours: 100 ÷ 0.5 = 200.'],
+  [2, '60 gocce per mL e 60 minuti per ora si annullano.', '60 drops per mL and 60 minutes per hour cancel out.'],
+  [2, '500 × 20 ÷ 300 = 33,3.', '500 × 20 ÷ 300 = 33.3.'],
+  [2, 'Cambia da un tipo all\'altro: 10, 15, 20 o 60 gocce per mL.', 'It varies between types: 10, 15, 20 or 60 drops per mL.'],
+  [2, 'Mezz\'ora è 0,5 ore: i decimali di ora vanno moltiplicati per 60.', 'Half an hour is 0.5 hours: multiply decimal hours by 60.'],
+  [2, 'Recuperare in fretta può dare sovraccarico o una dose troppo rapida di farmaco.', 'Catching up fast may cause overload or too rapid a dose of drug.'],
+  [3, 'Lo zero finale fa leggere 10 o 100; il simbolo µ si confonde con m.', 'A trailing zero makes people read 10 or 100; the µ symbol is confused with m.'],
+  [3, 'Un numero intero non ha virgole da perdere.', 'A whole number has no decimal point to lose.'],
+  [3, '4U diventa 40. Si scrive «unità».', '4U becomes 40. Write "units".'],
+  [3, 'Spostare la virgola di un posto moltiplica o divide per dieci.', 'Moving the point by one place multiplies or divides by ten.'],
+  [3, 'Se conosce già il risultato, tende a confermarlo senza accorgersene.', 'If they already know the result they tend to confirm it without noticing.'],
+  [4, '25 000 ÷ 50 = 500 unità per mL.', '25,000 ÷ 50 = 500 units per mL.'],
+  [4, '1000 ÷ 500 = 2 mL/h.', '1000 ÷ 500 = 2 mL/h.'],
+  [4, '5 × 60 = 300 microgrammi/min; × 60 = 18 000 microgrammi/h = 18 mg/h.', '5 × 60 = 300 micrograms/min; × 60 = 18,000 micrograms/h = 18 mg/h.'],
+  [4, 'Con più linee è facile collegare il farmaco giusto nel posto sbagliato.', 'With several lines it is easy to connect the right drug in the wrong place.'],
+  [1, 'Le confezioni sono fatte per dosi abituali: tante fiale per una dose sono un allarme.', 'Packs are made for usual doses: many ampoules for one dose is an alarm.']
+]);
+Care.mix();
