@@ -22,6 +22,7 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Name that vertebra | `/vertebrae/` | `apps/vertebrae/` |
 | Rebuild the skull | `/skull/` | `apps/skull/index.html` |
 | Mystery patient | `/patient/` | `apps/patient/index.html` |
+| Nasogastric tube | `/nasogastric/` | `apps/nasogastric/` (see its README; 3D head, engine and photos are shared with `apps/procedures/`) |
 | Virtual Catheter Trainer | `/catheter/` | `apps/catheter/` (sources, with haptic bridge; see its README) |
 | Access & procedures | `/procedures/` | `apps/procedures/` (sources, with syringe firmware; see its README) |
 | Pressure injuries | `/pressure/` | `apps/pressure/` (`index.html` + `content.js` with all bilingual texts; test: `PAGE=apps/pressure/index.html node apps/procedures/tests/run.mjs apps/pressure/tests/t1.mjs`) |

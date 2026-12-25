@@ -8,5 +8,6 @@ window.OAG_NAMES = {
   ecg: ['ECG per tutti', 'ECG for everyone'], 'ecg-advanced': ['ECG per tutti, avanzato', 'ECG for everyone, advanced'], krebs: ['Il ciclo di Krebs', 'The Krebs cycle'],
   digestion: ['Digerente: il viaggio del boccone', 'Digestion: the journey of a mouthful'], labs: ['Esami del sangue e delle urine', 'Blood and urine tests'], imaging: ['Diagnostica per immagini', 'Diagnostic imaging'],
   birth: ['Parto', 'Childbirth'], handling: ['Colonna e movimentazione', 'Spine and patient handling'], pressure: ['Lesioni da pressione', 'Pressure injuries'], procedures: ['Accessi e procedure', 'Access and procedures'],
+  nasogastric: ['Sondino nasogastrico', 'Nasogastric tube'],
   catheter: ['Simulatore di cateterismo', 'Virtual Catheter Trainer'], patient: ['Paziente misterioso', 'Mystery Patient'], vertebrae: ['Riconosci la vertebra', 'Name that vertebra'], skull: ['Rimonta il cranio', 'Rebuild the skull']
 };
