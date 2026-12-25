@@ -227,6 +227,8 @@ APPS.update({
                        extra=['apps/procedures/js/vendor/three.min.js', 'apps/procedures/js/model.arm.js', 'apps/procedures/js/engine3d.js']),
     'bls': pratica('bls', 'BLSD: rianimazione e defibrillatore', 'BLS and AED',
                    'Recognise cardiac arrest, compress in rhythm with the space bar, place the AED pads and act in the right order.'),
+    'transfusion': pratica('transfusion', 'Trasfusione sicura', 'Safe transfusion',
+                           'ABO and Rh compatibility in the test tube, the bedside identity check, recognising a transfusion reaction and what to do first.'),
 })
 
 # Animazioni di Fisiologia (lezione del 19/11): originale italiano → /<app>/it.html, versione inglese → /<app>/

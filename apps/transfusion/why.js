@@ -1,0 +1,30 @@
+/* Spiegazioni del quiz: [lezione da rivedere, italiano, inglese], nello stesso ordine di QUIZ. */
+Care.why([
+  [0, 'L\'antigene dà il nome al gruppo; l\'anticorpo è quello contro ciò che manca.', 'The antigen names the group; the antibody is against what is missing.'],
+  [0, 'Senza antigeni, ha tutti e due gli anticorpi.', 'With no antigens, it has both antibodies.'],
+  [0, 'Non ha anticorpi anti-A né anti-B.', 'It has neither anti-A nor anti-B.'],
+  [0, 'Con il plasma si danno anticorpi, e l\'AB non ne ha.', 'With plasma you give antibodies, and AB has none.'],
+  [0, 'Senza A, B e D: è l\'unità meno rischiosa quando non si sa.', 'No A, B or D: the least risky unit when you do not know.'],
+  [0, 'In una gravidanza futura gli anti-D potrebbero attaccare i globuli del feto.', 'In a later pregnancy anti-D could attack the baby\'s red cells.'],
+  [0, 'Il suo plasma contiene anti-A. Il resto è compatibile.', 'Their plasma contains anti-A. The rest is compatible.'],
+  [1, 'Il secondo prelievo serve a scoprire uno scambio nel primo.', 'The second draw is there to reveal a mix-up in the first.'],
+  [1, 'Provette preparate prima o etichettate dopo sono la fonte classica degli scambi.', 'Tubes labelled in advance or later are the classic source of mix-ups.'],
+  [1, 'Due letture indipendenti trovano errori che una sola non vede.', 'Two independent readings find errors that one misses.'],
+  [1, 'Più tempo passa, più è facile che la sacca o la persona cambino.', 'The longer the gap, the easier it is for bag or person to change.'],
+  [1, 'Una domanda con dentro la risposta riceve quasi sempre un sì.', 'A question that contains the answer almost always gets a yes.'],
+  [1, 'Lo stabilisce il decreto del 2015.', 'The 2015 Italian decree sets it.'],
+  [1, 'Possibile contaminazione batterica o emolisi: decide il servizio trasfusionale.', 'Possible bacterial contamination or haemolysis: the blood bank decides.'],
+  [1, 'Farmaci e altre soluzioni possono distruggere i globuli o farli coagulare.', 'Drugs and other solutions can destroy the cells or clot them.'],
+  [1, 'Senza un prima non puoi leggere il dopo.', 'Without a before you cannot read the after.'],
+  [1, 'Le reazioni più gravi cominciano con i primi millilitri.', 'The most serious reactions begin with the first millilitres.'],
+  [1, 'Lo chiede la norma, insieme all\'ora di fine.', 'The rules require it, along with the end time.'],
+  [2, 'Vale per tutte le reazioni: prima fermi, poi capisci quale è.', 'It holds for every reaction: stop first, then work out which.'],
+  [2, 'È l\'incompatibilità ABO finché non è esclusa.', 'It is ABO incompatibility until ruled out.'],
+  [2, 'Affanno in entrambi: è la pressione, con le vene del collo, a orientare.', 'Breathlessness in both: pressure and neck veins point the way.'],
+  [2, 'Il cuore debole non smaltisce il volume in più.', 'A weak heart cannot handle the extra volume.'],
+  [2, 'Vie aeree, pelle e circolo insieme: emergenza.', 'Airway, skin and circulation together: an emergency.'],
+  [2, 'Serve per ricontrollare il gruppo e per le colture.', 'It is needed to recheck the group and for cultures.'],
+  [2, 'Anche l\'emolisi e la sepsi cominciano con la febbre.', 'Haemolysis and sepsis start with a fever too.'],
+  [1, 'Il consenso è scritto, e il rifiuto di un adulto capace va rispettato e documentato.', 'Consent is written, and a capable adult\'s refusal is respected and documented.']
+]);
+Care.mix();

@@ -1,0 +1,16 @@
+/* Prove di Trasfusione sicura: node apps/transfusion/tests/run.mjs  (dist/ servita su BASE) */
+import { run, playDrill } from '../../guide/tests/care.mjs';
+await run('transfusion', async ({ p, ck, ev, shot }) => {
+  /* tabella di riferimento scritta a mano: chi può ricevere emazie da chi */
+  const bad = await ev(() => { const REF = { '0-': '0-', '0+': '0- 0+', 'A-': '0- A-', 'A+': '0- 0+ A- A+', 'B-': '0- B-', 'B+': '0- 0+ B- B+', 'AB-': '0- A- B- AB-', 'AB+': '0- 0+ A- A+ B- B+ AB- AB+' }, PL = { 0: '0 A B AB', A: 'A AB', B: 'B AB', AB: 'AB' }, o = [];
+    for (const r of GR) for (const d of GR) { if (okT(d, r, 'rbc') !== REF[r].split(' ').includes(d)) o.push('emazie ' + d + '>' + r); if (okT(d, r, 'pl') !== PL[r.slice(0, -1)].split(' ').includes(d.slice(0, -1))) o.push('plasma ' + d + '>' + r); }
+    const T = x => JSON.stringify(x); for (const e of EK) for (let i = 0; i < 200; i++) { const c = mkUnit(e), f = [], u = c.unit; if (c.band.name !== c.form.name || c.band.name !== u.name) f.push('band'); if (c.band.dob !== c.form.dob || c.sayDob !== c.form.dob || u.dob !== c.form.dob) f.push('dob'); if (u.code !== c.form.code) f.push('code'); if (!okT(u.g, c.form.g, 'rbc')) f.push('grp'); const [g, m, y] = u.exp.split('/'); if (y + m + g < '20261225') f.push('exp'); if (u.look !== 'ok') f.push('look'); if (!c.cons) f.push('cons'); if (!c.two) f.push('one'); if (f.join() !== (e === 'ok' ? '' : e)) o.push(e + ': ' + f); if (/undefined/.test(docs(c, true))) o.push('testo ' + e); }
+    for (let k = 0; k < 40; k++) for (let i = 0; i < 10; i++) { const q = gGen(i); if (new Set(q.o.map(x => x[0])).size !== 4) o.push('opzioni ripetute'); } return [...new Set(o)]; }); bad.forEach(b => ck(false, b)); ck(true, 'tabella');
+  await ev(() => doActions('tab=group;gs=lab;k=rbc;r=Ap;d=Bp')); ck(await p.locator('#main .cx-warn').count() === 1, 'B in A'); await shot('lab-no'); await p.locator('[data-g="d:0-"]').click(); ck(await p.locator('#main .cx-ok').count() === 1, '0 in A'); await shot('lab-ok');
+  await ev(() => doActions('k=rbc;r=An;d=Ap')); await shot('lab-rh'); await p.click('[data-sub="tab"]'); await shot('tabella'); await p.locator('[data-x="AB+:0+"]').click(); ck(await ev(() => V.gs + V.d + V.r) === 'labAB+0+', 'dalla tabella alla provetta');
+  for (const [id, cmd, n] of [['group', 'tab=group;gs=drill', 10], ['bed', 'tab=bed;bs=chk;demo=', 11], ['react', 'tab=react;rs=drill', 7]]) { await ev(c => doActions(c), cmd); await shot('serie-' + id); const d = await playDrill(ev, id); ck(d.ok === Math.min(n, 10), 'serie ' + id + ' ' + d.ok); }
+  await ev(() => doActions('tab=bed;demo=code')); await shot('demo'); await p.click('#dmX'); ck(await p.locator('#dr-bed').count() === 1, 'dalla dimostrazione all\'esercizio');
+  await p.click('[data-sub="order"]'); for (let i = 0; i < 11; i++) await p.click(`#or-steps [data-s="${i}"]`); ck(await ev(() => store.get('ex-steps')) === 100, 'passi');
+  await ev(() => doActions('tab=react;rs=sim;rx=hem')); await p.waitForTimeout(4600); ck((await p.locator('#mnV').innerText()).includes('82/46'), 'monitor alla fine'); await shot('reazione');
+  await p.click('[data-sub="first"]'); for (let i = 0; i < 7; i++) await p.click(`#or-first [data-s="${i}"]`); ck(await ev(() => store.get('ex-first')) === 100, 'cose da fare'); await shot('primo');
+});
