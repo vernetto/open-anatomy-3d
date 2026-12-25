@@ -3,6 +3,7 @@
    { app, t:[it,en], min, goals:[[it,en]], before:[slug], next:[[slug,[it,en] perché]], adapter, open,
      stages:[{ t, g:[it,en] obiettivo, read:[[titolo[it,en], testo[it,en]]], les:[id], act:[{ s:[it,en], cmd, b:[it,en], id }],
                q:[[domanda, [opzioni, la giusta per prima], spiegazione]] , pick:(q,i)=>bool (domande dal QUIZ del modulo), n, cases:[id] }] }
+   labs:[[cartella,[it,en]]]: laboratori dentro il modulo (/<app>/<cartella>/), pulsante 🧪 sempre visibile; un act con lab:'cartella' lo apre e id 'ls:<chiave localStorage>:<minimo>' ne legge il risultato.
    Senza stages resta solo il menu dei moduli collegati (moduli che hanno già un percorso loro).
    Tutto è facoltativo per lo studente: nessuna tappa è bloccata. Progressi in localStorage «oag-<app>». */
 (() => {
@@ -69,7 +70,7 @@ button:hover,a.b:hover{border-color:#ffd166}button:focus-visible,a:focus-visible
 h2,h3,h4,p,ol,ul{margin:0}h2{font-size:1.35rem;line-height:1.25}h3{font-size:1.08rem;line-height:1.3}
 .m{color:#b3c0c8}.s{font-size:.86rem}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .bar{height:6px;border-radius:6px;background:#2b3943;overflow:hidden}.bar i{display:block;height:100%;background:#6fd39a}
-.pills{position:fixed;z-index:2147483000;bottom:14px;right:14px;display:flex;gap:8px}.left .pills{flex-direction:row-reverse}.col .pills{flex-direction:column-reverse;align-items:flex-start}.pill.vo{padding:10px 13px;background:#22303a;color:#eef1ee;border:1px solid #6b7f8c}
+.pills{position:fixed;z-index:2147483000;bottom:14px;right:14px;display:flex;gap:8px}.left .pills{flex-direction:row-reverse;flex-wrap:wrap-reverse;justify-content:flex-end;max-width:290px}.left .pill.lab{order:1}.col .pills{flex-direction:column-reverse;align-items:flex-start}.pill.vo{padding:10px 13px;background:#22303a;color:#eef1ee;border:1px solid #6b7f8c}
 .pill.lab{background:#22303a;color:#ffd166;border:1px solid #ffd166;text-decoration:none}.pill{border-radius:999px;padding:10px 16px;background:#ffd166;color:#1a1608;border:0;font-weight:700;box-shadow:0 4px 18px #0008}
 .left .pills,.left .panel{right:auto;left:14px}
 .up .pills,.up .panel{bottom:var(--up,84px)}

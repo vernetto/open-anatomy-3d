@@ -11,17 +11,19 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Human Body 3D | `/body/` | `apps/body/` (sources + `build-sito.py`) |
 | Heart 3D | `/heart/` | `apps/heart/index.html` |
 | Lung 3D | `/lung/` | `apps/lung/index.html` |
+| &nbsp;&nbsp;↳ lab: Which oxygen device? | `/lung/oxygen/` | `apps/lung/oxygen/` (`lab.js` content, `app.js` views; page shell `apps/guide/lab.html`, listed in `LABS` in `build.py`; test: `node apps/lung/oxygen/tests/run.mjs`) |
 | Knee 3D | `/knee/` | `apps/knee/index.html` |
 | Foot 3D | `/foot/` | `apps/foot/index.html` |
 | Shoulder and hip 3D | `/shoulder-hip/` | `apps/shoulder-hip/` (`index.html` engine + `content.js` bilingual texts; `bones.bin`/`bones.json` extracted from the Skeleton by `model/build_bones.mjs`; test: `apps/shoulder-hip/tests/t1.mjs`) |
 | Inside the skull | `/cranium/` | `apps/cranium/` (`scene.js` 3D engine, `struct.js` structures, `pass.js` openings and nerves, `teach.js` lessons, `quiz.js`; `skull.bin`/`skull.json` from BodyParts3D by `model/build_skull.py`, licences in `ATTRIBUTION-modello.md`; tests: `node apps/cranium/tests/dati.mjs`, `viste.mjs` and `giro.mjs` in Chrome) |
 | The film of the skull openings | `/foramina/` | `apps/foramina/` (narrated 3D film of 23 foramina; engine and skull loaded from `../cranium/`; `film.js` script, `holes.js` data, `vignettes.js` images, `player.js` voice and timeline, `stage.js` nerves, vessels and reopened canals, `quiz.js` tests and table; `geo.json`/`props.bin` from Z-Anatomy by `model/build_geo.py` with paths in `model/spec.py`, licences in `ATTRIBUTION-modello.md`; tests: `node apps/foramina/tests/dati.mjs` and `giro.mjs` in Chrome) |
 | Kidney & fluids | `/kidney/` | `apps/kidney/` (`rene3d.js` from `tools/rene3d.mjs`) |
+| &nbsp;&nbsp;↳ lab: 24-hour fluid balance | `/kidney/balance/` | `apps/kidney/balance/` (`lab.js` content, `app.js` views; page shell `apps/guide/lab.html`, listed in `LABS` in `build.py`; test: `node apps/kidney/balance/tests/run.mjs`) |
 | Physiology animations (pacemaker, ventricular AP, calcium, ECG, advanced ECG) | `/<app>/`, Italian in `/<app>/it` | `apps/physiology/<app>.it.html` + `<app>.en.txt` |
 | The Krebs cycle, animated | `/krebs/` | `apps/krebs/index.html` |
 | Name that vertebra | `/vertebrae/` | `apps/vertebrae/` |
 | Rebuild the skull | `/skull/` | `apps/skull/index.html` |
-| Mystery patient | `/patient/` | `apps/patient/index.html` |
+| Mystery patient | `/patient/` | `apps/patient/index.html`, `sbar.js` (SBAR handover after each case; test: `node apps/patient/tests/run.mjs`) |
 | Nasogastric tube | `/nasogastric/` | `apps/nasogastric/` (see its README; 3D head, engine and photos are shared with `apps/procedures/`) |
 | Virtual Catheter Trainer | `/catheter/` | `apps/catheter/` (sources, with haptic bridge; see its README) |
 | Access & procedures | `/procedures/` | `apps/procedures/` (sources, with syringe firmware; see its README) |
@@ -34,6 +36,7 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Safe transfusion | `/transfusion/` | `apps/transfusion/` (`data.js`, `teach.js`, `why.js`, `app.js` views; shell `kit.js`/`kit.css` copied by `build.py` from `apps/labs/`, shared pieces in `apps/guide/care.js`; test on the built site: `node apps/transfusion/tests/run.mjs`) |
 | Tracheostomy and suctioning | `/trach/` | `apps/trach/` (`data.js`, `teach.js`, `why.js`, `app.js` views; shell `kit.js`/`kit.css` copied by `build.py` from `apps/labs/`, shared pieces in `apps/guide/care.js`; test on the built site: `node apps/trach/tests/run.mjs`) |
 | Pressure injuries | `/pressure/` | `apps/pressure/` (`index.html` + `content.js` with all bilingual texts; test: `PAGE=apps/pressure/index.html node apps/procedures/tests/run.mjs apps/pressure/tests/t1.mjs`) |
+| &nbsp;&nbsp;↳ lab: Surgical wounds, drains, leg ulcers | `/pressure/wounds/` | `apps/pressure/wounds/` (`lab.js` content, `app.js` views; page shell `apps/guide/lab.html`, listed in `LABS` in `build.py`; test: `node apps/pressure/wounds/tests/run.mjs`) |
 | Nerves and spinal cord | `/nerves/` | `apps/nerves/` (`index.html` + `content.js`; shared shell `kit.js`/`kit.css`, same copy in `apps/handling/`; test: `apps/nerves/tests/t1.mjs`) |
 | Spine and patient handling | `/handling/` | `apps/handling/` (`index.html` + `content.js` + `kit.js`/`kit.css`; loads `../skeleton/skeleton.glb` and `rig.json` from the Skeleton app; test: `apps/handling/tests/t1.mjs`) |
 | Childbirth | `/birth/` | `apps/birth/` (`index.html` + `content.js` + `kit.js`/`kit.css`; `pelvis.glb` from TotalSegmentator CT, CC BY 4.0, rebuilt by `model/build_pelvis.py`, see `ATTRIBUTION-modello.md`; test: `apps/birth/tests/t1.mjs`) |
@@ -41,6 +44,7 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Blood and urine tests | `/labs/` | `apps/labs/` (`index.html` + `content.js` tests and tubes, `panels.js` reports, `trends.js` repeated tests and ordering, `teach.js` lessons/cases/quiz/manual + `kit.js`/`kit.css`; test: `apps/labs/tests/t1.mjs`) |
 | Diagnostic imaging | `/imaging/` | `apps/imaging/` (`engine.js` + `mods.js` techniques, `img1.js`/`img2.js` computer-drawn images, `cases.js`, `teach.js` + `kit.js`/`kit.css`; test: `apps/imaging/tests/t1.mjs`) |
 | The central nervous system | `/cns/` | `apps/cns/` (`struct1-3.js` structures, `photos.js` images and pin positions, `credits.js` authors and licences, `work.js` activities/pathways/CSF, `clinic.js`, `teach.js`, `quiz.js`, `stage.js` zoomable photo and photo tests, `views.js` + `kit.js`/`kit.css`; photos from Wikimedia Commons, each with its own licence; tests: `node apps/cns/tests/data.mjs`, and `walk.mjs` with the `apps/procedures/tests/run.mjs` runner) |
+| &nbsp;&nbsp;↳ lab: Glasgow and pupils | `/cns/glasgow/` | `apps/cns/glasgow/` (`lab.js` content, `app.js` views; page shell `apps/guide/lab.html`, listed in `LABS` in `build.py`; test: `node apps/cns/glasgow/tests/run.mjs`) |
 | Histology for nurses | `/histology/` | `apps/histology/` (`slides.js` atlas texts and labels, `data.js` label positions and Wikimedia Commons credits, `teach.js` lessons/cases/quiz/manual, `rooms.js` the ten rooms, a look-first question for each photo and the look-alike pairs, `percorso.js` home page, room steps, structure hunt, quiz rounds with spaced review, settings, `aula.js`/`aula.css` narrated-lecture player, course in sequence, slide collection and mystery slide, `lec-a.js`/`lec-b.js` lectures and questions, `journey.js` opening question and explain-it-yourself prompt of each part, `finds.js` structures to find, other views in `index.html` + `kit.js`/`kit.css`; 94 freely licensed micrographs in `img/` with author and licence in each card and in the Atlas credits list; tests: `apps/histology/tests/t1.mjs`, `t2.mjs`, `t3.mjs`, `t4.mjs`, `finds.mjs`, `pins.mjs` contact sheets of every label) |
 | Histology course (old Histology class) | `/histology-class/` | `site/histology-class/index.html`, a redirect to the Course section `/histology/#/corso` (old deep links still work) |
 
