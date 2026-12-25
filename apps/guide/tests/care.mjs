@@ -15,7 +15,7 @@ export async function run(app, own, opt = {}) {
     const c = await b.newContext({ viewport: { width: 1366, height: 768 } }), p = await c.newPage(); p.setDefaultTimeout(20000);
     const ck = (ok, s) => { n++; if (!ok) { bad++; console.log('  ✗', lg, s); } }, ev = (f, a) => p.evaluate(f, a);
     p.on('pageerror', e => ck(false, 'errore: ' + e.message)); p.on('console', m => m.type() === 'error' && ck(false, 'console: ' + m.text()));
-    const shot = s => SHOT ? p.screenshot({ path: `${SHOT}/${app}-${lg}-${s}.png` }) : null;
+    const shot = s => SHOT ? p.screenshot({ path: `${SHOT}/${app.replace("/", "_")}-${lg}-${s}.png` }) : null;
     await p.goto(`${BASE}/${app}/?lang=${lg}`); await p.waitForFunction(() => window.OAGuide && document.querySelector('#oa-guide')); await p.waitForTimeout(400);
     await ev(() => { OAGuide.act('free'); store.set('voice', false); });
     if (lg === 'it') {

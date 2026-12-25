@@ -23,7 +23,7 @@ Modifiche fatte dal build:
   di Infermieristica di Aosta linka le app con ?lang=it);
 - meta Open Graph / Twitter e canonical per le anteprime nei social.
 """
-import hashlib, os, shutil, subprocess, sys, tempfile
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APPS_DIR = os.path.join(ROOT, 'apps')
@@ -262,6 +262,31 @@ LANG_BTN = ('<a href="{href}" lang="{lang}" style="position:fixed;right:12px;bot
             'text-decoration:none;box-shadow:0 3px 10px #0005" title="{title}">{label}</a>')
 
 
+# laboratori: pagine di esercizio dentro un modulo già esistente (/lung/oxygen/), sorgenti in apps/<modulo>/<lab>/ (lab.js, app.js),
+# scheletro unico apps/guide/lab.html; kit.js e kit.css sono quelli pubblicati con labs, quindi va costruito anche labs
+LABS = {
+    'lung/oxygen': ('Quale ossigeno?', 'Which oxygen device?',
+                    'Nasal cannulae, simple mask, Venturi and reservoir mask: change flow and breathing rate, see how much oxygen really arrives, and choose the right device for the target saturation.'),
+}
+
+
+def costruisci_lab(k):
+    padre, lab = k.split('/')
+    it, en, desc = LABS[k]
+    d = os.path.join(DIST, padre, lab)
+    shutil.copytree(os.path.join(APPS_DIR, padre, lab), d, dirs_exist_ok=True, ignore=shutil.ignore_patterns('tests'))
+    s = open(os.path.join(GUIDA, 'lab.html'), encoding='utf8').read()
+    for a, b in (('{TITLE}', en), ('{KEY}', lab), ('{PARENT}', padre), ('{EXTRA}', ''), ('{NAMES}', json.dumps([it, en], ensure_ascii=False))):
+        s = s.replace(a, b)
+    i = s.find('</title>') + len('</title>')
+    s = s[:i] + meta(k, dict(title=en, desc=desc + ' English and Italian.', img=APPS[padre]['img'])) + s[i:]
+    j = s.rfind('</body>')
+    s = s[:j] + ''.join(f'<script src="../../guide/{f}"></script>\n' for f in ('names.js', 'adapters.js', 'guide.js')) + s[j:]
+    s = re.sub(r'(\.\./\.\./guide/\w+\.js)', rf'\1?v={VERS}', s)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(s)
+    print(f'{k}: dist/{k}/index.html')
+
+
 def coppie(nome):
     """Legge un file di traduzioni: blocchi "@@ / originale / == / traduzione" (le righe con # iniziale prima del primo @@ sono commenti)."""
     t = open(os.path.join(TR, nome), encoding='utf8').read()
@@ -374,13 +399,16 @@ def build(key):
     s = guida(key, s[:i] + meta(key, a) + lingua(a) + s[i:])
     open(out, 'w', encoding='utf8').write(s)
     print(f'{key}: {len(s.encode()) // 1024} KB → dist/{key}/index.html')
+    for k in LABS:
+        if k.startswith(key + '/'):
+            costruisci_lab(k)
 
 
 def sito():
     """Home, immagini, favicon e intestazioni da site/."""
     os.makedirs(DIST, exist_ok=True)
     shutil.copytree(os.path.join(ROOT, 'site'), DIST, dirs_exist_ok=True)
-    shutil.copytree(GUIDA, os.path.join(DIST, 'guide'), dirs_exist_ok=True, ignore=shutil.ignore_patterns('tests', '*.md'))
+    shutil.copytree(GUIDA, os.path.join(DIST, 'guide'), dirs_exist_ok=True, ignore=shutil.ignore_patterns('tests', '*.md', 'lab.html'))
 
 
 if len(sys.argv) == 1:

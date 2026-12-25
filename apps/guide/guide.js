@@ -37,8 +37,11 @@
     (s.cases || []).forEach(id => r.push({ k: 'C' + id, ty: 'case', id }));
     return r;
   }
+  /* «ls:chiave:minimo»: risultato di un laboratorio, che vive in un'altra pagina */
+  const lsDone = id => { const [, k, m] = id.split(':'); try { return +JSON.parse(localStorage.getItem(k)) >= +m; } catch (e) { return false; } };
+  const labUrl = l => `/${D.app}/${l}/?lang=${LG}`;
   const isDone = p => { if (P.done[p.k]) return true; let d = false;
-    try { d = p.ty === 'les' ? A.done && A.done(p.id) : p.ty === 'case' ? A.caseDone && A.caseDone(p.id) : p.ty === 'act' && p.a.id ? A.actDone && A.actDone(p.a.id) : false; } catch (e) {}
+    try { d = p.ty === 'les' ? A.done && A.done(p.id) : p.ty === 'case' ? A.caseDone && A.caseDone(p.id) : p.ty === 'act' && p.a.id && p.a.id.startsWith('ls:') ? lsDone(p.a.id) : p.ty === 'act' && p.a.id ? A.actDone && A.actDone(p.a.id) : false; } catch (e) {}
     if (d) { P.done[p.k] = 1; save(); } return !!d; };
   const stageDone = i => stepsOf(i).every(isDone);
   const nextStep = i => stepsOf(i).find(p => !isDone(p));
@@ -67,7 +70,7 @@ h2,h3,h4,p,ol,ul{margin:0}h2{font-size:1.35rem;line-height:1.25}h3{font-size:1.0
 .m{color:#b3c0c8}.s{font-size:.86rem}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .bar{height:6px;border-radius:6px;background:#2b3943;overflow:hidden}.bar i{display:block;height:100%;background:#6fd39a}
 .pills{position:fixed;z-index:2147483000;bottom:14px;right:14px;display:flex;gap:8px}.left .pills{flex-direction:row-reverse}.col .pills{flex-direction:column-reverse;align-items:flex-start}.pill.vo{padding:10px 13px;background:#22303a;color:#eef1ee;border:1px solid #6b7f8c}
-.pill{border-radius:999px;padding:10px 16px;background:#ffd166;color:#1a1608;border:0;font-weight:700;box-shadow:0 4px 18px #0008}
+.pill.lab{background:#22303a;color:#ffd166;border:1px solid #ffd166;text-decoration:none}.pill{border-radius:999px;padding:10px 16px;background:#ffd166;color:#1a1608;border:0;font-weight:700;box-shadow:0 4px 18px #0008}
 .left .pills,.left .panel{right:auto;left:14px}
 .up .pills,.up .panel{bottom:var(--up,84px)}
 .panel{position:fixed;z-index:2147483000;bottom:14px;right:14px;width:min(var(--w,380px),calc(100vw - 28px));max-height:min(70vh,640px);display:flex;flex-direction:column;background:#141d24;border:1px solid #3a4b57;border-radius:16px;box-shadow:0 12px 40px #000a}
@@ -105,12 +108,13 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   }
   const goals = () => `<ul class="gl">${(D.goals || []).map(g => `<li>${rich(t(g))}</li>`).join('')}</ul>`;
   const others = () => (D.next || []).filter(n => NAMES[n[0]]).map(n => `<a class="b" href="${url(n[0])}"><b>${esc(t(NAMES[n[0]]))} →</b><br><span class="s m">${rich(t(n[1]))}</span></a>`).join('');
+  const labs = c => (D.labs || []).map(l => `<a class="${c}" href="${labUrl(l[0])}">🧪 ${esc(t(l[1]))}</a>`).join('');
   const before = () => (D.before || []).length ? `<p class="s m">${X('Meglio dopo: ', 'Best after: ')}${D.before.map(b => `<a style="color:#ffd166" href="${url(b)}">${esc(t(NAMES[b]))}</a>`).join(', ')}</p>` : '';
 
   /* pannello */
   function panelHtml() {
     const hd = (title, back) => `<div class="hd">${back ? `<button data-a="${back}" aria-label="${X('Indietro', 'Back')}">←</button>` : '<span>🧭</span>'}<div class="g"><b>${title}</b></div>${window.OAVoice ? `<button data-a="voice" title="${X('Voce e velocità', 'Voice and speed')}" aria-label="${X('Voce e velocità', 'Voice and speed')}">🎙️</button>` : ''}<button data-a="min" aria-label="${X('Riduci', 'Minimise')}">–</button></div>`;
-    if (view === 'links') return hd(X('Moduli collegati', 'Related modules')) + `<div class="bd">${before()}${others()}<a class="b" href="/?lang=${LG}">⌂ ${X('Tutti i moduli', 'All modules')}</a></div>`;
+    if (view === 'links') return hd(X('Moduli collegati', 'Related modules')) + `<div class="bd">${before()}${labs('b')}${others()}<a class="b" href="/?lang=${LG}">⌂ ${X('Tutti i moduli', 'All modules')}</a></div>`;
     if (view === 'read') { const s = stages[si]; return hd(esc(t(s.t)), 'stage') + `<div class="bd">${s.read.map(r => `<div><h3>${esc(t(r[0]))}</h3><p>${rich(t(r[1]))}</p></div>`).join('')}<button class="go" data-a="readok">${X('Ho letto, avanti →', 'Read it, next →')}</button></div>`; }
     if (view === 'quiz') return quizHtml(hd);
     if (view === 'map') return hd(X('Le tappe', 'The stages')) + `<div class="bd"><div class="bar"><i style="width:${pct()}%"></i></div><div class="st">${stages.map((s, i) => `<button data-s="${i}" class="${stageDone(i) ? 'ok' : i === nextStage() ? 'now' : ''}"><span class="ic">${stageDone(i) ? '✓' : i + 1}</span><span><b>${esc(t(s.t))}</b><br><span class="s m">${rich(t(s.g))}</span></span></button>`).join('')}</div>
@@ -138,7 +142,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
     const fs = R.querySelector('.bd'), top = fs ? fs.scrollTop : 0, was = R.dataset.v;
     if (view === 'hello') R.innerHTML = helloHtml();
     else if (open) R.innerHTML = `<section class="panel" aria-label="${X('Percorso guidato', 'Guided path')}">${panelHtml()}</section>`;
-    else R.innerHTML = `<div class="pills">${window.OAVoice ? `<button class="pill vo" data-a="voice" title="${X('Voce e velocità', 'Voice and speed')}" aria-label="${X('Voce e velocità', 'Voice and speed')}">🎙️</button>` : ''}<button class="pill" data-a="open" title="${stages.length ? X('Percorso guidato', 'Guided path') : X('Moduli collegati', 'Related modules')}">🧭 ${!stages.length ? (D.small ? '' : X('Moduli collegati', 'Related modules')) : running ? X('In corso', 'In progress') : pct() >= 100 ? X('Percorso ✓', 'Path ✓') : X('Percorso', 'Path') + ' · ' + pct() + '%'}</button></div>`;
+    else R.innerHTML = `<div class="pills">${labs('pill lab')}${window.OAVoice ? `<button class="pill vo" data-a="voice" title="${X('Voce e velocità', 'Voice and speed')}" aria-label="${X('Voce e velocità', 'Voice and speed')}">🎙️</button>` : ''}<button class="pill" data-a="open" title="${stages.length ? X('Percorso guidato', 'Guided path') : X('Moduli collegati', 'Related modules')}">🧭 ${!stages.length ? (D.small ? '' : X('Moduli collegati', 'Related modules')) : running ? X('In corso', 'In progress') : pct() >= 100 ? X('Percorso ✓', 'Path ✓') : X('Percorso', 'Path') + ' · ' + pct() + '%'}</button></div>`;
     const v = view + open + si + (quiz ? quiz.l.length : ''); R.dataset.v = v;
     if (v === was && R.querySelector('.bd')) R.querySelector('.bd').scrollTop = top;
     drawHome();
@@ -149,7 +153,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
     if (p.ty === 'read') { view = 'read'; return draw(); }
     if (p.ty === 'q') { startQuiz(questions(si)); return draw(); }
     p.fresh = !isDone(p); running = p; open = p.ty === 'act' && innerWidth > 900 && !D.actMin; view = 'stage'; draw();
-    try { if (p.ty === 'les') A.play(p.id); else if (p.ty === 'case') A.openCase(p.id); else if (p.a.cmd != null) A.cmd(p.a.cmd); } catch (e) { console.error('percorso', e); open = true; draw(); }
+    try { if (p.ty === 'les') A.play(p.id); else if (p.ty === 'case') A.openCase(p.id); else if (p.a.lab) location.href = labUrl(p.a.lab); else if (p.a.cmd != null) A.cmd(p.a.cmd); } catch (e) { console.error('percorso', e); open = true; draw(); }
   }
   function advance() { running = null; open = true; view = 'stage'; draw(); }
   function openStage(i) { si = clampS(i); P.si = si; save(); running = null; view = 'stage'; open = true; draw(); }

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{TITLE}</title>
+<script src="../../guide/voice.js"></script>
+<link rel="stylesheet" href="../../labs/kit.css">
+</head>
+<body>
+<header id="top"><a id="back" href="../" style="color:var(--acc2);text-decoration:none;white-space:nowrap">←</a><h1 id="ttl"></h1><nav id="tabs"></nav><span class="sp"></span><button id="bVoice"></button><button id="bSet">⚙</button><button id="bLang"></button></header>
+<main id="main"></main>
+<div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">✕</button></div>
+<div id="toast"></div><div id="set"></div>
+<script>
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('{KEY}-lang', urlLang); } catch (e) {}
+let lang = localStorage.getItem('{KEY}-lang') || 'en';
+/* laboratorio di un altro modulo: niente tappe proprie, il percorso è quello del modulo che lo contiene */
+window.OAG_DATA = { app: '{KEY}', adapter: 'kit', small: true, stages: [], before: ['{PARENT}'], next: [], t: {NAMES} };
+addEventListener('load', () => { const b = document.getElementById('back'), f = () => { b.textContent = '← ' + OAG_NAMES['{PARENT}'][lang === 'it' ? 0 : 1]; }; f(); setInterval(f, 700); b.onclick = () => { b.href = '../?lang=' + lang; }; });
+</script>
+<script src="../../guide/care.js"></script>
+{EXTRA}<script src="lab.js"></script>
+<script src="../../labs/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
