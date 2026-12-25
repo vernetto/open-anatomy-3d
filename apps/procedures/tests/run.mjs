@@ -1,4 +1,5 @@
 // Banco di prova: Chrome headless via DevTools Protocol. Uso: node tests/run.mjs <script.mjs>
+// PAGE = file o indirizzo http; GPU=1 = scheda grafica al posto del disegno via software.
 // Lo script esporta default async ({ open, ev, shot, sleep, click, drag }).
 import { spawn, execSync } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -6,7 +7,7 @@ import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), out = path.join(root, 'tests', 'out'); mkdirSync(out, { recursive: true });
 const CH = execSync('find ~/.cache/ms-playwright/chromium_headless_shell-1228 -type f -name chrome-headless-shell | head -1').toString().trim();
 const PORT = 9400 + Math.floor(Math.random() * 300);
-const chrome = spawn(CH, ['--no-sandbox', `--remote-debugging-port=${PORT}`, '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files', '--window-size=1400,1000', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(CH, ['--no-sandbox', `--remote-debugging-port=${PORT}`, ...(process.env.GPU ? ['--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--allow-file-access-from-files', '--window-size=1400,1000', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ws, id = 0; const pending = new Map(); const errors = [];
 for (let i = 0; i < 60; i++) { try { const l = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); const p = l.find(x => x.type === 'page'); if (p) { ws = new WebSocket(p.webSocketDebuggerUrl); break; } } catch {} await sleep(200); }
@@ -20,7 +21,7 @@ await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1000, de
 const api = {
   sleep, errors,
   async size(width, height) { await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 }); await sleep(200); },
-  async open(q) { await send('Page.navigate', { url: pathToFileURL(process.env.PAGE || path.join(root, 'index.html')).href + (q ? '?' + q : '') }); await sleep(2500); },
+  async open(q) { await send('Page.navigate', { url: (/^http/.test(process.env.PAGE || '') ? process.env.PAGE : pathToFileURL(process.env.PAGE || path.join(root, 'index.html')).href) + (q ? '?' + q : '') }); await sleep(2500); },
   async ev(expr) { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || JSON.stringify(r.exceptionDetails)); return r.result.value; },
   async shot(name, full = true) { const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: full }); writeFileSync(path.join(out, name + '.png'), Buffer.from(r.data, 'base64')); },
   async clipShot(name, sel) { const r = await api.ev(`(()=>{const e=document.querySelector('${sel}');e.scrollIntoView({block:'center'});const b=e.getBoundingClientRect();return [b.left+scrollX,b.top+scrollY,b.width,b.height];})()`);

@@ -15,6 +15,7 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 | Foot 3D | `/foot/` | `apps/foot/index.html` |
 | Shoulder and hip 3D | `/shoulder-hip/` | `apps/shoulder-hip/` (`index.html` engine + `content.js` bilingual texts; `bones.bin`/`bones.json` extracted from the Skeleton by `model/build_bones.mjs`; test: `apps/shoulder-hip/tests/t1.mjs`) |
 | Inside the skull | `/cranium/` | `apps/cranium/` (`scene.js` 3D engine, `struct.js` structures, `pass.js` openings and nerves, `teach.js` lessons, `quiz.js`; `skull.bin`/`skull.json` from BodyParts3D by `model/build_skull.py`, licences in `ATTRIBUTION-modello.md`; tests: `node apps/cranium/tests/dati.mjs`, `viste.mjs` and `giro.mjs` in Chrome) |
+| The film of the skull openings | `/foramina/` | `apps/foramina/` (narrated 3D film of 23 foramina; engine and skull loaded from `../cranium/`; `film.js` script, `holes.js` data, `vignettes.js` images, `player.js` voice and timeline, `stage.js` nerves, vessels and reopened canals, `quiz.js` tests and table; `geo.json`/`props.bin` from Z-Anatomy by `model/build_geo.py` with paths in `model/spec.py`, licences in `ATTRIBUTION-modello.md`; tests: `node apps/foramina/tests/dati.mjs` and `giro.mjs` in Chrome) |
 | Kidney & fluids | `/kidney/` | `apps/kidney/` (`rene3d.js` from `tools/rene3d.mjs`) |
 | Physiology animations (pacemaker, ventricular AP, calcium, ECG, advanced ECG) | `/<app>/`, Italian in `/<app>/it` | `apps/physiology/<app>.it.html` + `<app>.en.txt` |
 | The Krebs cycle, animated | `/krebs/` | `apps/krebs/index.html` |
@@ -60,6 +61,7 @@ Traduzioni delle animazioni di fisiologia: blocchi `@@ / testo italiano / == / t
   [BodyParts3D](https://lifesciencedb.jp/bp3d/) © The Database Center for Life Science (CC BY-SA 2.1 JP).
   Details in `apps/skeleton/ATTRIBUTION-modello.md`, `apps/body/ATTRIBUTION-modello.md`, `apps/skeleton/LICENSE-Z-Anatomy.txt`.
   The 3D vertebrae come from BodyParts3D (credits in the app).
+- The film of the skull openings: `apps/foramina/ATTRIBUTION-modello.md` (BodyParts3D and Z-Anatomy).
 - Photos in Kidney & fluids: Wikimedia Commons, credits shown in the app.
 - three.js (MIT).
 

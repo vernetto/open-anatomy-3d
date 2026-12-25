@@ -13,13 +13,15 @@ let labels = [], drift = null, driftOn = true, shift = 0, lastT = 0, focus = nul
 
 /* ---------- canali: l'osso dentro la capsula non si disegna ---------- */
 const segs = b => G.carve.filter(c => c.b.includes(b)).flatMap(c => c.p.slice(1).map((q, i) => ({ a: c.p[i], b: q, r: c.r, h: c.h })));
+/* un solo programma per tutte le ossa con canali (NC capsule al massimo), così la scheda grafica ne compila pochi */
+const NC = 16, matKey = b => segs(b).length ? 'sk-canali' : 'sk';
 function matHook(sh, m, b) {
   const L = segs(b), n = L.length; sh.uniforms.uCap = { value: new THREE.Color('#c08a68') }; sh.uniforms.uGl = glow.a; sh.uniforms.uGk = glow.k;
-  if (n) { sh.uniforms.cA = { value: L.map(s => new THREE.Vector4(...s.a, s.r)) }; sh.uniforms.cB = { value: L.map(s => v3(s.b)) }; }
+  if (n) { const e = (f, k) => new THREE.Vector3(...[0, 1, 2].map(j => f(...L.flatMap(s => [s.a[j] + k * s.r, s.b[j] + k * s.r])))); sh.uniforms.cLo = { value: e(Math.min, -1) }; sh.uniforms.cHi = { value: e(Math.max, 1) }; sh.uniforms.cN = { value: n }; sh.uniforms.cA = { value: Array.from({ length: NC }, (_, i) => i < n ? new THREE.Vector4(...L[i].a, L[i].r) : new THREE.Vector4()) }; sh.uniforms.cB = { value: Array.from({ length: NC }, (_, i) => i < n ? v3(L[i].b) : V3(0, 0, 1)) }; }
   sh.vertexShader = sh.vertexShader.replace('varying float vAo;', 'varying float vAo; varying vec3 vP;').replace('vReg = reg;', 'vReg = reg; vP = position;');
-  sh.fragmentShader = sh.fragmentShader.replace('uniform float uHi;', `uniform float uHi; varying vec3 vP; uniform vec4 uGl; uniform float uGk; ${n ? `uniform vec4 cA[${n}]; uniform vec3 cB[${n}];` : ''}`)
+  sh.fragmentShader = sh.fragmentShader.replace('uniform float uHi;', `uniform float uHi; varying vec3 vP; uniform vec4 uGl; uniform float uGk; ${n ? `uniform int cN; uniform vec3 cLo; uniform vec3 cHi; uniform vec4 cA[${NC}]; uniform vec3 cB[${NC}];` : ''}`)
     .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-      ${n ? `{ vec3 q = vec3(${G.x0.toFixed(1)} - abs(vP.x - (${G.x0.toFixed(1)})), vP.yz); for (int i = 0; i < ${n}; i++) { vec3 u = cB[i] - cA[i].xyz, w = q - cA[i].xyz; float k = clamp(dot(w, u) / dot(u, u), 0., 1.); if (distance(w, u * k) < cA[i].w) discard; } }` : ''}`)
+      ${n ? `{ vec3 q = vec3(${G.x0.toFixed(1)} - abs(vP.x - (${G.x0.toFixed(1)})), vP.yz); if (all(greaterThan(q, cLo)) && all(lessThan(q, cHi))) for (int i = 0; i < ${NC}; i++) { if (i >= cN) break; vec3 u = cB[i] - cA[i].xyz, w = q - cA[i].xyz; float k = clamp(dot(w, u) / dot(u, u), 0., 1.); if (distance(w, u * k) < cA[i].w) discard; } }` : ''}`)
     .replace('#include <opaque_fragment>', `{ float gd = distance(vP, uGl.xyz); outgoingLight = mix(outgoingLight, vec3(.35, 1., .72), uGk * .62 * (1. - smoothstep(uGl.w, uGl.w + 3.2, gd))); }\n#include <opaque_fragment>`);
 }
 const inCarve = (p, b) => { const x = G.x0 - Math.abs(p.x - G.x0); for (const s of segs(b)) { const a = v3(s.a), u = v3(s.b).sub(a), w = V3(x, p.y, p.z).sub(a), k = Math.max(0, Math.min(1, w.dot(u) / u.lengthSq())); if (w.distanceTo(u.multiplyScalar(k)) < s.r) return true; } return false; };
@@ -82,8 +84,8 @@ const curveTube = (pts, r, m, seg = 24) => new THREE.Mesh(new THREE.TubeGeometry
 const SPECIAL = {
   eye: g => { const c = V3(-30.2, -159.4, 1526.9), ax = V3(-.06, -1, .05).normalize(), S = (r, m, th) => { const e = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32, 0, 6.2832, 0, th), m); e.quaternion.setFromUnitVectors(V3(0, 1, 0), ax); e.position.copy(c); g.add(e); return e; };
     S(12, std('#f3efe6', 1, { roughness: .35 }), Math.PI); S(12.06, std('#4c8f86', 1, { roughness: .3 }), .5); S(12.12, std('#10181c', 1, { roughness: .1 }), .2); },
-  cord: g => { g.add(curveTube([[-.7, -67, 1482], [-.7, -64.5, 1470], [-.7, -62, 1452], [-.7, -61, 1436]], 5.4, std('#e9b9a4'))); },
-  meninges: g => { const m = std('#ffb9d2', .3, { side: THREE.DoubleSide, depthWrite: false, emissive: '#ff8fb8', emissiveIntensity: .25 }); g.add(curveTube([[-.7, -76, 1506], [-.7, -70, 1494], [-.7, -66, 1482], [-.7, -64, 1466], [-.7, -62, 1450]], 10.2, m, 36)); },
+  cord: g => { g.add(curveTube([[-.7, -70, 1484], [-.7, -67.4, 1477], [-.7, -64.6, 1466], [-.7, -62.4, 1450], [-.7, -61.5, 1436]], 6, std('#e9b9a4'))); },
+  meninges: g => { const m = std('#ffb9d2', .3, { side: THREE.DoubleSide, depthWrite: false, emissive: '#ff8fb8', emissiveIntensity: .25 }); g.add(curveTube([[-.7, -76, 1506], [-.7, -73, 1494], [-.7, -69, 1482], [-.7, -64.8, 1466], [-.7, -62.5, 1450]], 10.4, m, 36)); },
   bulb: g => { for (const s of [1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), std('#ffd23f', 1, { emissive: '#ffb300', emissiveIntensity: .25 })); e.scale.set(1.9, 6, 1.4); e.position.set(-4, -152, 1534.6); g.add(e); } },
   ganglion: g => { const e = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), std('#ffd23f', 1, { emissive: '#ffb300', emissiveIntensity: .25 })); e.scale.set(2.6, 5, 1.7); e.position.set(-17.6, -104.4, 1526); e.rotation.set(-.35, 0, -.15); g.add(e); },
   cartilage: g => { const e = new THREE.Mesh(new THREE.CylinderGeometry(2.75, 2.5, 2.6, 28), std('#9fd0e8', .92, { emissive: '#4a90b0', emissiveIntensity: .25 })); e.rotation.x = Math.PI / 2; e.position.set(-13.2, -106.2, 1514.6); g.add(e); },
@@ -118,16 +120,19 @@ function ring(id) {
 }
 
 /* ---------- fotogramma ---------- */
+/* scheda grafica lenta: se i fotogrammi restano sotto i 30 al secondo si abbassa la risoluzione, un gradino alla volta */
+let slow = 0, seenF = 0;
+function pace(ms) { if (SK.st.instant || ms <= 0 || ms > 400) return; seenF++; slow = slow * .96 + (ms > 34 ? .04 : 0); if (seenF > 90 && slow > .6) { const r = SK.ratio(); if (r > .7) SK.ratio(Math.max(.7, r * .8)); seenF = 0; slow = 0; } }
 function onframe(now) {
-  const dt = Math.min(.1, (now - (lastT || now)) / 1000); lastT = now; const inst = SK.st.instant || RED; if (!RED) uT.value += dt * 1.25;
-  if (SK.host && (SK.host.clientWidth !== W || SK.host.clientHeight !== H || shift !== api.shift)) { W = SK.host.clientWidth; H = SK.host.clientHeight; shift = api.shift; if (W && H) { SK.cam.aspect = W / H; SK.cam.setViewOffset(W, H, 0, shift, W, H); } }
+  const raw = now - (lastT || now), dt = Math.min(.1, raw / 1000); lastT = now; pace(raw); const inst = SK.st.instant || RED; if (!RED) uT.value += dt * 1.25;
+  if (SK.host && (SK.host.clientWidth !== W || SK.host.clientHeight !== H || shift !== api.shift)) { W = SK.host.clientWidth; H = SK.host.clientHeight; shift = inst || Math.abs(api.shift - shift) < .5 ? api.shift : shift + (api.shift - shift) * .1; if (W && H) { SK.cam.aspect = W / H; SK.cam.setViewOffset(W, H, 0, shift, W, H); } }
   for (const [k, s] of on) { const a = s.a; s.grow = inst ? s.goal : Math.min(s.goal, s.grow + s.speed * dt); a.u.uGr.value = s.grow >= s.goal - .01 ? 1e4 : s.grow; const d = focus && focus.size && !focus.has(k) ? .25 : 1; a.u.uDim.value += (d - a.u.uDim.value) * (inst ? 1 : .12); a.grp.visible = s.grow > .01; }
   for (const [k, s] of onP) { s.v = inst ? s.goal : s.v + (s.goal - s.v) * .1; if (Math.abs(s.v - s.goal) < .01) s.v = s.goal; s.p.g.visible = s.v > .01; s.p.g.traverse(o => { if (o.isMesh) { o.material.opacity = s.v * o.material.userData.o; } }); if (!s.goal && !s.v) onP.delete(k); }
   const pu = .5 + .5 * Math.sin(uT.value * 3.4); let gk = 0;
   for (const o of rings.values()) { o.v = inst ? o.goal : o.v + (o.goal - o.v) * .14; if (Math.abs(o.v - o.goal) < .01) o.v = o.goal; o.grp.visible = o.v > .01; for (const m of o.grp.children) m.material.opacity = o.v * m.userData.o * (m.userData.p ? .35 + .65 * pu : .8 + .2 * pu); }
   glow.k.value += ((glow.goal || 0) * (.55 + .45 * pu) - glow.k.value) * (inst ? 1 : .15);
   for (const w of walls) { w.mt.opacity = w.o.mat.opacity > .985 ? 1 : w.o.mat.opacity * .4; if (w.mt.transparent !== w.o.mat.transparent) { w.mt.transparent = w.o.mat.transparent; w.mt.needsUpdate = true; } w.me.renderOrder = w.mt.transparent ? 3 : 0; w.me.visible = !w.et || w.mt.opacity > .9 || !!(rings.get('cribriform') || {}).goal; }
-  soundStep(); driftStep(dt); return !RED && (on.size || onP.size || rings.size || drift);
+  soundStep(); driftStep(dt); return !RED && !SK.st.instant && (on.size || onP.size || rings.size || drift);
 }
 /* dondolio lento della camera quando il movimento è finito */
 function driftStep(dt) {
@@ -143,7 +148,7 @@ const api = window.FS = {
   get ready() { return ready; }, get G() { return G; }, on, onP, rings, actors, shift: 0, COL, at, inCarve,
   async load(onp) {
     const [g, b] = await Promise.all([fetch('geo.json').then(r => { if (!r.ok) throw new Error('geo.json ' + r.status); return r.json(); }), fetch('props.bin').then(r => { if (!r.ok) throw new Error('props.bin ' + r.status); return r.arrayBuffer(); })]); G = g; buf = b;
-    SK.matHook = matHook; SK.holeAt = (p, o) => { const id = o.userData.id, q = SK.parts.get(id); return q && inCarve(q.off ? p.clone().sub(o.position) : p, q.bone); };
+    SK.matHook = matHook; SK.matKey = matKey; SK.holeAt = (p, o) => { const id = o.userData.id, q = SK.parts.get(id); return q && inCarve(q.off ? p.clone().sub(o.position) : p, q.bone); };
     await SK.load(onp); SKR = SK.scene; for (const o of SK.parts.values()) o.base.updateMatrixWorld(true); buildWalls(); SK.onframe = onframe; SK.st.smooth = 1; ready = true;
   },
   /* scena nuova: v = { cut, sec, hide, iso, ghost, keep, bones, dim, natural } */

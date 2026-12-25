@@ -30,7 +30,7 @@ const sceneName = sc => t(sc.S.h ? HM[sc.S.h].n : sc.S.n);
 const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
 /* ---------- voce ---------- */
-const synth = window.speechSynthesis || null;
+let synth = window.speechSynthesis || null;             // let: le prove la sostituiscono con una voce finta
 let voiceOn = store.get('voice', true), rate = clamp(store.get('rate', 1), .6, 1.6);
 const langVoices = () => synth ? synth.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith(lang)) : [];
 function pickVoice() {
@@ -111,16 +111,21 @@ function seen(sc) { const L = store.get('seen', []); if (!L.includes(sc.k)) { L.
 const lblOff = sc => sc.S.tour;
 function labels() {
   const pins = []; for (const k in tags) pins.push({ p: FS.G.holes[k].p, t: esc(t(tags[k])), cls: 'tg' });
-  if (P.shown.size) for (const k of P.shown) {
+  for (const k of P.shown) { if (P.mute && P.mute.has(k)) continue;
     if (NAMES[k]) { const S = FS.G.paths[k], d = LBL[k] == null ? NAMES[k][1] : LBL[k]; pins.push({ p: FS.at(k, d).toArray(), t: esc(t(NAMES[k][0])), cls: 'l-' + S.t }); }
     else if (PNAMES[k]) pins.push({ p: PNAMES[k][1], t: esc(t(PNAMES[k][0])), cls: 'l-p' }); }
   FS.pins(pins); clearTimeout(pinT); pinT = setTimeout(place, 260);
 }
+/* riquadri che coprono la scena (titolo e immagine), in pixel */
+const boxes = () => { const s = $('stage').getBoundingClientRect(); return ['where', 'hook'].filter(i => i !== 'hook' || $(i).classList.contains('show')).map(i => { const e = $(i), x = i === 'hook' ? s.width - 14 - e.offsetWidth : e.offsetLeft, y = i === 'hook' ? 7 : e.offsetTop; return [x - 4, y - 4, x + e.offsetWidth + 14, y + e.offsetHeight + 6]; }); };
 function place() {
-  if (SK.busy()) { pinT = setTimeout(place, 200); return; } let ch = false; const o = SK.cam.position.clone();
+  if (SK.busy()) { pinT = setTimeout(place, 200); return; } let ch = false; const o = SK.cam.position.clone(), B = boxes(), sw = $('stage').clientWidth, sh = $('stage').clientHeight, fz = parseFloat(getComputedStyle(document.querySelector('.sk-lb') || document.body).fontSize), mute = new Set();
+  /* l'etichetta messa in quel punto finirebbe sotto un riquadro? */
+  const under = (q, k) => { const x = q.x * sw, y = q.y * sh, w = t((NAMES[k] || PNAMES[k])[0]).length * fz * .56 + 34, a = q.x > .62 ? x - w : x - 6, b = q.x > .62 ? x + 6 : x + w; return B.some(r => a < r[2] && r[0] < b && y - 36 < r[3] && r[1] < y + 36); };
   for (const k of P.shown) if (NAMES[k]) { const pref = NAMES[k][1], L = FS.G.paths[k].len; let best = null, bs = 1e9;
-    for (let d = 1; d < L; d += Math.max(1.5, L / 50)) { const p = FS.at(k, d), q = SK.proj(p); if (q.z >= 1 || q.x < .06 || q.x > .94 || q.y < .1 || q.y > .74) continue; const r = p.clone().sub(o), D = r.length(), h = SK.cast(o, r.normalize(), D); const s = Math.abs(d - pref) + (h && h.distance < D - 1.6 ? 60 : 0) + 26 * Math.hypot(q.x - .5, q.y - .42); if (s < bs) { bs = s; best = d; } }
-    const cur = LBL[k] == null ? pref : LBL[k]; if (best != null && Math.abs(best - cur) > 1.4) { LBL[k] = best; ch = true; } }
+    for (let d = 1; d < L; d += Math.max(1.5, L / 50)) { const p = FS.at(k, d), q = SK.proj(p); if (q.z >= 1 || q.x < .06 || q.x > .94 || q.y < .1 || q.y > .74 || under(q, k)) continue; const r = p.clone().sub(o), D = r.length(), h = SK.cast(o, r.normalize(), D); const s = Math.abs(d - pref) + (h && h.distance < D - 1.6 ? 60 : 0) + 26 * Math.hypot(q.x - .5, q.y - .42); if (s < bs) { bs = s; best = d; } }
+    const cur = LBL[k] == null ? pref : LBL[k]; if (best == null) mute.add(k); else if (Math.abs(best - cur) > 1.4) { LBL[k] = best; ch = true; } } else if (PNAMES[k] && under(SK.proj(new SK.THREE.Vector3(...PNAMES[k][1])), k)) mute.add(k);
+  if ([...mute].join() !== [...(P.mute || [])].join()) { P.mute = mute; ch = true; }
   if (ch) labels();
 }
 
@@ -141,7 +146,7 @@ function card() {
     <ul class="ps">${h.p.map(p => revealed(p) ? `<li class="in"><i class="${TC[p.t]}"></i><span><b>${esc(t(p.n))}</b><br>${esc(t(p.f))}${FS.G.paths[p.k] && FS.G.paths[p.k].src === 's' ? ` <em class="sc">${t(['percorso schematico', 'schematic path'])}</em>` : ''}</span></li>` : `<li class="wait"><i></i><span>…</span></li>`).join('')}</ul>
     ${hk ? `<div class="hk">${VIG[id]}<div><b>${esc(t(h.hk[0]))}</b><p>${esc(t(h.hk[1]))}</p></div></div>` : ''}${(nt || (hk && !hid)) && !b.x.all ? `<p class="nt"><b>${t(['Per la precisione', 'To be precise'])}</b> ${esc(t(h.pr))}</p>` : ''}`;
 }
-function hookBox() { const b = BE[P.i], id = curHole(), e = $('hook'), on = !!(b.x.hook && id || b.x.all); if (!on) { e.classList.remove('show'); return; } if (e.dataset.h !== id + lang) { e.dataset.h = id + lang; e.innerHTML = VIG[id] + `<b>${esc(t(HM[id].hk[0]))}</b>`; } e.classList.toggle('sm', !!b.x.all); e.classList.add('show'); }
+function hookBox() { const b = BE[P.i], id = curHole(), e = $('hook'), on = !!(b.x.hook && id || b.x.all); if (view === 'film') FS.shift = shiftOf() - (on && innerWidth < 901 ? b.x.all ? 22 : 38 : 0); if (!on) { e.classList.remove('show'); return; } if (e.dataset.h !== id + lang) { e.dataset.h = id + lang; e.innerHTML = VIG[id] + `<b>${esc(t(HM[id].hk[0]))}</b>`; } e.classList.toggle('sm', !!b.x.all); e.classList.add('show'); }
 function bar() {
   const b = BE[P.i], a = b.ph.slice(0, P.q).reduce((x, p) => x + p.dur, 0) + (b.ph[P.q] ? b.ph[P.q].dur * (P.f || 0) : 0), T = Math.min(b.t0 + b.dur, b.t0 + a);
   $('now').style.left = T / BE.total * 100 + '%'; $('clk').textContent = mmss(T / rate) + ' / ' + mmss(BE.total / rate); P.T = T;

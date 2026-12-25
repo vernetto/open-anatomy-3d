@@ -9,7 +9,7 @@ function go(k, keep) {
   if (k === 'film') { if (FS_READY()) { SK.attach($('stage')); FS.shift = shiftOf(); jump(P.i, 600); if (!P.on) caption(BE[P.i].ph[0].show); } } else render();
 }
 const FS_READY = () => window.FS && FS.ready;
-const shiftOf = () => innerWidth > 900 ? 48 : 0;
+const shiftOf = () => innerWidth > 900 ? 48 : -20;
 function render(keep) { const m = $('main'), y = m.scrollTop; if (view === 'tests') { $('view').innerHTML = testsView(); bindTests(); $('view').style.height = Z.on && Z.L[Z.i].vis && innerWidth > 900 ? '100%' : ''; } else if (view === 'table') { $('view').innerHTML = tableView(); bindTable(); } m.scrollTop = keep ? y : 0; }
 function tabs() { $('tabs').innerHTML = Object.entries(TABN).map(([k, n]) => `<button data-t="${k}" class="${k === view ? 'on' : ''}">${t(n)}</button>`).join(''); $('tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) go(b.dataset.t); }; }
 function home(msg) {
@@ -36,7 +36,7 @@ async function start() {
   SK.onpick = k => { if (view === 'tests') onTap(k); }; SK.attach($('stage')); FS.shift = shiftOf(); SK.scene && $('stage').querySelector('canvas').setAttribute('tabindex', '0');
   const cv = $('stage').querySelector('canvas'); let dn = null; cv.addEventListener('pointerdown', e => { dn = [e.clientX, e.clientY]; }); cv.addEventListener('pointermove', e => { if (dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 6) { dn = null; grab(); } }); addEventListener('pointerup', () => { dn = null; }); cv.addEventListener('wheel', () => grab(), { passive: true });
   addEventListener('resize', () => { FS.shift = view === 'film' ? shiftOf() : 0; SK.kick(); });
-  P.i = savedAt(); jump(P.i, 0); home(); const [h, k] = location.hash.slice(1).split('='); if (TABN[h] && h !== 'film') go(h); else if (h === 'film' && k && SCN.some(s => s.k === k)) { $('home').hidden = true; seek(SCN.find(s => s.k === k).i0, false); }
+  P.i = savedAt(); jump(P.i, 0); home(); const link = () => { const [h, k] = location.hash.slice(1).split('='); if (TABN[h] && h !== 'film') { $('home').hidden = true; go(h); } else if (h === 'film' && k && SCN.some(s => s.k === k)) { $('home').hidden = true; if (view !== 'film') go('film'); seek(SCN.find(s => s.k === k).i0, false); } }; link(); addEventListener('hashchange', link);
   window.READY = true;
 }
 window.FS_WAIT = () => window.FS && window.SK; buildScript(); boot(); if (synth) synth.onvoiceschanged = () => { if ($('set').classList.contains('open')) drawSet(); };

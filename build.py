@@ -73,6 +73,13 @@ APPS = {
                     subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
                           ('<html lang="it">', '<html lang="en">'),
                           ('<title>Dentro il cranio – ossa, suture, fosse e fori in 3D</title>', '<title>Inside the skull – bones, sutures, fossae and foramina in 3D</title>')]),
+    # usa motore e modello di cranium (../cranium/), che quindi va pubblicato insieme
+    'foramina': dict(lang_ls="('foramina-lang', l)", copia=True, img='foramina.jpg',
+                     title='The film of the skull openings – foramina, nerves and vessels in 3D',
+                     desc='A narrated film on a 3D skull: 23 foramina, canals and fissures light up one by one and every nerve, artery and vein is seen running through its own. One image to remember for each opening, a recap with a pause after every chapter, a grand tour, 261 questions both ways with spaced repetition and a summary table with columns to cover. English and Italian.',
+                     subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
+                           ('<html lang="it">', '<html lang="en">'),
+                           ('<title>Il film dei fori – fori e fessure del cranio in 3D</title>', '<title>The film of the skull openings – foramina and fissures in 3D</title>')]),
     'cns': dict(lang_ls="('cns-lang', l)", copia=True, dirs=['img'], img='cns.jpg',
                 title='The central nervous system – real photographs of brain, brainstem, cerebellum and spinal cord',
                 desc='An atlas of 74 images, mostly photographs of real human specimens, with 183 structures: lobes, functional areas, basal nuclei, diencephalon, brainstem, cerebellum, spinal cord, meninges, ventricles and vessels. Which area works when you speak or move, pathways to follow and cut, the CSF route, stroke, haemorrhage and raised pressure. 12 narrated lessons, practical exam on the photos, cases and a 127-question quiz. English and Italian.',

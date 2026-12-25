@@ -120,11 +120,12 @@ function startTest(n, only) {
 function mark(ok) { const q = Z.L[Z.i], B = box(), b = B[q.id] || [0, 0]; const first = !q.again; B[q.id] = [ok ? Math.min(5, Math.max(1, b[0]) + (q.again ? 0 : 1)) : 1, Date.now()]; if (ok && b[0] === 0) B[q.id][0] = 2; store.set('box', B); if (first && ok) Z.ok++; if (!ok) { if (first) Z.bad.push(q); Z.L.splice(Math.min(Z.L.length, Z.i + 4), 0, { ...q, again: 1 }); } }
 const mastery = h => { const B = box(), L = QS.filter(q => q.h === h); return L.reduce((a, q) => a + Math.min(1, Math.max(0, ((B[q.id] || [0])[0] - 1) / 2)), 0) / L.length; };
 const REG = {                                             // vista ampia per «toccala sul cranio»
-  in: { c: { t: [-6, -108, 1516], d: [-.05, .3, 1], z: 215 }, v: { cut: 1, hide: ['mandible', 'hyoid', 'TEETHL'] }, h: ['cribriform', 'opticCanal', 'ovale', 'spinosum', 'lacerum', 'foramenMagnum', 'jugularForamen'] },
+  in: { c: { t: [-6, -114, 1516], d: [-.05, .3, 1], z: 225 }, v: { cut: 1, hide: ['mandible', 'hyoid', 'TEETHL'] }, h: ['cribriform', 'opticCanal', 'ovale', 'spinosum', 'lacerum', 'foramenMagnum', 'jugularForamen'] },
   back: { c: { t: [-14, -96, 1512], d: [.55, .55, .75], z: 150 }, v: { cut: 1, hide: ['mandible', 'hyoid', 'TEETHL'] }, h: ['iam', 'hypoglossal'] },
   mid: { c: { t: [-18, -118, 1524], d: [.05, 1, .5], z: 150 }, v: { cut: 1, hide: ['temporal', 'occipital', 'parietal', 'mandible', 'hyoid', 'TEETHL'] }, h: ['rotundum'] },
   low: { c: { t: [-14, -108, 1495], d: [-.25, .12, -1], z: 235 }, v: { hide: ['mandible', 'hyoid', 'TEETHL'] }, h: ['carotidCanal', 'stylomastoid', 'incisive'] },
-  front: { c: { t: [-22, -158, 1510], d: [-.3, -1, .1], z: 210 }, v: {}, h: ['sof', 'iof', 'supraorbital', 'infraorbital', 'mentalForamen', 'nasolacrimal'] },
+  front: { c: { t: [-22, -158, 1510], d: [-.3, -1, .1], z: 210 }, v: {}, h: ['sof', 'iof', 'supraorbital', 'infraorbital', 'nasolacrimal'] },
+  chin: { c: { t: [-20, -160, 1472], d: [-.5, -1, .1], z: 175 }, v: {}, h: ['mentalForamen'] },
   side: { c: { t: [-50, -105, 1512], d: [-1, -.15, .05], z: 290 }, v: {}, h: ['eam', 'zygomaticofacial'] },
   rear: { c: { t: [-50, -65, 1512], d: [-1, .7, 0], z: 210 }, v: {}, h: ['mastoidForamen'] },
   jaw: { c: { t: [-24, -135, 1468], d: [.85, .8, .5], z: 190 }, v: { iso: ['FMA52748', 'TEETHL'] }, h: ['mandibularForamen'] }
@@ -135,14 +136,14 @@ function showQ() {
   if (q.vis === 'tap') { const r = regOf(q.h); FS.stage(r.v); FS.cam({ ...r.c, amp: 0 }, 900); }
   else { const s = q.vis === 'lit' && S.q || S; FS.stage(s.v); FS.cam({ ...s.c, amp: .08 }, 900); if (q.vis === 'lit') FS.ring(q.h); else { const g = { infAlvA: ['infAlvA', 'infAlvV'], mentA: ['mentA', 'mentV'], vertA: ['vertA'] }[q.w] || [q.w]; for (const k of g) FS.show(k, { ms: 1500, both: k === 'vertA' }); } }
 }
-/* distanza in mm fra il tocco e un'apertura, dai due lati */
+/* distanza in mm fra il tocco e un'apertura, dai due lati; il raggio può anche passare attraverso il foro senza toccare osso */
 function tapDist(h, k) {
-  if (!k.point) return 99; const S = FS.G.holes[h], x0 = FS.G.x0; let b = 99;
-  for (const m of [0, 1]) { const f = p => ({ x: m ? 2 * x0 - p.x : p.x, y: p.y, z: p.z }); const pts = [...FS.ringPts(h), { x: S.p[0], y: S.p[1], z: S.p[2] }].map(f); for (const p of pts) { const w = { x: p.x - k.o.x, y: p.y - k.o.y, z: p.z - k.o.z }, s = w.x * k.d.x + w.y * k.d.y + w.z * k.d.z, dr = Math.hypot(w.x - s * k.d.x, w.y - s * k.d.y, w.z - s * k.d.z); if (k.h && s > k.h.distance + 12 + S.r) continue; if (k.h && s < k.h.distance - 14 - S.r) continue; b = Math.min(b, dr); }
-    /* dentro il contorno */ const c = f({ x: S.p[0], y: S.p[1], z: S.p[2] }), w = { x: c.x - k.o.x, y: c.y - k.o.y, z: c.z - k.o.z }, s = w.x * k.d.x + w.y * k.d.y + w.z * k.d.z; if (Math.hypot(w.x - s * k.d.x, w.y - s * k.d.y, w.z - s * k.d.z) < S.r && Math.abs(s - k.h.distance) < 14 + 2 * S.r) b = 0; }
+  const S = FS.G.holes[h], x0 = FS.G.x0; let b = 99;
+  for (const m of [0, 1]) { const f = p => ({ x: m ? 2 * x0 - p.x : p.x, y: p.y, z: p.z }); const pts = [...FS.ringPts(h), { x: S.p[0], y: S.p[1], z: S.p[2] }].map(f); for (const p of pts) { const w = { x: p.x - k.o.x, y: p.y - k.o.y, z: p.z - k.o.z }, s = w.x * k.d.x + w.y * k.d.y + w.z * k.d.z, dr = Math.hypot(w.x - s * k.d.x, w.y - s * k.d.y, w.z - s * k.d.z); if (k.h && s > k.h.distance + 12 + S.r) continue; b = Math.min(b, dr); }
+    /* dentro il contorno */ const c = f({ x: S.p[0], y: S.p[1], z: S.p[2] }), w = { x: c.x - k.o.x, y: c.y - k.o.y, z: c.z - k.o.z }, s = w.x * k.d.x + w.y * k.d.y + w.z * k.d.z; if (Math.hypot(w.x - s * k.d.x, w.y - s * k.d.y, w.z - s * k.d.z) < S.r && (!k.h || s < k.h.distance + 12 + S.r)) b = 0; }
   return b;
 }
-function onTap(k) { const q = Z.L[Z.i]; if (!Z.on || !q || q.vis !== 'tap' || Z.ans != null || !k.point) return; const d = tapDist(q.h, k), ok = d < 3.5; Z.ans = ok ? 1 : -1; mark(ok); FS.ring(q.h); FS.pins([{ p: k.point.toArray(), t: '', cls: ok ? 'ok' : 'no' }, { p: FS.G.holes[q.h].p, t: esc(t(HM[q.h].n)), cls: 'tg' }]); drawQ(); }
+function onTap(k) { const q = Z.L[Z.i]; if (!Z.on || !q || q.vis !== 'tap' || Z.ans != null) return; const d = tapDist(q.h, k), ok = d < 3.5; if (!ok && !k.point) return; Z.ans = ok ? 1 : -1; mark(ok); FS.ring(q.h); FS.pins([...(k.point && !ok ? [{ p: k.point.toArray(), t: '', cls: 'no' }] : []), { p: FS.G.holes[q.h].p, t: esc(t(HM[q.h].n)), cls: 'tg' }]); drawQ(); }
 function answer(i) { const q = Z.L[Z.i]; if (Z.ans != null) return; Z.ans = i; mark(i === q.a); if (FS.ready && q.vis && q.vis !== 'pic') { const S = SHOT[q.h]; FS.ring(q.h); if (q.vis === 'lit') for (const k of S.a) FS.show(k, { ms: 1500 }); } drawQ(); }
 function drawQ() {
   const q = Z.L[Z.i], e = $('qbox'), done = Z.ans != null, ok = q.vis === 'tap' ? Z.ans === 1 : Z.ans === q.a; if (!e) return;

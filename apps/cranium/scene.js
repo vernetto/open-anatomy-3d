@@ -1,6 +1,6 @@
 /* Scena 3D del cranio: ossa vere (skull.bin/skull.json), calotta che si solleva, sezioni, esploso, trasparenza,
    punti di repere, suture, fosse colorate, nervi e vasi. Espone window.SK (usato da index.html, dalle lezioni e dai test).
-   Lo usa anche apps/foramina (Il film dei fori) con: SK_BASE = cartella del modello, api.matHook = aggiunte ai materiali delle ossa,
+   Lo usa anche apps/foramina (Il film dei fori) con: SK_BASE = cartella del modello, api.matHook/matKey = aggiunte ai materiali delle ossa,
    api.onframe = animazioni proprie a ogni fotogramma, api.holeAt = punti scavati da ignorare nei raggi, st.smooth = ossa che sfumano.
    Sistema di riferimento del modello: mm, x destra negativa, y davanti negativa, z in alto. */
 import * as THREE from 'three';
@@ -54,7 +54,7 @@ function exOf(p, c, o) {
   return V3(...B[p.bone]);
 }
 function mkMat(b) {
-  const m = new THREE.MeshStandardMaterial({ color: COL[b] || BONE, roughness: .78, metalness: 0, side: THREE.DoubleSide }); m.userData.bone = b; m.userData.hi = { value: 0 }; if (api.matHook) m.customProgramCacheKey = () => 'sk-' + b;
+  const m = new THREE.MeshStandardMaterial({ color: COL[b] || BONE, roughness: .78, metalness: 0, side: THREE.DoubleSide }); m.userData.bone = b; m.userData.hi = { value: 0 }; if (api.matKey) m.customProgramCacheKey = () => api.matKey(b);
   m.onBeforeCompile = sh => { sh.uniforms.uCap = shared.cap; sh.uniforms.uReg = shared.reg; sh.uniforms.uHi = m.userData.hi;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; attribute vec3 reg; varying float vAo; varying vec3 vReg;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = ao; vReg = reg;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo; varying vec3 vReg; uniform vec3 uCap; uniform vec3 uReg; uniform float uHi;')
@@ -188,7 +188,7 @@ function spread(h) {
 
 /* ---------- interfaccia ---------- */
 const api = window.SK = {
-  THREE, st, cur, get J() { return J; }, get ready() { return ready; }, load, parts, onpick: null, onsettle: null, onframe: null, matHook: null, holeAt: null, X0, get scene() { return scene; }, get host() { return host; }, kick() { dirty = true; kick(); }, overlay() { overlay(); },
+  THREE, st, cur, get J() { return J; }, get ready() { return ready; }, load, parts, onpick: null, onsettle: null, onframe: null, matHook: null, matKey: null, holeAt: null, X0, get scene() { return scene; }, get host() { return host; }, kick() { dirty = true; kick(); }, ratio(r) { if (r) { renderer.setPixelRatio(r); dirty = true; kick(); } return renderer.getPixelRatio(); }, overlay() { overlay(); },
   attach(el) { host = el; el.appendChild(cv); el.appendChild(elo); if (!api.ro) { api.ro = new ResizeObserver(() => { dirty = true; kick(); }); } else api.ro.disconnect(); api.ro.observe(el); size(); dirty = true; kick(); },
   detach() { host = null; },
   /* cambia stato: qualunque campo di st */
