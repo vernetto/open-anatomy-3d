@@ -1,5 +1,5 @@
 window.OAG_DATA = {
-  app: 'pressure', adapter: 'kit', min: 70, t: ['Lesioni da pressione', 'Pressure injuries'],
+  app: 'pressure', adapter: 'kit', labs: [['wounds', ['Altre ferite', 'Other wounds']]], min: 70, t: ['Lesioni da pressione', 'Pressure injuries'],
   goals: [['indicare i punti a rischio in ogni postura', 'point out the risk areas in each position'], ['riconoscere gli stadi da 1 a 4 e le lesioni non stadiabili', 'recognise stages 1 to 4 and unstageable injuries'], ['pianificare i cambi di posizione e le superfici', 'plan repositioning and support surfaces'], ['scegliere la medicazione guardando il fondo e l\'essudato', 'choose the dressing from the wound bed and exudate']],
   before: ['histology'], next: [['handling', ['spostare senza strappare la pelle', 'moving without tearing the skin']], ['foot', ['il tallone e il piede', 'the heel and the foot']], ['histology', ['gli strati della pelle al microscopio', 'the layers of the skin under the microscope']]],
   stages: [
@@ -8,6 +8,8 @@ window.OAG_DATA = {
     { t: ['Riconoscere gli stadi', 'Recognising the stages'], g: ['Classificare una lesione senza confondere spessore e gravità.', 'Classify an injury without mixing up depth and severity.'], les: ['l5'], pick: q => q.l === 4, n: 6, cases: ['c2'] },
     { t: ['Prevenire', 'Prevention'], g: ['Usare il pacchetto SSKIN nel turno.', 'Use the SSKIN bundle during a shift.'], les: ['l6'], pick: q => q.l === 5, n: 4, cases: ['c1', 'c4'] },
     { t: ['Curare', 'Treatment'], g: ['Scegliere la medicazione e il nutrimento.', 'Choose the dressing and nutrition.'], les: ['l7'], pick: q => q.l === 6, n: 4, cases: ['c3'] },
-    { t: ['La prova del turno', 'The shift test'], g: ['Un turno di 24 ore con una pelle da proteggere: obiettivo 75 punti.', 'A 24-hour shift with skin to protect: aim for 75 points.'], act: [{ s: ['Gioca il turno di 24 ore e arriva almeno a *75 punti*', 'Play the 24-hour shift and reach at least *75 points*'], cmd: 'tab=prev', id: 'store:simBest:75' }] }
+    { t: ['La prova del turno', 'The shift test'], g: ['Un turno di 24 ore con una pelle da proteggere: obiettivo 75 punti.', 'A 24-hour shift with skin to protect: aim for 75 points.'], act: [{ s: ['Gioca il turno di 24 ore e arriva almeno a *75 punti*', 'Play the 24-hour shift and reach at least *75 points*'], cmd: 'tab=prev', id: 'store:simBest:75' }] },
+    { t: ['Le altre ferite', 'Other wounds'], g: ['Incisioni, drenaggi, ulcere della gamba, medicazione sterile.', 'Incisions, drains, leg ulcers, sterile dressing.'],
+      act: [{ s: ['Drenaggi: 8 situazioni, almeno *80 %*', 'Drains: 8 situations, at least *80%*'], lab: 'wounds', id: 'ls:wounds-ex-drain:80' }, { s: ['Venosa, arteriosa o neuropatica? Almeno *80 %*', 'Venous, arterial or neuropathic? At least *80%*'], lab: 'wounds', id: 'ls:wounds-ex-ulcer:80' }, { s: ['Medicazione sterile in ordine: almeno *70 %*', 'Sterile dressing in order: at least *70%*'], lab: 'wounds', id: 'ls:wounds-ex-dress:70' }] }
   ]
 };
