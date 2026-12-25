@@ -229,6 +229,8 @@ APPS.update({
                    'Recognise cardiac arrest, compress in rhythm with the space bar, place the AED pads and act in the right order.'),
     'transfusion': pratica('transfusion', 'Trasfusione sicura', 'Safe transfusion',
                            'ABO and Rh compatibility in the test tube, the bedside identity check, recognising a transfusion reaction and what to do first.'),
+    'glucose': pratica('glucose', 'Glicemia, insulina e ipoglicemia', 'Glucose, insulin and hypoglycaemia',
+                       'Measure capillary glucose and judge whether to trust it, see how meals, insulin and exercise shape the curve, choose injection sites and needles, rescue four patients with hypoglycaemia.'),
     'trach': pratica('trach', 'Tracheostomia e aspirazione', 'Tracheostomy and suctioning',
                      'Follow the air through a tracheostomy tube, suction with time and oxygen saturation running, and act in order when the tube is blocked.',
                      extra=['apps/nasogastric/js/core.js', 'apps/nasogastric/js/anat.js']),

@@ -1,0 +1,18 @@
+/* Prove di Glicemia, insulina e ipoglicemia: node apps/glucose/tests/run.mjs  (dist/ servita su BASE) */
+import { run, playDrill } from '../../guide/tests/care.mjs';
+await run('glucose', async ({ p, ck, ev, shot }) => {
+  const bad = await ev(() => { const o = [], mm = k => { const c = curve(DAY[k]); return [Math.min(...c), Math.max(...c)]; };
+    const L = { ok: [80, 180], skip: [38, 60], late: [40, 69], sport: [40, 69], lipo: [40, 69] }; for (const k in L) { const [a, b] = mm(k); if (a < L[k][0] || a > L[k][1]) o.push(`curva ${k} min ${a}`); } if (mm('ok')[1] > 180) o.push('curva ok alta'); for (const k of ['forget', 'lipo']) if (mm(k)[1] < 200) o.push('curva ' + k + ' non sale'); if (mm('forget')[0] < 70) o.push('forget scende');
+    for (let i = 0; i < 400; i++) { const S = mkSite(); const okp = S.c.find(c => c[0] === 'ok')[1]; if (S.used.some(u => dist(u, okp) < 1)) o.push('punto giusto troppo vicino'); if (dist(S.c.find(c => c[0] === 'used')[1], S.used.slice().sort((a, b) => dist(a, S.c.find(c => c[0] === 'used')[1]) - dist(b, S.c.find(c => c[0] === 'used')[1]))[0]) >= 1) o.push('punto usato troppo lontano'); }
+    const T = (b, l, f) => tip(b, l, f); if ([T('mid', 4, 0), T('big', 4, 0), T('mid', 8, 1), T('thin', 4, 1)].some(x => x !== 'fat') || T('mid', 8, 0) !== 'muscle' || T('thin', 4, 0) !== 'muscle') o.push('ago'); return [...new Set(o)]; }); bad.forEach(b => ck(false, b));
+  for (const [id, cmd, n] of [['trust', 'tab=meter;ms=trust', 10], ['day', 'tab=day;ds=drill', 6], ['site', 'tab=inj;js=site', 8], ['what', 'tab=hypo;hs=what', 8]]) { await ev(c => doActions(c), cmd); await shot('serie-' + id); const d = await playDrill(ev, id); ck(d.ok === n, 'serie ' + id + ' ' + d.ok); }
+  for (const [id, cmd, n] of [['meter', 'tab=meter;ms=order', 11], ['inject', 'tab=inj;js=steps', 11], ['hypo', 'tab=hypo;hs=first', 8]]) { await ev(c => doActions(c), cmd); for (let i = 0; i < n; i++) await p.click(`#or-${id} [data-s="${i}"]`); ck(await ev(i => store.get('ex-' + i), id) === 100, 'passi ' + id); }
+  for (const k of ['ok', 'skip', 'forget', 'sport']) { await ev(k => doActions('tab=day;ds=day;day=' + k), k); await p.waitForTimeout(150); await shot('giorno-' + k); } await ev(() => doActions('ds=types;ins=nph')); await shot('tipi');
+  for (const [b, l, f] of [['mid', 4, 0], ['mid', 8, 0], ['thin', 4, 1], ['big', 8, 0]]) { await ev(c => doActions(c), `tab=inj;js=needle;body=${b};len=${l};fold=${f}`); await shot(`ago-${b}-${l}-${f}`); }
+  /* i quattro pazienti, con i pulsanti, nel modo giusto: 100 % */
+  const win = { a: ['juice', 'call', 'check', 'check', 'snack'], b: ['call', 'iv', 'check', 'check', 'snack'], c: ['call', 'gluc', 'check', 'check', 'check', 'snack'], d: ['stop', 'iv', 'call', 'check', 'check'] };
+  for (const k in win) { await ev(k => doActions('tab=hypo;hs=sim;sc=' + k), k); await shot('sim-' + k + '-0'); for (const a of win[k]) { if (await ev(() => H().end)) break; await p.click(`[data-act="${a}"]`); } const r = await ev(() => ({ e: H().end, s: H().score, g: H().g, tr: H().tr.map(x => Math.round(x[1])).join(' '), n: H().norm })); ck(r.e && r.s === 100, `paziente ${k}: ${JSON.stringify(r)}`); await shot('sim-' + k + '-1'); }
+  ck(await ev(() => store.get('ex-sim')) === 100, 'quattro pazienti');
+  /* errori pericolosi: segnalati, e senza effetto sulla glicemia */
+  for (const [k, a] of [['b', 'juice'], ['b', 'ins'], ['c', 'iv'], ['a', 'gluc'], ['a', 'check'], ['d', 'juice'], ['c', 'snack']]) { await ev(k => doActions('tab=hypo;hs=sim;sc=' + k), k); const g = await ev(() => H().g); await p.click(`[data-act="${a}"]`); const r = await ev(() => [H().err, H().g]); ck(r[0] === 1 && r[1] <= g, `errore ${k}/${a}`); ck(await p.locator('#hyL .cx-warn').count() === 1, 'avviso ' + k + a); }
+});
