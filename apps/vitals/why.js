@@ -1,0 +1,32 @@
+/* Spiegazioni del quiz: una riga per ogni domanda di QUIZ, nello stesso ordine: [indice della lezione da rivedere, italiano, inglese]. */
+Care.why([
+  [0, 'Il bracciale scende appena sotto la sistolica: il primo getto di sangue passa e fa vibrare l\'arteria.', 'The cuff falls just below systolic: the first jet of blood gets through and makes the artery vibrate.'],
+  [0, 'Quando l\'arteria resta sempre aperta il flusso torna silenzioso: è la fase V. La IV si usa se i toni non scompaiono mai.', 'When the artery stays open all the time flow becomes silent again: phase V. Phase IV is used if the sounds never disappear.'],
+  [0, 'Più in fretta si perde il primo tono: sistolica più bassa e diastolica più alta del vero.', 'Any faster and you miss the first sound: systolic too low and diastolic too high.'],
+  [0, 'Serve più pressione per chiudere l\'arteria con un bracciale stretto: la misura sale.', 'More pressure is needed to close the artery with a narrow cuff: the reading rises.'],
+  [0, 'Il polso palpato dà una stima della sistolica; 30 mmHg in più bastano a partire dal silenzio vero.', 'The palpated pulse estimates the systolic; 30 mmHg more is enough to start from true silence.'],
+  [0, 'Tipico di ipertesi anziani. Chi gonfia poco comincia ad ascoltare lì dentro e sottostima la sistolica.', 'Typical of older hypertensive people. Whoever inflates too little starts listening inside it and underestimates the systolic.'],
+  [0, 'Al peso della colonna di sangue sotto il cuore si somma pressione: braccio basso, misura alta.', 'The weight of the column of blood below the heart adds pressure: low arm, high reading.'],
+  [1, 'In un ritmo irregolare 15 secondi non sono rappresentativi. Meglio ancora all\'apice.', 'In an irregular rhythm 15 seconds are not representative. Better still at the apex.'],
+  [1, 'Potresti contare i tuoi battiti invece di quelli della persona.', 'You might count your own beats instead of the person\'s.'],
+  [1, 'Chi sa di essere osservato cambia il respiro. Con le dita sul polso sembra che tu stia contando i battiti.', 'People who know they are watched change their breathing. With your fingers on the pulse you seem to be counting beats.'],
+  [1, 'Sale per compensare ipossia, acidosi, sepsi. È il parametro meno misurato e tra i più utili.', 'It rises to compensate for hypoxia, acidosis, sepsis. It is the least measured and one of the most useful signs.'],
+  [2, 'Prima l\'onda, poi il numero: con poco segnale il numero non vale. Ma se la persona sta male si tratta lei, non il display.', 'First the wave, then the number: with a poor signal the number is worthless. But if the person is unwell treat them, not the display.'],
+  [2, 'La carbossiemoglobina assorbe la luce quasi come l\'ossiemoglobina: il saturimetro la conta come buona.', 'Carboxyhaemoglobin absorbs light almost like oxyhaemoglobin: the oximeter counts it as good.'],
+  [2, 'Bevande e cibi caldi o freddi alterano la bocca per un po\': aspetta o cambia sede.', 'Hot or cold food and drink alter the mouth for a while: wait or change site.'],
+  [2, 'Rischio di sanguinamento; con neutrofili bassi, anche di infezione.', 'Risk of bleeding; with low neutrophils, of infection too.'],
+  [3, 'I segni vitali possono essere normali anche con dolore forte. Il dolore è quello che la persona riferisce.', 'Vital signs may be normal even in severe pain. Pain is what the person reports.'],
+  [3, 'Osserva volto, gambe, attività, pianto e consolabilità. NRS e VAS richiedono di capire e rispondere.', 'It observes face, legs, activity, cry and consolability. NRS and VAS require understanding and answering.'],
+  [3, 'Pain Assessment in Advanced Dementia: cinque voci osservate, a riposo e in movimento.', 'Pain Assessment in Advanced Dementia: five observed items, at rest and on movement.'],
+  [3, 'Il tempo dipende da farmaco e via. Senza rivalutazione non sai se hai curato il dolore.', 'The timing depends on drug and route. Without reassessment you do not know whether you treated the pain.'],
+  [4, 'Chi ha bisogno di ossigeno è più a rischio anche se satura bene.', 'Someone who needs oxygen is at higher risk even if saturation is good.'],
+  [4, 'Da 7 in su: monitoraggio continuo e squadra con competenze di area critica.', 'From 7 up: continuous monitoring and a team with critical care skills.'],
+  [4, 'Un 3 in una sola voce, anche con totale basso, chiede controlli almeno orari e il medico.', 'A 3 in a single item, even with a low total, calls for at least hourly checks and the doctor.'],
+  [4, 'La C di ACVPU è la confusione nuova: vale quanto rispondere solo al dolore.', 'The C in ACVPU is new confusion: it counts as much as responding only to pain.'],
+  [4, 'Non per ogni BPCO: serve ipercapnia confermata e decisione medica scritta. Altrimenti scala 1.', 'Not for every COPD: it takes confirmed hypercapnia and a written medical decision. Otherwise scale 1.'],
+  [4, 'Sotto i 16 anni e in gravidanza i valori normali sono diversi: esistono punteggi dedicati.', 'Under 16 and in pregnancy normal values differ: there are dedicated scores.'],
+  [4, 'Il punteggio aggiunge, non toglie: la preoccupazione dell\'infermiere è un motivo valido per chiamare.', 'The score adds, it does not take away: a nurse\'s concern is a valid reason to call.'],
+  [4, 'Conta la tendenza: un punteggio che sale annuncia un peggioramento prima della crisi.', 'The trend counts: a rising score announces deterioration before the crisis.'],
+  [0, 'La compressione può chiudere la fistola, che per quella persona è vita.', 'Compression can clot the fistula, which for that person is a lifeline.']
+]);
+Care.mix();

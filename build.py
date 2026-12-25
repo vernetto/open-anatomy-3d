@@ -204,6 +204,20 @@ APPS = {
                              ('<title>Accessi e procedure – simulatore di procedure infermieristiche</title>', '<title>Access &amp; procedures – nursing procedure simulator</title>')]),
 }
 
+
+def pratica(key, it, en, desc, **k):
+    """Moduli di pratica infermieristica: index.html + content/app/teach/why.js, ossatura kit.js presa da apps/labs (una copia sola nel repo)."""
+    return dict(lang_ls=f"('{key}-lang', l)", copia=True, img=key + '.jpg', title=en, desc=desc + ' Voice-guided lessons, cases, a quiz with explanations and a manual with sources. English and Italian.',
+                extra=['apps/labs/kit.js', 'apps/labs/kit.css'] + k.pop('extra', []),
+                subs=[("(navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'", "'en'"),
+                      ('<html lang="it">', '<html lang="en">'), (f'<title>{it}</title>', f'<title>{en}</title>')], **k)
+
+
+APPS.update({
+    'vitals': pratica('vitals', 'Parametri vitali e NEWS2', 'Vital signs and NEWS2',
+                      'Inflate the cuff and listen for the Korotkoff sounds, count pulse and breaths, read saturation and temperature, choose a pain scale, work out the NEWS2 score and decide who to call.'),
+})
+
 # Animazioni di Fisiologia (lezione del 19/11): originale italiano → /<app>/it.html, versione inglese → /<app>/
 ANIM = {
     'pacemaker': dict(file='20261119Fisiologia_Animazione_chi_accende_il_cuore_nodo_seno_atriale_e_pacemaker.html',
@@ -263,7 +277,8 @@ def guida(key, s):
     if not os.path.exists(dati):
         sys.exit(f'{key}: manca apps/guide/data/{key}.js')
     tag = '\n'.join(f'<script src="../guide/{f}?v={VERS}"></script>' for f in ('names.js', f'data/{key}.js', 'adapters.js', 'guide.js'))
-    s = s.replace('src="../guide/voice.js"', f'src="../guide/voice.js?v={VERS}"')  # voce comune, in <head>
+    for f in ('voice.js', 'care.js'):  # voce comune, in <head>, e pezzi comuni dei moduli di pratica
+        s = s.replace(f'src="../guide/{f}"', f'src="../guide/{f}?v={VERS}"')
     j = s.rfind('</body>')
     return s[:j] + tag + '\n' + s[j:] if j >= 0 else s + '\n' + tag + '\n'
 
