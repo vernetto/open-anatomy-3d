@@ -29,7 +29,7 @@ Struttura, build e deploy: README.md.
 
 ## Moduli di pratica e laboratori
 
-- Moduli di pratica (`vitals`, `dosage`, `hands`, `meds`, `cannula`, `bls`, `transfusion`, `glucose`, `landmarks`, `syncope`, `triage`, `child`, `palliative`, `mental-health`, `stoma`, `chest-drain`, `radiation`, `machines`, `heart-lung`, `central-line`, `anaphylaxis`, `dysphagia`, `surgery`, `delirium`, `stroke`, `sepsis`, `trach`): `pratica(...)` in `build.py`; ossatura `apps/labs/kit.js` (una copia sola), pezzi comuni in `apps/guide/care.js` (esercizi, ordine dei passi, fonti, suoni). Nei dati la risposta giusta è sempre la prima: `Care.mix()` rimescola.
+- Moduli di pratica (`vitals`, `dosage`, `hands`, `meds`, `cannula`, `bls`, `transfusion`, `glucose`, `first-aid`, `landmarks`, `syncope`, `triage`, `child`, `palliative`, `mental-health`, `stoma`, `chest-drain`, `radiation`, `machines`, `heart-lung`, `central-line`, `anaphylaxis`, `dysphagia`, `surgery`, `delirium`, `stroke`, `sepsis`, `trach`): `pratica(...)` in `build.py`; ossatura `apps/labs/kit.js` (una copia sola), pezzi comuni in `apps/guide/care.js` (esercizi, ordine dei passi, fonti, suoni). Nei dati la risposta giusta è sempre la prima: `Care.mix()` rimescola.
 - Laboratori dentro un modulo (`/lung/oxygen/`, `/cns/glasgow/`, `/pressure/wounds/`, `/kidney/balance/`): `LABS` in `build.py`, scheletro `apps/guide/lab.html`, `labs:` nei dati del percorso guidato del modulo. Usano `/labs/kit.js`: per provarli costruire anche `labs`.
 - Prove: `python3 -m http.server 8841 -d dist`, poi `node apps/<modulo>/tests/run.mjs` (`SHOT=cartella` per le schermate).
 - Contenuti clinici: fonte letta, data di verifica e «segui il protocollo della tua sede» in ogni modulo.
