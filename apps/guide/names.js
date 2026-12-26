@@ -25,6 +25,7 @@ window.OAG_NAMES = {
   'oral-care': ['Igiene della bocca', 'Mouth care'],
   'alzheimer-parkinson': ['Alzheimer e Parkinson', 'Alzheimer\'s and Parkinson\'s'],
   'falls': ['Cadute e contenzione', 'Falls and restraint'],
+  'wounds': ['Ferite e medicazioni', 'Wounds and dressings'],
   'heart-lung': ['Scompenso cardiaco e BPCO', 'Heart failure and COPD'],
   'anaphylaxis': ['Anafilassi e crisi convulsiva', 'Anaphylaxis and seizures'],
   'central-line': ['PICC, port e catetere centrale', 'PICC, port and central line'],
