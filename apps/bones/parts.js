@@ -173,6 +173,7 @@ const PARTS = {
     "!-0.0422,1.5159,-0.0105=Base|Footplate"
   ],
   "atlas": [
+    "!-0.0003,1.4816,-0.0491=Foro vertebrale|Vertebral foramen",
     "!-0.0001,1.4788,-0.0089=Tubercolo anteriore|Anterior tubercle",
     "!0.0007,1.4773,-0.0566=Tubercolo posteriore|Posterior tubercle",
     "!-0.0417,1.4782,-0.0269=Processo trasverso|Transverse process",
@@ -181,6 +182,7 @@ const PARTS = {
     "!-0.0171,1.4763,-0.0269=Faccetta articolare inferiore|Inferior articular facet"
   ],
   "axis": [
+    "!-0.0014,1.4611,-0.045=Foro vertebrale|Vertebral foramen",
     "!-0.0126,1.4721,-0.0141=Faccetta articolare superiore|Superior articular facet",
     "!0.0009,1.4618,-0.012=Corpo vertebrale|Vertebral body",
     "!0.0033,1.4496,-0.0598=Processo spinoso|Spinous process",
@@ -206,6 +208,7 @@ const PARTS = {
     "!-0.0165,1.3947,-0.0324=Forame trasverso|Transverse foramen"
   ],
   "thoracic": [
+    "!-0.0018,1.2753,-0.0906=Foro vertebrale|Vertebral foramen",
     "!-0.0027,1.2709,-0.0458=Corpo vertebrale|Vertebral body",
     "!-0.0367,1.2752,-0.0975=Processo trasverso|Transverse process",
     "!-0.0126,1.2893,-0.0817=Processo articolare superiore|Superior articular process",
@@ -215,6 +218,8 @@ const PARTS = {
     "!-0.0138,1.269,-0.0816=Incisura vertebrale inferiore|Inferior vertebral notch"
   ],
   "lumbar": [
+    "!-0.001,1.0043,-0.0459=Foro vertebrale|Vertebral foramen",
+    "!-0.0157,1.0164,-0.0439=Processo articolare superiore|Superior articular process",
     "!-0.0265,1.0053,-0.0346=Peduncolo|Pedicle",
     "!0.006,0.9972,-0.0508=Lamina|Lamina",
     "!0.0156,0.9807,-0.0529=Processo articolare inferiore|Inferior articular process",
@@ -232,6 +237,7 @@ const PARTS = {
     "!0.0119,0.8324,-0.1=Corno sacrale|Sacral horn",
     "!0.0257,0.9345,-0.0483=Processo articolare superiore|Superior articular process",
     "!0.0021,0.8862,-0.0465=Linee trasverse|Transverse ridges",
+    "!0.0023,0.9132,-0.0506=Canale sacrale|Sacral canal",
     "!0.0005,0.8253,-0.0851=Apice|Apex",
     "!0.0257,0.8825,-0.0794=Forami sacrali posteriori|Posterior sacral foramina",
     "!0.0509,0.9124,-0.0526=Tuberosità sacrale|Sacral tuberosity",
@@ -285,7 +291,8 @@ const PARTS = {
     "!-0.092,1.2807,-0.0972=Fossa sottoscapolare|Subscapular fossa",
     "!-0.0796,1.3518,-0.0858=Angolo superiore|Superior angle",
     "!-0.0939,1.3407,-0.0696=Margine superiore|Superior border",
-    "!-0.1391,1.3376,-0.0413=Tuberosità sovraglenoidea|Supraglenoid tubercle"
+    "!-0.1391,1.3376,-0.0413=Tuberosità sovraglenoidea|Supraglenoid tubercle",
+    "!-0.1308,1.3157,-0.0446=Collo|Neck"
   ],
   "humerus": [
     "!-0.1465,1.3139,-0.0318=Collo anatomico|Anatomical neck",
@@ -487,6 +494,7 @@ const PARTS = {
     "!-0.0717,0.396,-0.0586=Area intercondiloidea posteriore|Posterior intercondylar area",
     "!-0.074,0.3386,-0.0482=Linea del muscolo soleo|Soleal line",
     "!-0.0892,0.4018,-0.0393=Faccia articolare superiore del condilo laterale|Superior articular surface of lateral condyle",
+    "!-0.0707,0.4025,-0.0451=Eminenza intercondiloidea|Intercondylar eminence",
     "!-0.0966,0.3802,-0.015=Tubercolo del tratto ileotibiale|Tubercle of iliotibial tract",
     "!-0.0903,0.2419,-0.0414=Margine interosseo|Interosseous border",
     "!-0.0788,0.2329,-0.0441=Faccia posteriore|Posterior surface",

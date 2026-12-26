@@ -31,7 +31,11 @@ body.game #main{grid-template-columns:minmax(0,1fr) minmax(320px,400px)}
 body.game #list{display:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow:auto;min-height:0}
 #list{padding:10px}
-#list input{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin-bottom:8px}
+#list{padding-top:0}#fw{position:sticky;top:0;z-index:1;background:var(--card);padding:10px 0 8px}
+#list input{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7px 32px 7px 9px;font-size:.92rem}#list input::placeholder{color:var(--mute)}
+#list #fx{position:absolute;right:3px;top:14px;width:auto;padding:3px 8px;margin:0;background:none;border:0;color:var(--mute)}#list #fx[hidden]{display:none}
+#list button small{display:block;color:var(--acc2);font-size:.8rem}#list button.on small{color:inherit}#list button.act{outline:2px solid var(--acc2);outline-offset:-2px}#list [data-r].on{background:var(--acc2);border-color:var(--acc2);color:#1a1408}
+#none{margin:14px 4px}#fz{margin:8px 2px 0}
 #list h3{font-size:.86rem;color:var(--acc2);margin:12px 2px 4px}
 #list button{display:flex;justify-content:space-between;gap:6px;width:100%;text-align:left;padding:5px 9px;margin:0 0 3px;font-size:.9rem;line-height:1.3}
 #list button i{font-style:normal;color:var(--ok)}
@@ -47,6 +51,9 @@ body.game #list{display:none}
 #lbs b{position:absolute;left:0;top:0;background:#0b1115;border:1px solid #46525b;border-radius:7px;padding:2px 9px;font-size:.88rem;white-space:nowrap}
 #lbs b.hot{background:var(--acc2);color:#1a1408;border-color:var(--acc2);font-size:1rem}
 #lbs b.dim{opacity:.5}
+#lbs .ring{position:absolute;left:0;top:0;width:0;height:0}#lbs .ring::before,#lbs .ring::after{content:'';position:absolute;left:-70px;top:-70px;width:140px;height:140px;border:4px solid #ffd23d;border-radius:50%;opacity:0;animation:ring 1.15s ease-out 3}#lbs .ring::after{animation-delay:.35s}
+@keyframes ring{0%{transform:scale(1.5);opacity:0}25%{opacity:1}100%{transform:scale(.12);opacity:0}}
+#hl{position:absolute;right:12px;bottom:42px;background:#0b1115f0;border:1px solid var(--acc2);padding:4px 11px;font-size:.86rem}#hl[hidden]{display:none}
 #lbs.many b{padding:0 8px;line-height:23px;font-size:.84rem;pointer-events:auto;cursor:pointer}#lbs.many b:hover{border-color:var(--acc2)}#lbs.many b.hot{font-size:1rem}
 #parts{margin:10px 0;border:1px solid var(--line);border-radius:11px;background:var(--card2);padding:9px 11px}#parts summary{cursor:pointer;font-weight:700}#parts button{padding:3px 9px;margin:0 5px 5px 0;font-size:.88rem;text-align:left;background:var(--card)}#parts button.on{background:var(--acc2);border-color:var(--acc2);color:#1a1408}
 .bar{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none;z-index:2}
@@ -71,7 +78,7 @@ body.game #list{display:none}
 .st>button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;font-weight:700;padding:8px 11px;border-radius:11px}
 .st>button span{color:var(--acc2)}
 .st p{margin:0;padding:0 12px 10px;font-size:.95rem}
-.st p mark{cursor:pointer;text-decoration:underline dotted}
+.st p mark{cursor:pointer;text-decoration:underline dotted}.st p mark.hot{background:var(--acc2);color:#1a1408;border-radius:4px;padding:0 3px;text-decoration:none}
 .st.now{border-color:var(--acc2)}
 .st:not(.now) p{display:none}
 body.all .st p{display:block}
@@ -105,7 +112,7 @@ body.all .st p{display:block}
   <aside id="list" class="card"></aside>
   <section id="stage">
     <div id="view"><canvas id="cv" tabindex="0"></canvas><div id="lbs"><svg></svg></div><div class="bar" id="bar"></div>
-      <div id="mini" hidden><canvas></canvas><i></i><small></small></div><div id="size" hidden></div>
+      <div id="mini" hidden><canvas></canvas><i></i><small></small></div><div id="size" hidden></div><button id="hl" hidden></button>
       <div id="ld"><span id="ldt"></span><i></i></div></div>
     <div id="cap" aria-live="off"></div>
   </section>
@@ -118,6 +125,7 @@ body.all .st p{display:block}
 <script>const DEFLANG = (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en';</script>
 <script src="bones.js"></script>
 <script src="parts.js"></script>
+<script src="zones.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
