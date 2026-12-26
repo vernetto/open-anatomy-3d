@@ -1,0 +1,61 @@
+/* Schede interattive di Alzheimer e Parkinson. */
+'use strict';
+const X = Care.X;
+{ const css = document.createElement('style'); css.textContent = `.ap-ph{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:0 0 10px}.ap-ph button{padding:5px 4px;font-size:.8rem;line-height:1.15;display:grid;justify-items:center;gap:1px;border-radius:10px;align-content:start}.ap-ph button b{font-size:1.15rem;font-weight:400;line-height:1.2}.ap-ph.many button{font-size:.7rem;padding:4px 1px;letter-spacing:-.01em}.ap-ph.many button.on{font-weight:600}.ap-ph button.was{border-color:#3f7a5c}.ap-ph button.on{outline:3px solid var(--acc2);outline-offset:1px}
+.ap-2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:14px;align-items:start}.ap-2 .card{padding:10px 14px}.ap-2 .card h3{margin:0 0 3px;font-size:.92rem}.ap-2 .card p{margin:0;font-size:1.02rem}.ap-do{border-left:5px solid var(--ok)}.ap-why{border-left:5px solid var(--acc2)}.ap-stop{border-left:5px solid var(--acc);background:#2a1a18}.ap-r>*+*{margin-top:9px}.oc-fig{max-height:calc(100vh - 330px);min-height:250px}
+.ap-w{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.86rem}.ap-w span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mute)}.ap-w span.on{color:#19100e;background:var(--acc2);border-color:var(--acc2);font-weight:700}.ap-w i{font-style:normal;color:var(--mute)}
+.ap-sl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}.ap-sl button{padding:5px 3px;font-size:.85rem}.ap-sh .opt{padding:7px 10px;margin:4px 0;font-size:.93rem}.ap-sh .card{padding:9px 12px}
+html.oa-lec .oc-fig{max-height:calc(100vh - 275px - var(--oa-lec,0px))}html.oa-lec .ap-nl{display:none!important}html.oa-lec .ap-r .card{padding:7px 12px}html.oa-lec .ap-r>*+*{margin-top:5px}html.oa-lec .ap-r .card p{line-height:1.36}`; document.head.append(css); }
+const V = { b: 'cells', lv: 2, p: { signs: 'alz', meds: 'time', care: 'talk', fam: 'carer' }, sh: 0, ts: 'shift', sk: 0, pick: [] };
+const TK = tb => Object.keys(TP).filter(k => TP[k].tab === tb), NAME = { A: B(`Alzheimer|Alzheimer's`), P: B(`Parkinson|Parkinson's`) }, ST = [B(`inizio|early`), B(`metà|middle`), B(`avanzata|advanced`)];
+const TS = { shift: B(`Un turno con Bruno|A shift with Bruno`), say: B(`La frase giusta|The right words`), need: B(`Il bisogno nascosto|The hidden need`), which: B(`Quale malattia?|Which condition?`), drug: B(`Farmaco sì o no|Medicine yes or no`), adm: B(`Il ricovero in ordine|Admission in order`), frz: B(`Sbloccare il passo|Unfreezing a step`) };
+/* comandi conosciuti: li usa anche la prova della lezione completa */
+APP.valid = (k, v) => ({ b: () => !!BR_[v], lv: () => +v >= 0 && +v < 5, p: () => !!TP[v], sh: () => +v >= 0 && +v < 6, ts: () => !!TS[v] }[k] || (() => false))();
+APP.action = (k, v) => { if (!APP.valid(k, v)) return console.error('comando', k, v);
+  if (k === 'p') { const q = TP[v]; if (tab !== q.tab) console.error('scheda sbagliata per ' + v); V.p[q.tab] = v; V.sh = 0; } else if (k === 'sh') V.sh = Math.min(+v, TP[V.p[tab]] ? TP[V.p[tab]].v.length - 1 : 0); else V[k] = k === 'lv' ? +v : v; };
+const set = (attr, key) => Care.each(`[data-${attr}]`, b => b.onclick = () => { APP.action(key, b.dataset[attr]); render(); });
+const box = (c, h, p) => `<div class="card ${c}"><h3>${h}</h3><p>${p}</p></div>`, srcs = L => `<p class="small muted" style="margin:8px 2px 0">${X('Fonti', 'Sources')}: ${L.map(k => `<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][2]}</a>`).join(' · ')}</p>`;
+const who = (w, g) => `<div class="ap-w"><i>${X('Per', 'For')}</i>${['A', 'P'].map(k => `<span class="${w.includes(k) ? 'on' : ''}">${t(NAME[k])}</span>`).join('')}${g ? `<i>${X('· serve in fase', '· needed at')}</i>${ST.map((n, i) => `<span class="${g.includes(i + 1) ? 'on' : ''}">${t(n)}</span>`).join('')}` : ''}</div>`;
+
+/* ================= il cervello ================= */
+APP.views.brain = {
+  html() { const x = BR_[V.b]; return `<div class="wrap"><div class="cx-tabs">${Object.entries(BR_).map(([k, q]) => `<button data-b="${k}" class="${k === V.b ? 'on' : ''}">${t(q.n)}</button>`).join('')}</div>
+    <div class="ap-2"><div>${x.f(V.lv)}<label class="cx-r" style="margin:8px 0 0"><span><b>${X('Fai avanzare la malattia', 'Move the disease forward')}</b><span>${t(x.lv[V.lv])}</span></span><input type="range" id="apL" min="0" max="4" step="1" value="${V.lv}" aria-label="${X('Momento della malattia', 'Moment of the disease')}"></label><div class="ap-sl">${x.lv.map((n, i) => `<button data-lv="${i}" class="${i === V.lv ? 'on' : ''}">${t(n)}</button>`).join('')}</div></div>
+    <div class="ap-r">${who(x.who)}${box('ap-why', X('Che cosa vedi', 'What you see'), t(x.see[V.lv]))}${box('ap-do', X('Per chi assiste', 'For the carer'), t(x.care))}${srcs(x.src)}<div class="ap-nl row"><a href="../cns/" style="align-self:center">${t(LINKN.cns)} →</a>${lessonBtn(0)}</div><p class="small muted ap-nl">${X('Disegni semplificati: nella realtà i confini sono sfumati e ogni persona ha il suo percorso.', 'Simplified drawings: in reality borders are blurred and everyone has their own path.')}</p></div></div></div>`; },
+  bind() { set('b', 'b'); set('lv', 'lv'); $('apL').oninput = e => { const v = +e.target.value; if (v !== V.lv) { V.lv = v; render(); const r = $('apL'); r && r.focus(); } }; const seen = store.get('brain', []), k = V.b + V.lv; if (!seen.includes(k)) { seen.push(k); store.set('brain', seen); } Care.best('brain', Math.round(Object.keys(BR_).filter(b => seen.includes(b + 4)).length / 4 * 100)); }
+};
+
+/* ================= argomenti a passi ================= */
+const LES = { signs: 1, meds: 2, care: 3, fam: 5 };
+const topics = tb => ({
+  html() { const L = TK(tb), k = V.p[tb], i = L.indexOf(k), q = TP[k], s = q.v[V.sh = Math.min(V.sh, q.v.length - 1)];
+    return `<div class="wrap"><div class="ap-ph${L.length > 8 ? ' many' : ''}" role="tablist" aria-label="${t(APP.tabs[tb])}">${L.map((x, j) => `<button data-p="${x}" role="tab" aria-selected="${j === i}" class="${j === i ? 'on' : store.get('seen', []).includes(x) ? 'was' : ''}"><b>${TP[x].ic}</b>${j + 1}. ${t(TP[x].n)}</button>`).join('')}</div>
+      <div class="ap-2"><div><div class="cx-tabs" style="margin-bottom:8px">${q.v.map((v, j) => `<button data-sh="${j}" class="${j === V.sh ? 'on' : ''}">${t(v.n)}</button>`).join('')}</div>${s.fig()}
+        <div class="row ap-nl" style="margin-top:10px;justify-content:space-between"><button id="apB" ${i + V.sh ? '' : 'disabled'}>← ${X('Indietro', 'Back')}</button><span class="muted small">${i + 1}/${L.length} · ${t(q.n)}</span><button class="pri" id="apF" ${i === L.length - 1 && V.sh === q.v.length - 1 ? 'disabled' : ''}>${X('Avanti', 'Next')} →</button></div></div>
+      <div class="ap-r">${who(q.who, q.g)}${box('ap-do', X('Che cosa fai', 'What you do'), t(s.d))}${box('ap-why', X('Perché', 'Why'), t(s.w))}${s.s ? box('ap-stop', X('Attenzione', 'Watch out'), t(s.s)) : ''}${srcs(q.src)}<div class="ap-nl row">${q.link ? `<a href="../${q.link}/" style="align-self:center">${t(LINKN[q.link])} →</a>` : ''}${lessonBtn(k === 'bpsd' || k === 'psy' || k === 'out' ? 4 : k === 'hosp' ? 5 : LES[tb])}</div></div></div></div>`; },
+  bind() { const L = TK(tb); set('p', 'p'); set('sh', 'sh'); const seen = store.get('seen', []), k = V.p[tb]; if (!seen.includes(k)) { seen.push(k); store.set('seen', seen); } Care.best('see-' + tb, Math.round(L.filter(x => seen.includes(x)).length / L.length * 100));
+    const mv = d => { const i = L.indexOf(V.p[tb]); V.sh += d; if (V.sh < 0) { V.p[tb] = L[i - 1]; V.sh = TP[L[i - 1]].v.length - 1; } else if (V.sh >= TP[L[i]].v.length) { V.p[tb] = L[i + 1]; V.sh = 0; } render(); }; $('apB').onclick = () => mv(-1); $('apF').onclick = () => mv(1); }
+});
+for (const k of ['signs', 'meds', 'care', 'fam']) APP.views[k] = topics(k);
+
+/* ================= esercizi ================= */
+const D = { };
+D.say = Care.drill('say', { n: 10, d: B(`Una situazione, tre risposte. Scegli quella che aiuta.|One situation, three replies. Choose the one that helps.`), gen: i => { const [q, o, f] = SAY[i % 10]; return { q: B(q), o: o.map(B), f: B(f) }; } });
+D.need = Care.drill('need', { n: 8, d: B(`Leggi il comportamento e trova il bisogno.|Read the behaviour and find the need.`), gen: i => { const [q, o, f, g] = NEED[i % 8]; return { q: B(q), fig: done => done ? `<div style="max-width:520px;margin-bottom:10px">${g()}</div>` : '', o: o.map(B), f: B(f) }; } });
+D.which = Care.drill('which', { n: 10, d: B(`Un indizio, tre possibilità. È un gioco per imparare a osservare: la diagnosi la fa il medico.|One clue, three options. It is a game to learn to observe: the doctor makes the diagnosis.`), gen: i => ({ q: B(WHICH[i % 10][0]), o: WX[i % 10].map(k => WN[k]), f: B(WHICH[i % 10][2]) }) });
+D.drug = Care.drill('drug', { n: 10, d: B(`Bruno ha il Parkinson. Un farmaco compare in terapia: va bene o ti fermi e chiami il medico?|Bruno has Parkinson's. A medicine appears in his chart: is it fine, or do you stop and call the doctor?`), gen: i => { const [n, ok, f] = DRUG[i % 10], a = B(`Va bene, se prescritto|Fine, if prescribed`), b = B(`Mi fermo e chiamo il medico|I stop and call the doctor`); return { q: B(n), o: ok ? [a, b] : [b, a], f: B(f) }; } });
+const ord = L => L.map(([a, , w]) => [...B(a), ...B(w)]);
+const O = { adm: Care.order('adm', { steps: ord(O_ADM), d: B(`Bruno arriva in reparto alle 13. Metti in ordine i primi gesti.|Bruno arrives on the ward at 1 pm. Put the first actions in order.`) }), frz: Care.order('frz', { steps: ord(O_FRZ), d: B(`Bruno ha i piedi incollati davanti alla porta. Che cosa fate, in ordine?|Bruno's feet are glued at the door. What do you do, in order?`) }) };
+/* il turno: la curva segue le scelte */
+const doses = () => V.pick.flatMap((c, i) => { const [, d, k] = SHIFT[i].o[c]; return d > 24 ? [] : i === 1 && c === 2 ? [{ h: 14, k: 1 }] : [{ h: SHIFT[i].h + d, k }]; });
+function shiftHtml() { const n = V.pick.length, d = doses(), fig = N.curve(d, { due: SHIFT.map(s => s.h), t: n < 5 ? `Scelte fatte: ${n} su 5|Choices made: ${n} of 5` : `La giornata di Bruno|Bruno's day` }), end = n === 5, ok = V.pick.filter((c, i) => SHIFT[i].o[c][3]).length;
+  return `<p class="muted">${X('Cinque dosi: 7, 10:30, 14, 17:30, 21. Scegli che cosa fai e guarda la giornata di Bruno cambiare. Verde: si muove bene. Rosso: bloccato. Viola: movimenti in più.', 'Five doses: 7, 10:30, 14, 17:30, 21. Choose what you do and watch Bruno\'s day change. Green: moves well. Red: locked. Purple: extra movements.')}</p><div class="ap-2"><div>${fig}</div><div class="ap-r ap-sh">${end ? `<div class="card"><h3>${X('Fine del turno', 'End of shift')}</h3><div class="cx-big">${ok}/5</div><p>${X('Scelte sicure. Ore «on» dalle 8 alle 22:', 'Safe choices. "On" hours from 8 to 22:')} <b>${N.share(d)} %</b></p><button class="pri" id="apA" style="margin-top:8px">${X('Ricomincia', 'Start again')}</button></div>` : `<div class="card"><h3>${t(SHIFT[n].e)}</h3>${V.ix.map(j => `<button class="opt" data-c="${j}">${t(B(SHIFT[n].o[j][0]))}</button>`).join('')}</div>`}
+    ${V.pick.map((c, i) => [i, SHIFT[i].o[c]]).reverse().slice(0, end ? 5 : 2).map(([i, o]) => `<div class="card" style="border-left:5px solid var(--${o[3] ? 'ok' : 'acc'})"><b>${[7, '10:30', 14, '17:30', 21][i]} ${o[3] ? '✓' : '✗'}</b> <span class="small">${t(B(o[4]))}</span></div>`).join('')}</div></div>`; }
+const mixOpt = () => { V.ix = Care.shuffle([0, 1, 2]); }; mixOpt();
+function choose(c) { V.pick.push(c); mixOpt(); if (V.pick.length === 5) Care.best('shift', V.pick.filter((x, i) => SHIFT[i].o[x][3]).length * 20); }
+APP.views.train = {
+  html() { const k = V.ts; return `<div class="wrap">${Care.subtabs(k, Object.entries(TS))}${k === 'shift' ? shiftHtml() : O[k] ? O[k].html() : `<div style="max-width:860px">${D[k].html()}</div>`}</div>`; },
+  bind() { Care.each('[data-sub]', b => b.onclick = () => { APP.action('ts', b.dataset.sub); render(); }); const k = V.ts; if (k === 'shift') { Care.each('[data-c]', b => b.onclick = () => { choose(+b.dataset.c); render(); }); const a = $('apA'); if (a) a.onclick = () => { V.pick = []; mixOpt(); render(); }; } else (O[k] || D[k]).bind(); }
+};
+APP.leave = () => { V.sh = 0; };
+startApp();
