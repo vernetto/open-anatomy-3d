@@ -22,6 +22,7 @@ window.OAG_NAMES = {
   'anaphylaxis': ['Anafilassi e crisi convulsiva', 'Anaphylaxis and seizures'],
   'central-line': ['PICC, port e catetere centrale', 'PICC, port and central line'],
   'chest-drain': ['Drenaggio toracico', 'Chest drain'],
+  'machines': ['Le macchine dell\'ospedale', 'Hospital machines'],
   'radiation': ['Radioterapia e radioprotezione', 'Radiotherapy and radiation protection'],
   'stoma': ['Stomie: la cura pratica', 'Stoma care in practice'],
   'palliative': ['Cure palliative', 'Palliative care'],
