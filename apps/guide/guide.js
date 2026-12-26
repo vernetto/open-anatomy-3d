@@ -102,6 +102,16 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   if (D.up) { R.classList.add('up'); R.style.setProperty('--up', D.up + 'px'); }
 
   let open = false, view = 'pill', si = clampS(P.si), quiz = null, running = null;
+  /* La striscia dei pulsanti: in basso resta sempre uno spazio libero, così percorso e voce non coprono il contenuto della pagina.
+     main = riquadro #main che scorre; fixed = pannello fisso #panel; grid = colonne del cuore e del polmone; foot = il piè di pagina è alto quanto la striscia; bar = la pagina scorre tutta, sotto c'è una barra piena. */
+  const vis = innerWidth > 900, M = document.getElementById('main'), PN = document.getElementById('panel'), cs = e => getComputedStyle(e);
+  const mode = !vis || D.strip === false ? '' : M && /auto|scroll/.test(cs(M).overflowY) ? 'main' : PN && D.side === 'left' && cs(PN).position === 'fixed' ? 'fixed' : PN && cs(document.body).display === 'grid' ? 'grid' : cs(document.body).overflowY === 'hidden' ? (cs(document.body).display === 'flex' && document.querySelector('body>footer') ? 'foot' : '') : 'bar';
+  if (mode) { const st = document.createElement('style'); st.textContent = { main: '#main{margin-bottom:var(--oa-strip);padding-bottom:28px!important;border-bottom:1px solid #8883}', fixed: '#panel:not(.min){bottom:var(--oa-strip)}', grid: '#panel{margin-bottom:var(--oa-strip)}', foot: 'body>footer{min-height:var(--oa-strip);box-sizing:border-box}', bar: 'body{padding-bottom:var(--oa-strip)!important}html{scroll-padding-bottom:var(--oa-strip)}#oa-strip{position:fixed;left:0;right:0;bottom:0;height:var(--oa-strip);z-index:3;border-top:1px solid #8886}' }[mode]; st.textContent = '@media screen{' + st.textContent + '}@media print{#oa-strip{display:none}}'; document.head.append(st);
+    if (mode === 'bar') { const e = document.createElement('div'); e.id = 'oa-strip'; const c = [document.body, document.documentElement].map(x => cs(x).backgroundColor).find(c => !/, 0\)$|transparent/.test(c)); e.style.background = c || '#fff'; document.body.append(e); } }
+  const stripFit = () => { const ps = R.querySelector('.pills'); if (!mode || !ps) return; const r = ps.getBoundingClientRect(); if (r.height) document.documentElement.style.setProperty('--oa-strip', Math.ceil(innerHeight - r.top + 9) + 'px');
+    /* pannello che si trascina (Corpo, Scheletro): l'altezza la decide il modulo, qui la si ferma sopra i pulsanti */
+    if (mode === 'fixed' && PN.classList.contains('free')) { const b = PN.getBoundingClientRect(); if (b.left < r.right && b.right > r.left) PN.style.setProperty('max-height', Math.max(70, innerHeight - b.top - (innerHeight - r.top + 9)) + 'px', 'important'); else PN.style.removeProperty('max-height'); } };
+  if (mode) { document.documentElement.style.setProperty('--oa-strip', '64px'); addEventListener('resize', stripFit); if (mode === 'fixed') { new ResizeObserver(stripFit).observe(PN); addEventListener('pointerup', () => setTimeout(stripFit, 30)); } }
   function clampS(i) { return Math.max(0, Math.min(stages.length - 1, i || 0)); }
   const ICON = { read: '📖', les: '🎧', act: '👆', q: '✏️', case: '🩺' };
   function label(p) {
@@ -148,7 +158,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
     if (view === 'hello') R.innerHTML = helloHtml();
     else if (open) R.innerHTML = `<section class="panel" aria-label="${X('Percorso guidato', 'Guided path')}">${panelHtml()}</section>`;
     else R.innerHTML = `<div class="pills">${labs('pill lab')}${window.OAVoice ? `<button class="pill vo" data-a="voice" title="${X('Voce e velocità', 'Voice and speed')}" aria-label="${X('Voce e velocità', 'Voice and speed')}">🎙️</button>` : ''}<button class="pill" data-a="open" title="${stages.length ? X('Percorso guidato', 'Guided path') : X('Moduli collegati', 'Related modules')}">🧭 ${!stages.length ? (D.small ? '' : X('Moduli collegati', 'Related modules')) : running ? X('In corso', 'In progress') : pct() >= 100 ? X('Percorso ✓', 'Path ✓') : X('Percorso', 'Path') + ' · ' + pct() + '%'}</button></div>`;
-    capFit(); const v = view + open + si + (quiz ? quiz.l.length : ''); R.dataset.v = v;
+    stripFit(); capFit(); const v = view + open + si + (quiz ? quiz.l.length : ''); R.dataset.v = v;
     if (v === was && R.querySelector('.bd')) R.querySelector('.bd').scrollTop = top;
     drawHome();
   }
