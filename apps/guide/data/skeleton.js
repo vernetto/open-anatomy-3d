@@ -1,6 +1,6 @@
 /* le lezioni durano circa un'ora: qui sono divise in blocchi «lezione:primo-ultimo capitolo» */
 window.OAG_DATA = {
-  app: 'skeleton', adapter: 'skeleton', hello: true, side: 'left', min: 240, t: ['Scheletro 3D', 'Human Skeleton 3D'],
+  app: 'skeleton', adapter: 'skeleton', hello: true, side: 'left', lift: 1, min: 240, t: ['Scheletro 3D', 'Human Skeleton 3D'],
   goals: [['nominare le ossa principali e i loro punti di riferimento', 'name the main bones and their landmarks'], ['trovare sul paziente i reperi per iniezioni e posizionamento', 'find landmarks on the patient for injections and positioning'], ['riconoscere i segnali d\'allarme in un trauma', 'recognise the warning signs after trauma']],
   before: ['anatomy'], next: [['bones', ['un osso alla volta, con la voce e il gioco', 'one bone at a time, with a voice and a game']], ['vertebrae', ['mettiti alla prova con le vertebre', 'test yourself on the vertebrae']], ['skull', ['rimonta le ossa del cranio', 'rebuild the bones of the skull']], ['knee', ['approfondire il ginocchio', 'go deeper into the knee']], ['body', ['gli organi dentro lo scheletro', 'the organs inside the skeleton']]],
   play: { cranio: 'parlami del cranio', colonna: 'parlami della colonna', spalla: 'parlami della spalla', bacino: 'parlami del bacino', ginocchio: 'parlami del ginocchio', piede: 'parlami del piede' },

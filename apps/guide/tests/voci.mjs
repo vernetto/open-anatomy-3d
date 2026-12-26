@@ -37,7 +37,7 @@ async function one([app, lg]) {
     const speak = async () => { if (T[app]) await p.evaluate(T[app]); };
     if (T[app]) { await speak(); await p.waitForFunction(() => LOG.length, null, { timeout: 25000 }).catch(() => er.push('non parla')); const a = await last(); ck((a.v || '').includes(N[0]) && a.r === 1 && a.p === 1, 'automatica: ' + JSON.stringify(a)); }
     /* il pannello: stesso posto, stessa scelta */
-    const open = () => p.evaluate(() => OAGuide.root.querySelector('[data-a=voice]').click()); await open(); const Q = s => p.locator('#oa-voice ' + s);
+    const open = () => p.evaluate(() => OAVoice.open()); await open(); const Q = s => p.locator('#oa-voice ' + s);
     ck(await Q('[data-n]').count() === 9, 'voci elencate ' + await Q('[data-n]').count()); if (SHOT) await p.screenshot({ path: `${SHOT}/voce-${app.replace('/', '_')}-${lg}.png` });
     await Q(`[data-n*="${N[1]}"]`).click(); await W(250); let x = await last(); ck((x.v || '').includes(N[1]), 'dopo la scelta: ' + JSON.stringify(x));
     await Q('[data-r="1.5"]').click(); await W(250); x = await last(); ck(x.r === 1.5 && x.v.includes(N[1]), 'velocità: ' + JSON.stringify(x));

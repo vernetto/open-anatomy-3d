@@ -70,11 +70,8 @@ button:hover,a.b:hover{border-color:#ffd166}button:focus-visible,a:focus-visible
 h2,h3,h4,p,ol,ul{margin:0}h2{font-size:1.35rem;line-height:1.25}h3{font-size:1.08rem;line-height:1.3}
 .m{color:#b3c0c8}.s{font-size:.86rem}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .bar{height:6px;border-radius:6px;background:#2b3943;overflow:hidden}.bar i{display:block;height:100%;background:#6fd39a}
-.pills{position:fixed;z-index:2147483000;bottom:14px;right:14px;display:flex;gap:8px}.left .pills{flex-direction:row-reverse;flex-wrap:wrap-reverse;justify-content:flex-end;max-width:290px}.left .pill.lab{order:1}.col .pills{flex-direction:column-reverse;align-items:flex-start}.pill.vo{padding:10px 13px;background:#22303a;color:#eef1ee;border:1px solid #6b7f8c}
-.pill.lab{background:#22303a;color:#ffd166;border:1px solid #ffd166;text-decoration:none}.pill{border-radius:999px;padding:10px 16px;background:#ffd166;color:#1a1608;border:0;font-weight:700;box-shadow:0 4px 18px #0008}
-.left .pills,.left .panel{right:auto;left:14px}
-.up .pills,.up .panel{bottom:var(--up,84px)}
-.panel{position:fixed;z-index:2147483000;bottom:calc(14px + var(--oa-cap,0px));right:14px;width:min(var(--w,380px),calc(100vw - 28px));max-height:min(70vh,640px);display:flex;flex-direction:column;background:#141d24;border:1px solid #3a4b57;border-radius:16px;box-shadow:0 12px 40px #000a}
+.pills{display:inline-flex;gap:6px;vertical-align:middle}.pill{font:600 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:999px;padding:6px 12px;background:#ffd166;color:#1a1608;border:1px solid #ffd166;white-space:nowrap}.pill:hover{background:#ffdd8c}.k0 .lab .n,.k1 .lab .n,.k2 .lab .n,.k1 .d,.k1 .v,.k2 .n,.k2 .d{display:none}.pill.lab,.pill.vo{background:#22303a;color:#ffd166;border-color:#ffd166}
+.panel{position:fixed;z-index:2147483000;top:var(--pt,64px);right:var(--pr,14px);left:var(--pl,auto);width:min(var(--w,380px),calc(100vw - 28px));max-height:min(72vh,660px,calc(100vh - var(--pt,64px) - 14px - var(--oa-cap,0px)));display:flex;flex-direction:column;background:#141d24;border:1px solid #3a4b57;border-radius:16px;box-shadow:0 12px 40px #000a}
 .hd{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #2b3943}.hd .g{flex:1;min-width:0}.hd button{padding:4px 10px}
 .bd{overflow:auto;padding:14px;display:grid;gap:12px}
 .st{display:grid;gap:7px}.st button{width:100%;display:flex;gap:10px;align-items:flex-start}.st .ic{flex:none;width:1.5em;text-align:center}
@@ -93,25 +90,33 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   const [host, R] = mk(); host.id = 'oa-guide';
   ['keydown', 'keyup', 'keypress'].forEach(e => host.addEventListener(e, ev => { if (e === 'keydown' && ev.key === 'Escape') { if (view === 'hello') { P.seen = 1; save(); view = 'pill'; } else open = false; draw(); } ev.stopPropagation(); }));
   if (D.width) R.style.setProperty('--w', D.width + 'px');
-  if (D.side === 'left') R.classList.add('left');
-  if (D.col) R.classList.add('col');
-  /* la barra con il testo letto (#cap) lascia libero il posto dei pulsanti; i pannelli aperti salgono sopra la barra */
-  const cap = document.getElementById('cap'), side = D.side === 'left' ? 'paddingLeft' : 'paddingRight'; let capPad = null;
-  const capFit = () => { if (!cap || D.up) return; const on = getComputedStyle(cap).display !== 'none', ps = R.querySelector('.pills'); if (capPad === null) capPad = parseFloat(getComputedStyle(cap)[side]) || 0; const r = ps && ps.getBoundingClientRect(), c = cap.getBoundingClientRect(), w = r ? r.width : 0, hit = r && r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top, v = on && hit ? Math.ceil(w + 28) + 'px' : capPad + 'px'; if (cap.style[side] !== v) cap.style[side] = v; document.documentElement.style.setProperty('--oa-cap', on && c.bottom > innerHeight - 20 ? cap.offsetHeight + 'px' : '0px'); };
-  if (cap && !D.up) { new MutationObserver(capFit).observe(cap, { attributes: true, attributeFilter: ['class', 'hidden'] }); new ResizeObserver(capFit).observe(cap); addEventListener('resize', capFit); }
-  if (D.up) { R.classList.add('up'); R.style.setProperty('--up', D.up + 'px'); }
+  /* Il pulsante del percorso sta in alto, subito prima del controllo della lingua: in basso non c'è niente che copra la pagina o le tolga spazio.
+     La voce non ha un pulsante qui: ogni modulo ha già il suo (data-oa-voice). Con D.voice lo aggiunge il percorso. */
+  const [top, T] = mk(); top.id = 'oa-path'; const topCss = 'display:inline-flex;align-items:center;flex:none;pointer-events:auto'; top.style.cssText = topCss;
+  top.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
+  const langAt = () => {
+    let e = D.anchor && document.querySelector(D.anchor) || document.querySelector('#bLang,#btnLang,#lang') || [...document.querySelectorAll('button')].find(b => /^(IT|EN)$/.test(b.textContent.trim()));
+    if (e) { const g = e.closest('.seg,.lg,.lang'); if (D.lift && g) { g.before(e); return e; } return g && /^(IT|EN|\s)+$/.test(g.textContent) ? g : e; }
+    e = [...document.querySelectorAll('body>a')].find(a => getComputedStyle(a).position === 'fixed' && /English|Italiano/.test(a.textContent));   // lezioni animate: la lingua era in basso a destra
+    if (!e) return null; const w = document.createElement('div'); w.id = 'oa-top'; w.style.cssText = 'position:absolute;top:14px;right:16px;display:flex;gap:8px;align-items:center;z-index:6'; e.style.position = 'static'; w.append(e); document.body.append(w); return e;
+  };
+  let at = null;
+  const place = () => { if (!at || !at.isConnected) at = langAt(); if (at) { if (top.nextSibling !== at) { top.style.cssText = topCss; at.before(top); if (at.getBoundingClientRect().left - top.getBoundingClientRect().right > 40) { top.style.marginLeft = 'auto'; at.style.marginLeft = '8px'; } return true; } } else if (!top.isConnected) { top.style.cssText = topCss + ';position:absolute;top:12px;right:14px;z-index:6'; document.body.append(top); return true; } return false; };
+  /* se la testata andrebbe a capo o uscirebbe dal bordo: prima si stringono le schede, poi sparisce la percentuale, per ultimo il nome */
+  const sty = document.createElement('style'); sty.textContent = '.oa-t1{gap:6px!important}.oa-t1 #tabs{gap:3px}.oa-t1 #tabs button{padding:5px 8px;font-size:.84rem}.oa-t1>input,.oa-t1 #cmd input{min-width:0;width:150px;flex:0 1 150px}.oa-t2{gap:5px!important;padding-left:8px!important;padding-right:8px!important}.oa-t2 #tabs{gap:2px}.oa-t2 #tabs button{padding:5px 6px;font-size:.78rem}.oa-t2>button{padding:6px 8px;font-size:.84rem}.oa-t2 h1{font-size:1rem}.oa-t1 .sub,.oa-t1 h1~small{display:none}.oa-t3 h1{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oa-t2>input,.oa-t2 #cmd input{width:110px;flex:0 1 110px}'; document.head.append(sty);
+  const fit = () => { const H = top.closest('header,#top') || top.parentElement; if (!H || !T.firstChild) return; const over = () => Math.max(H.scrollWidth - H.clientWidth, Math.round(Math.max(top.getBoundingClientRect().right, at ? at.getBoundingClientRect().right : 0) - innerWidth)), set = (h, c) => { H.classList.remove('oa-t1', 'oa-t2', 'oa-t3'); if (h) H.classList.add(...h.split(' ')); T.firstChild.className = 'pills ' + c; };
+    set('', ''); top.style.display = 'none'; const z = H.offsetHeight, w = Math.max(1, over()); top.style.display = 'inline-flex';
+    const tryAll = [['', ''], ['oa-t1', ''], ['oa-t1', 'k0'], ['oa-t1 oa-t2', ''], ['oa-t1 oa-t2', 'k0'], ['oa-t1 oa-t2', 'k1'], ['oa-t1 oa-t2 oa-t3', ''], ['oa-t1 oa-t2 oa-t3', 'k1'], ['oa-t1 oa-t2', 'k2']]; let best = null;
+    for (const [h, c] of tryAll) { set(h, c); const y = H.offsetHeight; if (y > z + 3 || over() > w || (c === 'k2' && best)) continue; if (!best || y < best[2] - 20) best = [h, c, y]; if (y < 66) break; }   // una riga sola, se si può
+    const b = best || tryAll[8]; set(b[0], b[1]); };
+  const under = () => { const r = top.getBoundingClientRect(), on = top.isConnected && r.width && r.bottom > 0 && r.bottom < innerHeight / 2, y = on ? Math.round(r.bottom + 8) : 14, left = on && r.left + r.width / 2 < innerWidth / 2; R.style.setProperty('--pt', y + 'px'); R.style.setProperty('--pl', left ? Math.max(14, Math.round(r.left)) + 'px' : 'auto'); R.style.setProperty('--pr', left ? 'auto' : Math.max(14, Math.round(innerWidth - r.right)) + 'px'); };
+  /* i pannelli aperti si fermano sopra la barra con il testo letto (#cap) */
+  const cap = document.getElementById('cap');
+  const capFit = () => { if (!cap) return; const c = cap.getBoundingClientRect(); document.documentElement.style.setProperty('--oa-cap', c.height && c.bottom > innerHeight - 20 ? Math.ceil(c.height) + 'px' : '0px'); };
+  if (cap) { new MutationObserver(capFit).observe(cap, { attributes: true, attributeFilter: ['class', 'hidden'] }); new ResizeObserver(capFit).observe(cap); }
+  addEventListener('resize', () => { capFit(); fit(); under(); });
 
   let open = false, view = 'pill', si = clampS(P.si), quiz = null, running = null;
-  /* La striscia dei pulsanti: in basso resta sempre uno spazio libero, così percorso e voce non coprono il contenuto della pagina.
-     main = riquadro #main che scorre; fixed = pannello fisso #panel; grid = colonne del cuore e del polmone; foot = il piè di pagina è alto quanto la striscia; bar = la pagina scorre tutta, sotto c'è una barra piena. */
-  const vis = innerWidth > 900, M = document.getElementById('main'), PN = document.getElementById('panel'), cs = e => getComputedStyle(e);
-  const mode = !vis || D.strip === false ? '' : M && /auto|scroll/.test(cs(M).overflowY) ? 'main' : PN && D.side === 'left' && cs(PN).position === 'fixed' ? 'fixed' : PN && cs(document.body).display === 'grid' ? 'grid' : cs(document.body).overflowY === 'hidden' ? (cs(document.body).display === 'flex' && document.querySelector('body>footer') ? 'foot' : '') : 'bar';
-  if (mode) { const st = document.createElement('style'); st.textContent = { main: '#main{margin-bottom:var(--oa-strip);padding-bottom:28px!important;border-bottom:1px solid #8883}', fixed: '#panel:not(.min){bottom:var(--oa-strip)}', grid: '#panel{margin-bottom:var(--oa-strip)}', foot: 'body>footer{min-height:var(--oa-strip);box-sizing:border-box}', bar: 'body{padding-bottom:var(--oa-strip)!important}html{scroll-padding-bottom:var(--oa-strip)}#oa-strip{position:fixed;left:0;right:0;bottom:0;height:var(--oa-strip);z-index:3;border-top:1px solid #8886}' }[mode]; st.textContent = '@media screen{' + st.textContent + '}@media print{#oa-strip{display:none}}'; document.head.append(st);
-    if (mode === 'bar') { const e = document.createElement('div'); e.id = 'oa-strip'; const c = [document.body, document.documentElement].map(x => cs(x).backgroundColor).find(c => !/, 0\)$|transparent/.test(c)); e.style.background = c || '#fff'; document.body.append(e); } }
-  const stripFit = () => { const ps = R.querySelector('.pills'); if (!mode || !ps) return; const r = ps.getBoundingClientRect(); if (r.height) document.documentElement.style.setProperty('--oa-strip', Math.ceil(innerHeight - r.top + 9) + 'px');
-    /* pannello che si trascina (Corpo, Scheletro): l'altezza la decide il modulo, qui la si ferma sopra i pulsanti */
-    if (mode === 'fixed' && PN.classList.contains('free')) { const b = PN.getBoundingClientRect(); if (b.left < r.right && b.right > r.left) PN.style.setProperty('max-height', Math.max(70, innerHeight - b.top - (innerHeight - r.top + 9)) + 'px', 'important'); else PN.style.removeProperty('max-height'); } };
-  if (mode) { document.documentElement.style.setProperty('--oa-strip', '64px'); addEventListener('resize', stripFit); if (mode === 'fixed') { new ResizeObserver(stripFit).observe(PN); addEventListener('pointerup', () => setTimeout(stripFit, 30)); } }
   function clampS(i) { return Math.max(0, Math.min(stages.length - 1, i || 0)); }
   const ICON = { read: '📖', les: '🎧', act: '👆', q: '✏️', case: '🩺' };
   function label(p) {
@@ -123,12 +128,12 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   }
   const goals = () => `<ul class="gl">${(D.goals || []).map(g => `<li>${rich(t(g))}</li>`).join('')}</ul>`;
   const others = () => (D.next || []).filter(n => NAMES[n[0]]).map(n => `<a class="b" href="${url(n[0])}"><b>${esc(t(NAMES[n[0]]))} →</b><br><span class="s m">${rich(t(n[1]))}</span></a>`).join('');
-  const labs = c => (D.labs || []).map(l => `<a class="${c}" href="${labUrl(l[0])}">🧪 ${esc(t(l[1]))}</a>`).join('');
+  const labs = c => (D.labs || []).map(l => `<a class="${c}" href="${labUrl(l[0])}" title="${esc(t(l[1]))}">🧪<span class="n"> ${esc(t(l[1]))}</span></a>`).join('');
   const before = () => (D.before || []).length ? `<p class="s m">${X('Meglio dopo: ', 'Best after: ')}${D.before.map(b => `<a style="color:#ffd166" href="${url(b)}">${esc(t(NAMES[b]))}</a>`).join(', ')}</p>` : '';
 
   /* pannello */
   function panelHtml() {
-    const hd = (title, back) => `<div class="hd">${back ? `<button data-a="${back}" aria-label="${X('Indietro', 'Back')}">←</button>` : '<span>🧭</span>'}<div class="g"><b>${title}</b></div>${window.OAVoice ? `<button data-a="voice" title="${X('Voce e velocità', 'Voice and speed')}" aria-label="${X('Voce e velocità', 'Voice and speed')}">🎙️</button>` : ''}<button data-a="min" aria-label="${X('Riduci', 'Minimise')}">–</button></div>`;
+    const hd = (title, back) => `<div class="hd">${back ? `<button data-a="${back}" aria-label="${X('Indietro', 'Back')}">←</button>` : '<span>🧭</span>'}<div class="g"><b>${title}</b></div><button data-a="min" aria-label="${X('Riduci', 'Minimise')}">–</button></div>`;
     if (view === 'links') return hd(X('Moduli collegati', 'Related modules')) + `<div class="bd">${before()}${labs('b')}${others()}<a class="b" href="/?lang=${LG}">⌂ ${X('Tutti i moduli', 'All modules')}</a></div>`;
     if (view === 'read') { const s = stages[si]; return hd(esc(t(s.t)), 'stage') + `<div class="bd">${s.read.map(r => `<div><h3>${esc(t(r[0]))}</h3><p>${rich(t(r[1]))}</p></div>`).join('')}<button class="go" data-a="readok">${X('Ho letto, avanti →', 'Read it, next →')}</button></div>`; }
     if (view === 'quiz') return quizHtml(hd);
@@ -152,13 +157,18 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   function startQuiz(l, review) { l = l.filter(Boolean); quiz = { l: l.slice(), n: l.length, first: 0, missed: {}, review, si }; deal(); view = 'quiz'; }
 
   const helloHtml = () => `<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(t(D.t))}"><div class="box"><div><p class="s m">${X('Percorso guidato', 'Guided path')} · ${stages.length} ${X('tappe', 'stages')} · ${X('circa', 'about')} ${D.min} min</p><h2>${esc(t(D.t))}</h2></div><div><p class="m">${X('Alla fine saprai:', 'By the end you will be able to:')}</p>${goals()}</div>${before()}
-    <div class="row"><button class="go" data-a="start">▶ ${X('Segui il percorso', 'Follow the path')}</button><button data-a="free">${X('Esplora liberamente', 'Explore freely')}</button></div><p class="s m">${X('Puoi passare dall\'uno all\'altro quando vuoi, con il pulsante 🧭 in basso.', 'Switch whenever you like with the 🧭 button at the bottom.')}</p></div></div>`;
+    <div class="row"><button class="go" data-a="start">▶ ${X('Segui il percorso', 'Follow the path')}</button><button data-a="free">${X('Esplora liberamente', 'Explore freely')}</button></div><p class="s m">${X('Puoi passare dall\'uno all\'altro quando vuoi, con il pulsante 🧭 in alto.', 'Switch whenever you like with the 🧭 button at the top.')}</p></div></div>`;
+  function drawTop() {
+    const st = !stages.length ? '' : pct() >= 100 ? '✓' : pct() + '%', name = !stages.length ? X('Moduli collegati', 'Related modules') : running ? X('In corso', 'In progress') : X('Percorso', 'Path');
+    const h = `<div class="pills">${labs('pill lab')}${D.voice && window.OAVoice ? `<button class="pill vo" data-a="voice">🔊 ${X('Voce', 'Voice')}</button>` : ''}<button class="pill" data-a="open" aria-expanded="${open}" title="${stages.length ? X('Percorso guidato', 'Guided path') + ' · ' + pct() + '%' : name}">🧭<span class="n"> ${name}</span>${st && !running ? `<span class="d"> · </span><span class="v">${st}</span>` : ''}</button></div>`;
+    const moved = place(); if (T.dataset.h !== h) { T.innerHTML = h; T.dataset.h = h; fit(); } else if (moved) fit();
+  }
   function draw() {
     const fs = R.querySelector('.bd'), top = fs ? fs.scrollTop : 0, was = R.dataset.v;
     if (view === 'hello') R.innerHTML = helloHtml();
     else if (open) R.innerHTML = `<section class="panel" aria-label="${X('Percorso guidato', 'Guided path')}">${panelHtml()}</section>`;
-    else R.innerHTML = `<div class="pills">${labs('pill lab')}${window.OAVoice ? `<button class="pill vo" data-a="voice" title="${X('Voce e velocità', 'Voice and speed')}" aria-label="${X('Voce e velocità', 'Voice and speed')}">🎙️</button>` : ''}<button class="pill" data-a="open" title="${stages.length ? X('Percorso guidato', 'Guided path') : X('Moduli collegati', 'Related modules')}">🧭 ${!stages.length ? (D.small ? '' : X('Moduli collegati', 'Related modules')) : running ? X('In corso', 'In progress') : pct() >= 100 ? X('Percorso ✓', 'Path ✓') : X('Percorso', 'Path') + ' · ' + pct() + '%'}</button></div>`;
-    stripFit(); capFit(); const v = view + open + si + (quiz ? quiz.l.length : ''); R.dataset.v = v;
+    else R.innerHTML = '';
+    drawTop(); under(); capFit(); const v = view + open + si + (quiz ? quiz.l.length : ''); R.dataset.v = v;
     if (v === was && R.querySelector('.bd')) R.querySelector('.bd').scrollTop = top;
     drawHome();
   }
@@ -174,7 +184,8 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   function openStage(i) { si = clampS(i); P.si = si; save(); running = null; view = 'stage'; open = true; draw(); }
   function act(a) {
     if (a === 'voice') return OAVoice.open();
-    if (a === 'open') { open = true; if (!stages.length) view = 'links'; else if (view === 'pill') { const n = nextStage(); if (n < 0) view = 'end'; else return openStage(n); } }
+    if (a === 'open' && open) open = false;
+    else if (a === 'open') { open = true; if (!stages.length) view = 'links'; else if (view === 'pill') { const n = nextStage(); if (n < 0) view = 'end'; else return openStage(n); } }
     else if (a === 'min') open = false;
     else if (a === 'start') { P.seen = 1; const n = nextStage(); return openStage(n < 0 ? 0 : n); }
     else if (a === 'free') { P.seen = 1; view = 'pill'; open = false; save(); }
@@ -199,7 +210,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
     else if (b.dataset.s) openStage(+b.dataset.s); else if (b.dataset.p) { const p = stepsOf(si)[+b.dataset.p]; run(p); }
     const f = R.querySelector('.fb+.go,.go'); if (f && b.dataset.o) f.focus({ preventScroll: true });
   }
-  R.addEventListener('click', click);
+  R.addEventListener('click', click); T.addEventListener('click', click);
 
   /* ---------- pagina iniziale dei moduli a schede: il percorso in cima ---------- */
   let hh = null;
@@ -229,10 +240,10 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
     if (A.homeSlot) { const m = document.getElementById('main'); if (m) new MutationObserver(() => drawHome()).observe(m, { childList: true }); }
     // il modulo ha registrato la fine di una lezione o di un caso? allora si passa al passo dopo
     setInterval(() => {
-      const l = lng(); if (l !== LG) { LG = l; draw(); }
+      const l = lng(); if (l !== LG) { LG = l; draw(); } else if (place()) fit();
       if (running) { const p = running; if (p.fresh && isDone(p)) advance(); }
     }, 700);
   }
-  window.OAGuide = { root: R, state: P, stages, stepsOf, openStage, run, act, answer, questions, stageDone, home: () => hh && hh[1], get view() { return view; }, get quiz() { return quiz; }, get running() { return running; }, get open() { return open; }, get lang() { return LG; }, adapter: A, data: D };
+  window.OAGuide = { root: R, top: T, state: P, stages, stepsOf, openStage, run, act, answer, questions, stageDone, home: () => hh && hh[1], get view() { return view; }, get quiz() { return quiz; }, get running() { return running; }, get open() { return open; }, get lang() { return LG; }, adapter: A, data: D };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
