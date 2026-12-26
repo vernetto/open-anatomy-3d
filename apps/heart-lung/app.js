@@ -214,4 +214,3 @@ APP.views.act = {
   bind() { subBind('as'); if (V.as === 'what') return nwD.bind(); if (V.as === 'epa') return epO.bind(); if (V.as === 'o2') { setBind('fi', 'fi', 1); return o2Anim(); }
     Care.each('[data-do]', b => b.onclick = () => { doIt(b.dataset.do); render(); }); Care.each('[data-sc]', b => b.onclick = () => { V.sc = b.dataset.sc; V.R = null; render(); }); if ($('syR')) $('syR').onclick = () => { V.R = null; render(); }; if ($('syN')) $('syN').onclick = () => { nextSt(); render(); }; }
 };
-startApp();
