@@ -51,6 +51,8 @@ window.OAG_ADAPTERS = (() => {
       cmd: c => when(() => window.spallaAnca, () => spallaAnca.esegui(c)), quiz: () => QUIZ,
       caseTitle: id => CASES[cas(id)].t, caseDone: id => js('shoulderhip-cases', {})[id] != null,
       openCase: id => when(() => window.spallaAnca && spallaAnca.caso, () => spallaAnca.caso(id)) },
+    catheter: { lang: () => VCT.lang, title, cmd: c => when(() => window.cateterismo, () => cateterismo.esegui(c)), quiz: () => cateterismo.quiz,
+      actDone: id => cateterismo.provato(+id.split(':')[1]), caseTitle: id => cateterismo.titolo(id), caseDone: id => cateterismo.fatto(id), openCase: id => cateterismo.esegui('case ' + id) },
     patient: { lang: html, title, actDone: id => { const [, min, ids = ''] = id.split(':'), l = ids ? ids.split(',') : null; return js('pm-hist', []).some(x => x.sc >= +min && (l ? l.includes(x.id) : x.d === 'real')); },
       cmd: c => { const [, d, ids] = c.split('|'); window.pmTurn && pmTurn(d, ids ? ids.split(',') : []); } }
   };

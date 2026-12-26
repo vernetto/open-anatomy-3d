@@ -14,6 +14,7 @@ window.VCT = window.VCT || {};
   const EN = [
     // navigazione e home
     ['Inizio', 'Start'], ['1 · Preparazione', '1 · Preparation'], ['2 · Anatomia', '2 · Anatomy'], ['3 · Procedura', '3 · Procedure'], ['4 · Valutazione', '4 · Assessment'],
+    ['Cura, controlli e rimozione', 'Care, checks and removal'], ['Continua: cura, controlli e rimozione', 'Continue: care, checks and removal'],
     ['Casuale', 'Random'], ['Simulatore di cateterismo vescicale', 'Urinary catheterisation simulator'],
     ["Allenamento virtuale all'inserimento del catetere vescicale nell'uomo e nella donna. Le fasi sono: preparazione (materiale, scelta del catetere, preparazione della persona, igiene e asepsi), anatomia e orientamento, avanzamento virtuale con riconoscimento delle resistenze, valutazione finale.",
      'Virtual training in urinary catheter insertion in men and women. The stages are: preparation (equipment, choice of catheter, patient preparation, hygiene and asepsis), anatomy and orientation, virtual advancement with recognition of resistance, final assessment.'],

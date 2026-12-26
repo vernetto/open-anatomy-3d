@@ -47,6 +47,14 @@ per lo scenario e il punteggio della sola procedura è riportato su 100.
 Ci sono due modalità: **Allenamento**, con verifiche immediate, suggerimenti e grafico del profilo delle
 resistenze, ed **Esame**, senza aiuti.
 
+## Cura, controlli e rimozione
+La seconda parte del modulo segue il catetere dopo l'inserimento, in sette fasi: dopo l'inserimento, ogni giorno, i controlli, i problemi, a lungo e a casa, la rimozione, il dopo. 53 schede con figura e perché, 10 esercizi, 6 casi, 50 domande.
+- `js/care-data.js`: schede e fonti; `js/care-practice.js`: esercizi, casi e quiz (la risposta giusta è scritta per prima, la pagina mescola); `js/care-figs.js`: figure SVG con parametri; `js/care.js`: interfaccia.
+- Testi «italiano|inglese». Una figura è un comando: `bladder level=.8 eye=crust mark=eye`.
+- `window.cateterismo.esegui('ph out;fig balloon v=5')` muove la pagina: lo usano la lezione completa (`apps/guide/lecture/catheter.js`) e il percorso guidato (`apps/guide/data/catheter.js`). Altri comandi: `card out:pull`, `ex order`, `case c1`, `quiz day`, `tab src`, `home`.
+- Prova: `python3 build.py catheter`, server su `dist/`, poi `node apps/catheter/tests/care.mjs` (`LG=en`, `BASE=`, `SHOT=cartella`).
+- Restano al protocollo del servizio: soglie del residuo, tempi dei controlli, chi può togliere il catetere.
+
 ## Comandi (fase 1: mouse)
 * Trascinare sul disegno **verso l'alto** per spingere e **verso il basso** per ritrarre. Si possono usare anche
   la rotella e le frecce ↑ ↓ (o W/S).

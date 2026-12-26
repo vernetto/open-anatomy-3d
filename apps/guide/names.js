@@ -35,5 +35,5 @@ window.OAG_NAMES = {
   'child': ['Il bambino e il neonato', 'Children and newborns'],
   'triage': ['Triage: chi passa prima', 'Triage: who goes first'],
   glucose: ['Glicemia, insulina e ipoglicemia', 'Glucose, insulin and hypoglycaemia'],
-  catheter: ['Simulatore di cateterismo', 'Virtual Catheter Trainer'], patient: ['Paziente misterioso', 'Mystery Patient'], vertebrae: ['Riconosci la vertebra', 'Name that vertebra'], skull: ['Rimonta il cranio', 'Rebuild the skull']
+  catheter: ['Catetere vescicale', 'Urinary catheter'], patient: ['Paziente misterioso', 'Mystery Patient'], vertebrae: ['Riconosci la vertebra', 'Name that vertebra'], skull: ['Rimonta il cranio', 'Rebuild the skull']
 };

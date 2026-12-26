@@ -31,7 +31,7 @@ Until 26 December 2026 the site was called Open Anatomy 3D. The old address, htt
 | Rebuild the skull | `/skull/` | `apps/skull/index.html` |
 | Mystery patient | `/patient/` | `apps/patient/index.html`, `sbar.js` (SBAR handover after each case; test: `node apps/patient/tests/run.mjs`) |
 | Nasogastric tube | `/nasogastric/` | `apps/nasogastric/` (see its README; 3D head, engine and photos are shared with `apps/procedures/`) |
-| Virtual Catheter Trainer | `/catheter/` | `apps/catheter/` (sources, with haptic bridge; see its README) |
+| Urinary catheter: insertion simulator, daily care, removal | `/catheter/` | `apps/catheter/` (sources, with haptic bridge; see its README) |
 | Access & procedures | `/procedures/` | `apps/procedures/` (sources, with syringe firmware; see its README) |
 | Vital signs and NEWS2 | `/vitals/` | `apps/vitals/` (`data.js` thresholds, people and lessons, `teach.js` cases/quiz/manual, `why.js`, `app.js` views; shell `kit.js`/`kit.css` copied by `build.py` from `apps/labs/`, shared pieces in `apps/guide/care.js`; test on the built site: `node apps/vitals/tests/run.mjs`) |
 | Doses and infusions | `/dosage/` | `apps/dosage/` (`data.js` problem generators and lessons, `teach.js`, `why.js`, `app.js` views; shell `kit.js`/`kit.css` copied by `build.py` from `apps/labs/`, shared pieces in `apps/guide/care.js`; test on the built site: `node apps/dosage/tests/run.mjs`) |

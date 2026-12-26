@@ -154,11 +154,12 @@ window.VCT = window.VCT || {};
     if (loop) { cancelAnimationFrame(loop); loop = null; }
     if (VCT._device) { VCT._device.disconnect(); VCT._device = null; }
     if (VCT._view) { VCT._view.dispose(); VCT._view = null; }
-    current = step;
+    current = step; VCT.careUI.quiet();
     const nav = $('#steps'); nav.innerHTML = '';
-    STEPS.forEach(([id, label]) => nav.append(h('span', { class: 'step' + (id === step ? ' on' : '') }, label)));
+    if (step === 'care') nav.append(h('span', { class: 'step link', role: 'button', tabindex: 0, onclick: () => go('home') }, 'Inizio'), h('span', { class: 'step on' }, 'Cura, controlli e rimozione'));
+    else STEPS.forEach(([id, label]) => nav.append(h('span', { class: 'step' + (id === step ? ' on' : '') }, label)));
     const main = $('#main'); main.innerHTML = '';
-    ({ home, prep, anat, proc, eval: evaluation })[step](main);
+    ({ home, prep, anat, proc, eval: evaluation, care: VCT.careUI.render })[step](main);
     window.scrollTo(0, 0);
   }
 
@@ -171,7 +172,7 @@ window.VCT = window.VCT || {};
     fillScen();
     const seg = (name, opts, cur, cb) => h('div', { class: 'seg' }, opts.map(([v, l]) =>
       h('button', { class: v === cur ? 'on' : '', onclick: e => { [...e.target.parentNode.children].forEach(b => b.classList.remove('on')); e.target.classList.add('on'); cb(v); } }, l)));
-    main.append(
+    main.append(VCT.careUI.homeCard(),
       h('section', { class: 'card hero' },
         h('h1', {}, 'Simulatore di cateterismo vescicale'),
         h('p', {}, 'Allenamento virtuale all\'inserimento del catetere vescicale nell\'uomo e nella donna. Le fasi sono: preparazione (materiale, scelta del catetere, preparazione della persona, igiene e asepsi), anatomia e orientamento, avanzamento virtuale con riconoscimento delle resistenze, valutazione finale.'),
@@ -678,7 +679,8 @@ window.VCT = window.VCT || {};
       h('p', { class: 'small' }, 'Soglia indicativa: 70/100 e nessun errore critico. Punteggi e soglie sono da concordare con i docenti.'),
       h('div', { class: 'actions' }, h('button', { onclick: () => window.print() }, 'Stampa / PDF'),
         h('button', { onclick: () => start(S.sex, S.mode, S.scenario.id, S.skipPrep) }, 'Ripeti lo stesso scenario'),
-        h('button', { class: 'primary', onclick: () => go('home') }, 'Nuova prova'))));
+        h('button', { class: 'primary', onclick: () => go('home') }, 'Nuova prova'),
+        h('button', { onclick: () => window.cateterismo.esegui('ph ins') }, 'Continua: cura, controlli e rimozione'))));
   }
 
   window.addEventListener('DOMContentLoaded', () => { VCT.i18nPage(); go('home'); });

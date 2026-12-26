@@ -31,8 +31,9 @@
   const kit = () => (G && G.data.adapter) === 'kit';
   function run(c) { if (!c) return true; try {
     if (kit()) { doActions(c); return true; }
+    if (window.cateterismo) return cateterismo.esegui(c);
     const o = window.ginocchio || window.piede; if (o) return o.esegui(c); if (window.spallaAnca) { spallaAnca.esegui(c, true); return true; } } catch (e) { console.error('lezione', c, e); } return false; }
-  function hush() { try { if (kit()) stopLesson(); else if (window.spallaAnca) { if (spallaAnca.L.on) document.getElementById('cStop').click(); } else { const x = document.querySelector('#lez:not([hidden])'); if (x && (window.ginocchio || window.piede)) dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); } } catch (e) {} }
+  function hush() { try { if (kit()) stopLesson(); else if (window.cateterismo) cateterismo.quiet(); else if (window.spallaAnca) { if (spallaAnca.L.on) document.getElementById('cStop').click(); } else { const x = document.querySelector('#lez:not([hidden])'); if (x && (window.ginocchio || window.piede)) dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); } } catch (e) {} }
 
   /* voce */
   let U = null; const synth = () => window.speechSynthesis;
@@ -75,7 +76,7 @@ button{font:inherit;color:inherit;background:#22303a;border:1px solid #3a4b57;bo
   const listHtml = () => { const l = L(), a = P.at[l.id] || [0, 0], begun = a[0] || a[1];
     return `<div class="dlg" role="dialog" aria-modal="true" aria-label="${X('Lezione completa', 'Full lecture')}"><div class="box"><div class="hd"><div class="t"><h2>🎓 ${esc(t(l.t))}</h2><button data-a="x" aria-label="${X('Chiudi', 'Close')}">✕</button></div>
       ${LIST.length > 1 ? `<div class="row">${LIST.map((q, i) => `<button data-l="${i}" class="${i === S.l ? 'on2' : ''}">${esc(t(q.t))}</button>`).join('')}</div>` : ''}
-      <p class="m">${X('Lezione completa', 'Full lecture')} · ${l.ch.length} ${X('capitoli', 'chapters')} · ${X('circa', 'about')} ${l.min[LG === 'it' ? 0 : 1]} min · ${pct(S.l)}% ${X('ascoltato', 'heard')}. ${X('La voce spiega e il modello si muove da solo. Clicca un paragrafo per partire da lì.', 'The voice explains and the model moves by itself. Click a paragraph to start from there.')}</p>
+      <p class="m">${X('Lezione completa', 'Full lecture')} · ${l.ch.length} ${X('capitoli', 'chapters')} · ${X('circa', 'about')} ${l.min[LG === 'it' ? 0 : 1]} min · ${pct(S.l)}% ${X('ascoltato', 'heard')}. ${X(`La voce spiega e ${G.data.fig ? 'le figure cambiano da sole' : 'il modello si muove da solo'}. Clicca un paragrafo per partire da lì.`, `The voice explains and ${G.data.fig ? 'the pictures change by themselves' : 'the model moves by itself'}. Click a paragraph to start from there.`)}</p>
       <div class="row"><button class="go" data-a="go">▶ ${begun ? X('Continua: ', 'Continue: ') + esc(t(l.ch[S.c].t)) : X('Comincia la lezione', 'Start the lecture')}</button>${begun ? `<button data-a="zero">↺ ${X('Dall\'inizio', 'From the start')}</button>` : ''}<button data-a="voice">🎙️ ${X('Voce', 'Voice')}</button></div></div>
       <div class="bd">${l.ch.map((c, i) => `<details ${i === S.c ? 'open' : ''}><summary><span class="n">${chDone(S.l, i) ? '✓' : i + 1}</span><b>${esc(t(c.t))}</b><span class="m">${mins(c)} min</span><button data-c="${i}" aria-label="${X('Ascolta il capitolo', 'Play chapter')} ${i + 1}">▶</button></summary><div class="tx">${c.s.map((s, j) => `<p data-c="${i}" data-s="${j}" class="${i === S.c && j === S.s ? 'now' : ''}">${esc(t(s.x))}</p>`).join('')}</div></details>`).join('')}</div></div></div>`; };
   const barHtml = () => { const l = L(), c = ch(), parts = cut(t(st().x));

@@ -12,7 +12,7 @@ def js(m):
     code = read(m.group(1))
     if '</script' in code: sys.exit(m.group(1) + ': contiene </script>')
     return '<script>\n' + code + '</script>'
-s = re.sub(r'<script src="([^"]+)"></script>', js, s)
+s = re.sub(r'<script src="((?!\.\./)[^"]+)"></script>', js, s)  # ../guide/voice.js resta esterno: lo completa build.py
 if re.search(r'(src|href)="(js|css)/', s): sys.exit('riferimenti esterni rimasti')
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, 'dist', 'index.html')
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
