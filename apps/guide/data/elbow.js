@@ -1,7 +1,7 @@
 window.OAG_DATA = {
   app: 'elbow', adapter: 'kit', min: 120, t: ['Il gomito', 'The elbow'],
   goals: [['dire come si piega e come gira il gomito, e chi lo muove', 'say how the elbow bends and turns, and what moves it'], ['fare il controllo neurovascolare della mano', 'do the neurovascular check of the hand'], ['riconoscere quando chiamare subito', 'recognise when to call at once']],
-  before: ['bones'], next: [['jaw', ['un\'altra articolazione, dentro la testa', 'another joint, in the head']], ['cannula', ['pungere le vene della piega', 'use the veins of the crease']], ['shoulder-hip', ['salire alla spalla', 'move up to the shoulder']]],
+  before: ['bones'], next: [['hand', ['scendere al polso e alle dita', 'move down to wrist and fingers']], ['jaw', ['un\'altra articolazione, dentro la testa', 'another joint, in the head']], ['cannula', ['pungere le vene della piega', 'use the veins of the crease']], ['shoulder-hip', ['salire alla spalla', 'move up to the shoulder']]],
   stages: [
     { t: ['Com\'è fatto', 'How it is built'], g: ['Tre ossa, un anello, i legamenti.', 'Three bones, one ring, the ligaments.'], les: ['l1', 'l2'], act: [{ s: ['Guarda tutte le strutture', 'See every structure'], cmd: 'tab=look', id: 'store:ex-seen:80' }], pick: q => q.l < 2, n: 9, cases: [] },
     { t: ['I movimenti', 'Movements'], g: ['Piegare, raddrizzare, girare il palmo.', 'Bend, straighten, turn the palm.'], les: ['l3', 'l4'], act: [{ s: ['Stima 8 angoli a occhio: almeno 60 %', 'Judge 8 angles by eye: at least 60%'], cmd: 'tab=care;cs=gon', id: 'store:ex-gon:60' }], pick: q => q.l === 2 || q.l === 3, n: 10, cases: [] },

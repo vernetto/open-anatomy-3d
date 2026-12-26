@@ -14,6 +14,7 @@ window.OAG_NAMES = {
   'first-aid': ['Primo soccorso', 'First aid'],
   elbow: ['Il gomito', 'The elbow'],
   jaw: ['La mandibola', 'The jaw'],
+  hand: ['La mano', 'The hand'],
   landmarks: ['I punti di repere', 'Surface landmarks'],
   syncope: ['Svenimento nell\'anziano', 'Fainting in older people'],
   'delirium': ['Delirium, demenza e cadute', 'Delirium, dementia and falls'],

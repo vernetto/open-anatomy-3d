@@ -245,6 +245,8 @@ APPS.update({
                          'A 3D body to palpate: 49 surface landmarks, each with the bone to start from, the path of the finger, what you feel and what lies beneath. Injection sites, pulses, veins, ECG leads, chest drain, lumbar puncture, intraosseous access. Click on the skin and see how many centimetres off you are.'),
     'elbow': pratica('elbow', 'Il gomito', 'The elbow',
                      'The elbow joint in 3D: bend it, turn the palm, light up the muscles at work, open ligaments, nerves and vessels one by one, then see supracondylar, radial head and olecranon fractures, posterior dislocation, pulled elbow, compartment syndrome, tennis elbow, bursitis and biceps tear. With the neurovascular check of the hand.'),
+    'hand': pratica('hand', 'La mano', 'The hand',
+                    'The hand and wrist in 3D: close the fist, bring the thumb to each finger, try six everyday grips, look into the carpal tunnel cut in half. Scaphoid, wrist and boxer\'s fractures, fight bite, tendon cuts, mallet and trigger finger, De Quervain, Dupuytren, sheath infection, nerve injuries. With tendon and nerve tests, the Allen test, stuck ring and amputated finger.'),
     'jaw': pratica('jaw', 'La mandibola', 'The jaw',
                    'The jaw and the temporomandibular joint in 3D: watch the condyle turn and then slide, the disc click or lock, dislocation and its reduction, condyle, angle and double fractures. Jaw thrust and the airway, wired teeth, how to measure mouth opening.'),
     'syncope': pratica('syncope', 'Svenimento nell\'anziano', 'Fainting in older people',
