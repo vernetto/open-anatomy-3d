@@ -78,7 +78,7 @@ Until 26 December 2026 the site was called Open Anatomy 3D. The old address, htt
 
 ```bash
 python3 build.py                 # tutto il sito in dist/   (oppure: python3 build.py skeleton heart)
-npx wrangler pages deploy dist --project-name open-nursing-3d --branch main --commit-dirty=true
+git push        # su main: GitHub Actions costruisce tutto e pubblica (.github/workflows/deploy.yml)
 ```
 
 `build.py` copia `site/` (home, immagini, favicon), costruisce ogni app in `dist/<app>/index.html`, mette l'inglese
