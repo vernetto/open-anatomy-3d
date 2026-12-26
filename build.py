@@ -256,6 +256,8 @@ APPS.update({
                                'Two emergencies against the clock: recognise them and act in the right order.'),
     'central-line': pratica('central-line', 'PICC, port e catetere centrale', 'PICC, port and central line',
                                 'Dressing, flushing, occlusion, infection and air embolism in central venous access.'),
+    'radiation': pratica('radiation', 'Radioterapia e radioprotezione', 'Radiotherapy and radiation protection',
+                           'Time, distance and shielding, care after a radiopharmaceutical, crossing beams, brachytherapy, skin and mouth care, emergencies.'),
     'chest-drain': pratica('chest-drain', 'Drenaggio toracico', 'Chest drain',
                                'Read the chambers, recognise an air leak, and know what to do if the drain disconnects or comes out.'),
     'stoma': pratica('stoma', 'Stomie: la cura pratica', 'Stoma care in practice',
