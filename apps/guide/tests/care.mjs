@@ -1,7 +1,7 @@
 /* Prove comuni dei moduli di pratica (kit.js + care.js), usate da apps/<modulo>/tests/run.mjs:
    import { run } from '../../guide/tests/care.mjs'; await run('vitals', async ({ p, ck, ev, lg, shot }) => { … prove del modulo … });
    Controlla in it e en: testi bilingui, quiz (una spiegazione per domanda, opzioni diverse e di lunghezza simile), casi, tutte le schede, tutti i passi delle lezioni,
-   impaginazione a 1366×768 e 1920×1080, zero errori in console. BASE=indirizzo (default http://localhost:8841), SHOT=cartella per le schermate. */
+   impaginazione a 1366×768 e 1920×1080, zero errori in console. BASE=indirizzo (default http://localhost:8841), SHOT=cartella per le schermate, LG=it oppure en per provare una lingua sola (le due insieme in parallelo). */
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { readdirSync } from 'node:fs';
@@ -11,7 +11,7 @@ const exe = ms + dir + '/' + readdirSync(ms + dir).find(d => d.startsWith('chrom
 const BASE = process.env.BASE || 'http://localhost:8841', SHOT = process.env.SHOT;
 export async function run(app, own, opt = {}) {
   const b = await chromium.launch({ executablePath: exe, args: ['--no-sandbox', ...(opt.gl ? ['--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist'] : [])], env: { ...process.env, ...(opt.gl ? { GALLIUM_DRIVER: 'd3d12' } : {}) } }); let bad = 0, n = 0;
-  for (const lg of ['it', 'en']) {
+  for (const lg of (process.env.LG || 'it,en').split(',')) {
     const c = await b.newContext({ viewport: { width: 1366, height: 768 } }), p = await c.newPage(); p.setDefaultTimeout(20000);
     const ck = (ok, s) => { n++; if (!ok) { bad++; console.log('  ✗', lg, s); } }, ev = (f, a) => p.evaluate(f, a);
     p.on('pageerror', e => ck(false, 'errore: ' + e.message)); p.on('console', m => m.type() === 'error' && ck(false, 'console: ' + m.text()));
@@ -33,12 +33,13 @@ export async function run(app, own, opt = {}) {
         if (document.documentElement.scrollWidth > W + 1) o.push('scorre in orizzontale di ' + (document.documentElement.scrollWidth - W));
         m.querySelectorAll('button,.card,table,h2,h3,input,svg.fig').forEach(e => { const b = e.getBoundingClientRect(); if (b.width && (b.right > W + 1 || b.left < -1)) o.push('fuori pagina: ' + e.tagName + ' ' + e.textContent.trim().slice(0, 30)); const c = e.parentElement && e.closest('.card'); if (c && c !== e && b.width) { const k = c.getBoundingClientRect(); if (b.right > k.right + 2) o.push('fuori dalla scheda: ' + e.tagName + ' ' + e.textContent.trim().slice(0, 30)); } });
         return [...new Set(o)].slice(0, 4); }); r.forEach(x => ck(false, w + ': ' + x)); n++; };
-    const tabs = await ev(() => ['home', ...APP.order, 'cases', 'quiz', 'manual']);
+    const gen = !process.env.PART || process.env.PART === '1'; /* un modulo diviso in parti fa le prove comuni solo nella prima */
+    const tabs = gen ? await ev(() => ['home', ...APP.order, 'cases', 'quiz', 'manual']) : [];
     for (const [w, h] of [[1366, 768], [1920, 1080]]) { await p.setViewportSize({ width: w, height: h }); for (const x of tabs) { await ev(x => go(x), x); await p.waitForTimeout(80); await look(x + ' ' + w); if (w === 1366 || x !== 'home') await shot(x + '-' + w); } }
     await p.setViewportSize({ width: 1366, height: 768 });
     /* ogni passo di ogni lezione e ogni «guarda» dei casi */
     const steps = await ev(() => [...LESSONS.flatMap(l => l.steps.map((s, i) => [l.id + '.' + i, s.do])), ...CASES.flatMap(c => c.steps.map((s, i) => [c.id + '.' + i, s.go]))].filter(x => x[1]));
-    for (const [w, d] of steps) { await ev(d => doActions(d), d); await look('passo ' + w); }
+    if (gen) for (const [w, d] of steps) { await ev(d => doActions(d), d); await look('passo ' + w); }
     await ev(() => APP.leave('')); if (own) try { await own({ p, ck, ev, lg, shot, look }); } catch (e) { ck(false, 'prova interrotta: ' + e.message.split('\n')[0]); }
     await c.close();
   }

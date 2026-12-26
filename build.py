@@ -238,6 +238,8 @@ APPS.update({
                            'ABO and Rh compatibility in the test tube, the bedside identity check, recognising a transfusion reaction and what to do first.'),
     'glucose': pratica('glucose', 'Glicemia, insulina e ipoglicemia', 'Glucose, insulin and hypoglycaemia',
                        'Measure capillary glucose and judge whether to trust it, see how meals, insulin and exercise shape the curve, choose injection sites and needles, rescue four patients with hypoglycaemia.'),
+    'landmarks': pratica('landmarks', 'I punti di repere', 'Surface landmarks',
+                         'A 3D body to palpate: 49 surface landmarks, each with the bone to start from, the path of the finger, what you feel and what lies beneath. Injection sites, pulses, veins, ECG leads, chest drain, lumbar puncture, intraosseous access. Click on the skin and see how many centimetres off you are.'),
     'syncope': pratica('syncope', 'Svenimento nell\'anziano', 'Fainting in older people',
                        'Why an older person faints after a meal, in the heat or on standing; first response for six people, red flags that point to the heart, rhythm strips, the lying and standing blood pressure test and the meal diary.'),
     'delirium': pratica('delirium', 'Delirium, demenza e cadute', 'Delirium, dementia and falls',

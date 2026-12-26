@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I punti di repere</title>
+<script src="../guide/voice.js"></script>
+<link rel="stylesheet" href="kit.css">
+<style>
+.lm{display:grid;grid-template-columns:218px minmax(0,1fr) 372px;gap:12px;max-width:1720px;margin:0 auto}
+.lm.two{grid-template-columns:minmax(0,1fr) 430px}
+.lm>*{height:calc(100vh - 148px);min-height:470px;min-width:0}
+.lm .card{overflow:auto}
+#lmL{padding:10px}#lmL input{width:100%;margin-bottom:6px}#lmL h3{font-size:.84rem;color:var(--acc2);margin:10px 2px 4px}
+#lmL button{display:block;width:100%;text-align:left;padding:4px 9px;margin:0 0 3px;font-size:.88rem;line-height:1.3}#lmL button i{float:right;font-style:normal;color:var(--ok)}#lmL button.on i{color:inherit}
+#stage{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a4853,#0c1216 82%)}
+#lmBox{position:absolute;inset:0}#cv{width:100%;height:100%;display:block;cursor:grab;touch-action:none}#cv:active{cursor:grabbing}#stage.pick #cv{cursor:crosshair}
+#lmLab{position:absolute;inset:0;pointer-events:none;overflow:hidden}#lmLab b{position:absolute;left:0;top:0;background:#0b1115e0;border:1px solid #46525b;border-radius:7px;padding:1px 8px;font-size:.84rem;white-space:nowrap}#lmLab b.hot{background:var(--acc2);color:#1a1408;border-color:var(--acc2)}#lmLab b.you{background:#7fd0ff;color:#04202e;border-color:#7fd0ff}
+.lbar{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:5px;z-index:2;pointer-events:none}.lbar button{pointer-events:auto;font-size:.84rem;padding:4px 10px;background:#141c22e6}.lbar button.on{background:var(--acc)}
+.lbar.bot{top:auto;bottom:10px}#lmName{align-self:center;background:#0b1115e0;border-radius:7px;padding:2px 10px;font-size:.88rem}
+#lmWait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);text-align:center;padding:20px}
+.stp{display:flex;gap:9px;width:100%;text-align:left;margin:0 0 5px;padding:7px 10px;line-height:1.38;font-size:.93rem}.stp u{flex:none;width:22px;height:22px;border-radius:50%;background:#2c3942;text-decoration:none;text-align:center;font-weight:700;line-height:22px;font-size:.84rem}.stp.on{background:#2b3a2f;border-color:var(--ok);color:var(--ink);font-weight:400}.stp.on u{background:var(--ok);color:#0b1a11}
+.kv{margin:9px 0;font-size:.94rem}.kv b{display:block;color:var(--acc2);font-size:.82rem}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.8rem;margin:0 5px 5px 0;color:var(--mute)}.chip.med{border-color:#b07ad8;color:#d3b3ec}
+.big2{font-size:2rem;font-weight:800;line-height:1.1}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header id="top"><h1 id="ttl"></h1><nav id="tabs"></nav><span class="sp"></span><button id="bVoice"></button><button id="bSet">⚙</button><button id="bLang"></button></header>
+<main id="main"></main>
+<div id="cap"><div style="flex:1"><div id="capT"></div><div id="capTxt"></div></div><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cNext">⏭</button><button id="cStop">✕</button></div>
+<div id="toast"></div><div id="set"></div>
+<script>
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'it' || urlLang === 'en') try { localStorage.setItem('landmarks-lang', urlLang); } catch (e) {}
+let lang = localStorage.getItem('landmarks-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+</script>
+<script src="../guide/care.js"></script>
+<script src="points.js"></script>
+<script src="data.js"></script>
+<script src="teach.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

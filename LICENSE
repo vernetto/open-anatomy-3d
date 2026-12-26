@@ -8,6 +8,8 @@ EXCEPTIONS — third-party material keeps its own licence:
 - 3D anatomy models (GLB/mesh data in apps/skeleton, apps/body, apps/knee, apps/foot,
   apps/vertebrae, apps/kidney and wherever else they appear): Z-Anatomy (CC BY-SA 4.0),
   derived from BodyParts3D © The Database Center for Life Science (CC BY-SA 2.1 JP).
+- The models in apps/landmarks (skin.glb, deep.glb, points.js) are adapted from BodyParts3D
+  (CC BY-SA 2.1 JP) and Z-Anatomy (CC BY-SA 4.0): see apps/landmarks/ATTRIBUTION-modello.md.
   See apps/skeleton/LICENSE-Z-Anatomy.txt and the ATTRIBUTION-modello.md files.
 - Wikimedia Commons photos in Kidney & fluids: licences and authors shown in the app.
 - three.js: MIT licence.
