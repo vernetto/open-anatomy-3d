@@ -238,9 +238,10 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
     }
     draw();
     if (A.homeSlot) { const m = document.getElementById('main'); if (m) new MutationObserver(() => drawHome()).observe(m, { childList: true }); }
+    for (const ms of [150, 900, 2500]) setTimeout(fit, ms); if (document.fonts) document.fonts.ready.then(fit);   // la testata può completarsi dopo
     // il modulo ha registrato la fine di una lezione o di un caso? allora si passa al passo dopo
     setInterval(() => {
-      const l = lng(); if (l !== LG) { LG = l; draw(); } else if (place()) fit();
+      const l = lng(); if (l !== LG) { LG = l; draw(); setTimeout(fit, 100); } else if (place()) fit();
       if (running) { const p = running; if (p.fresh && isDone(p)) advance(); }
     }, 700);
   }
