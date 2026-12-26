@@ -47,6 +47,8 @@ body.game #list{display:none}
 #lbs b{position:absolute;left:0;top:0;background:#0b1115;border:1px solid #46525b;border-radius:7px;padding:2px 9px;font-size:.88rem;white-space:nowrap}
 #lbs b.hot{background:var(--acc2);color:#1a1408;border-color:var(--acc2);font-size:1rem}
 #lbs b.dim{opacity:.5}
+#lbs.many b{padding:0 8px;line-height:23px;font-size:.84rem;pointer-events:auto;cursor:pointer}#lbs.many b:hover{border-color:var(--acc2)}#lbs.many b.hot{font-size:1rem}
+#parts{margin:10px 0;border:1px solid var(--line);border-radius:11px;background:var(--card2);padding:9px 11px}#parts summary{cursor:pointer;font-weight:700}#parts button{padding:3px 9px;margin:0 5px 5px 0;font-size:.88rem;text-align:left;background:var(--card)}#parts button.on{background:var(--acc2);border-color:var(--acc2);color:#1a1408}
 .bar{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none;z-index:2}
 .bar button{pointer-events:auto;font-size:.84rem;padding:4px 10px;background:#141c22e6}
 .bar button.on{background:var(--acc)}
@@ -115,6 +117,7 @@ body.all .st p{display:block}
 </script>
 <script>const DEFLANG = (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en';</script>
 <script src="bones.js"></script>
+<script src="parts.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
