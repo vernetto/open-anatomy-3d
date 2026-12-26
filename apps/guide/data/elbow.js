@@ -1,0 +1,12 @@
+window.OAG_DATA = {
+  app: 'elbow', adapter: 'kit', min: 120, t: ['Il gomito', 'The elbow'],
+  goals: [['dire come si piega e come gira il gomito, e chi lo muove', 'say how the elbow bends and turns, and what moves it'], ['fare il controllo neurovascolare della mano', 'do the neurovascular check of the hand'], ['riconoscere quando chiamare subito', 'recognise when to call at once']],
+  before: ['bones'], next: [['jaw', ['un\'altra articolazione, dentro la testa', 'another joint, in the head']], ['cannula', ['pungere le vene della piega', 'use the veins of the crease']], ['shoulder-hip', ['salire alla spalla', 'move up to the shoulder']]],
+  stages: [
+    { t: ['Com\'è fatto', 'How it is built'], g: ['Tre ossa, un anello, i legamenti.', 'Three bones, one ring, the ligaments.'], les: ['l1', 'l2'], act: [{ s: ['Guarda tutte le strutture', 'See every structure'], cmd: 'tab=look', id: 'store:ex-seen:80' }], pick: q => q.l < 2, n: 9, cases: [] },
+    { t: ['I movimenti', 'Movements'], g: ['Piegare, raddrizzare, girare il palmo.', 'Bend, straighten, turn the palm.'], les: ['l3', 'l4'], act: [{ s: ['Stima 8 angoli a occhio: almeno 60 %', 'Judge 8 angles by eye: at least 60%'], cmd: 'tab=care;cs=gon', id: 'store:ex-gon:60' }], pick: q => q.l === 2 || q.l === 3, n: 10, cases: [] },
+    { t: ['La piega e i nervi', 'The crease and the nerves'], g: ['Arteria, vene, tre nervi da provare.', 'Artery, veins, three nerves to test.'], les: ['l5', 'l6'], act: [{ s: ['Che nervo è? Almeno 80 %', 'Which nerve? At least 80%'], cmd: 'tab=care;cs=nerve', id: 'store:ex-nerve:80' }, { s: ['Metti in ordine il controllo della mano', 'Put the hand check in order'], cmd: 'tab=care;cs=nv', id: 'store:ex-nv:70' }], pick: q => q.l === 4 || q.l === 5, n: 12, cases: ['c3'] },
+    { t: ['Traumi', 'Injuries'], g: ['Fratture, lussazione, strattone, sindrome compartimentale.', 'Fractures, dislocation, tug, compartment syndrome.'], les: ['l7'], act: [{ s: ['Aspetto o chiamo? Almeno 80 %', 'Wait or call? At least 80%'], cmd: 'tab=care;cs=call', id: 'store:ex-call:80' }, { s: ['Metti il reggibraccio', 'Put on the sling'], cmd: 'tab=care;cs=sling', id: 'store:ex-sling:70' }], pick: q => q.l === 6, n: 12, cases: ['c1', 'c2', 'c5'] },
+    { t: ['Ogni giorno', 'Every day'], g: ['Tendini, borsa, nervo ulnare.', 'Tendons, bursa, ulnar nerve.'], les: ['l8'], act: [{ s: ['Trova 8 strutture nel modello: almeno 60', 'Find 8 structures in the model: at least 60'], cmd: 'tab=care;cs=find', id: 'store:ex-find:60' }], pick: q => q.l === 7, n: 6, cases: ['c4'] }
+  ]
+};

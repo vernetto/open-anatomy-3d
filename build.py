@@ -243,6 +243,10 @@ APPS.update({
                          ),
     'landmarks': pratica('landmarks', 'I punti di repere', 'Surface landmarks',
                          'A 3D body to palpate: 49 surface landmarks, each with the bone to start from, the path of the finger, what you feel and what lies beneath. Injection sites, pulses, veins, ECG leads, chest drain, lumbar puncture, intraosseous access. Click on the skin and see how many centimetres off you are.'),
+    'elbow': pratica('elbow', 'Il gomito', 'The elbow',
+                     'The elbow joint in 3D: bend it, turn the palm, light up the muscles at work, open ligaments, nerves and vessels one by one, then see supracondylar, radial head and olecranon fractures, posterior dislocation, pulled elbow, compartment syndrome, tennis elbow, bursitis and biceps tear. With the neurovascular check of the hand.'),
+    'jaw': pratica('jaw', 'La mandibola', 'The jaw',
+                   'The jaw and the temporomandibular joint in 3D: watch the condyle turn and then slide, the disc click or lock, dislocation and its reduction, condyle, angle and double fractures. Jaw thrust and the airway, wired teeth, how to measure mouth opening.'),
     'syncope': pratica('syncope', 'Svenimento nell\'anziano', 'Fainting in older people',
                        'Why an older person faints after a meal, in the heat or on standing; first response for six people, red flags that point to the heart, rhythm strips, the lying and standing blood pressure test and the meal diary.'),
     'delirium': pratica('delirium', 'Delirium, demenza e cadute', 'Delirium, dementia and falls',
@@ -373,7 +377,7 @@ def guida(key, s):
     if not os.path.exists(dati):
         sys.exit(f'{key}: manca apps/guide/data/{key}.js')
     tag = '\n'.join(f'<script src="../guide/{f}?v={VERS}"></script>' for f in ('names.js', f'data/{key}.js', 'adapters.js', 'guide.js'))
-    for f in ('voice.js', 'care.js'):  # voce comune, in <head>, e pezzi comuni dei moduli di pratica
+    for f in ('voice.js', 'care.js', 'joint-ui.js', 'joint.js'):  # voce comune, in <head>, e pezzi comuni dei moduli di pratica
         s = s.replace(f'src="../guide/{f}"', f'src="../guide/{f}?v={VERS}"')
     j = s.rfind('</body>')
     return s[:j] + tag + '\n' + s[j:] if j >= 0 else s + '\n' + tag + '\n'

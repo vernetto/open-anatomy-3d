@@ -1,0 +1,11 @@
+/* Impaginazione comune dei moduli di articolazione (/elbow/, /jaw/, /hand/). */
+.jm{display:grid;grid-template-columns:218px minmax(0,1fr) 384px;gap:12px;max-width:1760px;margin:0 auto}.jm.two{grid-template-columns:minmax(0,1fr) 440px}
+.jm>*{height:calc(100vh - 148px);min-height:470px;min-width:0}.jm .card{overflow:auto}
+#jL,#jI{padding:10px}#jL input{width:100%;margin-bottom:6px}#jL h3{font-size:.84rem;color:var(--acc2);margin:10px 2px 4px}
+#jL button,#jI button{display:block;width:100%;text-align:left;padding:4px 9px;margin:0 0 3px;font-size:.88rem;line-height:1.3}#jI button{padding:7px 9px}#jL button i,#jI button i{float:right;font-style:normal;color:var(--ok)}#jL button.on i,#jI button.on i{color:inherit}
+#stage{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a4853,#0c1216 82%)}
+#jBox{position:absolute;inset:0}#cv{width:100%;height:100%;display:block;cursor:grab;touch-action:none}#cv:active{cursor:grabbing}
+#jLab{position:absolute;inset:0;pointer-events:none;overflow:hidden}#jLab b{position:absolute;left:0;top:0;background:#0b1115e0;border:1px solid #46525b;border-radius:7px;padding:1px 8px;font-size:.84rem;white-space:nowrap}#jLab b.hot{background:var(--acc2);color:#1a1408;border-color:var(--acc2)}
+.lbar{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:5px;z-index:2;pointer-events:none}.lbar button{pointer-events:auto;font-size:.84rem;padding:4px 10px;background:#141c22e6}.lbar button.on{background:var(--acc)}.lbar.bot{top:auto;bottom:10px}
+#jName{align-self:center;background:#0b1115e0;border-radius:7px;padding:2px 10px;font-size:.88rem}#jWait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);text-align:center;padding:20px}
+.kv{margin:9px 0;font-size:.95rem}.kv b{display:block;color:var(--acc2);font-size:.82rem}#jR .row button{font-size:.88rem;padding:5px 10px}.big2{font-size:1.7rem;font-weight:800;line-height:1.15}
