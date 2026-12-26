@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Costruisce il sito Open Anatomy 3D in dist/ a partire dai sorgenti in apps/ e site/.
+"""Costruisce il sito Open Nursing 3D in dist/ a partire dai sorgenti in apps/ e site/.
 
 Uso:  python3 build.py [app ...]      (senza argomenti: tutto il sito)
-Poi:  npx wrangler pages deploy dist --project-name open-anatomy-3d --branch main --commit-dirty=true
+Poi:  npx wrangler pages deploy dist --project-name open-nursing-3d --branch main --commit-dirty=true
 
 - site/: home, immagini, favicon, _headers → copiati in dist/.
 - apps/<app>/index.html: una pagina per app (Piede, Ginocchio, Cuore, Polmone, Paziente misterioso, Krebs, Cranio...).
@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 APPS_DIR = os.path.join(ROOT, 'apps')
 DIST = os.path.join(ROOT, 'dist')
 TR = os.path.join(APPS_DIR, 'physiology')   # animazioni di fisiologia: <app>.it.html + traduzioni (formato in comune.en.txt)
-URL = 'https://open-anatomy-3d.pages.dev'
+URL = 'https://open-nursing-3d.pages.dev'
 
 AI_NO_PROXY = [("proxy:'/api/ai'", "proxy:''")]
 # Scheletro e Corpo (i18n.js): inglese se non scelto altrimenti (?lang=it o scelta salvata), invece della lingua del browser
@@ -388,7 +388,7 @@ def meta(key, a):
     u = f'{URL}/{key}/'
     return (f'\n<meta name="description" content="{a["desc"]}">'
             f'\n<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 256x256">'
-            f'\n<meta property="og:type" content="website"><meta property="og:site_name" content="Open Anatomy 3D">'
+            f'\n<meta property="og:type" content="website"><meta property="og:site_name" content="Open Nursing 3D">'
             f'\n<meta property="og:title" content="{a["title"]}">'
             f'\n<meta property="og:description" content="{a["desc"]}">'
             f'\n<meta property="og:url" content="{u}"><meta property="og:image" content="{URL}/img/{a["img"]}">'

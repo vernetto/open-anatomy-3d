@@ -36,7 +36,7 @@ Per i test: `?proc=venipuncture|abg|imvg|ngt&step=1..4&skip=1`.
 - `tests/run.mjs <script>` banco di prova con Chrome headless (CDP); `tests/t*.mjs` percorsi delle procedure
 
 ## Pubblicazione
-Fa parte di [Open Anatomy 3D](../../README.md): dalla radice del repo `python3 build.py procedures` crea
+Fa parte di [Open Nursing 3D](../../README.md): dalla radice del repo `python3 build.py procedures` crea
 `dist/procedures/index.html` (pagina unica con `tools/build-single.py`), poi deploy come nel README principale.
 
 ## Avvertenza

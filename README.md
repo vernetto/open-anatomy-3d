@@ -1,9 +1,11 @@
-# Open Anatomy 3D
+# Open Nursing 3D
 
-Free interactive anatomy and physiology in the browser, in English and Italian: https://open-anatomy-3d.pages.dev
+Free interactive nursing, anatomy and physiology lessons in the browser, in English and Italian: https://open-nursing-3d.pages.dev
 Made for nursing students, open to everyone. No install, no login, no tracking.
 
-Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per gli studenti di Infermieristica.
+Infermieristica, anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per gli studenti di Infermieristica.
+
+Until 26 December 2026 the site was called Open Anatomy 3D. The old address, https://open-anatomy-3d.pages.dev, stays online for a few weeks as it was on that day and gets no updates.
 
 | App | Path | Source |
 |---|---|---|
@@ -68,7 +70,7 @@ Anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per g
 
 ```bash
 python3 build.py                 # tutto il sito in dist/   (oppure: python3 build.py skeleton heart)
-npx wrangler pages deploy dist --project-name open-anatomy-3d --branch main --commit-dirty=true
+npx wrangler pages deploy dist --project-name open-nursing-3d --branch main --commit-dirty=true
 ```
 
 `build.py` copia `site/` (home, immagini, favicon), costruisce ogni app in `dist/<app>/index.html`, mette l'inglese

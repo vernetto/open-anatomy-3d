@@ -1,4 +1,4 @@
-/* Voce comune a tutti i moduli di Open Anatomy: una sola scelta di voce e velocità, valida ovunque (localStorage «oa-voice»).
+/* Voce comune a tutti i moduli di Open Nursing: una sola scelta di voce e velocità, valida ovunque (localStorage «oa-voice»).
    Va caricato in <head>, prima del modulo: prende il posto di speechSynthesis e SpeechSynthesisUtterance.
    - Il modulo vede una voce per lingua, quella scelta (o la migliore disponibile): non deve sceglierne nessuna.
    - La velocità è quella del pannello; u.rel (facoltativo) è un rapporto rispetto a essa. Il tono resta naturale.

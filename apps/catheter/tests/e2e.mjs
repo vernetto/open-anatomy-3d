@@ -166,7 +166,7 @@ async function run() {
     return d >= 22.6;
   });
   console.log('Uomo corretto:', await ev(`T.depth()`)); await shot('male-8-vescica');
-  if (LANG === 'en') {   // immagine di anteprima 1200×630 (Open Graph) per Open Anatomy 3D
+  if (LANG === 'en') {   // immagine di anteprima 1200×630 (Open Graph) per Open Nursing 3D
     const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 88, clip: { x: 74, y: 136, width: 1256, height: 660, scale: 1200 / 1256 } });
     writeFileSync(path.join(out, 'og-catheter.jpg'), Buffer.from(r.data, 'base64'));
   }

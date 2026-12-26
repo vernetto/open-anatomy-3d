@@ -1,6 +1,8 @@
 # Note per Claude
 
-Sito pubblico statico Open Anatomy 3D (Cloudflare Pages, progetto `open-anatomy-3d`, nessuna Function). Repo pubblico.
+Sito pubblico statico Open Nursing 3D (Cloudflare Pages, progetto `open-nursing-3d`, nessuna Function). Repo pubblico, ancora di nome `open-anatomy-3d`.
+Fino al 26/12/2026 si chiamava Open Anatomy 3D: il vecchio progetto Pages `open-anatomy-3d` resta online fermo a quel giorno per qualche
+settimana (l'utente ne ha dato l'indirizzo ad alcune persone): non pubblicarci e non cancellarlo senza che lo chieda.
 Struttura, build e deploy: README.md.
 
 - Rispondere in italiano. Commit, push e deploy solo su richiesta («cpd»).

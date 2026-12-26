@@ -124,7 +124,7 @@ Già fatto e provato con il sensore simulato (`tests/t20.mjs`):
 
 1. **Prototipo (1–2 settimane, circa 50–60 €).**
    - Siringa con ago finto retrattile, BNO085, sensore Hall e microcontrollore RP2040.
-   - In Open Anatomy: pagina di calibrazione e modalità «siringa reale».
+   - In Open Nursing: pagina di calibrazione e modalità «siringa reale».
    - Punti d'ingresso fissi.
 2. **Braccio colato** con vene di sangue finto e contatti elettrici, oppure un braccio commerciale modificato.
 3. **Webcam con ArUco** per il punto d'ingresso libero.

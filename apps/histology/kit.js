@@ -1,4 +1,4 @@
-/* Ossatura comune dei moduli infermieristici di Open Anatomy 3D (stessa copia in apps/nerves, apps/handling, apps/birth, apps/digestion e apps/labs).
+/* Ossatura comune dei moduli infermieristici di Open Nursing 3D (stessa copia in apps/nerves, apps/handling, apps/birth, apps/digestion e apps/labs).
    Prima di questo file la pagina definisce: lang, APP = { key, title, icon, tabs:{id:[it,en]}, order:[...], views:{id:{html(),bind()}},
    action(k,v) per le lezioni, intro:[it,en], cards:[[tab,[it,en]]], foot:[it,en] }, e i dati LESSONS, CASES, QUIZ, MANUAL. */
 'use strict';
@@ -168,7 +168,7 @@ function bindHome() {
   const c = $('cert'); if (c && progress().all) c.onclick = () => {
     const name = prompt(IT() ? 'Nome e cognome per l\'attestato:' : 'Full name for the certificate:'); if (!name) return;
     const w = window.open('', '_blank'); if (!w) return;
-    w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(t(APP.title))}</title><body style="font-family:Georgia,serif;text-align:center;padding:60px;border:12px double #b33;margin:30px"><h1>${IT() ? 'Attestato di completamento' : 'Certificate of completion'}</h1><p style="font-size:1.2rem">${IT() ? 'Si attesta che' : 'This certifies that'}</p><h2>${esc(name)}</h2><p style="font-size:1.2rem">${IT() ? 'ha completato il percorso interattivo' : 'has completed the interactive course'}<br><b>${esc(t(APP.title))}</b></p><p>Quiz: ${progress().q}/${QUIZ.length} · ${new Date().toLocaleDateString(lang)}</p><p style="color:#777;font-size:.9rem">Open Anatomy 3D</p><script>print()<\/script></body>`);
+    w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(t(APP.title))}</title><body style="font-family:Georgia,serif;text-align:center;padding:60px;border:12px double #b33;margin:30px"><h1>${IT() ? 'Attestato di completamento' : 'Certificate of completion'}</h1><p style="font-size:1.2rem">${IT() ? 'Si attesta che' : 'This certifies that'}</p><h2>${esc(name)}</h2><p style="font-size:1.2rem">${IT() ? 'ha completato il percorso interattivo' : 'has completed the interactive course'}<br><b>${esc(t(APP.title))}</b></p><p>Quiz: ${progress().q}/${QUIZ.length} · ${new Date().toLocaleDateString(lang)}</p><p style="color:#777;font-size:.9rem">Open Nursing 3D</p><script>print()<\/script></body>`);
   };
 }
 

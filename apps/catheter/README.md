@@ -4,7 +4,7 @@ Simulatore didattico dell'inserimento del catetere vescicale **nell'uomo e nella
 Segue il progetto descritto in *virtual_catheter_trainer_conversazione.pdf*: anatomia maschile e femminile, avanzamento
 del catetere, riconoscimento delle resistenze, astrazione dell'hardware aptico e valutazione.
 
-**Online (in inglese, con selettore per l'italiano):** https://open-anatomy-3d.pages.dev/catheter/
+**Online (in inglese, con selettore per l'italiano):** https://open-nursing-3d.pages.dev/catheter/
 
 ## Avvio
 Aprire `index.html` con Chrome o Edge (doppio clic). Non serve un server né un'installazione.
@@ -90,17 +90,17 @@ js/haptics.js   dispositivi: MouseDevice (fase 1), WebSocketHapticDevice (fase 2
 js/app.js       flusso: preparazione, anatomia, procedura, valutazione
 haptic-bridge/  bridge Python per 3D Systems Touch (OpenHaptics) e simulatore di stilo
 tests/e2e.mjs   test end-to-end con Chrome headless (node tests/e2e.mjs [--en] [--haptic])
-tools/build-single.py  pagina HTML unica (CSS e JS incorporati) per Open Anatomy 3D
+tools/build-single.py  pagina HTML unica (CSS e JS incorporati) per Open Nursing 3D
 img/materiali/   foto (WebP, Wikimedia Commons) e illustrazioni (SVG) del materiale, con crediti.json
 img/illustrazioni/  illustrazioni SVG delle fasi 2–4 (tipi di catetere, lunghezze, materiali, posizioni, disinfezione)
 tools/draw-illustrations.py  disegna le illustrazioni di img/illustrazioni/
 tools/build-photos.py  rigenera js/photos.js (immagini incorporate) da img/materiali/ e img/illustrazioni/
 ```
 
-## Pubblicazione su Open Anatomy 3D
+## Pubblicazione su Open Nursing 3D
 ```
 cd ../.. && python3 build.py catheter   # dalla radice di open-anatomy-3d: usa tools/build-single.py
-npx wrangler pages deploy dist --project-name open-anatomy-3d --branch main --commit-dirty=true
+npx wrangler pages deploy dist --project-name open-nursing-3d --branch main --commit-dirty=true
 ```
 `build.py` imposta l'inglese come lingua predefinita e aggiunge i meta per le anteprime nei social.
 

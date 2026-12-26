@@ -1,4 +1,4 @@
-/* Percorso guidato di Open Anatomy 3D: un solo motore per tutti i moduli.
+/* Percorso guidato di Open Nursing 3D: un solo motore per tutti i moduli.
    build.py lo aggiunge in fondo a ogni pagina, dopo guide/data/<app>.js che definisce window.OAG_DATA:
    { app, t:[it,en], min, goals:[[it,en]], before:[slug], next:[[slug,[it,en] perché]], adapter, open,
      stages:[{ t, g:[it,en] obiettivo, read:[[titolo[it,en], testo[it,en]]], les:[id], act:[{ s:[it,en], cmd, b:[it,en], id }],

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
-<title>Open Anatomy 3D – interactive anatomy models in your browser</title>
+<title>Open Nursing 3D – interactive nursing and anatomy lessons in your browser</title>
 <meta name="author" content="Pierluigi Vernetto">
-<meta name="description" content="Free interactive 3D anatomy models for students and teachers: explore, move and break structures, follow narrated lessons, take quizzes. No install, no login.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Open Anatomy 3D">
-<meta property="og:title" content="Open Anatomy 3D">
-<meta property="og:description" content="Free interactive anatomy and physiology in your browser, in English and Italian: 3D skeleton, body, heart, lungs, knee, shoulder and hip, and foot with narrated lessons and quizzes; animated lessons on the pacemaker, the cardiac action potential, excitation–contraction coupling and the ECG; a vertebra game, a skull puzzle and an emergency room simulation.">
-<meta property="og:url" content="https://open-anatomy-3d.pages.dev/"><meta property="og:image" content="https://open-anatomy-3d.pages.dev/img/foot.jpg">
+<meta name="description" content="Free interactive lessons for nursing students, in English and Italian: 3D anatomy, step-by-step procedures, simulated patients and quizzes. No install, no login.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Open Nursing 3D">
+<meta property="og:title" content="Open Nursing 3D">
+<meta property="og:description" content="Free interactive lessons for nursing students, in English and Italian. Practise procedures and emergencies with simulated patients, from triage and sepsis to cannulas, stomas and palliative care, and explore the body in 3D, with narrated lessons and quizzes.">
+<meta property="og:url" content="https://open-nursing-3d.pages.dev/"><meta property="og:image" content="https://open-nursing-3d.pages.dev/img/foot.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://open-anatomy-3d.pages.dev/">
+<link rel="canonical" href="https://open-nursing-3d.pages.dev/">
 <style>
   :root { color-scheme: dark; --bg: #0f161b; --card: #172027; --line: #2b3740; --ink: #eceae3; --mute: #a5b1b9; --acc: #f2c66d; }
   * { box-sizing: border-box; }
@@ -50,8 +50,8 @@
 </head>
 <body>
 <main>
-  <div class="top"><h1>Open Anatomy 3D</h1><div class="lg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="it">Italiano</button></div></div>
-  <p class="lead" data-it="Anatomia interattiva per studenti di infermieristica. Gratis, nel browser, senza registrarsi.">Interactive anatomy for nursing students. Free, in your browser, no login.</p>
+  <div class="top"><h1>Open Nursing 3D</h1><div class="lg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="it">Italiano</button></div></div>
+  <p class="lead" data-it="Assistenza, procedure ed emergenze da provare con pazienti simulati, e il corpo umano in 3D. Per studenti di infermieristica: gratis, nel browser, senza registrarsi.">Care, procedures and emergencies to practise on simulated patients, and the human body in 3D. For nursing students: free, in your browser, no login.</p>
   <div class="find"><input id="q" type="search" autocomplete="off" placeholder="Search: heart, ECG, catheter…" aria-label="Search the modules"><p id="cont" hidden></p></div>
   <nav aria-label="Topics"><a href="#basics" data-it="Le basi">The basics</a><a href="#bones" data-it="Ossa e articolazioni">Bones and joints</a><a href="#nervous" data-it="Sistema nervoso">Nervous system</a><a href="#heart" data-it="Cuore">Heart</a><a href="#organs" data-it="Polmoni, reni, digestione, parto">Lungs, kidneys, digestion, birth</a><a href="#tests" data-it="Esami e diagnosi">Tests and diagnosis</a><a href="#care" data-it="Assistenza e procedure">Care and procedures</a></nav>
   <p id="none" role="status" hidden></p>
@@ -228,7 +228,7 @@
     hit.forEach(h=>$('hits').append(h[0].el));
     $('hits').hidden=!hit.length; $('list').hidden=on; document.querySelector('nav').hidden=on; $('none').hidden=!on||!!hit.length;
     $('none').textContent=X('Nessun modulo con queste parole. Prova con una parola sola, per esempio «cuore».','No module matches. Try a single word, for example “heart”.'); };
-  const draw=()=>{ document.documentElement.lang=L; document.title='Open Anatomy 3D – '+X('anatomia interattiva nel browser','interactive anatomy models in your browser');
+  const draw=()=>{ document.documentElement.lang=L; document.title='Open Nursing 3D – '+X('infermieristica e anatomia interattive nel browser','interactive nursing and anatomy lessons in your browser');
     txt.forEach(e=>e.textContent=X(e.dataset.it,e.dataset.en)); $('q').placeholder=X('Cerca: cuore, ECG, catetere…','Search: heart, ECG, catheter…'); $('q').setAttribute('aria-label',X('Cerca fra i moduli','Search the modules'));
     all('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L)); all('[data-app]').forEach(a=>a.href='/'+a.dataset.app+'/?lang='+L);
     let last=null; all('[data-pc]').forEach(e=>{ const s=st(e.dataset.pc); e.textContent=s.pct>=100?' · '+X('completato','completed')+' ✓':s.pct?' · '+s.pct+' %':''; if(s.pct&&s.pct<100&&(!last||(s.at||0)>last.at)) last={at:s.at||0,k:e.dataset.pc,p:s.pct}; });
