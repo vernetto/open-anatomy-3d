@@ -22,6 +22,7 @@ window.OAG_NAMES = {
   'stroke': ['Ictus: le prime ore', 'Stroke: the first hours'],
   'surgery': ['Prima e dopo l\'intervento', 'Before and after surgery'],
   'dysphagia': ['Disfagia e pasto assistito', 'Dysphagia and assisted meals'],
+  'oral-care': ['Igiene della bocca', 'Mouth care'],
   'heart-lung': ['Scompenso cardiaco e BPCO', 'Heart failure and COPD'],
   'anaphylaxis': ['Anafilassi e crisi convulsiva', 'Anaphylaxis and seizures'],
   'central-line': ['PICC, port e catetere centrale', 'PICC, port and central line'],
