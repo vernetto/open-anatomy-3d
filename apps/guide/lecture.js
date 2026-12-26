@@ -1,0 +1,97 @@
+/* Lezione completa: tutto l'argomento del modulo, a capitoli, con la voce che muove il modello 3D.
+   build.py lo aggiunge alle pagine che hanno apps/guide/lecture/<app>.js, subito prima di guide.js (che mette il pulsante 🎓 in alto e nella pagina iniziale).
+   Testi: OALecture.add('id', 'titolo it | title en', `# capitolo it | chapter en
+   > comandi del modulo (gli stessi delle lezioni brevi; «-» = nessuno)
+   testo italiano (una riga)
+   testo inglese (una riga)`)
+   La voce legge una frase alla volta con ../guide/voice.js; progressi in localStorage «oal-<app>». */
+(() => {
+  'use strict';
+  if (window.OALecture) return;
+  const APPK = () => (window.OAG_DATA || {}).app, LIST = [], WPM = 142;
+  function add(id, title, src) {
+    const l = { id, t: title.split('|').map(s => s.trim()), ch: [] }; let st = null;
+    for (const raw of src.split('\n')) { const s = raw.trim(); if (!s) continue;
+      if (s[0] === '#') l.ch.push({ t: s.slice(1).split('|').map(x => x.trim()), s: [] });
+      else if (s[0] === '>') { st = { c: s.slice(1).trim().replace(/^-$/, ''), x: [] }; l.ch[l.ch.length - 1].s.push(st); }
+      else st.x.push(s); }
+    l.min = [0, 1].map(i => Math.max(1, Math.round(l.ch.reduce((a, c) => a + c.s.reduce((b, s) => b + (s.x[i] || '').split(/\s+/).length / WPM + .02, 0), 0)))); LIST.push(l);
+  }
+  let G = null, A = null, LG = 'it';
+  const X = (a, b) => LG === 'it' ? a : b, t = x => x[LG === 'it' ? 0 : 1], esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const cut = s => s.match(/[^.!?]+(?:[.!?](?=\d)[^.!?]*)*[.!?]+[»”"]*\s*|[^.!?]+$/g) || [s];
+  const key = () => 'oal-' + APPK(), P = { at: {}, done: {} };
+  const load = () => { try { Object.assign(P, JSON.parse(localStorage.getItem(key()) || '{}')); } catch (e) {} }, save = () => { try { localStorage.setItem(key(), JSON.stringify(P)); } catch (e) {} };
+  /* S: lezione, capitolo, passo, frase */
+  const S = { on: false, play: false, l: 0, c: 0, s: 0, f: 0, gen: 0, list: false, end: false };
+  const L = () => LIST[S.l], ch = () => L().ch[S.c], st = () => ch().s[S.s], dk = (l, c) => LIST[l].id + '.' + c;
+  const chDone = (l, c) => !!P.done[dk(l, c)], pct = l => Math.round(LIST[l].ch.filter((_, c) => chDone(l, c)).length / LIST[l].ch.length * 100);
+
+  /* comandi: ogni famiglia di moduli ha il suo modo di riceverli */
+  const kit = () => (G && G.data.adapter) === 'kit';
+  function run(c) { if (!c) return true; try {
+    if (kit()) { doActions(c); return true; }
+    const o = window.ginocchio || window.piede; if (o) return o.esegui(c); if (window.spallaAnca) { spallaAnca.esegui(c, true); return true; } } catch (e) { console.error('lezione', c, e); } return false; }
+  function hush() { try { if (kit()) stopLesson(); else if (window.spallaAnca) { if (spallaAnca.L.on) document.getElementById('cStop').click(); } else { const x = document.querySelector('#lez:not([hidden])'); if (x && (window.ginocchio || window.piede)) dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); } } catch (e) {} }
+
+  /* voce */
+  let U = null; const synth = () => window.speechSynthesis;
+  function stopVoice() { S.gen++; U = null; try { synth().cancel(); } catch (e) {} }
+  function speak() {
+    const parts = cut(t(st().x)); if (S.f >= parts.length) return next(true);
+    const g = ++S.gen, u = U = new SpeechSynthesisUtterance(parts[S.f].trim()); u.lang = LG === 'it' ? 'it-IT' : 'en-GB'; paint();
+    u.onend = () => { if (g !== S.gen || !S.play) return; S.f++; if (S.f < parts.length) speak(); else setTimeout(() => { if (g === S.gen && S.play) next(true); }, Math.max(350, 750 / ((window.OAVoice && OAVoice.rate) || 1))); };
+    u.onerror = () => { if (g === S.gen && S.play) { S.play = false; paint(); } };   // un'altra voce della pagina ha preso il posto: la lezione aspetta
+    synth().speak(u);
+  }
+  function step(act = true) { S.f = 0; S.end = false; P.at[L().id] = [S.c, S.s]; P.last = L().id; save(); stopVoice(); if (act) run(st().c); if (S.play) speak(); paint(); }
+  function next(auto) {
+    if (S.s < ch().s.length - 1) S.s++;
+    else { if (auto) { P.done[dk(S.l, S.c)] = 1; save(); if (window.OAGuide) OAGuide.draw && OAGuide.draw(); } if (S.c < L().ch.length - 1) { S.c++; S.s = 0; } else { S.play = false; S.end = true; P.at[L().id] = [0, 0]; save(); stopVoice(); return paint(); } }
+    step();
+  }
+  function prev() { if (S.end) S.end = false; else if (S.s) S.s--; else if (S.c) { S.c--; S.s = ch().s.length - 1; } step(); }
+  /* saltando avanti si rifanno in silenzio i passi del capitolo, perché la scena dipende da quelli prima */
+  function goTo(l, c, s = 0, play = true) { Object.assign(S, { on: true, l, c, s, play, end: false, list: false }); hush(); stopVoice(); for (let i = 0; i < s; i++) run(ch().s[i].c); step(); }
+  function toggle() { if (S.end) return goTo(S.l, 0); S.play = !S.play; if (S.play) { hush(); run(st().c); speak(); } else stopVoice(); paint(); }
+  function close() { S.on = S.play = S.list = false; stopVoice(); paint(); }
+  function open(id) { const i = Math.max(0, LIST.findIndex(l => l.id === (id || P.last))); S.l = i; const a = P.at[L().id] || [0, 0]; S.c = Math.min(a[0], L().ch.length - 1); S.s = Math.min(a[1], ch().s.length - 1); Object.assign(S, { on: true, play: false, list: true, end: false }); hush(); stopVoice(); paint(); }
+
+  /* interfaccia */
+  const CSS = `:host{all:initial}*{box-sizing:border-box}.r{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef1ee}
+button{font:inherit;color:inherit;background:#22303a;border:1px solid #3a4b57;border-radius:10px;padding:7px 12px;cursor:pointer}button:hover{border-color:#ffd166}button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.go{background:#ffd166!important;border-color:#ffd166!important;color:#1a1608!important;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:2147482990;background:#0f171df5;border-top:1px solid #3a4b57;padding:10px 18px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
+.pr{position:absolute;left:0;right:0;top:-4px;height:4px;display:flex;gap:2px}.pr i{flex:var(--n);background:#33434f;position:relative;overflow:hidden}.pr i b{position:absolute;inset:0;width:var(--w);background:#ffd166}
+.h{font-size:.8rem;color:#b3c0c8}.x{font-size:1.12rem;line-height:1.45;max-width:78ch}.x span{color:#8fa0ab}.x .on{color:#fff}
+.b{display:flex;gap:7px;align-items:center}.b .p{min-width:52px;font-size:1.15rem}
+.dlg{position:fixed;inset:0;z-index:2147482995;background:#070b0ed0;display:grid;place-items:center;padding:20px}.box{width:min(860px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:#141d24;border:1px solid #3a4b57;border-radius:18px;overflow:hidden}
+.hd{padding:18px 22px 14px;border-bottom:1px solid #2b3943;display:grid;gap:10px}.hd .t{display:flex;gap:12px;align-items:start}.hd h2{margin:0;font-size:1.4rem;line-height:1.25;flex:1}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.m{color:#b3c0c8;font-size:.92rem;margin:0}
+.bd{overflow:auto;padding:12px 22px 22px;display:grid;gap:8px}details{border:1px solid #2b3943;border-radius:12px;background:#18232b}details[open]{border-color:#4a5e6b}summary{padding:9px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}summary b{flex:1}summary .n{width:1.7em;text-align:center;color:#ffd166}
+.tx{padding:2px 14px 12px 46px;display:grid;gap:4px}.tx p{margin:0;padding:5px 8px;border-radius:8px;cursor:pointer;max-width:72ch}.tx p:hover{background:#22303a}.tx p.now{background:#3b3517}.on2{border-color:#ffd166}
+@media print{.r{display:none}}`;
+  const host = document.createElement('div'); host.id = 'oa-lecture'; const sh = host.attachShadow({ mode: 'open' }); sh.innerHTML = `<style>${CSS}</style><div class="r"></div>`; const R = sh.querySelector('.r');
+  const words = (c, i) => c.s.reduce((a, s) => a + (s.x[i] || '').split(/\s+/).length, 0), mins = c => Math.max(1, Math.round(words(c, LG === 'it' ? 0 : 1) / WPM));
+  const listHtml = () => { const l = L(), a = P.at[l.id] || [0, 0], begun = a[0] || a[1];
+    return `<div class="dlg" role="dialog" aria-modal="true" aria-label="${X('Lezione completa', 'Full lecture')}"><div class="box"><div class="hd"><div class="t"><h2>🎓 ${esc(t(l.t))}</h2><button data-a="x" aria-label="${X('Chiudi', 'Close')}">✕</button></div>
+      ${LIST.length > 1 ? `<div class="row">${LIST.map((q, i) => `<button data-l="${i}" class="${i === S.l ? 'on2' : ''}">${esc(t(q.t))}</button>`).join('')}</div>` : ''}
+      <p class="m">${X('Lezione completa', 'Full lecture')} · ${l.ch.length} ${X('capitoli', 'chapters')} · ${X('circa', 'about')} ${l.min[LG === 'it' ? 0 : 1]} min · ${pct(S.l)}% ${X('ascoltato', 'heard')}. ${X('La voce spiega e il modello si muove da solo. Clicca un paragrafo per partire da lì.', 'The voice explains and the model moves by itself. Click a paragraph to start from there.')}</p>
+      <div class="row"><button class="go" data-a="go">▶ ${begun ? X('Continua: ', 'Continue: ') + esc(t(l.ch[S.c].t)) : X('Comincia la lezione', 'Start the lecture')}</button>${begun ? `<button data-a="zero">↺ ${X('Dall\'inizio', 'From the start')}</button>` : ''}<button data-a="voice">🎙️ ${X('Voce', 'Voice')}</button></div></div>
+      <div class="bd">${l.ch.map((c, i) => `<details ${i === S.c ? 'open' : ''}><summary><span class="n">${chDone(S.l, i) ? '✓' : i + 1}</span><b>${esc(t(c.t))}</b><span class="m">${mins(c)} min</span><button data-c="${i}" aria-label="${X('Ascolta il capitolo', 'Play chapter')} ${i + 1}">▶</button></summary><div class="tx">${c.s.map((s, j) => `<p data-c="${i}" data-s="${j}" class="${i === S.c && j === S.s ? 'now' : ''}">${esc(t(s.x))}</p>`).join('')}</div></details>`).join('')}</div></div></div>`; };
+  const barHtml = () => { const l = L(), c = ch(), parts = cut(t(st().x));
+    return `<section class="bar" aria-label="${X('Lezione completa', 'Full lecture')}"><div class="pr">${l.ch.map((q, i) => `<i style="--n:${q.s.length};--w:${i < S.c || S.end ? 100 : i > S.c ? 0 : (S.s + (S.f + 1) / parts.length) / q.s.length * 100}%"><b></b></i>`).join('')}</div>
+      <div class="b"><button data-a="pc" title="${X('Capitolo prima', 'Previous chapter')}">⏮</button><button data-a="prev" title="${X('Indietro', 'Back')}">◀</button><button class="p go" data-a="play" title="${X('Spazio', 'Space')}" aria-label="${S.play ? X('Pausa', 'Pause') : X('Riprendi', 'Resume')}">${S.end ? '↺' : S.play ? '⏸' : '▶'}</button><button data-a="next" title="${X('Avanti', 'Next')}">▶▶</button><button data-a="nc" title="${X('Capitolo dopo', 'Next chapter')}">⏭</button></div>
+      <div aria-live="off"><div class="h">🎓 ${S.c + 1}/${l.ch.length} · ${esc(t(c.t))} · ${S.s + 1}/${c.s.length}</div><div class="x">${S.end ? `<span class="on">${X('Fine della lezione. Adesso prova da solo: esercizi, casi e quiz ti dicono che cosa ripassare.', 'End of the lecture. Now try by yourself: practice, cases and quiz show you what to review.')}</span>` : parts.map((p, i) => `<span class="${i === S.f ? 'on' : ''}">${esc(p)}</span>`).join('')}</div></div>
+      <div class="b"><button data-a="list">☰ ${X('Capitoli e testo', 'Chapters and text')}</button><button data-a="voice" aria-label="${X('Voce', 'Voice')}">🎙️</button><button data-a="x" aria-label="${X('Chiudi la lezione', 'Close the lecture')}">✕</button></div></section>`; };
+  const sty = document.createElement('style'); sty.textContent = 'html.oa-lec #cap,html.oa-lec #lez{display:none!important}html.oa-lec body>#main{padding-bottom:var(--oa-lec,0px)}html.oa-lec .jm>*{height:calc(100vh - 92px - var(--oa-lec,0px));min-height:330px}';
+  let was = '';
+  function paint() { const h = !S.on ? '' : S.list ? listHtml() : barHtml(); if (h !== was) { const o = R.querySelector('.bd'), y = o && o.scrollTop; R.innerHTML = was = h; if (y && R.querySelector('.bd')) R.querySelector('.bd').scrollTop = y; }
+    const b = R.querySelector('.bar'), H = document.documentElement; H.classList.toggle('oa-lec', !!b); if (b) { const px = b.offsetHeight + 'px'; if (H.style.getPropertyValue('--oa-lec') !== px) { H.style.setProperty('--oa-lec', px); H.style.setProperty('--oa-cap', px); dispatchEvent(new Event('resize')); } } else if (H.style.getPropertyValue('--oa-lec')) { H.style.removeProperty('--oa-lec'); H.style.setProperty('--oa-cap', '0px'); dispatchEvent(new Event('resize')); } }
+  function act(a) { if (a === 'x') close(); else if (a === 'go') goTo(S.l, S.c, S.s); else if (a === 'zero') goTo(S.l, 0); else if (a === 'voice') window.OAVoice && OAVoice.open(); else if (a === 'play') toggle(); else if (a === 'next') next(); else if (a === 'prev') prev(); else if (a === 'pc') { S.end = false; if (!S.s && S.c) S.c--; S.s = 0; step(); } else if (a === 'nc') { if (S.c < L().ch.length - 1) { S.c++; S.s = 0; step(); } } else if (a === 'list') { S.play = false; stopVoice(); S.list = true; paint(); } }
+  R.addEventListener('click', e => { const b = e.target.closest('[data-a],[data-c],[data-l]'); if (!b) { if (e.target.classList.contains('dlg')) close(); return; } e.preventDefault(); const d = b.dataset; if (d.a) act(d.a); else if (d.l) { S.l = +d.l; const a = P.at[L().id] || [0, 0]; S.c = a[0]; S.s = a[1]; paint(); } else goTo(S.l, +d.c, +(d.s || 0)); });
+  R.addEventListener('click', e => { if (e.target.closest('summary') && !e.target.closest('button')) e.stopPropagation(); }, true);
+  addEventListener('keydown', e => { if (!S.on || /INPUT|SELECT|TEXTAREA/.test((e.target.tagName || ''))) return; const inBtn = e.composedPath().some(n => n.tagName === 'BUTTON' || n.tagName === 'SUMMARY'), k = e.key; if (k === 'Escape') close(); else if (S.list) return; else if (k === ' ' && !inBtn) toggle(); else if (k === 'ArrowRight') next(); else if (k === 'ArrowLeft') prev(); else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  function boot(guide) { G = guide; LG = guide.lang; load(); document.head.append(sty); document.body.append(host); addEventListener('pagehide', stopVoice);
+    setInterval(() => { if (guide.lang === LG) return; LG = guide.lang; if (!S.on) return; const p = S.play; was = ''; if (S.list || S.end) return paint(); S.f = 0; stopVoice(); run(st().c); if (p) speak(); paint(); }, 300); }
+  window.OALecture = { add, boot, open, close, goTo, next, prev, toggle, run, list: LIST, state: S, cut, pct: () => { const n = LIST.reduce((a, l) => a + l.ch.length, 0); return Math.round(LIST.reduce((a, l, i) => a + l.ch.filter((_, c) => chDone(i, c)).length, 0) / n * 100); }, min: () => LIST.reduce((a, l) => a + l.min[LG === 'it' ? 0 : 1], 0), root: R };
+})();

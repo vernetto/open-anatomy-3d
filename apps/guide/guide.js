@@ -128,6 +128,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   }
   const goals = () => `<ul class="gl">${(D.goals || []).map(g => `<li>${rich(t(g))}</li>`).join('')}</ul>`;
   const others = () => (D.next || []).filter(n => NAMES[n[0]]).map(n => `<a class="b" href="${url(n[0])}"><b>${esc(t(NAMES[n[0]]))} →</b><br><span class="s m">${rich(t(n[1]))}</span></a>`).join('');
+  const LEC = window.OALecture && OALecture.list.length ? OALecture : null, lecName = () => X('Lezione completa', 'Full lecture');
   const labs = c => (D.labs || []).map(l => `<a class="${c}" href="${labUrl(l[0])}" title="${esc(t(l[1]))}">🧪<span class="n"> ${esc(t(l[1]))}</span></a>`).join('');
   const before = () => (D.before || []).length ? `<p class="s m">${X('Meglio dopo: ', 'Best after: ')}${D.before.map(b => `<a style="color:#ffd166" href="${url(b)}">${esc(t(NAMES[b]))}</a>`).join(', ')}</p>` : '';
 
@@ -157,10 +158,10 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   function startQuiz(l, review) { l = l.filter(Boolean); quiz = { l: l.slice(), n: l.length, first: 0, missed: {}, review, si }; deal(); view = 'quiz'; }
 
   const helloHtml = () => `<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(t(D.t))}"><div class="box"><div><p class="s m">${X('Percorso guidato', 'Guided path')} · ${stages.length} ${X('tappe', 'stages')} · ${X('circa', 'about')} ${D.min} min</p><h2>${esc(t(D.t))}</h2></div><div><p class="m">${X('Alla fine saprai:', 'By the end you will be able to:')}</p>${goals()}</div>${before()}
-    <div class="row"><button class="go" data-a="start">▶ ${X('Segui il percorso', 'Follow the path')}</button><button data-a="free">${X('Esplora liberamente', 'Explore freely')}</button></div><p class="s m">${X('Puoi passare dall\'uno all\'altro quando vuoi, con il pulsante 🧭 in alto.', 'Switch whenever you like with the 🧭 button at the top.')}</p></div></div>`;
+    <div class="row"><button class="go" data-a="start">▶ ${X('Segui il percorso', 'Follow the path')}</button>${LEC ? `<button data-a="lec">🎓 ${lecName()} · ${LEC.min()} min</button>` : ''}<button data-a="free">${X('Esplora liberamente', 'Explore freely')}</button></div><p class="s m">${X('Puoi passare dall\'uno all\'altro quando vuoi, con il pulsante 🧭 in alto.', 'Switch whenever you like with the 🧭 button at the top.')}</p></div></div>`;
   function drawTop() {
     const st = !stages.length ? '' : pct() >= 100 ? '✓' : pct() + '%', name = !stages.length ? X('Moduli collegati', 'Related modules') : running ? X('In corso', 'In progress') : X('Percorso', 'Path');
-    const h = `<div class="pills">${labs('pill lab')}${D.voice && window.OAVoice ? `<button class="pill vo" data-a="voice">🔊 ${X('Voce', 'Voice')}</button>` : ''}<button class="pill" data-a="open" aria-expanded="${open}" title="${stages.length ? X('Percorso guidato', 'Guided path') + ' · ' + pct() + '%' : name}">🧭<span class="n"> ${name}</span>${st && !running ? `<span class="d"> · </span><span class="v">${st}</span>` : ''}</button></div>`;
+    const h = `<div class="pills">${LEC ? `<button class="pill lab" data-a="lec" title="${lecName()} · ${LEC.min()} min">🎓<span class="n"> ${X('Lezione', 'Lecture')}</span></button>` : ''}${labs('pill lab')}${D.voice && window.OAVoice ? `<button class="pill vo" data-a="voice">🔊 ${X('Voce', 'Voice')}</button>` : ''}<button class="pill" data-a="open" aria-expanded="${open}" title="${stages.length ? X('Percorso guidato', 'Guided path') + ' · ' + pct() + '%' : name}">🧭<span class="n"> ${name}</span>${st && !running ? `<span class="d"> · </span><span class="v">${st}</span>` : ''}</button></div>`;
     const moved = place(); if (T.dataset.h !== h) { T.innerHTML = h; T.dataset.h = h; fit(); } else if (moved) fit();
   }
   function draw() {
@@ -184,6 +185,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   function openStage(i) { si = clampS(i); P.si = si; save(); running = null; view = 'stage'; open = true; draw(); }
   function act(a) {
     if (a === 'voice') return OAVoice.open();
+    if (a === 'lec') { P.seen = 1; view = 'pill'; open = false; running = null; save(); draw(); return LEC.open(); }
     if (a === 'open' && open) open = false;
     else if (a === 'open') { open = true; if (!stages.length) view = 'links'; else if (view === 'pill') { const n = nextStage(); if (n < 0) view = 'end'; else return openStage(n); } }
     else if (a === 'min') open = false;
@@ -220,7 +222,8 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
     if (!hh) { hh = mk(); hh[1].addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.s) openStage(+b.dataset.s); else act(b.dataset.a); }); }
     if (hh[0].previousSibling !== slot) slot.after(hh[0]);
     const n = nextStage(), k = n < 0 ? 0 : n, begun = pct() > 0;
-    const html = `<section class="home"><div class="two"><div style="display:grid;gap:10px;align-content:start"><p class="s m">🧭 ${X('Percorso guidato', 'Guided path')} · ${stages.length} ${X('tappe', 'stages')} · ${X('circa', 'about')} ${D.min} min</p><div class="bar"><i style="width:${pct()}%"></i></div>
+    const lec = LEC ? `<section class="home"><p class="s m">🎓 ${lecName()} · ${LEC.list.reduce((a, l) => a + l.ch.length, 0)} ${X('capitoli', 'chapters')} · ${X('circa', 'about')} ${LEC.min()} min${LEC.pct() ? ' · ' + LEC.pct() + '%' : ''}</p><h2>${esc(LEC.list.map(l => t(l.t)).join(' · '))}</h2><p class="m">${X('Tutto l\'argomento spiegato dalla voce, dall\'inizio alla fine, mentre il modello 3D si muove. C\'è anche il testo da leggere.', 'The whole topic explained by the voice, start to finish, while the 3D model moves. The text is there to read too.')}</p><div class="row"><button class="go" data-a="lec">▶ ${LEC.pct() ? X('Continua la lezione', 'Continue the lecture') : X('Ascolta la lezione', 'Play the lecture')}</button></div></section>` : '';
+    const html = lec + `<section class="home"><div class="two"><div style="display:grid;gap:10px;align-content:start"><p class="s m">🧭 ${X('Percorso guidato', 'Guided path')} · ${stages.length} ${X('tappe', 'stages')} · ${X('circa', 'about')} ${D.min} min</p><div class="bar"><i style="width:${pct()}%"></i></div>
       ${n < 0 ? `<h2>${D.quiet ? '' : '🎉 '}${X('Percorso completato', 'Path complete')}</h2><div class="row">${others()}</div>` : `<h2>${begun ? X('Continua da qui: ', 'Continue here: ') : X('Comincia da qui: ', 'Start here: ')}${esc(t(stages[k].t))}</h2><p class="m">${rich(t(stages[k].g))}</p><div class="row"><button class="go" data-s="${k}">▶ ${begun ? X('Continua', 'Continue') : X('Inizia il percorso', 'Start the path')}</button>${P.wrong.length ? `<button data-a="review">🔁 ${X('Ripassa gli errori', 'Review mistakes')} (${P.wrong.length})</button>` : ''}</div>`}${before()}</div>
       <div><p class="m s">${X('Alla fine saprai:', 'By the end you will be able to:')}</p>${goals()}</div></div>
       <div class="cards">${stages.map((s, i) => `<button data-s="${i}" class="${i === n ? 'now' : ''}"><b>${stageDone(i) ? '✓' : i + 1 + '.'} ${esc(t(s.t))}</b><br><span class="s m">${rich(t(s.g))}</span></button>`).join('')}</div>
@@ -236,7 +239,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
     if (stages.length && !P.seen && !deep) {
       if (D.hello) view = 'hello'; else if (D.open && innerWidth > 1100) { P.seen = 1; save(); si = 0; view = 'stage'; open = true; }
     }
-    draw();
+    if (LEC) LEC.boot(window.OAGuide); draw();
     if (A.homeSlot) { const m = document.getElementById('main'); if (m) new MutationObserver(() => drawHome()).observe(m, { childList: true }); }
     for (const ms of [150, 900, 2500]) setTimeout(fit, ms); if (document.fonts) document.fonts.ready.then(fit);   // la testata può completarsi dopo
     // il modulo ha registrato la fine di una lezione o di un caso? allora si passa al passo dopo
@@ -245,6 +248,6 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
       if (running) { const p = running; if (p.fresh && isDone(p)) advance(); }
     }, 700);
   }
-  window.OAGuide = { root: R, top: T, state: P, stages, stepsOf, openStage, run, act, answer, questions, stageDone, home: () => hh && hh[1], get view() { return view; }, get quiz() { return quiz; }, get running() { return running; }, get open() { return open; }, get lang() { return LG; }, adapter: A, data: D };
+  window.OAGuide = { root: R, top: T, state: P, stages, stepsOf, openStage, run, act, answer, questions, stageDone, home: () => hh && hh[1], get view() { return view; }, get quiz() { return quiz; }, get running() { return running; }, get open() { return open; }, draw, get lang() { return LG; }, adapter: A, data: D };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
