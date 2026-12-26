@@ -105,7 +105,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let host = null, R = null, find = '';
   const CSS = `:host{all:initial}*{box-sizing:border-box}
-.p{position:fixed;z-index:2147483002;bottom:14px;right:14px;width:min(380px,calc(100vw - 28px));max-height:min(80vh,620px);display:flex;flex-direction:column;background:#141d24;color:#eef1ee;border:1px solid #3a4b57;border-radius:16px;box-shadow:0 12px 40px #000a;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.p{position:fixed;z-index:2147483002;bottom:calc(14px + var(--oa-cap,0px));right:14px;width:min(380px,calc(100vw - 28px));max-height:min(80vh,620px);display:flex;flex-direction:column;background:#141d24;color:#eef1ee;border:1px solid #3a4b57;border-radius:16px;box-shadow:0 12px 40px #000a;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 .p.left{right:auto;left:14px}.hd{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 16px;border-bottom:1px solid #2b3943}
 .bd{padding:14px 16px;overflow:auto;display:grid;gap:14px}h3{margin:0;font-size:1rem}p{margin:0;color:#b3c0c8;font-size:.88rem}
 button{font:inherit;color:inherit;background:#22303a;border:1px solid #3a4b57;border-radius:10px;padding:7px 11px;cursor:pointer;text-align:left}button:hover{border-color:#ffd166}

@@ -74,7 +74,7 @@ h2,h3,h4,p,ol,ul{margin:0}h2{font-size:1.35rem;line-height:1.25}h3{font-size:1.0
 .pill.lab{background:#22303a;color:#ffd166;border:1px solid #ffd166;text-decoration:none}.pill{border-radius:999px;padding:10px 16px;background:#ffd166;color:#1a1608;border:0;font-weight:700;box-shadow:0 4px 18px #0008}
 .left .pills,.left .panel{right:auto;left:14px}
 .up .pills,.up .panel{bottom:var(--up,84px)}
-.panel{position:fixed;z-index:2147483000;bottom:14px;right:14px;width:min(var(--w,380px),calc(100vw - 28px));max-height:min(70vh,640px);display:flex;flex-direction:column;background:#141d24;border:1px solid #3a4b57;border-radius:16px;box-shadow:0 12px 40px #000a}
+.panel{position:fixed;z-index:2147483000;bottom:calc(14px + var(--oa-cap,0px));right:14px;width:min(var(--w,380px),calc(100vw - 28px));max-height:min(70vh,640px);display:flex;flex-direction:column;background:#141d24;border:1px solid #3a4b57;border-radius:16px;box-shadow:0 12px 40px #000a}
 .hd{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #2b3943}.hd .g{flex:1;min-width:0}.hd button{padding:4px 10px}
 .bd{overflow:auto;padding:14px;display:grid;gap:12px}
 .st{display:grid;gap:7px}.st button{width:100%;display:flex;gap:10px;align-items:flex-start}.st .ic{flex:none;width:1.5em;text-align:center}
@@ -95,6 +95,10 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   if (D.width) R.style.setProperty('--w', D.width + 'px');
   if (D.side === 'left') R.classList.add('left');
   if (D.col) R.classList.add('col');
+  /* la barra con il testo letto (#cap) lascia libero il posto dei pulsanti; i pannelli aperti salgono sopra la barra */
+  const cap = document.getElementById('cap'), side = D.side === 'left' ? 'paddingLeft' : 'paddingRight'; let capPad = null;
+  const capFit = () => { if (!cap || D.up) return; const on = getComputedStyle(cap).display !== 'none', ps = R.querySelector('.pills'); if (capPad === null) capPad = parseFloat(getComputedStyle(cap)[side]) || 0; const r = ps && ps.getBoundingClientRect(), c = cap.getBoundingClientRect(), w = r ? r.width : 0, hit = r && r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top, v = on && hit ? Math.ceil(w + 28) + 'px' : capPad + 'px'; if (cap.style[side] !== v) cap.style[side] = v; document.documentElement.style.setProperty('--oa-cap', on && c.bottom > innerHeight - 20 ? cap.offsetHeight + 'px' : '0px'); };
+  if (cap && !D.up) { new MutationObserver(capFit).observe(cap, { attributes: true, attributeFilter: ['class', 'hidden'] }); new ResizeObserver(capFit).observe(cap); addEventListener('resize', capFit); }
   if (D.up) { R.classList.add('up'); R.style.setProperty('--up', D.up + 'px'); }
 
   let open = false, view = 'pill', si = clampS(P.si), quiz = null, running = null;
@@ -144,7 +148,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
     if (view === 'hello') R.innerHTML = helloHtml();
     else if (open) R.innerHTML = `<section class="panel" aria-label="${X('Percorso guidato', 'Guided path')}">${panelHtml()}</section>`;
     else R.innerHTML = `<div class="pills">${labs('pill lab')}${window.OAVoice ? `<button class="pill vo" data-a="voice" title="${X('Voce e velocità', 'Voice and speed')}" aria-label="${X('Voce e velocità', 'Voice and speed')}">🎙️</button>` : ''}<button class="pill" data-a="open" title="${stages.length ? X('Percorso guidato', 'Guided path') : X('Moduli collegati', 'Related modules')}">🧭 ${!stages.length ? (D.small ? '' : X('Moduli collegati', 'Related modules')) : running ? X('In corso', 'In progress') : pct() >= 100 ? X('Percorso ✓', 'Path ✓') : X('Percorso', 'Path') + ' · ' + pct() + '%'}</button></div>`;
-    const v = view + open + si + (quiz ? quiz.l.length : ''); R.dataset.v = v;
+    capFit(); const v = view + open + si + (quiz ? quiz.l.length : ''); R.dataset.v = v;
     if (v === was && R.querySelector('.bd')) R.querySelector('.bd').scrollTop = top;
     drawHome();
   }
