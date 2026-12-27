@@ -30,6 +30,7 @@ window.OAG_NAMES = {
   'pain': ['Dolore', 'Pain'],
   'dialysis': ['Dialisi e fistola', 'Dialysis and fistula'],
   'nutrition': ['Nutrizione, PEG e nutrizione artificiale', 'Nutrition, PEG and artificial feeding'],
+  'isolation': ['Isolamento e infezioni resistenti', 'Isolation and resistant infections'],
   'heart-lung': ['Scompenso cardiaco e BPCO', 'Heart failure and COPD'],
   'anaphylaxis': ['Anafilassi e crisi convulsiva', 'Anaphylaxis and seizures'],
   'central-line': ['PICC, port e catetere centrale', 'PICC, port and central line'],
