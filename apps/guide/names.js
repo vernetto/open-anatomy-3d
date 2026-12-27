@@ -28,6 +28,7 @@ window.OAG_NAMES = {
   'wounds': ['Ferite e medicazioni', 'Wounds and dressings'],
   'seizure': ['Crisi epilettica', 'Epileptic seizure'],
   'pain': ['Dolore', 'Pain'],
+  'dialysis': ['Dialisi e fistola', 'Dialysis and fistula'],
   'heart-lung': ['Scompenso cardiaco e BPCO', 'Heart failure and COPD'],
   'anaphylaxis': ['Anafilassi e crisi convulsiva', 'Anaphylaxis and seizures'],
   'central-line': ['PICC, port e catetere centrale', 'PICC, port and central line'],
