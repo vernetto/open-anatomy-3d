@@ -4,7 +4,7 @@ const X = Care.X, TAU = Math.PI * 2;
 const mixc = (a, b, u) => { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), x = h(a), y = h(b); u = lim(u, 0, 1); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * u).toString(16).padStart(2, '0')).join(''); };
 const st_ = document.createElement('style'); st_.textContent = `
 @keyframes axj{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-6px)}60%{transform:translate(-2px,3px)}}.ax-jerk{animation:axj .34s infinite}
-@keyframes axb{0%,100%{opacity:1}50%{opacity:.25}}.ax-fl{animation:axb .3s infinite}.ax-fl2{animation:axb .9s infinite}
+@keyframes axb{0%,100%{opacity:1}50%{opacity:.25}}.ax-fl{animation:axb 1s infinite}.ax-fl2{animation:axb .9s infinite}
 @media(prefers-reduced-motion:reduce){.ax-jerk,.ax-fl,.ax-fl2{animation:none}}
 .ax-do{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.ax-do .opt{margin:0;padding:8px 11px}`; document.head.append(st_);
 const subs = (cur, list) => Care.subtabs(cur, list), subBind = key => Care.each('[data-sub]', b => b.onclick = () => { V[key] = b.dataset.sub; render(); });
