@@ -32,6 +32,7 @@ window.OAG_NAMES = {
   'flatfoot': ['Piede piatto', 'Flat foot'],
   'hip-fracture': ['Frattura del femore', 'Hip and femur fractures'],
   'joints': ['Le articolazioni', 'The joints'],
+  'muscles': ['I muscoli', 'The muscles'],
   'pain': ['Dolore', 'Pain'],
   'dialysis': ['Dialisi e fistola', 'Dialysis and fistula'],
   'nutrition': ['Nutrizione, PEG e nutrizione artificiale', 'Nutrition, PEG and artificial feeding'],

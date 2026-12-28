@@ -1,0 +1,2594 @@
+{
+"A04.0.00.000": [
+"musculi",
+"muscular system"
+],
+"A04.0.00.001": [
+"caput",
+"head"
+],
+"A04.0.00.002": [
+"venter",
+"belly"
+],
+"A04.0.00.003": [
+"insertio",
+"attachment"
+],
+"A04.0.00.004": [
+"punctum fixum",
+"fixed end"
+],
+"A04.0.00.005": [
+"punctum mobile",
+"mobile end"
+],
+"A04.0.00.006": [
+"m. fusiformis",
+"fusiform muscle"
+],
+"A04.0.00.007": [
+"m. planus",
+"flat muscle"
+],
+"A04.0.00.008": [
+"m. rectus",
+"straight muscle"
+],
+"A04.0.00.009": [
+"m. triangularis",
+"triangular muscle"
+],
+"A04.0.00.010": [
+"m. quadratus",
+"quadrate muscle"
+],
+"A04.0.00.011": [
+"m. biventer",
+"two-bellied muscle"
+],
+"A04.0.00.012": [
+"m. biceps",
+"two-headed muscle"
+],
+"A04.0.00.013": [
+"m. triceps",
+"three-headed muscle"
+],
+"A04.0.00.014": [
+"m. quadriceps",
+"four-headed muscle"
+],
+"A04.0.00.015": [
+"m. semipennatus",
+"unipennate muscle"
+],
+"A04.0.00.016": [
+"m. pennatus",
+"pennate muscle"
+],
+"A04.0.00.017": [
+"m. multipennatus",
+"multipennate muscle"
+],
+"A04.0.00.018": [
+"m. orbicularis",
+"orbicular muscle"
+],
+"A04.0.00.019": [
+"m. cutaneus",
+"cutaneous muscle"
+],
+"A04.0.00.020": [
+"m. abductor",
+"abductor muscle"
+],
+"A04.0.00.021": [
+"m. adductor",
+"adductor muscle"
+],
+"A04.0.00.022": [
+"m. rotator",
+"rotator muscle"
+],
+"A04.0.00.023": [
+"m. flexor",
+"flexor muscle"
+],
+"A04.0.00.024": [
+"m. extensor",
+"extensor muscle"
+],
+"A04.0.00.025": [
+"m. pronator",
+"pronator muscle"
+],
+"A04.0.00.026": [
+"m. supinator",
+"supinator muscle"
+],
+"A04.0.00.027": [
+"m. opponens",
+"opponens muscle"
+],
+"A04.0.00.028": [
+"m. sphincter",
+"sphincter muscle"
+],
+"A04.0.00.029": [
+"m. dilatator",
+"dilator muscle"
+],
+"A04.0.00.030": [
+"compartimentum",
+"compartment"
+],
+"A04.0.00.031": [
+"fascia",
+"fascia"
+],
+"A04.0.00.032": [
+"fascia craniocervicalis",
+"fascia of head and neck"
+],
+"A04.0.00.033": [
+"fascia trunci",
+"fascia of trunk"
+],
+"A04.0.00.034": [
+"fascia parietalis",
+"parietal fascia"
+],
+"A04.0.00.035": [
+"fascia extraserosalis",
+"extraserosal fascia"
+],
+"A04.0.00.036": [
+"fascia visceralis",
+"visceral fascia"
+],
+"A04.0.00.037": [
+"fasciae membrorum",
+"fascia of limbs"
+],
+"A04.0.00.038": [
+"fasciae musculorum",
+"fascia of muscles"
+],
+"A04.0.00.039": [
+"fascia investiens",
+"investing layer"
+],
+"A04.0.00.040": [
+"fascia propria musculi",
+"muscle sheath"
+],
+"A04.0.00.041": [
+"epimysium",
+"epimysium"
+],
+"A04.0.00.042": [
+"perimysium",
+"perimysium"
+],
+"A04.0.00.043": [
+"endomysium",
+"endomysium"
+],
+"A04.0.00.044": [
+"tendo",
+"tendon"
+],
+"A04.0.00.045": [
+"tendo intermedius",
+"intermediate tendon"
+],
+"A04.0.00.046": [
+"intersectio tendinea",
+"tendinous intersection"
+],
+"A04.0.00.047": [
+"aponeurosis",
+"aponeurosis"
+],
+"A04.0.00.048": [
+"arcus tendineus",
+"tendinous arch"
+],
+"A04.0.00.049": [
+"trochlea muscularis",
+"muscular trochlea"
+],
+"A04.1.00.001": [
+"musculi capitis",
+"muscles of head"
+],
+"A04.1.01.001": [
+"musculi externi bulbi oculi",
+"extrinsic muscles of eyeball"
+],
+"A04.1.02.001": [
+"musculi ossiculorum auditus",
+"muscles of auditory ossicles"
+],
+"A04.1.03.001": [
+"musculi faciei",
+"facial muscles"
+],
+"A04.1.03.002": [
+"m. epicranius",
+"epicranius"
+],
+"A04.1.03.003": [
+"m. occipitofrontalis",
+"occipitofrontalis"
+],
+"A04.1.03.004": [
+"venter frontalis",
+"frontal belly"
+],
+"A04.1.03.005": [
+"venter occipitalis",
+"occipital belly"
+],
+"A04.1.03.006": [
+"m. temporoparietalis",
+"temporoparietalis"
+],
+"A04.1.03.007": [
+"galea aponeurotica",
+"epicranial aponeurosis"
+],
+"A04.1.03.008": [
+"m. procerus",
+"procerus"
+],
+"A04.1.03.009": [
+"m. nasalis",
+"nasalis"
+],
+"A04.1.03.010": [
+"pars transversa",
+"transverse part"
+],
+"A04.1.03.011": [
+"pars alaris",
+"alar part"
+],
+"A04.1.03.012": [
+"m. depressor septi nasi",
+"depressor septi nasi"
+],
+"A04.1.03.013": [
+"m. orbicularis oculi",
+"orbicularis oculi"
+],
+"A04.1.03.014": [
+"pars palpebralis",
+"palpebral part"
+],
+"A04.1.03.015": [
+"fasciculus ciliaris",
+"ciliary bundle"
+],
+"A04.1.03.016": [
+"pars profunda",
+"deep part"
+],
+"A04.1.03.017": [
+"pars orbitalis",
+"orbital part"
+],
+"A04.1.03.018": [
+"m. corrugator supercilii",
+"corrugator supercilii"
+],
+"A04.1.03.019": [
+"m. depressor supercilii",
+"depressor supercilii"
+],
+"A04.1.03.020": [
+"m. auricularis anterior",
+"auricularis anterior"
+],
+"A04.1.03.021": [
+"m. auricularis superior",
+"auricularis superior"
+],
+"A04.1.03.022": [
+"m. auricularis posterior",
+"auricularis posterior"
+],
+"A04.1.03.023": [
+"m. orbicularis oris",
+"orbicularis oris"
+],
+"A04.1.03.024": [
+"pars marginalis",
+"marginal part"
+],
+"A04.1.03.025": [
+"pars labialis",
+"labial part"
+],
+"A04.1.03.026": [
+"m. depressor anguli oris",
+"depressor anguli oris"
+],
+"A04.1.03.027": [
+"m. transversus menti",
+"transversus menti"
+],
+"A04.1.03.028": [
+"m. risorius",
+"risorius"
+],
+"A04.1.03.029": [
+"m. zygomaticus major",
+"zygomaticus major"
+],
+"A04.1.03.030": [
+"m. zygomaticus minor",
+"zygomaticus minor"
+],
+"A04.1.03.031": [
+"m. levator labii superioris",
+"levator labii superioris"
+],
+"A04.1.03.032": [
+"m. levator nasolabialis",
+"levator labii superioris alaeque nasi"
+],
+"A04.1.03.033": [
+"m. depressor labii inferioris",
+"depressor labii inferioris"
+],
+"A04.1.03.034": [
+"m. levator anguli oris",
+"levator anguli oris"
+],
+"A04.1.03.035": [
+"modiolus anguli oris",
+"modiolus"
+],
+"A04.1.03.036": [
+"m. buccinator",
+"buccinator"
+],
+"A04.1.03.037": [
+"m. mentalis",
+"mentalis"
+],
+"A04.1.04.001": [
+"musculi masticatorii",
+"masticatory muscles"
+],
+"A04.1.04.002": [
+"m. masseter",
+"masseter"
+],
+"A04.1.04.003": [
+"pars superficialis",
+"superficial part"
+],
+"A04.1.04.004": [
+"pars profunda",
+"deep part"
+],
+"A04.1.04.005": [
+"m. temporalis",
+"temporalis"
+],
+"A04.1.04.006": [
+"m. pterygoideus lateralis",
+"lateral pterygoid"
+],
+"A04.1.04.007": [
+"caput superius",
+"upper head"
+],
+"A04.1.04.008": [
+"caput inferius",
+"lower head"
+],
+"A04.1.04.009": [
+"m. pterygoideus medialis",
+"medial pterygoid"
+],
+"A04.1.04.010": [
+"fascia buccopharyngea",
+"buccopharyngeal fascia"
+],
+"A04.1.04.011": [
+"fascia masseterica",
+"masseteric fascia"
+],
+"A04.1.04.012": [
+"fascia parotidea",
+"parotid fascia"
+],
+"A04.1.04.013": [
+"fascia temporalis",
+"temporal fascia"
+],
+"A04.1.04.014": [
+"lamina superficialis",
+"superficial layer"
+],
+"A04.1.04.015": [
+"lamina profunda",
+"deep layer"
+],
+"A04.1.04.016": [
+"fascia capitis",
+"fascia of head"
+],
+"A04.1.05.001": [
+"musculi linguae",
+"muscles of tongue"
+],
+"A04.1.06.001": [
+"musculi palati mollis",
+"muscles of soft palate and fauces"
+],
+"A04.2.00.001": [
+"musculi colli",
+"muscles of neck"
+],
+"A04.2.01.001": [
+"platysma",
+"platysma"
+],
+"A04.2.01.002": [
+"m. longus colli",
+"longus colli"
+],
+"A04.2.01.003": [
+"m. longus capitis",
+"longus capitis"
+],
+"A04.2.01.004": [
+"m. scalenus anterior",
+"scalenus anterior"
+],
+"A04.2.01.005": [
+"m. scalenus medius",
+"scalenus medius"
+],
+"A04.2.01.006": [
+"m. scalenus posterior",
+"scalenus posterior"
+],
+"A04.2.01.007": [
+"m. scalenus minimus",
+"scalenus minimus"
+],
+"A04.2.01.008": [
+"m. sternocleidomastoideus",
+"sternocleidomastoid"
+],
+"A04.2.02.001": [
+"musculi suboccipitales",
+"suboccipital muscles"
+],
+"A04.2.02.002": [
+"m. rectus capitis anterior",
+"rectus capitis anterior"
+],
+"A04.2.02.003": [
+"m. rectus lateralis capitis",
+"rectus capitis lateralis"
+],
+"A04.2.02.004": [
+"m. rectus capitis posterior major",
+"rectus capitis posterior major"
+],
+"A04.2.02.005": [
+"m. rectus capitis posterior minor",
+"rectus capitis posterior minor"
+],
+"A04.2.02.006": [
+"m. obliquus capitis superior",
+"obliquus capitis superior"
+],
+"A04.2.02.007": [
+"m. obliquus capitis inferior",
+"obliquus capitis inferior"
+],
+"A04.2.03.001": [
+"musculi suprahyoidei",
+"suprahyoid muscles"
+],
+"A04.2.03.002": [
+"m. digastricus",
+"digastric"
+],
+"A04.2.03.003": [
+"venter anterior",
+"anterior belly"
+],
+"A04.2.03.004": [
+"venter posterior",
+"posterior belly"
+],
+"A04.2.03.005": [
+"m. stylohyoideus",
+"stylohyoid"
+],
+"A04.2.03.006": [
+"m. mylohyoideus",
+"mylohyoid"
+],
+"A04.2.03.007": [
+"m. geniohyoideus",
+"geniohyoid"
+],
+"A04.2.04.001": [
+"musculi infrahyoidei",
+"infrahyoid muscles"
+],
+"A04.2.04.002": [
+"m. sternohyoideus",
+"sternohyoid"
+],
+"A04.2.04.003": [
+"m. omohyoideus",
+"omohyoid"
+],
+"A04.2.04.004": [
+"venter superior",
+"superior belly"
+],
+"A04.2.04.005": [
+"venter inferior",
+"inferior belly"
+],
+"A04.2.04.006": [
+"m. sternothyroideus",
+"sternothyroid"
+],
+"A04.2.04.007": [
+"m. thyrohyoideus",
+"thyrohyoid"
+],
+"A04.2.04.008": [
+"m. levator glandulae thyroideae",
+"levator glandulae thyroideae"
+],
+"A04.2.05.001": [
+"fascia cervicalis",
+"cervical fascia"
+],
+"A04.2.05.002": [
+"lamina superficialis",
+"superficial layer"
+],
+"A04.2.05.003": [
+"spatium suprasternale",
+"suprasternal space"
+],
+"A04.2.05.004": [
+"lamina pretrachealis",
+"pretracheal layer"
+],
+"A04.2.05.005": [
+"lig. suspensorium glandulae thyroideae",
+"suspensory ligament of thyroid gland"
+],
+"A04.2.05.006": [
+"lamina prevertebralis",
+"prevertebral layer"
+],
+"A04.2.05.007": [
+"vagina carotica",
+"carotid sheath"
+],
+"A04.2.06.001": [
+"musculi pharyngis",
+"muscle layer of pharynx"
+],
+"A04.2.07.001": [
+"musculi laryngis",
+"laryngeal muscles"
+],
+"A04.3.00.001": [
+"musculi dorsi",
+"muscles of back"
+],
+"A04.3.01.001": [
+"m. trapezius",
+"trapezius"
+],
+"A04.3.01.002": [
+"pars descendens",
+"superior part"
+],
+"A04.3.01.003": [
+"pars transversa",
+"transverse part"
+],
+"A04.3.01.004": [
+"pars ascendens",
+"inferior part"
+],
+"A04.3.01.005": [
+"m. transversus nuchae",
+"transversus nuchae"
+],
+"A04.3.01.006": [
+"m. latissimus dorsi",
+"latissimus dorsi"
+],
+"A04.3.01.007": [
+"m. rhomboideus major",
+"rhomboid major"
+],
+"A04.3.01.008": [
+"m. rhomboideus minor",
+"rhomboid minor"
+],
+"A04.3.01.009": [
+"m. levator scapulae",
+"levator scapulae"
+],
+"A04.3.01.010": [
+"m. serratus posterior inferior",
+"serratus posterior inferior"
+],
+"A04.3.01.011": [
+"m. serratus posterior superior",
+"serratus posterior superior"
+],
+"A04.3.01.012": [
+"mm. intertransversarii anteriores cervicis",
+"anterior cervical intertransversarii"
+],
+"A04.3.01.013": [
+"mm. intertransversarii posteriores laterales cervicis",
+"lateral posterior cervical intertransversarii"
+],
+"A04.3.01.014": [
+"mm. intertransversarii laterales lumborum",
+"intertransversarii laterales lumborum"
+],
+"A04.3.01.015": [
+"partes dorsales",
+"dorsal parts"
+],
+"A04.3.01.016": [
+"partes ventrales",
+"ventral parts"
+],
+"A04.3.01.017": [
+"fascia nuchae",
+"nuchal fascia"
+],
+"A04.3.02.001": [
+"musculi dorsi proprii",
+"muscles of back proper"
+],
+"A04.3.02.002": [
+"musculus erector spinae",
+"erector spinae"
+],
+"A04.3.02.003": [
+"aponeurosis m. erectoris spinae",
+"erector spinae aponeurosis"
+],
+"A04.3.02.004": [
+"septum intermusculare",
+"intermuscular septum"
+],
+"A04.3.02.005": [
+"m. iliocostalis",
+"iliocostalis"
+],
+"A04.3.02.006": [
+"m. iliocostalis lumborum",
+"iliocostalis lumborum"
+],
+"A04.3.02.007": [
+"pars lumbalis",
+"lateral division of lumbar erector spinae"
+],
+"A04.3.02.008": [
+"pars thoracica",
+"thoracic part"
+],
+"A04.3.02.009": [
+"m. iliocostalis cervicis",
+"iliocostalis cervicis"
+],
+"A04.3.02.010": [
+"m. longissimus",
+"longissimus"
+],
+"A04.3.02.011": [
+"m. longissimus thoracis",
+"longissimus thoracis"
+],
+"A04.3.02.012": [
+"pars lumbalis",
+"medial division of lumbar erector spinae"
+],
+"A04.3.02.013": [
+"m. longissimus cervicis",
+"longissimus cervicis"
+],
+"A04.3.02.014": [
+"m. longissimus capitis",
+"longissimus capitis"
+],
+"A04.3.02.015": [
+"m. spinalis",
+"spinalis"
+],
+"A04.3.02.016": [
+"m. spinalis thoracis",
+"spinalis thoracis"
+],
+"A04.3.02.017": [
+"m. spinalis cervicis",
+"spinalis cervicis"
+],
+"A04.3.02.018": [
+"m. spinalis capitis",
+"spinalis capitis"
+],
+"A04.3.02.101": [
+"musculi spinotransversales",
+"spinotransversales"
+],
+"A04.3.02.102": [
+"m. splenius",
+"splenius"
+],
+"A04.3.02.103": [
+"m. splenius capitis",
+"splenius capitis"
+],
+"A04.3.02.104": [
+"m. splenius cervicis",
+"splenius cervicis"
+],
+"A04.3.02.201": [
+"musculi transversospinales",
+"transversospinales"
+],
+"A04.3.02.202": [
+"mm. multifidi",
+"multifidus"
+],
+"A04.3.02.203": [
+"m. multifidus lumborum",
+"multifidus lumborum"
+],
+"A04.3.02.204": [
+"m. multifidus thoracis",
+"multifidus thoracis"
+],
+"A04.3.02.205": [
+"m. multifidus cervicis",
+"multifidus cervicis"
+],
+"A04.3.02.206": [
+"m. semispinalis",
+"semispinalis"
+],
+"A04.3.02.207": [
+"m. semispinalis thoracis",
+"semispinalis thoracis"
+],
+"A04.3.02.208": [
+"m. semispinalis cervicis",
+"semispinalis cervicis"
+],
+"A04.3.02.209": [
+"m. semispinalis capitis",
+"semispinalis capitis"
+],
+"A04.3.02.210": [
+"mm. rotatores",
+"rotatores"
+],
+"A04.3.02.211": [
+"mm. rotatores lumborum",
+"rotatores lumborum"
+],
+"A04.3.02.212": [
+"mm. rotatores thoracis",
+"rotatores thoracis"
+],
+"A04.3.02.213": [
+"mm. rotatores cervicis",
+"rotatores cervicis"
+],
+"A04.3.02.301": [
+"musculi interspinales",
+"interspinales"
+],
+"A04.3.02.302": [
+"mm. interspinales lumborum",
+"interspinales lumborum"
+],
+"A04.3.02.303": [
+"mm. interspinales thoracis",
+"interspinales thoracis"
+],
+"A04.3.02.304": [
+"mm. interspinales cervicis",
+"interspinales cervicis"
+],
+"A04.3.02.401": [
+"musculi intertransversarii",
+"intertransversarii"
+],
+"A04.3.02.402": [
+"mm. intertransversarii mediales lumborum",
+"medial lumbar intertransversarii"
+],
+"A04.3.02.403": [
+"mm. intertransversarii thoracis",
+"thoracic intertransversarii"
+],
+"A04.3.02.404": [
+"mm. intertransversarii posteriores mediales cervicis",
+"medial posterior cervical intertransversarii"
+],
+"A04.3.02.501": [
+"fascia thoracolumbalis",
+"thoracolumbar fascia"
+],
+"A04.3.02.502": [
+"lamina posterior",
+"posterior layer"
+],
+"A04.3.02.503": [
+"lamina media",
+"middle layer"
+],
+"A04.3.02.504": [
+"lamina anterior",
+"quadratus lumborum fascia"
+],
+"A04.4.00.001": [
+"musculi thoracis",
+"muscles of thorax"
+],
+"A04.4.01.001": [
+"m. sternalis",
+"sternalis"
+],
+"A04.4.01.002": [
+"m. pectoralis major",
+"pectoralis major"
+],
+"A04.4.01.003": [
+"pars clavicularis",
+"clavicular head"
+],
+"A04.4.01.004": [
+"pars sternocostalis",
+"sternocostal head"
+],
+"A04.4.01.005": [
+"pars abdominalis",
+"abdominal part"
+],
+"A04.4.01.006": [
+"m. pectoralis minor",
+"pectoralis minor"
+],
+"A04.4.01.007": [
+"m. subclavius",
+"subclavius"
+],
+"A04.4.01.008": [
+"m. serratus anterior",
+"serratus anterior"
+],
+"A04.4.01.009": [
+"mm. levatores costarum",
+"levatores costarum"
+],
+"A04.4.01.010": [
+"mm. levatores costarum longi",
+"levatores costarum longi"
+],
+"A04.4.01.011": [
+"mm. levatores costarum breves",
+"levatores costarum breves"
+],
+"A04.4.01.012": [
+"mm. intercostales externi",
+"external intercostal muscle"
+],
+"A04.4.01.013": [
+"mm. intercostales interni",
+"internal intercostal muscle"
+],
+"A04.4.01.014": [
+"mm. intercostales intimi",
+"innermost intercostal muscle"
+],
+"A04.4.01.015": [
+"mm. subcostales",
+"subcostales"
+],
+"A04.4.01.016": [
+"m. transversus thoracis",
+"transversus thoracis"
+],
+"A04.4.01.017": [
+"fascia pectoralis",
+"pectoral fascia"
+],
+"A04.4.01.018": [
+"fascia clavipectoralis",
+"clavipectoral fascia"
+],
+"A04.4.01.019": [
+"fascia thoracica",
+"thoracic fascia"
+],
+"A04.4.01.020": [
+"fascia endothoracica",
+"parietal fascia of thorax"
+],
+"A04.4.02.001": [
+"diaphragma",
+"diaphragm"
+],
+"A04.4.02.002": [
+"pars lumbalis diaphragmatis",
+"lumbar part"
+],
+"A04.4.02.003": [
+"crus dextrum",
+"right crus"
+],
+"A04.4.02.004": [
+"crus sinistrum",
+"left crus"
+],
+"A04.4.02.005": [
+"lig. arcuatum medianum",
+"median arcuate ligament"
+],
+"A04.4.02.006": [
+"lig. arcuatum mediale",
+"medial arcuate ligament"
+],
+"A04.4.02.007": [
+"lig. arcuatum laterale",
+"lateral arcuate ligament"
+],
+"A04.4.02.008": [
+"pars costalis diaphragmatis",
+"costal part"
+],
+"A04.4.02.009": [
+"pars sternalis diaphragmatis",
+"sternal part"
+],
+"A04.4.02.010": [
+"hiatus aorticus",
+"aortic hiatus"
+],
+"A04.4.02.011": [
+"hiatus oesophageus",
+"oesophageal hiatus"
+],
+"A04.4.02.012": [
+"lig. phrenicooesophagealis",
+"phrenico-oesophageal ligament"
+],
+"A04.4.02.013": [
+"centrum tendineum",
+"central tendon"
+],
+"A04.4.02.014": [
+"foramen venae cavae",
+"caval opening"
+],
+"A04.4.02.015": [
+"trigonum sternocostale",
+"sternocostal triangle"
+],
+"A04.4.02.016": [
+"trigonum lumbocostale",
+"lumbocostal triangle"
+],
+"A04.4.02.017": [
+"fascia diaphragmatica",
+"diaphragmatic fascia"
+],
+"A04.5.00.001": [
+"musculi abdominis",
+"muscles of abdomen"
+],
+"A04.5.01.001": [
+"m. rectus abdominis",
+"rectus abdominis"
+],
+"A04.5.01.002": [
+"intersectiones tendineae",
+"tendinous intersections"
+],
+"A04.5.01.003": [
+"vagina musculi recti abdominis",
+"rectus sheath"
+],
+"A04.5.01.004": [
+"lamina anterior",
+"anterior layer"
+],
+"A04.5.01.005": [
+"lamina posterior",
+"posterior layer"
+],
+"A04.5.01.006": [
+"linea arcuata",
+"arcuate line"
+],
+"A04.5.01.007": [
+"m. pyramidalis",
+"pyramidalis"
+],
+"A04.5.01.008": [
+"m. obliquus externus abdominis",
+"external oblique"
+],
+"A04.5.01.009": [
+"lig. inguinale",
+"inguinal ligament"
+],
+"A04.5.01.010": [
+"lig. lacunare",
+"lacunar ligament"
+],
+"A04.5.01.011": [
+"lig. pectineum",
+"pectineal ligament"
+],
+"A04.5.01.012": [
+"lig. reflexum",
+"reflected ligament"
+],
+"A04.5.01.013": [
+"anulus inguinalis superficialis",
+"superficial inguinal ring"
+],
+"A04.5.01.014": [
+"crus mediale",
+"medial crus"
+],
+"A04.5.01.015": [
+"crus laterale",
+"lateral crus"
+],
+"A04.5.01.016": [
+"fibrae intercrurales",
+"intercrural fibres"
+],
+"A04.5.01.017": [
+"m. obliquus internus abdominis",
+"internal oblique"
+],
+"A04.5.01.018": [
+"m. cremaster",
+"cremaster"
+],
+"A04.5.01.019": [
+"m. transversus abdominis",
+"transversus abdominis"
+],
+"A04.5.01.020": [
+"falx inguinalis",
+"conjoint tendon"
+],
+"A04.5.01.021": [
+"anulus inguinalis profundus",
+"deep inguinal ring"
+],
+"A04.5.01.022": [
+"linea alba",
+"linea alba"
+],
+"A04.5.01.023": [
+"anulus umbilicalis",
+"umbilical ring"
+],
+"A04.5.01.024": [
+"adminiculum lineae albae",
+"posterior attachment of linea alba"
+],
+"A04.5.01.025": [
+"linea semilunaris",
+"linea semilunaris"
+],
+"A04.5.01.026": [
+"canalis inguinalis",
+"inguinal canal"
+],
+"A04.5.01.027": [
+"m. quadratus lumborum",
+"quadratus lumborum"
+],
+"A04.5.02.001": [
+"fascia abdominis",
+"abdominal fascia"
+],
+"A04.5.02.002": [
+"fascia abdominis visceralis",
+"visceral abdominal fascia"
+],
+"A04.5.02.003": [
+"fascia propria organi",
+"fascia of individual organ"
+],
+"A04.5.02.004": [
+"fascia extraperitonealis",
+"extraperitoneal fascia"
+],
+"A04.5.02.005": [
+"lig. extraperitoneale",
+"extraperitoneal ligament"
+],
+"A04.5.02.006": [
+"fascia parietalis abdominis",
+"parietal abdominal fascia"
+],
+"A04.5.02.007": [
+"fascia iliopsoas",
+"iliopsoas fascia"
+],
+"A04.5.02.008": [
+"pars psoatica",
+"psoas fascia"
+],
+"A04.5.02.009": [
+"pars iliaca",
+"iliac fascia"
+],
+"A04.5.02.010": [
+"arcus iliopectineus",
+"iliopectineal arch"
+],
+"A04.5.02.011": [
+"fascia transversalis",
+"transversalis fascia"
+],
+"A04.5.02.012": [
+"lig. interfoveolare",
+"interfoveolar ligament"
+],
+"A04.5.02.013": [
+"tractus iliopubicus",
+"iliopubic tract"
+],
+"A04.5.02.014": [
+"fascia umbilicalis",
+"umbilical fascia"
+],
+"A04.5.02.015": [
+"fascia investiens abdominis",
+"investing abdominal fascia"
+],
+"A04.5.02.016": [
+"fascia investiens profunda",
+"deep investing fascia"
+],
+"A04.5.02.017": [
+"fasciae investientes intermediae",
+"intermediate investing fascia"
+],
+"A04.5.02.018": [
+"fascia investiens superficialis",
+"superficial investing fascia"
+],
+"A04.5.02.019": [
+"lig. suspensorium penis",
+"suspensory ligament of penis"
+],
+"A04.5.02.020": [
+"textus connectivus laxus",
+"loose connective tissue"
+],
+"A04.5.02.021": [
+"tela subcutanea abdominis",
+"subcutaneous tissue of abdomen"
+],
+"A04.5.02.022": [
+"stratum membranosum",
+"membranous layer"
+],
+"A04.5.02.023": [
+"lig. fundiforme penis",
+"fundiform ligament of penis"
+],
+"A04.5.02.024": [
+"panniculus adiposus",
+"fatty layer"
+],
+"A04.5.02.025": [
+"fascia propria organi",
+"fascia of individual organ"
+],
+"A04.5.03.001": [
+"fascia pelvis",
+"pelvic fascia"
+],
+"A04.5.03.002": [
+"fascia pelvis visceralis",
+"visceral pelvic fascia"
+],
+"A04.5.03.003": [
+"fascia propria organi",
+"fascia of individual organ"
+],
+"A04.5.03.004": [
+"fascia rectoprostatica",
+"rectovesical septum"
+],
+"A04.5.03.005": [
+"fascia extraperitonealis",
+"extraperitoneal fascia"
+],
+"A04.5.03.006": [
+"lig. extraperitoneale",
+"extraperitoneal ligament"
+],
+"A04.5.03.007": [
+"fascia pelvis parietalis",
+"parietal pelvic fascia"
+],
+"A04.5.03.008": [
+"fascia propria organi",
+"fascia of individual organ"
+],
+"A04.5.03.009": [
+"fascia obturatoria",
+"obturator fascia"
+],
+"A04.5.03.010": [
+"arcus tendineus fasciae pelvis",
+"tendinous arch of pelvic fascia"
+],
+"A04.5.03.011": [
+"fascia musculi piriformis",
+"piriformis fascia"
+],
+"A04.5.03.012": [
+"fascia superior diaphragmatis pelvis",
+"superior fascia of pelvic diaphragm"
+],
+"A04.5.03.013": [
+"lig. pubovesicale",
+"pubovesical ligament"
+],
+"A04.5.03.014": [
+"m. pubovesicalis",
+"pubovesicalis"
+],
+"A04.5.03.015": [
+"lig. laterale pubovesicale",
+"lateral pubovesical ligament"
+],
+"A04.5.03.016": [
+"lig. laterale vesicae",
+"lateral ligament of bladder"
+],
+"A04.5.03.017": [
+"m. rectovesicalis",
+"rectovesicalis"
+],
+"A04.5.03.018": [
+"fascia presacralis",
+"presacral fascia"
+],
+"A04.5.03.019": [
+"fascia rectosacralis",
+"rectosacral fascia"
+],
+"A04.5.03.020": [
+"fascia inferior diaphragmatis pelvis",
+"inferior fascia of pelvic diaphragm"
+],
+"A04.5.04.001": [
+"diaphragma pelvis",
+"pelvic floor"
+],
+"A04.5.04.002": [
+"m. levator ani",
+"levator ani"
+],
+"A04.5.04.003": [
+"m. pubococcygeus",
+"pubococcygeus"
+],
+"A04.5.04.004": [
+"m. puboperinealis",
+"puboperinealis"
+],
+"A04.5.04.005": [
+"m. pubovaginalis",
+"pubovaginalis"
+],
+"A04.5.04.006": [
+"m. puboanalis",
+"pubo-analis"
+],
+"A04.5.04.007": [
+"m. puborectalis",
+"puborectalis"
+],
+"A04.5.04.008": [
+"m. iliococcygeus",
+"iliococcygeus"
+],
+"A04.5.04.009": [
+"arcus tendineus musculi levatoris ani",
+"tendinous arch of levator ani"
+],
+"A04.5.04.010": [
+"hiatus urogenitalis",
+"urogenital hiatus"
+],
+"A04.5.04.011": [
+"m. ischiococcygeus",
+"ischiococcygeus"
+],
+"A04.5.04.012": [
+"m. sphincter ani externus",
+"external anal sphincter"
+],
+"A04.5.04.013": [
+"pars subcutanea",
+"subcutaneous part"
+],
+"A04.5.04.014": [
+"pars superficialis",
+"superficial part"
+],
+"A04.5.04.015": [
+"pars profunda",
+"deep part"
+],
+"A04.5.04.016": [
+"corpus anococcygeum",
+"anococcygeal ligament"
+],
+"A04.5.04.017": [
+"tendo musculi pubococcygei",
+"pubococcygeal tendon"
+],
+"A04.5.04.018": [
+"raphe musculi iliococcygei",
+"iliococcygeal raphe"
+],
+"A04.5.04.019": [
+"insertio partis superficialis musculi externi sphincteris ani",
+"attachment of superficial external anal sphincter"
+],
+"A04.5.05.001": [
+"mm. perinei",
+"perineal muscles"
+],
+"A04.6.00.001": [
+"musculi membri superioris",
+"muscles of upper limb"
+],
+"A04.6.01.001": [
+"compartimenta",
+"compartments"
+],
+"A04.6.01.002": [
+"compartimentum brachii anterius",
+"flexor compartment of arm"
+],
+"A04.6.01.003": [
+"compartimentum brachii posterius",
+"posterior compartment of arm"
+],
+"A04.6.01.004": [
+"compartimentum antebrachii anterius",
+"flexor compartment of forearm"
+],
+"A04.6.01.005": [
+"pars superficialis",
+"superficial part"
+],
+"A04.6.01.006": [
+"pars profunda",
+"deep part"
+],
+"A04.6.01.007": [
+"compartimentum antebrachii posterius",
+"posterior compartment of forearm"
+],
+"A04.6.01.008": [
+"pars lateralis",
+"radial part"
+],
+"A04.6.02.001": [
+"musculi",
+"muscles"
+],
+"A04.6.02.002": [
+"m. deltoideus",
+"deltoid"
+],
+"A04.6.02.003": [
+"pars clavicularis",
+"clavicular part"
+],
+"A04.6.02.004": [
+"pars acromialis",
+"acromial part"
+],
+"A04.6.02.005": [
+"pars spinalis",
+"spinal part"
+],
+"A04.6.02.006": [
+"m. supraspinatus",
+"supraspinatus"
+],
+"A04.6.02.007": [
+"fascia supraspinata",
+"supraspinous fascia"
+],
+"A04.6.02.008": [
+"m. infraspinatus",
+"infraspinatus"
+],
+"A04.6.02.009": [
+"fascia infraspinata",
+"infraspinous fascia"
+],
+"A04.6.02.010": [
+"m. teres minor",
+"teres minor"
+],
+"A04.6.02.011": [
+"m. teres major",
+"teres major"
+],
+"A04.6.02.012": [
+"m. subscapularis",
+"subscapularis"
+],
+"A04.6.02.013": [
+"m. biceps brachii",
+"biceps brachii"
+],
+"A04.6.02.014": [
+"caput longum",
+"long head"
+],
+"A04.6.02.015": [
+"caput breve",
+"short head"
+],
+"A04.6.02.016": [
+"aponeurosis musculi bicipitis brachii",
+"bicipital aponeurosis"
+],
+"A04.6.02.017": [
+"m. coracobrachialis",
+"coracobrachialis"
+],
+"A04.6.02.018": [
+"m. brachialis",
+"brachialis"
+],
+"A04.6.02.019": [
+"m. triceps brachii",
+"triceps brachii"
+],
+"A04.6.02.020": [
+"caput longum",
+"long head"
+],
+"A04.6.02.021": [
+"caput laterale",
+"lateral head"
+],
+"A04.6.02.022": [
+"caput mediale",
+"medial head"
+],
+"A04.6.02.023": [
+"m. anconeus",
+"anconeus"
+],
+"A04.6.02.024": [
+"m. articularis cubiti",
+"articularis cubiti"
+],
+"A04.6.02.025": [
+"m. pronator teres",
+"pronator teres"
+],
+"A04.6.02.026": [
+"caput humerale",
+"humeral head"
+],
+"A04.6.02.027": [
+"caput ulnare",
+"ulnar head"
+],
+"A04.6.02.028": [
+"m. radialis flexor carpi",
+"flexor carpi radialis"
+],
+"A04.6.02.029": [
+"m. palmaris longus",
+"palmaris longus"
+],
+"A04.6.02.030": [
+"m. flexor carpi ulnaris",
+"flexor carpi ulnaris"
+],
+"A04.6.02.031": [
+"caput humerale",
+"humeral head"
+],
+"A04.6.02.032": [
+"caput ulnare",
+"ulnar head"
+],
+"A04.6.02.033": [
+"m. flexor digitorum superficialis",
+"flexor digitorum superficialis"
+],
+"A04.6.02.034": [
+"caput humeroulnare",
+"humero-ulnar head"
+],
+"A04.6.02.035": [
+"caput radiale",
+"radial head"
+],
+"A04.6.02.036": [
+"m. flexor digitorum profundus",
+"flexor digitorum profundus"
+],
+"A04.6.02.037": [
+"m. flexor pollicis longus",
+"flexor pollicis longus"
+],
+"A04.6.02.038": [
+"m. pronator quadratus",
+"pronator quadratus"
+],
+"A04.6.02.039": [
+"m. brachioradialis",
+"brachioradialis"
+],
+"A04.6.02.040": [
+"m. radialis longus extensor carpi",
+"extensor carpi radialis longus"
+],
+"A04.6.02.041": [
+"m. radialis brevis extensor carpi",
+"extensor carpi radialis brevis"
+],
+"A04.6.02.042": [
+"m. extensor digitorum",
+"extensor digitorum"
+],
+"A04.6.02.043": [
+"connexus intertendinei",
+"intertendinous connections"
+],
+"A04.6.02.044": [
+"m. extensor digiti minimi",
+"extensor digiti minimi"
+],
+"A04.6.02.045": [
+"m. extensor carpi ulnaris",
+"extensor carpi ulnaris"
+],
+"A04.6.02.046": [
+"caput humerale",
+"humeral head"
+],
+"A04.6.02.047": [
+"caput ulnare",
+"ulnar head"
+],
+"A04.6.02.048": [
+"m. supinator",
+"supinator"
+],
+"A04.6.02.049": [
+"m. abductor pollicis longus",
+"abductor pollicis longus"
+],
+"A04.6.02.050": [
+"m. brevis extensor pollicis",
+"extensor pollicis brevis"
+],
+"A04.6.02.051": [
+"m. extensor pollicis longus",
+"extensor pollicis longus"
+],
+"A04.6.02.052": [
+"m. extensor indicis",
+"extensor indicis"
+],
+"A04.6.02.053": [
+"m. palmaris brevis",
+"palmaris brevis"
+],
+"A04.6.02.054": [
+"m. brevis abductor pollicis",
+"abductor pollicis brevis"
+],
+"A04.6.02.055": [
+"m. brevis flexor pollicis",
+"flexor pollicis brevis"
+],
+"A04.6.02.056": [
+"caput superficiale",
+"superficial head"
+],
+"A04.6.02.057": [
+"caput profundum",
+"deep head"
+],
+"A04.6.02.058": [
+"m. opponens pollicis",
+"opponens pollicis"
+],
+"A04.6.02.059": [
+"m. adductor pollicis",
+"adductor pollicis"
+],
+"A04.6.02.060": [
+"caput obliquum",
+"oblique head"
+],
+"A04.6.02.061": [
+"caput transversum",
+"transverse head"
+],
+"A04.6.02.062": [
+"m. abductor digiti minimi",
+"abductor digiti minimi"
+],
+"A04.6.02.063": [
+"m. brevis flexor digiti minimi",
+"flexor digiti minimi brevis"
+],
+"A04.6.02.064": [
+"m. opponens digiti minimi",
+"opponens digiti minimi"
+],
+"A04.6.02.065": [
+"mm. lumbricales",
+"lumbricals"
+],
+"A04.6.02.066": [
+"mm. interossei dorsales",
+"dorsal interossei"
+],
+"A04.6.02.067": [
+"mm. interossei palmares",
+"palmar interossei"
+],
+"A04.6.03.001": [
+"fasciae",
+"fascia"
+],
+"A04.6.03.002": [
+"fascia axillaris",
+"axillary fascia"
+],
+"A04.6.03.003": [
+"lig. suspensorium axillae",
+"suspensory ligament of axilla"
+],
+"A04.6.03.004": [
+"fascia deltoidea",
+"deltoid fascia"
+],
+"A04.6.03.005": [
+"fascia brachii",
+"brachial fascia"
+],
+"A04.6.03.006": [
+"septum intermusculare brachii mediale",
+"medial intermuscular septum of arm"
+],
+"A04.6.03.007": [
+"septum intermusculare brachii laterale",
+"lateral intermuscular septum of arm"
+],
+"A04.6.03.008": [
+"fascia antebrachii",
+"antebrachial fascia"
+],
+"A04.6.03.009": [
+"fascia dorsalis manus",
+"dorsal fascia of hand"
+],
+"A04.6.03.010": [
+"retinaculum musculorum extensorum",
+"extensor retinaculum"
+],
+"A04.6.03.011": [
+"lig. metacarpale transversum superficiale",
+"superficial transverse metacarpal ligament"
+],
+"A04.6.03.012": [
+"aponeurosis palmaris",
+"palmar aponeurosis"
+],
+"A04.6.03.013": [
+"retinaculum musculorum flexorum",
+"flexor retinaculum"
+],
+"A04.6.03.014": [
+"chiasma tendinum",
+"tendinous chiasm"
+],
+"A04.7.00.001": [
+"musculi membri inferioris",
+"muscles of lower limb"
+],
+"A04.7.01.001": [
+"compartimenta",
+"compartments"
+],
+"A04.7.01.002": [
+"compartimentum femoris anterius",
+"extensor compartment of thigh"
+],
+"A04.7.01.003": [
+"compartimentum femoris posterius",
+"posterior compartment of thigh"
+],
+"A04.7.01.004": [
+"compartimentum femoris mediale",
+"medial compartment of thigh"
+],
+"A04.7.01.005": [
+"compartimentum cruris anterius",
+"extensor compartment of leg"
+],
+"A04.7.01.006": [
+"compartimentum cruris posterius",
+"posterior compartment of leg"
+],
+"A04.7.01.007": [
+"pars superficialis",
+"superficial part"
+],
+"A04.7.01.008": [
+"pars profunda",
+"deep part"
+],
+"A04.7.01.009": [
+"compartimentum cruris laterale",
+"peroneal compartment of leg"
+],
+"A04.7.02.001": [
+"musculi",
+"muscles"
+],
+"A04.7.02.002": [
+"m. iliopsoas",
+"iliopsoas"
+],
+"A04.7.02.003": [
+"m. iliacus",
+"iliacus"
+],
+"A04.7.02.004": [
+"m. psoas major",
+"psoas major"
+],
+"A04.7.02.005": [
+"m. psoas minor",
+"psoas minor"
+],
+"A04.7.02.006": [
+"m. gluteus maximus",
+"gluteus maximus"
+],
+"A04.7.02.007": [
+"m. gluteus medius",
+"gluteus medius"
+],
+"A04.7.02.008": [
+"m. gluteus minimus",
+"gluteus minimus"
+],
+"A04.7.02.009": [
+"aponeurosis glutea",
+"gluteal aponeurosis"
+],
+"A04.7.02.010": [
+"m. tensor fasciae latae",
+"tensor of fascia lata"
+],
+"A04.7.02.011": [
+"m. piriformis",
+"piriformis"
+],
+"A04.7.02.012": [
+"m. obturatorius internus",
+"obturator internus"
+],
+"A04.7.02.013": [
+"m. gemellus superior",
+"superior gemellus"
+],
+"A04.7.02.014": [
+"m. gemellus inferior",
+"inferior gemellus"
+],
+"A04.7.02.015": [
+"m. quadratus femoris",
+"quadratus femoris"
+],
+"A04.7.02.016": [
+"m. sartorius",
+"sartorius"
+],
+"A04.7.02.017": [
+"m. quadriceps femoris",
+"quadriceps femoris"
+],
+"A04.7.02.018": [
+"m. rectus femoris",
+"rectus femoris"
+],
+"A04.7.02.019": [
+"caput rectum",
+"straight head"
+],
+"A04.7.02.020": [
+"caput reflexum",
+"reflected head"
+],
+"A04.7.02.021": [
+"m. vastus lateralis",
+"vastus lateralis"
+],
+"A04.7.02.022": [
+"m. vastus intermedius",
+"vastus intermedius"
+],
+"A04.7.02.023": [
+"m. vastus medialis",
+"vastus medialis"
+],
+"A04.7.02.024": [
+"m. articularis genus",
+"articular muscle of knee"
+],
+"A04.7.02.025": [
+"m. pectineus",
+"pectineus"
+],
+"A04.7.02.026": [
+"m. adductor longus",
+"adductor longus"
+],
+"A04.7.02.027": [
+"m. adductor brevis",
+"adductor brevis"
+],
+"A04.7.02.028": [
+"m. adductor magnus",
+"adductor magnus"
+],
+"A04.7.02.029": [
+"m. adductor minimus",
+"adductor minimus"
+],
+"A04.7.02.030": [
+"m. gracilis",
+"gracilis"
+],
+"A04.7.02.031": [
+"m. obturatorius externus",
+"obturator externus"
+],
+"A04.7.02.032": [
+"m. biceps femoris",
+"biceps femoris"
+],
+"A04.7.02.033": [
+"caput longum",
+"long head"
+],
+"A04.7.02.034": [
+"caput breve",
+"short head"
+],
+"A04.7.02.035": [
+"m. semitendinosus",
+"semitendinosus"
+],
+"A04.7.02.036": [
+"m. semimembranosus",
+"semimembranosus"
+],
+"A04.7.02.037": [
+"m. tibialis anterior",
+"tibialis anterior"
+],
+"A04.7.02.038": [
+"m. extensor digitorum longus",
+"extensor digitorum longus"
+],
+"A04.7.02.039": [
+"m. fibularis tertius",
+"peroneus tertius"
+],
+"A04.7.02.040": [
+"m. extensor hallucis longus",
+"extensor hallucis longus"
+],
+"A04.7.02.041": [
+"m. fibularis longus",
+"peroneus longus"
+],
+"A04.7.02.042": [
+"m. fibularis brevis",
+"peroneus brevis"
+],
+"A04.7.02.043": [
+"m. triceps surae",
+"triceps surae"
+],
+"A04.7.02.044": [
+"m. gastrocnemius",
+"gastrocnemius"
+],
+"A04.7.02.045": [
+"caput laterale",
+"lateral head"
+],
+"A04.7.02.046": [
+"caput mediale",
+"medial head"
+],
+"A04.7.02.047": [
+"m. soleus",
+"soleus"
+],
+"A04.7.02.048": [
+"tendo calcaneus",
+"calcaneal tendon"
+],
+"A04.7.02.049": [
+"m. plantaris",
+"plantaris"
+],
+"A04.7.02.050": [
+"m. popliteus",
+"popliteus"
+],
+"A04.7.02.051": [
+"m. tibialis posterior",
+"tibialis posterior"
+],
+"A04.7.02.052": [
+"m. flexor digitorum longus",
+"flexor digitorum longus"
+],
+"A04.7.02.053": [
+"m. flexor hallucis longus",
+"flexor hallucis longus"
+],
+"A04.7.02.054": [
+"m. brevis extensor hallucis",
+"extensor hallucis brevis"
+],
+"A04.7.02.055": [
+"m. extensor digitorum brevis",
+"extensor digitorum brevis"
+],
+"A04.7.02.056": [
+"m. abductor hallucis",
+"abductor hallucis"
+],
+"A04.7.02.057": [
+"m. brevis flexor hallucis",
+"flexor hallucis brevis"
+],
+"A04.7.02.058": [
+"caput mediale",
+"medial head"
+],
+"A04.7.02.059": [
+"caput laterale",
+"lateral head"
+],
+"A04.7.02.060": [
+"m. adductor hallucis",
+"adductor hallucis"
+],
+"A04.7.02.061": [
+"caput obliquum",
+"oblique head"
+],
+"A04.7.02.062": [
+"caput transversum",
+"transverse head"
+],
+"A04.7.02.063": [
+"m. abductor digiti minimi",
+"abductor digiti minimi"
+],
+"A04.7.02.064": [
+"m. abductor metatarsi quinti",
+"abductor of fifth metatarsal"
+],
+"A04.7.02.065": [
+"m. opponens digiti minimi",
+"opponens digiti minimi"
+],
+"A04.7.02.066": [
+"m. brevis flexor digiti minimi",
+"flexor digiti minimi brevis"
+],
+"A04.7.02.067": [
+"m. flexor digitorum brevis",
+"flexor digitorum brevis"
+],
+"A04.7.02.068": [
+"m. quadratus plantae",
+"quadratus plantae"
+],
+"A04.7.02.069": [
+"mm. lumbricales",
+"lumbricals"
+],
+"A04.7.02.070": [
+"mm. interossei dorsales",
+"dorsal interossei"
+],
+"A04.7.02.071": [
+"mm. interossei plantares",
+"plantar interossei"
+],
+"A04.7.03.001": [
+"fasciae",
+"fascia"
+],
+"A04.7.03.002": [
+"fascia lata",
+"fascia lata"
+],
+"A04.7.03.003": [
+"tractus iliotibialis",
+"iliotibial tract"
+],
+"A04.7.03.004": [
+"septum intermusculare femoris laterale",
+"lateral femoral intermuscular septum"
+],
+"A04.7.03.005": [
+"septum intermusculare femoris mediale",
+"medial femoral intermuscular septum"
+],
+"A04.7.03.006": [
+"canalis adductorius",
+"adductor canal"
+],
+"A04.7.03.007": [
+"septum intermusculare vastoadductorium",
+"subsartorial fascia"
+],
+"A04.7.03.008": [
+"hiatus adductorius",
+"adductor hiatus"
+],
+"A04.7.03.009": [
+"fascia iliaca",
+"iliac fascia"
+],
+"A04.7.03.010": [
+"lacuna musculorum",
+"muscular space"
+],
+"A04.7.03.011": [
+"lacuna vasorum",
+"vascular space"
+],
+"A04.7.03.012": [
+"canalis femoralis",
+"femoral canal"
+],
+"A04.7.03.013": [
+"trigonum femorale",
+"femoral triangle"
+],
+"A04.7.03.014": [
+"anulus femoralis",
+"femoral ring"
+],
+"A04.7.03.015": [
+"septum femorale",
+"femoral septum"
+],
+"A04.7.03.016": [
+"hiatus saphenus",
+"saphenous opening"
+],
+"A04.7.03.017": [
+"margo falciformis",
+"falciform margin"
+],
+"A04.7.03.018": [
+"cornu superius",
+"superior horn"
+],
+"A04.7.03.019": [
+"cornu inferius",
+"inferior horn"
+],
+"A04.7.03.020": [
+"fascia cribrosa",
+"cribriform fascia"
+],
+"A04.7.03.021": [
+"fascia cruris",
+"deep fascia of leg"
+],
+"A04.7.03.022": [
+"septum intermusculare cruris anterius",
+"anterior intermuscular septum of leg"
+],
+"A04.7.03.023": [
+"septum intermusculare cruris posterius",
+"posterior intermuscular septum of leg"
+],
+"A04.7.03.024": [
+"arcus tendineus musculi solei",
+"tendinous arch of soleus"
+],
+"A04.7.03.025": [
+"retinaculum superius musculorum extensorum",
+"superior extensor retinaculum"
+],
+"A04.7.03.026": [
+"retinaculum musculorum flexorum",
+"flexor retinaculum"
+],
+"A04.7.03.027": [
+"retinaculum inferius musculorum extensorum",
+"inferior extensor retinaculum"
+],
+"A04.7.03.028": [
+"retinaculum musculorum fibularium superius",
+"superior peroneal retinaculum"
+],
+"A04.7.03.029": [
+"retinaculum musculorum fibularium inferius",
+"inferior peroneal retinaculum"
+],
+"A04.7.03.030": [
+"fascia dorsalis pedis",
+"dorsal fascia of foot"
+],
+"A04.7.03.031": [
+"aponeurosis plantaris",
+"plantar aponeurosis"
+],
+"A04.7.03.032": [
+"fasciculi transversi",
+"transverse fascicles"
+],
+"A04.7.03.033": [
+"lig. metatarsale transversum superficiale",
+"superficial transverse metatarsal ligament"
+],
+"A04.8.00.001": [
+"vaginae tendinum et bursae",
+"tendon sheaths and bursae"
+],
+"A04.8.01.001": [
+"bursa subcutanea",
+"subcutaneous bursa"
+],
+"A04.8.01.002": [
+"bursa submuscularis",
+"submuscular bursa"
+],
+"A04.8.01.003": [
+"bursa subfascialis",
+"subfascial bursa"
+],
+"A04.8.01.004": [
+"bursa subtendinea",
+"subtendinous bursa"
+],
+"A04.8.01.005": [
+"vagina tendinis",
+"tendon sheath"
+],
+"A04.8.01.006": [
+"stratum fibrosum",
+"fibrous sheath"
+],
+"A04.8.01.007": [
+"stratum synoviale",
+"synovial sheath"
+],
+"A04.8.01.008": [
+"mesotendineum",
+"mesotendon"
+],
+"A04.8.02.001": [
+"bursae colli",
+"bursae of neck"
+],
+"A04.8.02.002": [
+"bursa musculi tensoris veli palatini",
+"bursa of tensor veli palatini"
+],
+"A04.8.02.003": [
+"bursa subcutanea prominentiae laryngeae",
+"subcutaneous bursa of laryngeal prominence"
+],
+"A04.8.02.004": [
+"bursa infrahyoidea",
+"infrahyoid bursa"
+],
+"A04.8.02.005": [
+"bursa retrohyoidea",
+"retrohyoid bursa"
+],
+"A04.8.03.001": [
+"bursae membri superioris",
+"bursae of upper limb"
+],
+"A04.8.03.002": [
+"bursa subtendinea musculi trapezii",
+"subtendinous bursa of trapezius"
+],
+"A04.8.03.003": [
+"bursa subcutanea acromialis",
+"subcutaneous acromial bursa"
+],
+"A04.8.03.004": [
+"bursa subacromialis",
+"subacromial bursa"
+],
+"A04.8.03.005": [
+"bursa subdeltoidea",
+"subdeltoid bursa"
+],
+"A04.8.03.006": [
+"bursa musculi coracobrachialis",
+"coracobrachial bursa"
+],
+"A04.8.03.007": [
+"bursa subtendinea musculi infraspinati",
+"subtendinous bursa of infraspinatus"
+],
+"A04.8.03.008": [
+"bursa subtendinea musculi subscapularis",
+"subtendinous bursa of subscapularis"
+],
+"A04.8.03.009": [
+"bursa subtendinea musculi teretis majoris",
+"subtendinous bursa of teres major"
+],
+"A04.8.03.010": [
+"bursa subtendinea musculi latissimi dorsi",
+"subtendinous bursa of latissimus dorsi"
+],
+"A04.8.03.011": [
+"bursa subcutanea olecrani",
+"subcutaneous olecranon bursa"
+],
+"A04.8.03.012": [
+"bursa intratendinea olecrani",
+"intratendinous olecranon bursa"
+],
+"A04.8.03.013": [
+"bursa subtendinea musculi tricipitis brachii",
+"subtendinous bursa of triceps brachii"
+],
+"A04.8.03.014": [
+"bursa bicipitoradialis",
+"bicipitoradial bursa"
+],
+"A04.8.03.015": [
+"bursa cubitalis interossea",
+"interosseous cubital bursa"
+],
+"A04.8.04.001": [
+"vaginae tendinum membri superioris",
+"tendinous sheaths of upper limb"
+],
+"A04.8.04.002": [
+"vagina tendinis intertubercularis",
+"intertubercular tendon sheath"
+],
+"A04.8.04.003": [
+"vaginae tendinum carpales",
+"carpal tendinous sheaths"
+],
+"A04.8.04.004": [
+"vaginae tendinum carpales palmares",
+"palmar carpal tendinous sheaths"
+],
+"A04.8.04.005": [
+"vagina tendinis musculi longi flexoris pollicis",
+"tendinous sheath of flexor pollicis longus"
+],
+"A04.8.04.006": [
+"vagina tendinis musculi radialis flexoris carpi",
+"tendinous sheath of flexor carpi radialis"
+],
+"A04.8.04.007": [
+"vagina communis tendinum musculorum flexorum",
+"common flexor sheath"
+],
+"A04.8.04.008": [
+"vaginae tendinum carpales dorsales",
+"dorsal carpal tendinous sheaths"
+],
+"A04.8.04.009": [
+"vagina communis tendinum musculorum abductoextensorum pollicis",
+"tendinous sheath of abductor pollicis longus and extensor pollicis brevis"
+],
+"A04.8.04.010": [
+"vagina tendinum musculorum radialium extensorum carpi",
+"tendinous sheath of extensores carpi radiales"
+],
+"A04.8.04.011": [
+"vagina tendinis musculi longi extensoris pollicis",
+"tendinous sheath of extensor pollicis longus"
+],
+"A04.8.04.012": [
+"vagina communis tendinum musculorum extensorum",
+"tendinous sheath of extensor digitorum and extensor indicis"
+],
+"A04.8.04.013": [
+"vagina tendinis musculi brevis extensoris digiti minimi",
+"tendinous sheath of extensor digiti minimi brevis"
+],
+"A04.8.04.014": [
+"vagina tendinis musculi ulnaris extensoris carpi",
+"tendinous sheath of extensor carpi ulnaris"
+],
+"A04.8.04.015": [
+"vaginae fibrosae digitorum manus",
+"fibrous sheaths of digits of hand"
+],
+"A04.8.04.016": [
+"pars anularis vaginae fibrosae",
+"anular part of fibrous sheath"
+],
+"A04.8.04.017": [
+"pars cruciformis vaginae fibrosae",
+"cruciform part of fibrous sheath"
+],
+"A04.8.04.018": [
+"vaginae synoviales digitorum manus",
+"synovial sheaths of digits of hand"
+],
+"A04.8.04.019": [
+"vincula tendinum",
+"vincula tendinum"
+],
+"A04.8.04.020": [
+"vinculum longum",
+"vinculum longum"
+],
+"A04.8.04.021": [
+"vinculum breve",
+"vinculum breve"
+],
+"A04.8.05.001": [
+"bursae membri inferioris",
+"bursae of lower limb"
+],
+"A04.8.05.002": [
+"bursa subcutanea trochanterica",
+"subcutaneous trochanteric bursa"
+],
+"A04.8.05.003": [
+"bursa trochanterica musculi glutei maximi",
+"trochanteric bursa of gluteus maximus"
+],
+"A04.8.05.004": [
+"bursae trochantericae musculi glutei medii",
+"trochanteric bursae of gluteus medius"
+],
+"A04.8.05.005": [
+"bursa trochanterica musculi glutei minimi",
+"trochanteric bursa of gluteus minimus"
+],
+"A04.8.05.006": [
+"bursa musculi piriformis",
+"bursa of piriformis"
+],
+"A04.8.05.007": [
+"bursa ischiadica musculi obturatorii interni",
+"sciatic bursa of obturator internus"
+],
+"A04.8.05.008": [
+"bursa subtendinea musculi obturatorii interni",
+"subtendinous bursa of obturator internus"
+],
+"A04.8.05.009": [
+"bursae intermusculares musculorum gluteorum",
+"intermuscular gluteal bursae"
+],
+"A04.8.05.010": [
+"bursa ischiadica musculi glutei maximi",
+"sciatic bursa of gluteus maximus"
+],
+"A04.8.05.011": [
+"bursa iliopectinea",
+"iliopectineal bursa"
+],
+"A04.8.05.012": [
+"bursa subtendinea iliaca",
+"subtendinous bursa of iliacus"
+],
+"A04.8.05.013": [
+"bursa superior musculi bicipitis femoris",
+"superior bursa of biceps femoris"
+],
+"A04.8.05.014": [
+"bursa subcutanea prepatellaris",
+"subcutaneous prepatellar bursa"
+],
+"A04.8.05.015": [
+"bursa subfascialis prepatellaris",
+"subfascial prepatellar bursa"
+],
+"A04.8.05.016": [
+"bursa subtendinea prepatellaris",
+"subtendinous prepatellar bursa"
+],
+"A04.8.05.017": [
+"bursa suprapatellaris",
+"suprapatellar bursa"
+],
+"A04.8.05.018": [
+"bursa subcutanea infrapatellaris",
+"subcutaneous infrapatellar bursa"
+],
+"A04.8.05.019": [
+"bursa infrapatellaris profunda",
+"deep infrapatellar bursa"
+],
+"A04.8.05.020": [
+"bursa subcutanea tuberositatis tibiae",
+"subcutaneous bursa of tuberosity of tibia"
+],
+"A04.8.05.021": [
+"bursae subtendineae musculi sartorii",
+"subtendinous bursa of sartorius"
+],
+"A04.8.05.022": [
+"bursa anserina",
+"anserine bursa"
+],
+"A04.8.05.023": [
+"bursa subtendinea inferior musculi bicipitis femoris",
+"inferior subtendinous bursa of biceps femoris"
+],
+"A04.8.05.024": [
+"recessus subpopliteus",
+"subpopliteal recess"
+],
+"A04.8.05.025": [
+"bursa subtendinea musculi gastrocnemii lateralis",
+"lateral subtendinous bursa of gastrocnemius"
+],
+"A04.8.05.026": [
+"bursa subtendinea musculi gastrocnemii medialis",
+"medial subtendinous bursa of gastrocnemius"
+],
+"A04.8.05.027": [
+"bursa musculi semimembranosi",
+"semimembranosus bursa"
+],
+"A04.8.05.028": [
+"bursa subcutanea malleoli lateralis",
+"subcutaneous bursa of lateral malleolus"
+],
+"A04.8.05.029": [
+"bursa subcutanea malleoli medialis",
+"subcutaneous bursa of medial malleolus"
+],
+"A04.8.05.030": [
+"bursa subtendinea musculi tibialis anterioris",
+"subtendinous bursa of tibialis anterior"
+],
+"A04.8.05.031": [
+"bursa subcutanea calcanea",
+"subcutaneous calcaneal bursa"
+],
+"A04.8.05.032": [
+"bursa tendinis calcanei",
+"bursa of calcaneal tendon"
+],
+"A04.8.06.001": [
+"vaginae tendinum membri inferioris",
+"tendinous sheaths of lower limb"
+],
+"A04.8.06.002": [
+"vaginae tendinum tarsales anteriores",
+"anterior tarsal tendinous sheaths"
+],
+"A04.8.06.003": [
+"vagina tendinis musculi tibialis anterioris",
+"tendinous sheath of tibialis anterior"
+],
+"A04.8.06.004": [
+"vagina tendinis musculi longi extensoris hallucis",
+"tendinous sheath of extensor hallucis longus"
+],
+"A04.8.06.005": [
+"vagina tendinum musculi longi extensoris digitorum",
+"tendinous sheath of extensor digitorum longus"
+],
+"A04.8.06.006": [
+"vaginae tendinum tarsales tibiales",
+"tibial tarsal tendinous sheaths"
+],
+"A04.8.06.007": [
+"vagina tendinum musculi longi flexoris digitorum",
+"tendinous sheath of flexor digitorum longus"
+],
+"A04.8.06.008": [
+"vagina tendinis musculi tibialis posterioris",
+"tendinous sheath of tibialis posterior"
+],
+"A04.8.06.009": [
+"vagina tendinis musculi longi flexoris hallucis",
+"tendinous sheath of flexor hallucis longus"
+],
+"A04.8.06.010": [
+"vaginae tendinum tarsales fibulares",
+"fibular tarsal tendinous sheaths"
+],
+"A04.8.06.011": [
+"vagina communis tendinum musculorum fibularium",
+"common tendinous sheath of peronei"
+],
+"A04.8.06.012": [
+"vagina plantaris tendinis musculi fibularis longi",
+"plantar tendinous sheath of peroneus longus"
+],
+"A04.8.06.013": [
+"vaginae tendinum digitorum pedis",
+"tendinous sheaths of toes"
+],
+"A04.8.06.014": [
+"vaginae fibrosae digitorum pedis",
+"fibrous sheaths of toes"
+],
+"A04.8.06.015": [
+"pars anularis vaginae fibrosae",
+"anular part"
+],
+"A04.8.06.016": [
+"pars cruciformis vaginae fibrosae",
+"cruciform part"
+],
+"A04.8.06.017": [
+"vaginae synoviales digitorum pedis",
+"synovial sheaths of toes"
+],
+"A04.8.06.018": [
+"vincula tendinum",
+"vincula tendinum"
+]
+}

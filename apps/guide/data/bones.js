@@ -1,7 +1,7 @@
 window.OAG_DATA = {
   app: 'bones', adapter: 'page', min: 60, t: ['Un osso alla volta', 'One bone at a time'],
   goals: [['riconoscere le ossa principali da qualsiasi lato', 'recognise the main bones from any side'], ['dire se un osso è destro o sinistro', 'tell whether a bone is right or left'], ['collegare ogni osso a quello che fai in corsia', 'link each bone to what you do on the ward']],
-  before: ['skeleton'], next: [['hip-fracture', ['come si rompe e si ripara il femore', 'how the femur breaks and is repaired']], ['joints', ['tutte le articolazioni: tipi e movimenti', 'all the joints: types and movements']], ['vertebrae', ['altre vertebre da riconoscere', 'more vertebrae to recognise']], ['cranium', ['le ossa del cranio dall\'interno', 'the skull bones from the inside']], ['pressure', ['le sporgenze ossee a rischio', 'the bony points at risk']]],
+  before: ['skeleton'], next: [['hip-fracture', ['come si rompe e si ripara il femore', 'how the femur breaks and is repaired']], ['muscles', ['tutti i muscoli, uno per uno in azione', 'all the muscles, one by one in action']], ['joints', ['tutte le articolazioni: tipi e movimenti', 'all the joints: types and movements']], ['vertebrae', ['altre vertebre da riconoscere', 'more vertebrae to recognise']], ['cranium', ['le ossa del cranio dall\'interno', 'the skull bones from the inside']], ['pressure', ['le sporgenze ossee a rischio', 'the bony points at risk']]],
   stages: [
     { t: ['Come si guarda un osso', 'How to look at a bone'], g: ['Tre domande da farsi prima di girarlo.', 'Three questions to ask before turning it.'],
       read: [
