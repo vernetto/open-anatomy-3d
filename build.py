@@ -467,11 +467,15 @@ def meta(key, a):
 
 
 def lingua(a):
-    """?lang=it|en nell'indirizzo: la scrive dove l'app la cerca, prima che parta (se l'app non legge già ?lang)."""
-    if 'lang_ls' not in a:
-        return ''
-    return ("\n<script>(()=>{const l=new URLSearchParams(location.search).get('lang');"
-            f"if(l==='it'||l==='en')try{{localStorage.setItem{a['lang_ls']}}}catch(e){{}}}})()</script>")
+    """Lingua della pagina decisa subito, in testa: ?lang=it|en, altrimenti quella salvata dall'app. Senza, il percorso guidato
+    resterebbe in inglese (dist/ ha <html lang="en">) finché l'app non parte, e le app 3D aspettano three.js dalla rete.
+    Se l'app non legge già ?lang (lang_ls), la scrive anche dove l'app la cerca."""
+    js = "const l=new URLSearchParams(location.search).get('lang'),ok=l==='it'||l==='en';let s=l;"
+    if 'lang_ls' in a:
+        chiave = re.match(r"\('([^']+)'", a['lang_ls'])[1]
+        js += (f"try{{if(ok)localStorage.setItem{a['lang_ls']};"
+               f"else s=(/^\"?(it|en)\"?$/.exec(localStorage.getItem('{chiave}'))||[])[1]}}catch(e){{}}")
+    return f"\n<script>(()=>{{{js}if(s==='it'||s==='en')document.documentElement.lang=s}})()</script>"
 
 
 def build(key):
