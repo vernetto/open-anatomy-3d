@@ -8,6 +8,8 @@
    Tutto è facoltativo per lo studente: nessuna tappa è bloccata. Progressi in localStorage «oag-<app>». */
 (() => {
   'use strict';
+  /* arrivo dalla ricerca della home (?cerca=…): find.js apre il punto trovato */
+  const CERCA = /[?&]cerca=/.test(location.search); if (CERCA) { const f = document.createElement('script'); f.src = document.currentScript.src.replace('guide.js', 'find.js'); document.head.append(f); }
   const D = window.OAG_DATA; if (!D) return;
   const NAMES = window.OAG_NAMES || {};
   const KEY = 'oag-' + D.app, stages = D.stages || [];
@@ -235,7 +237,7 @@ ul.gl{padding-left:0;list-style:none;display:grid;gap:7px}ul.gl li{padding-left:
   function boot() {
     document.body.appendChild(host);
     if (!stages.length) { P.seen = 1; save(); }   // la home segna i moduli già aperti
-    const hash = location.hash.slice(1), deep = hash && !['it', 'en', 'home'].includes(hash) || /[?&]lez=/.test(location.search);
+    const hash = location.hash.slice(1), deep = hash && !['it', 'en', 'home'].includes(hash) || CERCA || /[?&]lez=/.test(location.search);
     if (stages.length && !P.seen && !deep) {
       if (D.hello) view = 'hello'; else if (D.open && innerWidth > 1100) { P.seen = 1; save(); si = 0; view = 'stage'; open = true; }
     }

@@ -527,6 +527,27 @@ def sito():
     shutil.copytree(GUIDA, os.path.join(DIST, 'guide'), dirs_exist_ok=True, ignore=shutil.ignore_patterns('tests', '*.md', 'lab.html'))
 
 
+def indice():
+    """Ricerca in tutti i moduli: dist/search-it.json e search-en.json, con i testi di tutte le app (tools/indice.js)."""
+    fuori = {'tests', 'model', 'tools', 'vendor', 'node_modules', 'esempi', 'img'}
+
+    def testi(d, salta=()):
+        return [os.path.join(p, f) for p, ds, fs in os.walk(d) if not ds.sort() and not ds.__setitem__(slice(None), [x for x in ds if x not in fuori and os.path.join(p, x) not in salta])
+                for f in sorted(fs) if f.endswith(('.js', '.html', '.json')) and not re.match(r'(model\.|three\.min|credits)', f)]
+    moduli = []
+    for k in list(APPS) + list(ANIM):
+        labs = [os.path.join(APPS_DIR, *x.split('/')) for x in LABS if x.startswith(k + '/')]
+        f = [os.path.join(DIST, k, 'index.html'), os.path.join(DIST, k, 'it.html')] if k in ANIM else testi(os.path.join(APPS_DIR, k), labs)
+        f += [x for x in (os.path.join(GUIDA, d, k + '.js') for d in ('data', 'lecture')) if os.path.exists(x)]
+        moduli.append(dict(k=k, files=f))
+    for k, (it, en, _) in LABS.items():
+        moduli.append(dict(k=k, n=[it, en], files=testi(os.path.join(APPS_DIR, *k.split('/')))))
+    with tempfile.TemporaryDirectory() as tmp:
+        lista = os.path.join(tmp, 'moduli.json')
+        json.dump(moduli, open(lista, 'w', encoding='utf8'))
+        subprocess.run(['node', os.path.join(ROOT, 'tools', 'indice.js'), lista, DIST], check=True)
+
+
 if len(sys.argv) == 1:
     shutil.rmtree(DIST, ignore_errors=True)
 sito()
@@ -534,3 +555,4 @@ for k in (sys.argv[1:] or [k for k in APPS if os.path.isdir(os.path.join(ROOT, '
     if k not in APPS and k not in ANIM:
         sys.exit(f'app sconosciuta: {k} (app: {", ".join(list(APPS) + list(ANIM))})')
     build_anim(k) if k in ANIM else build(k)
+indice()

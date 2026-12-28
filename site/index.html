@@ -44,6 +44,14 @@
   .d { color: var(--mute); font-size: .92rem; line-height: 1.3; }
   small { color: #8b99a2; font-size: .8rem; } small i { font-style: normal; color: var(--acc); }
   a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  /* risultati dentro i moduli */
+  #deep h2 { margin-bottom: 4px; } #deep h2 small { font-size: .9rem; font-weight: 400; color: var(--mute); }
+  .dm { padding: 14px 0 10px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 6px 22px; }
+  .dm h3 { font-size: 1rem; margin: 0; line-height: 1.3; } .dm h3 small { display: block; font-weight: 400; font-size: .85rem; }
+  .dr { display: grid; gap: 2px; } .dr a { display: block; color: inherit; text-decoration: none; padding: 6px 10px; border-radius: 9px; } .dr a:hover, .dr a:focus-visible { background: var(--card); }
+  .dr b { font-weight: 600; } .dr .c { color: #8b99a2; font-size: .84rem; } .dr p { margin: 1px 0 0; color: var(--mute); font-size: .93rem; line-height: 1.4; }
+  mark { background: none; color: var(--acc); font-weight: 600; }
+  .more { font: inherit; font-size: .9rem; color: var(--acc); background: none; border: 0; padding: 6px 10px; cursor: pointer; text-align: left; } .more:hover { text-decoration: underline; }
   #none { color: var(--mute); margin: 22px 0 0; }
   footer { color: var(--mute); font-size: .85rem; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; } footer a { color: var(--acc); }
   [hidden] { display: none !important; }
@@ -59,6 +67,7 @@
   <nav aria-label="Topics"><a href="#care" data-it="Assistenza e procedure">Care and procedures</a><a href="#basics" data-it="Le basi">The basics</a><a href="#bones" data-it="Ossa e articolazioni">Bones and joints</a><a href="#nervous" data-it="Sistema nervoso">Nervous system</a><a href="#heart" data-it="Cuore">Heart</a><a href="#organs" data-it="Polmoni, reni, digestione, parto">Lungs, kidneys, digestion, birth</a><a href="#tests" data-it="Esami e diagnosi">Tests and diagnosis</a></nav>
   <p id="none" role="status" hidden></p>
   <ul id="hits" hidden></ul>
+  <section id="deep" aria-live="polite" hidden></section>
   <div id="list">
   <section id="care">
     <h2 data-it="Assistenza e procedure">Care and procedures</h2>
@@ -281,14 +290,33 @@
     /* percorsi brevi di una lezione: compaiono sotto il modulo solo se li cerchi */
     all('.lz').forEach(p=>{ [...p.children].forEach(a=>a.hidden=!w.some(x=>x.test(' '+a.dataset.w))); p.hidden=[...p.children].every(a=>a.hidden); });
     $('hits').hidden=!hit.length; $('list').hidden=on; document.querySelector('nav').hidden=on; $('none').hidden=!on||!!hit.length;
-    $('none').textContent=X('Nessun modulo con queste parole. Prova con una parola sola, per esempio «cuore».','No module matches. Try a single word, for example “heart”.'); };
+    $('none').textContent=X('Nessun risultato. Controlla come è scritto o prova con una parola sola, per esempio «cuore».','Nothing found. Check the spelling or try a single word, for example “heart”.');
+    deep(on&&norm($('q').value).length>2?$('q').value.trim():'',hit.length); };
+  /* dentro i moduli: search.js in un worker, caricato alla prima ricerca */
+  let W=null, wn=0, wt=0, D=null;
+  const KIND={l:['Lezione','Lesson'],c:['Caso','Case'],q:['Quiz','Quiz'],m:['Manuale','Manual'],g:['Lezione completa','Full lecture'],p:['Percorso guidato','Guided path']};
+  const el=(t,c,...k)=>{ const e=document.createElement(t); if(c) e.className=c; e.append(...k); return e; }, mk=a=>a.map(([s,m])=>m?el('mark','',s):s);
+  const deep=(q,n)=>{ clearTimeout(wt); const id=++wn, box=$('deep'); if(!q){ D=null; box.hidden=true; return; }
+    $('none').hidden=true; box.hidden=false; if(!D) box.replaceChildren(el('p','c',X('Cerco dentro i moduli…','Searching inside the modules…')));
+    wt=setTimeout(()=>{ if(!W){ W=new Worker('/search.js'); W.onmessage=e=>{ const d=e.data; if(d.n!==wn) return; D=d; show(d); }; W.onerror=()=>{ box.replaceChildren(el('p','c',X('La ricerca dentro i moduli non è disponibile.','Search inside the modules is not available.'))); }; } W.postMessage({n:id,l:L,q}); },D?90:160); };
+  const row=r=>{ const a=el('a',''), tag=[KIND[r.k]?X(...KIND[r.k]):'',r.c].filter(Boolean).join(' · '); a.href=r.u;
+    if(r.t.length) a.append(el('b','',...mk(r.t))); if(tag) a.append(el('span','c',(r.t.length?'  ':'')+tag)); if(r.s.length) a.append(el('p','',...mk(r.s))); return a; };
+  const show=d=>{ const box=$('deep'); window.oaSearch=d; if(d.err){ box.replaceChildren(el('p','c',X('La ricerca dentro i moduli non è riuscita: controlla la connessione e riprova.','Search inside the modules failed: check your connection and try again.'))); return; }
+    if(!d.mods.length){ box.hidden=true; $('none').hidden=!$('hits').hidden; return; }
+    const mod=m=>{ const L1=el('div','dr',...m.r.slice(0,3).map(row)); if(m.r.length>3){ const b=el('button','more',X(`Altri ${m.tot-3} risultati qui`,`${m.tot-3} more here`)); b.onclick=()=>{ b.replaceWith(...m.r.slice(3).map(row)); }; L1.append(b); }
+      return el('div','dm',el('h3','',m.nome,el('small','',m.tot+' '+(m.tot===1?X('risultato','result'):X('risultati','results')))),L1); };
+    const N=12, h=el('h2','',X('Dentro i moduli ','Inside the modules '),el('small','',`${d.tot} ${d.tot===1?X('risultato','result'):X('risultati','results')} ${X('in','in')} ${d.mods.length} ${d.mods.length===1?X('modulo','module'):X('moduli','modules')}`));
+    box.replaceChildren(h,...d.mods.slice(0,N).map(mod)); if(d.mods.length>N){ const b=el('button','more',X(`Mostra gli altri ${d.mods.length-N} moduli`,`Show the other ${d.mods.length-N} modules`)); b.onclick=()=>b.replaceWith(...d.mods.slice(N).map(mod)); box.append(b); } };
   const draw=()=>{ document.documentElement.lang=L; document.title='Open Nursing 3D – '+X('infermieristica e anatomia interattive nel browser','interactive nursing and anatomy lessons in your browser');
-    txt.forEach(e=>e.textContent=X(e.dataset.it,e.dataset.en)); $('q').placeholder=X('Cerca: cuore, ECG, catetere…','Search: heart, ECG, catheter…'); $('q').setAttribute('aria-label',X('Cerca fra i moduli','Search the modules'));
+    txt.forEach(e=>e.textContent=X(e.dataset.it,e.dataset.en)); $('q').placeholder=X('Cerca: cuore, catetere, arteria oftalmica…','Search: heart, catheter, ophthalmic artery…'); $('q').setAttribute('aria-label',X('Cerca un modulo o una parola dentro i moduli','Search for a module or a word inside the modules'));
     all('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L)); all('[data-app]').forEach(a=>a.href='/'+a.dataset.app+'/?lang='+L+(a.dataset.lz?'&lez='+a.dataset.lz:''));
     let last=null; all('[data-pc]').forEach(e=>{ const s=st(e.dataset.pc); e.textContent=s.pct>=100?' · '+X('completato','completed')+' ✓':s.pct?' · '+s.pct+' %':''; if(s.pct&&s.pct<100&&(!last||(s.at||0)>last.at)) last={at:s.at||0,k:e.dataset.pc,p:s.pct}; });
     $('cont').hidden=!last; if(last){ const a=document.createElement('a'), b=document.querySelector(`[data-app="${last.k}"] b`); a.href='/'+last.k+'/?lang='+L; a.textContent=b.textContent+' ('+last.p+' %)'; $('cont').replaceChildren(X('Continua: ','Continue: '),a); }
     find(); };
-  $('q').oninput=find; $('q').onkeydown=e=>{ if(e.key==='Enter'){ const a=document.querySelector('#hits a'); if(a) location.href=a.href; } };
+  /* la ricerca resta nell'indirizzo (?q=…): tornando indietro si ritrovano i risultati */
+  { const q0=new URLSearchParams(location.search).get('q'); if(q0) $('q').value=q0; }
+  const keep=()=>{ const u=new URL(location.href), v=$('q').value.trim(); if(v) u.searchParams.set('q',v); else u.searchParams.delete('q'); if(u.href!==location.href) history.replaceState(null,'',u); };
+  let kt=0; $('q').oninput=()=>{ find(); clearTimeout(kt); kt=setTimeout(keep,400); }; $('q').onkeydown=e=>{ if(e.key==='Enter'){ keep(); const a=document.querySelector('#hits:not([hidden]) a, #deep:not([hidden]) a'); if(a) location.href=a.href; } };
   all('.lg button').forEach(b=>b.onclick=()=>{ L=b.dataset.l; set('oa-lang',L); const u=new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null,'',u); draw(); });
   addEventListener('pageshow',draw); draw();
 }
