@@ -30,6 +30,7 @@ window.OAG_NAMES = {
   'anticoagulants': ['Antiaggreganti e anticoagulanti', 'Antiplatelets and anticoagulants'],
   'seizure': ['Crisi epilettica', 'Epileptic seizure'],
   'flatfoot': ['Piede piatto', 'Flat foot'],
+  'hip-fracture': ['Frattura del femore', 'Hip and femur fractures'],
   'joints': ['Le articolazioni', 'The joints'],
   'pain': ['Dolore', 'Pain'],
   'dialysis': ['Dialisi e fistola', 'Dialysis and fistula'],
