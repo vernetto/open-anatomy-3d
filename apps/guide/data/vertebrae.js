@@ -1,7 +1,7 @@
 window.OAG_DATA = {
   app: 'vertebrae', adapter: 'page', open: true, actMin: true, width: 340, side: 'left', min: 30, t: ['Riconosci la vertebra', 'Name that vertebra'],
   goals: [['riconoscere la regione di una vertebra con tre indizi', 'recognise a vertebra\'s region from three clues'], ['trovare atlante, epistrofeo e C7 al primo sguardo', 'spot atlas, axis and C7 at first glance'], ['collegare la forma al movimento e alle fratture', 'link shape to movement and fractures']],
-  before: ['skeleton'], next: [['skeleton', ['la colonna intera, con le lezioni', 'the whole spine, with lessons']], ['nerves', ['che cosa esce fra una vertebra e l\'altra', 'what comes out between the vertebrae']], ['handling', ['proteggere L5–S1 al lavoro', 'protecting L5–S1 at work']]],
+  before: ['skeleton'], next: [['joints', ['tutte le articolazioni: tipi e movimenti', 'all the joints: types and movements']], ['skeleton', ['la colonna intera, con le lezioni', 'the whole spine, with lessons']], ['nerves', ['che cosa esce fra una vertebra e l\'altra', 'what comes out between the vertebrae']], ['handling', ['proteggere L5–S1 al lavoro', 'protecting L5–S1 at work']]],
   stages: [
     { t: ['Tre indizi per regione', 'Three clues per region'], g: ['Imparare che cosa guardare prima di giocare.', 'Learn what to look at before you play.'],
       read: [

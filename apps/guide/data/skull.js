@@ -1,7 +1,7 @@
 window.OAG_DATA = {
   app: 'skull', adapter: 'page', open: true, actMin: true, width: 340, side: 'left', min: 30, t: ['Rimonta il cranio', 'Rebuild the skull'],
   goals: [['nominare le ossa del cranio e della faccia', 'name the bones of the skull and face'], ['sapere quali sono pari e quali impari', 'know which are paired and which are single'], ['riconoscere le quattro suture principali', 'recognise the four main sutures']],
-  before: ['anatomy'], next: [['cranium', ['aprire il cranio e scoprire fosse, fori e nervi', 'open the skull and find fossae, openings and nerves']], ['skeleton', ['il resto dello scheletro', 'the rest of the skeleton']]],
+  before: ['anatomy'], next: [['joints', ['tutte le articolazioni: tipi e movimenti', 'all the joints: types and movements']], ['cranium', ['aprire il cranio e scoprire fosse, fori e nervi', 'open the skull and find fossae, openings and nerves']], ['skeleton', ['il resto dello scheletro', 'the rest of the skeleton']]],
   stages: [
     { t: ['Prima di giocare', 'Before you play'], g: ['Contare le ossa e capire a che cosa servono.', 'Count the bones and see what they are for.'],
       read: [
