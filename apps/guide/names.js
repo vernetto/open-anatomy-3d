@@ -33,6 +33,7 @@ window.OAG_NAMES = {
   'hip-fracture': ['Frattura del femore', 'Hip and femur fractures'],
   'joints': ['Le articolazioni', 'The joints'],
   'muscles': ['I muscoli', 'The muscles'],
+  'peripheral-nerves': ['I nervi, uno per uno', 'The nerves, one by one'],
   'pain': ['Dolore', 'Pain'],
   'dialysis': ['Dialisi e fistola', 'Dialysis and fistula'],
   'nutrition': ['Nutrizione, PEG e nutrizione artificiale', 'Nutrition, PEG and artificial feeding'],

@@ -1,7 +1,7 @@
 window.OAG_DATA = {
   app: 'cns', adapter: 'kit', labs: [['glasgow', ['Glasgow e pupille', 'Glasgow and pupils']]], min: 150, t: ['Il sistema nervoso centrale', 'The central nervous system'],
   goals: [['orientarsi su foto reali di encefalo e midollo', 'find your way on real photographs of brain and cord'], ['collegare una zona alla funzione che si perde', 'link an area to the function that is lost'], ['seguire le vie della forza, del tatto e del dolore', 'follow the pathways for strength, touch and pain'], ['spiegare liquor, meningi e circolazione al letto del paziente', 'explain CSF, meninges and blood supply at the bedside']],
-  before: ['anatomy'], next: [['nerves', ['che cosa succede fuori dal midollo', 'what happens outside the cord']], ['cranium', ['la scatola che lo contiene', 'the box that holds it']], ['imaging', ['vederlo in TC e risonanza', 'see it on CT and MRI']]],
+  before: ['anatomy'], next: [['peripheral-nerves', ['i nervi, dal cranio fino al piede', 'the nerves, from the skull to the foot']], ['nerves', ['che cosa succede fuori dal midollo', 'what happens outside the cord']], ['cranium', ['la scatola che lo contiene', 'the box that holds it']], ['imaging', ['vederlo in TC e risonanza', 'see it on CT and MRI']]],
   stages: [
     { t: ['Il quadro generale', 'The big picture'], g: ['Dare un nome alle parti e capire come si sono formate.', 'Name the parts and see how they formed.'], les: ['l1'], pick: q => q.k === 'gen', n: 5 },
     { t: ['La corteccia', 'The cortex'], g: ['Trovare lobi, solchi e aree, e i deficit di ciascuna.', 'Find lobes, sulci and areas, and the deficit of each.'], les: ['l2', 'l3'], pick: q => q.k === 'cx', n: 7, cases: ['c1'] },
