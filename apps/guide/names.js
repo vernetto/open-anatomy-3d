@@ -27,6 +27,7 @@ window.OAG_NAMES = {
   'falls': ['Cadute e contenzione', 'Falls and restraint'],
   'wounds': ['Ferite e medicazioni', 'Wounds and dressings'],
   'seizure': ['Crisi epilettica', 'Epileptic seizure'],
+  'flatfoot': ['Piede piatto', 'Flat foot'],
   'pain': ['Dolore', 'Pain'],
   'dialysis': ['Dialisi e fistola', 'Dialysis and fistula'],
   'nutrition': ['Nutrizione, PEG e nutrizione artificiale', 'Nutrition, PEG and artificial feeding'],
