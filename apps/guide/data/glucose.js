@@ -1,7 +1,7 @@
 window.OAG_DATA = {
   app: 'glucose', adapter: 'kit', min: 70, t: ['Glicemia, insulina e ipoglicemia', 'Glucose, insulin and hypoglycaemia'],
   goals: [['misurare la glicemia e capire se fidarti del numero', 'measure glucose and know whether to trust the number'], ['collegare insulina, pasti e movimento alla curva', 'link insulin, meals and movement to the curve'], ['riconoscere e correggere un\'ipoglicemia senza fare danni', 'recognise and correct hypoglycaemia without causing harm']],
-  before: ['meds'], next: [['labs', ['il caso della chetoacidosi', 'the ketoacidosis case']], ['dosage', ['i calcoli delle dosi', 'dose calculations']]],
+  before: ['meds'], next: [['diabetes', ['la persona intera: farmaci, urgenze, piede, casa', 'the whole person: medicines, emergencies, feet, home']], ['labs', ['il caso della chetoacidosi', 'the ketoacidosis case']], ['dosage', ['i calcoli delle dosi', 'dose calculations']]],
   stages: [
     { t: ['La misura', 'Measuring'], g: ['Mani lavate, lato del dito, numero e persona insieme.', 'Washed hands, side of the finger, number and person together.'], les: ['g1'], act: [{ s: ['Metti in ordine gli 11 passi', 'Put the 11 steps in order'], cmd: 'tab=meter;ms=order', id: 'store:ex-meter:70' }, { s: ['Giudica 10 numeri: almeno 80 %', 'Judge 10 numbers: at least 80%'], cmd: 'tab=meter;ms=trust', id: 'store:ex-trust:80' }], pick: q => q.l === 0, n: 6, cases: ['c1'] },
     { t: ['Curve e insulina', 'Curves and insulin'], g: ['L\'insulina lavora anche se il pranzo non arriva.', 'Insulin works even if lunch does not come.'], les: ['g2'], act: [{ s: ['Riconosci 6 giornate dalla curva', 'Recognise 6 days from the curve'], cmd: 'tab=day;ds=drill', id: 'store:ex-day:80' }], pick: q => q.l === 1, n: 7, cases: ['c2'] },

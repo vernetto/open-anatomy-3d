@@ -26,6 +26,7 @@ window.OAG_NAMES = {
   'alzheimer-parkinson': ['Alzheimer e Parkinson', 'Alzheimer\'s and Parkinson\'s'],
   'falls': ['Cadute e contenzione', 'Falls and restraint'],
   'wounds': ['Ferite e medicazioni', 'Wounds and dressings'],
+  'diabetes': ['Cura della persona con diabete', 'Caring for a person with diabetes'],
   'anticoagulants': ['Antiaggreganti e anticoagulanti', 'Antiplatelets and anticoagulants'],
   'seizure': ['Crisi epilettica', 'Epileptic seizure'],
   'flatfoot': ['Piede piatto', 'Flat foot'],
