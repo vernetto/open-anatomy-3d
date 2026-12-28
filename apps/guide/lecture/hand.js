@@ -602,7 +602,7 @@ OALecture.add('wr-lavoro', 'Il polso per chi assiste: battito, emogas, vene | Th
 > tab=look;st=aRad
 L'arteria radiale corre sull'osso, appena sotto la pelle, dal lato del pollice. Per questo la senti bene. Appoggia indice e medio tra il radio e il tendine. Non il pollice: potresti contare il tuo battito.
 The radial artery runs over the bone, just under the skin, on the thumb side. That is why you feel it well. Rest index and middle finger between radius and tendon. Not your thumb: you might count your own beat.
-> st=fal
+> st=aRad
 Non contare soltanto. Senti se è regolare, pieno o debole, uguale nelle due mani. Se è irregolare, conta per un minuto intero e confronta con il cuore. Se il polso radiale sparisce, passa subito al collo.
 Do not only count. Feel whether it is regular, full or weak, the same in both hands. If irregular, count for a whole minute and compare with the heart. If the radial pulse disappears, move to the neck at once.
 > st=arc

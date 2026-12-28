@@ -950,7 +950,7 @@ In osteoarthritis the cartilage thins, the bone thickens and forms spurs. The ca
 La persona dice: «mi fa male l'inguine quando mi alzo, poi si scioglie». A volte il dolore è solo al ginocchio. La rigidità del mattino passa in meno di mezz'ora. Mettere le calze diventa difficile.
 The person says: "my groin hurts when I get up, then it loosens". Sometimes the pain is only in the knee. Morning stiffness goes in less than half an hour. Putting on socks becomes hard.
 # Riconoscerla | Recognising it
-> test rotation
+> pose hip 60,0,-20,60 2500;view front
 Il primo movimento che si perde è girare la gamba in dentro. Con età, dolore da sforzo e rigidità breve, di solito la diagnosi si fa senza radiografia. L'immagine serve se qualcosa non torna.
 The first movement to go is turning the leg inwards. With age, pain on effort and short stiffness, the diagnosis is usually made without an X-ray. A picture is needed if something does not fit.
 > heal;reset;view front
@@ -997,7 +997,7 @@ In short: move, lose weight if needed, comfortable shoes, a stick on the right s
 - Stendere bene il ginocchio | Straightening the knee fully
 - Alzare la punta del piede | Lifting the front of the foot
 = La capsula irritata si stringe e lo blocca presto. | The irritated capsule tightens and blocks it early.
-> heal;reset;test rotation
+> heal;reset;pose hip 60,0,-20,60 2500;view front
 ? A ogni passo in piano l'anca porta circa… | At every step on the level the hip carries about…
 - la metà esatta del peso del corpo | exactly half of body weight
 - quasi dieci volte il peso del corpo | almost ten times body weight
@@ -1199,13 +1199,13 @@ On the side there is a thick muscle, gluteus medius, far from the sciatic nerve 
 In diciassette studi messi insieme, l'iniezione di lato faceva meno male e lasciava meno sangue e meno lividi di quella dietro. Un motivo in più per impararla bene, anche se in reparto tanti non la usano.
 In seventeen studies put together, the injection on the side hurt less and left less blood and fewer bruises than the one behind. One more reason to learn it well, even if many on the ward do not use it.
 # Trovare la V | Finding the V
-> hl femurR,hipR;view lat
+> hl femurR,hipR;view lat 1.15
 Servono tre punti d'osso, e li senti con la mano. Il grande trocantere, il rilievo sul lato della coscia. La spina iliaca davanti, la punta dell'osso del fianco. E la cresta iliaca, il bordo in alto.
 You need three bony points, and you feel them with your hand. The greater trochanter, the bump on the side of the thigh. The front iliac spine, the tip of the hip bone. And the iliac crest, the edge at the top.
-> hl femurR;view lat .4
+> hl femurR;view lat .85
 Usa la mano opposta al fianco: mano destra per l'anca sinistra, mano sinistra per la destra. Il palmo si appoggia sul trocantere, le dita guardano verso la testa e il pollice verso l'ombelico.
 Use the hand opposite the hip: right hand for the left hip, left hand for the right one. The palm rests on the trochanter, fingers point to the head and the thumb to the belly button.
-> hl hipR;view lat .4
+> hl hipR;view lat .85
 L'indice va sulla spina iliaca davanti. Il medio si allarga all'indietro, verso la cresta. Tra le due dita si apre una V. L'ago entra al centro della V, non vicino alle dita e non sopra l'osso.
 The index finger goes on the front iliac spine. The middle finger spreads back, towards the crest. A V opens between the two fingers. The needle goes in the centre of the V, not near the fingers and not over the bone.
 > hl gmed;pose hip 25,0,0,30 2500;view lat

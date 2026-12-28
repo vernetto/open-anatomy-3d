@@ -34,6 +34,9 @@
   h2 { font-size: 1.15rem; margin: 0 0 10px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
   #hits { margin-top: 20px; }
+  li:has(.lz:not([hidden])) > a { height: auto; }
+  .lz { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; } .lz[hidden], .lz a[hidden] { display: none; }
+  .lz a { display: inline-block; height: auto; background: none; padding: 6px 12px; border: 1px solid currentColor; border-radius: 999px; font-size: 14px; text-decoration: none; }
   li a { display: flex; gap: 13px; align-items: center; height: 100%; padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; }
   li a:hover { border-color: var(--acc); }
   li img { flex: none; width: 96px; height: 64px; object-fit: cover; border-radius: 7px; background: #000; }
@@ -168,12 +171,12 @@
         <span class="tx"><b data-it="Il film dei fori">The film of the skull openings</b><span class="d" data-it="23 fori del cranio e che cosa ci passa">23 skull openings and what passes through</span><small><span data-it="Animazione">Animation</span><i data-pc="foramina"></i></small></span></a></li>
       <li data-k="colonna atlante epistrofeo cervicale lombare toracica spine atlas axis cervical lumbar thoracic"><a href="/vertebrae/" data-app="vertebrae"><img src="/img/t/vertebrae.jpg" alt="" width="96" height="64" loading="lazy">
         <span class="tx"><b data-it="Riconosci la vertebra">Name that vertebra</b><span class="d" data-it="Capire quale vertebra è">Work out which vertebra it is</span><small><span data-it="Gioco">Game</span><i data-pc="vertebrae"></i></small></span></a></li>
-      <li data-k="cuffia dei rotatori omero femore garden anca rotator cuff humerus femur"><a href="/shoulder-hip/" data-app="shoulder-hip"><img src="/img/t/shoulder-hip.jpg" alt="" width="96" height="64" loading="lazy">
-        <span class="tx"><b data-it="Spalla e anca 3D">Shoulder and hip 3D</b><span class="d" data-it="Movimenti, lussazioni, fratture, protesi">Movement, dislocations, fractures, implants</span><small><span data-it="Modello 3D · lezione completa">3D model · full lecture</span><i data-pc="shoulder-hip"></i></small></span></a></li>
+      <li data-k="cuffia dei rotatori omero femore garden anca spalla congelata ictus deltoide iniezione ventroglutea trendelenburg bastone artrosi coxartrosi bambino zoppica perthes displasia rotator cuff humerus femur frozen shoulder stroke deltoid injection ventrogluteal walking stick osteoarthritis child limp dysplasia"><a href="/shoulder-hip/" data-app="shoulder-hip"><img src="/img/t/shoulder-hip.jpg" alt="" width="96" height="64" loading="lazy">
+        <span class="tx"><b data-it="Spalla e anca 3D">Shoulder and hip 3D</b><span class="d" data-it="Movimenti, lussazioni, fratture, protesi">Movement, dislocations, fractures, implants</span><small><span data-it="Modello 3D · lezione completa · percorsi brevi">3D model · full lecture · short paths</span><i data-pc="shoulder-hip"></i></small></span></a><p class="lz" hidden><a data-app="shoulder-hip" data-lz="sh" data-w="spalla shoulder" href="/shoulder-hip/?lez=sh" data-it="La spalla: 5 percorsi brevi">The shoulder: 5 short paths</a><a data-app="shoulder-hip" data-lz="hip" data-w="anca hip" href="/shoulder-hip/?lez=hip" data-it="L'anca: 6 percorsi brevi">The hip: 6 short paths</a></p></li>
       <li data-k="omero ulna radio olecrano epicondilite pronazione dolorosa nervo ulnare supracondylar tennis elbow humerus ulna radius olecranon pulled"><a href="/elbow/" data-app="elbow"><img src="/img/t/elbow.jpg" alt="" width="96" height="64" loading="lazy">
         <span class="tx"><b data-it="Il gomito">The elbow</b><span class="d" data-it="Movimenti, fratture, lussazione, controllo della mano">Movement, fractures, dislocation, hand check</span><small><span data-it="Modello 3D · lezione completa">3D model · full lecture</span><i data-pc="elbow"></i></small></span></a></li>
-      <li data-k="mano polso dita pollice scafoide tunnel carpale tendini flessori pulegge dupuytren de quervain dito a scatto martello allen anello amputato hand wrist finger thumb scaphoid carpal tunnel tendon trigger mallet ring boxer"><a href="/hand/" data-app="hand"><img src="/img/t/hand.jpg" alt="" width="96" height="64" loading="lazy">
-        <span class="tx"><b data-it="La mano">The hand</b><span class="d" data-it="Prese, tendini, tunnel carpale, traumi, nervi">Grips, tendons, carpal tunnel, injuries, nerves</span><small><span data-it="Modello 3D · lezione completa">3D model · full lecture</span><i data-pc="hand"></i></small></span></a></li>
+      <li data-k="mano polso radio colles gesso tfcc legamento scafo lunato emogas arteria radiale linea arteriosa dita pollice scafoide tunnel carpale tendini flessori pulegge dupuytren de quervain dito a scatto martello allen anello amputato hand wrist radius cast scapholunate ligament blood gas radial artery arterial line finger thumb scaphoid carpal tunnel tendon trigger mallet ring boxer"><a href="/hand/" data-app="hand"><img src="/img/t/hand.jpg" alt="" width="96" height="64" loading="lazy">
+        <span class="tx"><b data-it="La mano">The hand</b><span class="d" data-it="Prese, tendini, tunnel carpale, traumi, nervi">Grips, tendons, carpal tunnel, injuries, nerves</span><small><span data-it="Modello 3D · lezione completa · percorsi brevi">3D model · full lecture · short paths</span><i data-pc="hand"></i></small></span></a><p class="lz" hidden><a data-app="hand" data-lz="wr" data-w="polso wrist" href="/hand/?lez=wr" data-it="Il polso: 7 percorsi brevi">The wrist: 7 short paths</a></p></li>
       <li data-k="mandibola temporomandibolare atm disco condilo lussazione sublussazione via aerea jaw thrust tmj temporomandibular mandible"><a href="/jaw/" data-app="jaw"><img src="/img/t/jaw.jpg" alt="" width="96" height="64" loading="lazy">
         <span class="tx"><b data-it="La mandibola">The jaw</b><span class="d" data-it="Articolazione, disco, lussazione, fratture, via aerea">Joint, disc, dislocation, fractures, airway</span><small><span data-it="Modello 3D · lezione completa">3D model · full lecture</span><i data-pc="jaw"></i></small></span></a></li>
       <li data-k="crociato rotula tibia lachman cruciate patella acl"><a href="/knee/" data-app="knee"><img src="/img/t/knee.jpg" alt="" width="96" height="64" loading="lazy">
@@ -258,15 +261,18 @@
   const STOP=new Set('il lo la i gli le l un una di del della dei delle da in a al con per e the of and in to an'.split(' '));
   /* vale l'inizio di una parola, oppure la stessa parola con un'altra lettera finale: polmone/polmoni, rene/reni */
   const re=w=>new RegExp(' '+w+(/^[a-z]{3,}[aeious]$/.test(w)?'| '+w.slice(0,-1)+'[a-z]?( |$)':''));
+  const lz=(el,w)=>[...el.querySelectorAll('.lz a')].some(a=>w.some(x=>x.test(' '+a.dataset.w)));   /* il modulo che ha percorsi sul tema cercato va per primo */
   const find=()=>{ const raw=norm($('q').value).split(' ').filter(Boolean), w=raw.filter(x=>!STOP.has(x)).map(re), on=w.length>0;
     rows.forEach(r=>r.home.append(r.el));
-    const hit=!on?[]:rows.map(r=>[r,w.map(x=>r.f.findIndex(t=>x.test(t)))]).filter(h=>h[1].every(n=>n>=0)).map(h=>[h[0],h[1].reduce((a,b)=>a+b,0)]).sort((a,b)=>a[1]-b[1]||a[0].i-b[0].i);
+    const hit=!on?[]:rows.map(r=>[r,w.map(x=>r.f.findIndex(t=>x.test(t)))]).filter(h=>h[1].every(n=>n>=0)).map(h=>[h[0],h[1].reduce((a,b)=>a+b,0)-(lz(h[0].el,w)?9:0)]).sort((a,b)=>a[1]-b[1]||a[0].i-b[0].i);
     hit.forEach(h=>$('hits').append(h[0].el));
+    /* percorsi brevi di una lezione: compaiono sotto il modulo solo se li cerchi */
+    all('.lz').forEach(p=>{ [...p.children].forEach(a=>a.hidden=!w.some(x=>x.test(' '+a.dataset.w))); p.hidden=[...p.children].every(a=>a.hidden); });
     $('hits').hidden=!hit.length; $('list').hidden=on; document.querySelector('nav').hidden=on; $('none').hidden=!on||!!hit.length;
     $('none').textContent=X('Nessun modulo con queste parole. Prova con una parola sola, per esempio «cuore».','No module matches. Try a single word, for example “heart”.'); };
   const draw=()=>{ document.documentElement.lang=L; document.title='Open Nursing 3D – '+X('infermieristica e anatomia interattive nel browser','interactive nursing and anatomy lessons in your browser');
     txt.forEach(e=>e.textContent=X(e.dataset.it,e.dataset.en)); $('q').placeholder=X('Cerca: cuore, ECG, catetere…','Search: heart, ECG, catheter…'); $('q').setAttribute('aria-label',X('Cerca fra i moduli','Search the modules'));
-    all('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L)); all('[data-app]').forEach(a=>a.href='/'+a.dataset.app+'/?lang='+L);
+    all('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L)); all('[data-app]').forEach(a=>a.href='/'+a.dataset.app+'/?lang='+L+(a.dataset.lz?'&lez='+a.dataset.lz:''));
     let last=null; all('[data-pc]').forEach(e=>{ const s=st(e.dataset.pc); e.textContent=s.pct>=100?' · '+X('completato','completed')+' ✓':s.pct?' · '+s.pct+' %':''; if(s.pct&&s.pct<100&&(!last||(s.at||0)>last.at)) last={at:s.at||0,k:e.dataset.pc,p:s.pct}; });
     $('cont').hidden=!last; if(last){ const a=document.createElement('a'), b=document.querySelector(`[data-app="${last.k}"] b`); a.href='/'+last.k+'/?lang='+L; a.textContent=b.textContent+' ('+last.p+' %)'; $('cont').replaceChildren(X('Continua: ','Continue: '),a); }
     find(); };
