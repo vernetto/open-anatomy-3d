@@ -21,7 +21,8 @@ Modifiche fatte dal build:
 - assistente AI (Scheletro, Corpo): niente proxy /api/ai: l'utente usa la propria chiave, salvata solo nel suo browser;
 - inglese di default; ?lang=it (o en) nell'indirizzo sceglie la lingua in tutte le app (il sito del corso
   di Infermieristica di Aosta linka le app con ?lang=it);
-- meta Open Graph / Twitter e canonical per le anteprime nei social.
+- meta Open Graph / Twitter e canonical per le anteprime nei social;
+- sitemap.xml e robots.txt per i motori di ricerca.
 """
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -548,6 +549,28 @@ def indice():
         subprocess.run(['node', os.path.join(ROOT, 'tools', 'indice.js'), lista, DIST], check=True)
 
 
+def sitemap():
+    """dist/sitemap.xml e robots.txt: le pagine in dist/ il cui canonical è il loro indirizzo (fuori i rimandi come histology-class)."""
+    pagine = []
+    for p, _, fs in os.walk(DIST):
+        for f in fs:
+            if not f.endswith('.html'):
+                continue
+            u = os.path.relpath(os.path.join(p, f), DIST).replace(os.sep, '/')[:-len('.html')]
+            u = f'{URL}/' + (u[:-len('index')] if u == 'index' or u.endswith('/index') else u)
+            m = re.search(r'<link rel="canonical" href="([^"]+)"', open(os.path.join(p, f), encoding='utf8').read())
+            if m and m[1] == u:
+                pagine.append(u)
+    if f'{URL}/' not in pagine:
+        sys.exit('sitemap: manca la home, controlla il canonical di site/index.html')
+    with open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf8') as o:
+        o.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + ''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(pagine)) + '</urlset>\n')
+    with open(os.path.join(DIST, 'robots.txt'), 'w', encoding='utf8') as o:
+        o.write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
+    print(f'sitemap.xml: {len(pagine)} pagine')
+
+
 if len(sys.argv) == 1:
     shutil.rmtree(DIST, ignore_errors=True)
 sito()
@@ -556,3 +579,4 @@ for k in (sys.argv[1:] or [k for k in APPS if os.path.isdir(os.path.join(ROOT, '
         sys.exit(f'app sconosciuta: {k} (app: {", ".join(list(APPS) + list(ANIM))})')
     build_anim(k) if k in ANIM else build(k)
 indice()
+sitemap()
