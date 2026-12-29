@@ -74,7 +74,7 @@ const parts = out.map(o => {
   return { id: o.id, grp: o.grp, it: o.it, en: o.en, la: o.la, lato: o.lato, pos: b64(q), idx: b64(big ? new Uint32Array(o.idx) : new Uint16Array(o.idx)), ...(big ? { idx32: 1 } : {}) };
 });
 const js = `/* Reni e vie urinarie 3D — mesh da Z-Anatomy (CC BY-SA 4.0), derivato da BodyParts3D © DBCLS (CC BY-SA 2.1 JP).
-   Selezionate, semplificate e quantizzate da tools/rene3d.mjs (repo open-anatomy-3d). Opera derivata, CC BY-SA 4.0.
+   Selezionate, semplificate e quantizzate da tools/rene3d.mjs (repo open-nursing-3d). Opera derivata, CC BY-SA 4.0.
    Coordinate in mm: X = sinistra del paziente, Y = craniale, Z = anteriore. */
 window.RENE3D = ${JSON.stringify({ min: mn.map(v => +v.toFixed(3)), max: mx.map(v => +v.toFixed(3)), parts })};
 `;

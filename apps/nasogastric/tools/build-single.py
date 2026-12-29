@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Crea una pagina HTML unica (CSS e JS incorporati) del simulatore, per pubblicarla come file singolo
-(lo chiama build.py di open-anatomy-3d per /nasogastric/). Motore 3D e foto stanno in ../procedures.
+(lo chiama build.py di open-nursing-3d per /nasogastric/). Motore 3D e foto stanno in ../procedures.
 Uso: python3 tools/build-single.py <file di uscita>"""
 import base64, os, re, sys
 

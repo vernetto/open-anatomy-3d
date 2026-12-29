@@ -143,5 +143,5 @@ Traduzioni delle animazioni di fisiologia: blocchi `@@ / testo italiano / == / t
 
 ## License / Licenza
 
-Original code, texts and images: public domain ([CC0 1.0](LICENSE)). 3D models (Z-Anatomy / BodyParts3D, CC BY-SA),
-Wikimedia Commons photos and three.js (MIT) keep their own licences: see [LICENSE](LICENSE).
+Original code: [MIT](LICENSE). Original texts, lessons, quizzes and images: public domain ([CC0 1.0](LICENSE-CC0.txt)).
+3D models (Z-Anatomy / BodyParts3D, CC BY-SA), photos and three.js (MIT) keep their own licences: see [LICENSES.md](LICENSES.md).

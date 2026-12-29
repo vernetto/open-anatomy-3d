@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Crea una pagina HTML unica (CSS e JS incorporati) di Accessi e procedure, per pubblicarla come file singolo
-(lo chiama build.py di open-anatomy-3d per /procedures/).
+(lo chiama build.py di open-nursing-3d per /procedures/).
 Uso: python3 tools/build-single.py <file di uscita>"""
 import os, re, sys
 
