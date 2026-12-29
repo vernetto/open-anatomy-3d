@@ -55,7 +55,7 @@ window.VAP = window.VAP || {};
           <button class="primary" data-start="${id}">${tt(U.start)} →</button>
         </article>`; }).join('')}</section>
       ${historyHtml()}`;
-    main().querySelectorAll('input[name=mode]').forEach(r => r.onchange = () => S.mode = r.value);
+    main().querySelectorAll('input[name=mode]').forEach(r => r.onchange = () => S.mode = r.value === 'exam' ? 'exam' : 'training');
     $('#skipPrep').onchange = e => S.skipPrep = e.target.checked;
     main().querySelectorAll('[data-start]').forEach(b => b.onclick = () => start(b.dataset.start));
   }
@@ -932,7 +932,7 @@ window.VAP = window.VAP || {};
 
   /* avvio: ?proc=<id>&step=<n> per i test */
   const q = new URLSearchParams(location.search);
-  if (q.get('mode')) S.mode = q.get('mode');
+  if (q.get('mode')) S.mode = q.get('mode') === 'exam' ? 'exam' : 'training';
   if (q.get('proc') && VAP.procs[q.get('proc')]) { S.skipPrep = q.get('skip') === '1'; start(q.get('proc')); if (q.get('step')) go(+q.get('step')); }
   else render();
 })();

@@ -1,0 +1,16 @@
+{
+  "name": "open-nursing-3d",
+  "private": true,
+  "description": "Developer tools only (lint and browser tests): the site itself is static and has no npm dependencies",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 build.py",
+    "lint": "eslint .",
+    "test": "node tools/ci/run-tests.mjs"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "playwright-core": "1.66.1"
+  }
+}

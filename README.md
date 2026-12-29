@@ -1,11 +1,47 @@
 # Open Nursing 3D
 
+[![Deploy](https://github.com/vernetto/open-nursing-3d/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/vernetto/open-nursing-3d/actions/workflows/deploy.yml)
+[![Browser tests](https://github.com/vernetto/open-nursing-3d/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/vernetto/open-nursing-3d/actions/workflows/test.yml)
+[![ESLint](https://github.com/vernetto/open-nursing-3d/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/vernetto/open-nursing-3d/actions/workflows/lint.yml)
+[![CodeQL](https://github.com/vernetto/open-nursing-3d/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/vernetto/open-nursing-3d/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/vernetto/open-nursing-3d/badge)](https://scorecard.dev/viewer/?uri=github.com/vernetto/open-nursing-3d)
+[![Tested with Playwright](https://img.shields.io/badge/tested_with-Playwright-2EAD33)](https://playwright.dev)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Content: CC0 1.0](https://img.shields.io/badge/content-CC0_1.0-lightgrey)](LICENSES.md)
+
 Free interactive nursing, anatomy and physiology lessons in the browser, in English and Italian: https://open-nursing-3d.pages.dev
 Made for nursing students, open to everyone. No install, no login, no tracking.
 
 Infermieristica, anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per gli studenti di Infermieristica.
 
 Until 26 December 2026 the site was called Open Anatomy 3D. The old address, https://open-anatomy-3d.pages.dev, stays online for a few weeks as it was on that day and gets no updates.
+
+## Screenshots
+
+Click a picture to open the module.
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://open-nursing-3d.pages.dev/body/"><img src="docs/screenshots/body.jpg" alt="Human body 3D: muscles, organs, vessels and nerves, layer by layer"></a><br>Human body 3D: muscles, organs, vessels and nerves, layer by layer</td>
+<td width="50%" valign="top"><a href="https://open-nursing-3d.pages.dev/cranium/"><img src="docs/screenshots/skull.jpg" alt="Inside the skull: every bone, suture and opening"></a><br>Inside the skull: every bone, suture and opening</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://open-nursing-3d.pages.dev/muscles/"><img src="docs/screenshots/muscles.jpg" alt="The muscles: 118 muscles, coloured by action"></a><br>The muscles: 118 muscles, coloured by action</td>
+<td width="50%" valign="top"><a href="https://open-nursing-3d.pages.dev/peripheral-nerves/"><img src="docs/screenshots/nerves.jpg" alt="The nerves, one by one: 57 nerves in 3D"></a><br>The nerves, one by one: 57 nerves in 3D</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://open-nursing-3d.pages.dev/heart/"><img src="docs/screenshots/heart.jpg" alt="Heart lab: rhythms, valves, pressures and ECG"></a><br>Heart lab: rhythms, valves, pressures and ECG</td>
+<td width="50%" valign="top"><a href="https://open-nursing-3d.pages.dev/knee/"><img src="docs/screenshots/knee.jpg" alt="Knee 3D: ligament tension as the joint moves"></a><br>Knee 3D: ligament tension as the joint moves</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://open-nursing-3d.pages.dev/labs/"><img src="docs/screenshots/lab-report.jpg" alt="Blood and urine tests: read a report, value by value"></a><br>Blood and urine tests: read a report, value by value</td>
+<td width="50%" valign="top"><a href="https://open-nursing-3d.pages.dev/wounds/"><img src="docs/screenshots/wound-care.jpg" alt="Wounds and dressings: the twelve phases of a dressing change"></a><br>Wounds and dressings: the twelve phases of a dressing change</td>
+</tr>
+</table>
+
+3D models: Z-Anatomy (CC BY-SA 4.0) and BodyParts3D (CC BY-SA 2.1 JP), see [Credits](#credits--attribuzioni).
+
+## Modules / Moduli
 
 | App | Path | Source |
 |---|---|---|
@@ -129,6 +165,18 @@ in 7 gruppi per parte del corpo, con ricerca (`data-k` = parole in più). Miniat
 
 Traduzioni delle animazioni di fisiologia: blocchi `@@ / testo italiano / == / testo inglese` in
 `apps/physiology/<app>.en.txt` e `comune.en.txt`; se un testo italiano non si trova più, il build si ferma.
+
+### Tests and checks / Prove e controlli
+
+```bash
+npm ci && npx playwright-core install --only-shell chromium
+python3 build.py && npm test        # every tests/run.mjs under apps/; only some: npm test -- falls wounds
+npm run lint                        # ESLint, inline scripts of the pages included
+```
+
+On every push to `main` GitHub Actions runs the browser tests (`test.yml`, in parallel parts, software rendering), ESLint (`lint.yml`),
+CodeQL (`codeql.yml`) and OpenSSF Scorecard (`scorecard.yml`). They do not hold back the deploy.
+Five modules with real-time 3D (`bones`, `flatfoot`, `joints`, `muscles`, `peripheral-nerves`) need a graphics card and are left out there: run `npm test` on your computer before changing them. npm is used only for these tools: the site has no npm dependencies.
 
 ## Credits / Attribuzioni
 

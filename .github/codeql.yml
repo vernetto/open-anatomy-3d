@@ -1,0 +1,12 @@
+name: open-nursing-3d
+paths-ignore:
+  - '**/vendor/**'
+  - '**/*.min.js'
+  - 'apps/procedures/js/model.*.js'
+  - 'apps/catheter/js/model.*.js'
+  # test pages and scripts, never published
+  - '**/tests/**'
+query-filters:
+  # Math.random only shuffles questions, animates particles and names three.js objects: nothing secret depends on it
+  - exclude:
+      id: js/insecure-randomness
