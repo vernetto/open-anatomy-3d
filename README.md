@@ -12,8 +12,6 @@
 Free interactive nursing, anatomy and physiology lessons in the browser, in English and Italian: https://open-nursing-3d.pages.dev
 Made for nursing students, open to everyone. No install, no login, no tracking.
 
-Infermieristica, anatomia e fisiologia interattive nel browser, in inglese e italiano. Nate per gli studenti di Infermieristica.
-
 Until 26 December 2026 the site was called Open Anatomy 3D. The old address, https://open-anatomy-3d.pages.dev, stays online for a few weeks as it was on that day and gets no updates.
 
 ## Screenshots
@@ -39,9 +37,9 @@ Click a picture to open the module.
 </tr>
 </table>
 
-3D models: Z-Anatomy (CC BY-SA 4.0) and BodyParts3D (CC BY-SA 2.1 JP), see [Credits](#credits--attribuzioni).
+3D models: Z-Anatomy (CC BY-SA 4.0) and BodyParts3D (CC BY-SA 2.1 JP), see [Credits](#credits).
 
-## Modules / Moduli
+## Modules
 
 | App | Path | Source |
 |---|---|---|
@@ -126,47 +124,47 @@ Click a picture to open the module.
 | Histology for nurses | `/histology/` | `apps/histology/` (`slides.js` atlas texts and labels, `data.js` label positions and Wikimedia Commons credits, `teach.js` lessons/cases/quiz/manual, `rooms.js` the ten rooms, a look-first question for each photo and the look-alike pairs, `percorso.js` home page, room steps, structure hunt, quiz rounds with spaced review, settings, `aula.js`/`aula.css` narrated-lecture player, course in sequence, slide collection and mystery slide, `lec-a.js`/`lec-b.js` lectures and questions, `journey.js` opening question and explain-it-yourself prompt of each part, `finds.js` structures to find, other views in `index.html` + `kit.js`/`kit.css`; 94 freely licensed micrographs in `img/` with author and licence in each card and in the Atlas credits list; tests: `apps/histology/tests/t1.mjs`, `t2.mjs`, `t3.mjs`, `t4.mjs`, `finds.mjs`, `pins.mjs` contact sheets of every label) |
 | Histology course (old Histology class) | `/histology-class/` | `site/histology-class/index.html`, a redirect to the Course section `/histology/#/corso` (old deep links still work) |
 
-## Build e deploy
+## Build and deploy
 
 ```bash
-python3 build.py                 # tutto il sito in dist/   (oppure: python3 build.py skeleton heart)
-git push        # su main: GitHub Actions costruisce tutto e pubblica (.github/workflows/deploy.yml)
+python3 build.py                 # the whole site in dist/   (or only some apps: python3 build.py skeleton heart)
+git push        # on main: GitHub Actions builds everything and publishes it (.github/workflows/deploy.yml)
 ```
 
-`build.py` copia `site/` (home, immagini, favicon), costruisce ogni app in `dist/<app>/index.html`, mette l'inglese
-di default, aggiunge le meta per le anteprime social e toglie il proxy dell'assistente AI (Scheletro e Corpo):
-qui l'utente usa la propria chiave Anthropic o OpenAI, salvata solo nel suo browser.
-`?lang=it` (o `en`) nell'indirizzo sceglie la lingua di qualsiasi app.
+`build.py` copies `site/` (home page, images, favicon), builds each app into `dist/<app>/index.html`, sets English as the
+default language, adds the meta tags for social previews and removes the AI assistant proxy (Skeleton and Body):
+here users enter their own Anthropic or OpenAI key, saved only in their browser.
+`?lang=it` (or `en`) in the address chooses the language of any app.
 
-Aggiornare un'app: sostituire i suoi sorgenti in `apps/<app>/`, poi build e deploy. Se il build si ferma con
-«trovato N volte invece di 1», il codice dell'app è cambiato nel punto che `build.py` modifica: va adattata la
-voce in `APPS`. Nuova app: cartella in `apps/`, voce in `APPS` (o `ANIM` per un'animazione tradotta), immagine
-1200×630 in `site/img/` e miniatura in `site/img/t/`, riga nel gruppo giusto di `site/index.html`.
+To update an app, replace its sources in `apps/<app>/`, then build and deploy. If the build stops with
+«trovato N volte invece di 1» (found N times instead of 1), the app's code has changed at the point that `build.py` edits: adapt its
+entry in `APPS`. To add an app: a folder in `apps/`, an entry in `APPS` (or `ANIM` for a translated animation), a
+1200×630 image in `site/img/` with its thumbnail in `site/img/t/`, and a line in the right group of `site/index.html`.
 
-### Percorso guidato (`apps/guide/`)
+### Guided path (`apps/guide/`)
 
-Un solo motore dà a ogni modulo un percorso a tappe (leggi o ascolta → prova → domande con spiegazione → casi) e i
-collegamenti agli altri moduli. `build.py` lo copia in `dist/guide/` e lo aggiunge in fondo a ogni pagina.
+A single engine gives every module a path in stages (read or listen → try → questions with explanations → cases) and the
+links to the other modules. `build.py` copies it to `dist/guide/` and adds it at the end of every page.
 
-- `guide.js`: motore e interfaccia (shadow DOM, pulsante 🧭); progressi in `localStorage` `oag-<app>`, letti dalla home.
-- `adapters.js`: come si avviano lezioni, comandi e casi in ogni tipo di modulo, e come si capisce che sono finiti.
-- `names.js`: nomi dei moduli. `data/<app>.js`: tappe, obiettivi, domande `[domanda, [giusta per prima, …], spiegazione]`,
-  `pick` per prendere domande dal quiz del modulo; senza `stages` restano solo i moduli collegati. Un modulo nuovo
-  deve avere il suo file, altrimenti il build si ferma.
-- `apps/<app>/why.js` (nerves, digestion, birth, handling, pressure, labs, shoulder-hip): spiegazione e lezione di ogni
-  domanda di `QUIZ`, **nello stesso ordine**: aggiungendo una domanda va aggiunta la riga.
-- `voice.js`: voce e velocità uguali in tutti i moduli (pulsante 🎙️ e pannello con tutte le voci del browser); scelta in `localStorage` `oa-voice`.
-  Prova: `node apps/guide/tests/voci.mjs [app …]`.
-- Prove: `python3 -m http.server 8812 -d dist`, poi `node apps/guide/tests/tutti.mjs [app …]` (`LANG_=en`, `W=390`,
-  `SHOT=cartella`) e `node apps/guide/tests/flussi.mjs`.
+- `guide.js`: engine and interface (shadow DOM, 🧭 button); progress in `localStorage` `oag-<app>`, read by the home page.
+- `adapters.js`: how lessons, commands and cases start in each kind of module, and how to tell that they are finished.
+- `names.js`: module names. `data/<app>.js`: stages, goals, questions `[question, [correct one first, …], explanation]`,
+  `pick` to take questions from the module's quiz; without `stages` only the linked modules are shown. A new module
+  must have its own file, otherwise the build stops.
+- `apps/<app>/why.js` (nerves, digestion, birth, handling, pressure, labs, shoulder-hip): explanation and lesson for each
+  question in `QUIZ`, **in the same order**: when you add a question, add its line too.
+- `voice.js`: the same voice and speed in all modules (🎙️ button and panel with all the browser's voices); the choice is kept in `localStorage` `oa-voice`.
+  Test: `node apps/guide/tests/voci.mjs [app …]`.
+- Tests: `python3 -m http.server 8812 -d dist`, then `node apps/guide/tests/tutti.mjs [app …]` (`LANG_=en`, `W=390`,
+  `SHOT=folder`) and `node apps/guide/tests/flussi.mjs`.
 
-La home (`site/index.html`) è in inglese con i testi italiani in `data-it`: una pagina sola, ogni modulo una volta,
-in 7 gruppi per parte del corpo, con ricerca (`data-k` = parole in più). Miniature 192×128 in `site/img/t/`.
+The home page (`site/index.html`) is in English, with the Italian texts in `data-it`: a single page, each module once,
+in 7 groups by topic, with search (`data-k` = extra keywords). Thumbnails are 192×128, in `site/img/t/`.
 
-Traduzioni delle animazioni di fisiologia: blocchi `@@ / testo italiano / == / testo inglese` in
-`apps/physiology/<app>.en.txt` e `comune.en.txt`; se un testo italiano non si trova più, il build si ferma.
+Translations of the physiology animations: blocks `@@ / Italian text / == / English text` in
+`apps/physiology/<app>.en.txt` and `comune.en.txt`; if an Italian text can no longer be found, the build stops.
 
-### Tests and checks / Prove e controlli
+### Tests and checks
 
 ```bash
 npm ci && npx playwright-core install --only-shell chromium
@@ -178,7 +176,7 @@ On every push to `main` GitHub Actions runs the browser tests (`test.yml`, in pa
 CodeQL (`codeql.yml`) and OpenSSF Scorecard (`scorecard.yml`). They do not hold back the deploy.
 Five modules with real-time 3D (`bones`, `flatfoot`, `joints`, `muscles`, `peripheral-nerves`) need a graphics card and are left out there: run `npm test` on your computer before changing them. npm is used only for these tools: the site has no npm dependencies.
 
-## Credits / Attribuzioni
+## Credits
 
 - 3D anatomy: [Z-Anatomy](https://www.z-anatomy.com) (CC BY-SA 4.0), derived from
   [BodyParts3D](https://lifesciencedb.jp/bp3d/) © The Database Center for Life Science (CC BY-SA 2.1 JP).
@@ -189,7 +187,7 @@ Five modules with real-time 3D (`bones`, `flatfoot`, `joints`, `muscles`, `perip
 - Photos in Kidney & fluids: Wikimedia Commons, credits shown in the app.
 - three.js (MIT).
 
-## License / Licenza
+## License
 
 Original code: [MIT](LICENSE). Original texts, lessons, quizzes and images: public domain ([CC0 1.0](LICENSE-CC0.txt)).
 3D models (Z-Anatomy / BodyParts3D, CC BY-SA), photos and three.js (MIT) keep their own licences: see [LICENSES.md](LICENSES.md).
