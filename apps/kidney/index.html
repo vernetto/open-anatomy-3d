@@ -25,8 +25,8 @@ a{color:var(--acc2)}
 #top{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);background:#101820;flex-wrap:wrap}
 #top .sub{color:var(--mute);font-size:.82rem;white-space:nowrap}
 #top .spacer{flex:1}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{border-radius:999px;padding:6px 13px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border-radius:999px;padding:6px 10px}
 
 #app{display:grid;grid-template-columns:280px 1fr 268px;gap:0;height:calc(100% - 46px)}
 aside{overflow:auto;padding:12px;background:#101820}
@@ -55,6 +55,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 #caption{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:linear-gradient(transparent,#060a0dcc 38%);
   font-size:1.02rem;line-height:1.45;text-shadow:0 2px 8px #000;pointer-events:none;min-height:0}
+#caption:empty{display:none}
 #caption span.hl{color:var(--acc2);font-weight:600}
 #lessonBar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line);background:#101820;flex-wrap:wrap}
 #lessonBar .title{font-size:.86rem;color:var(--mute);flex:1;min-width:120px}
@@ -137,6 +138,29 @@ dialog.wide{max-width:900px}
 #voicePanel .row2{display:flex;gap:8px;margin-top:10px}
 #voicePanel .row2 button{flex:1}
 
+/* quadro generale */
+#ov{position:absolute;inset:0;display:none;flex-direction:column;background:radial-gradient(90% 80% at 50% 40%,#1d2a33 0%,#0c1216 70%)}
+#ov.on{display:flex}
+#ovTabs{display:flex;gap:6px;padding:10px 190px 0 12px;flex-wrap:wrap}
+#ovTabs button,#ovSubs button{padding:5px 11px;font-size:.84rem;border-radius:999px}
+#ovSubs{display:flex;gap:5px;padding:8px 12px 0;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--mute)}
+#ovSubs:empty{display:none}
+#ovSubs button{color:var(--ink);padding:3px 9px;font-size:.8rem}
+#ovSubs button.on{background:#2c3a45;border-color:var(--ink);color:#fff}
+#ovSubs i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+#ovSvg{flex:1;min-height:0;width:100%;padding:6px 10px 0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#ovSvg .ovb{cursor:pointer;outline:none}
+#ovSvg .ovb .bx{transition:stroke-width .15s}
+#ovSvg .ovb:hover .bx,#ovSvg .ovb:focus-visible .bx{stroke-width:4}
+#ovSvg .ovb.sel .bx{stroke-width:5;filter:drop-shadow(0 0 9px #f2c66d)}
+#ovSvg .fl{opacity:.8}
+#ovDots{pointer-events:none}
+#ovInfo{flex:none;height:122px;overflow:auto;display:flex;gap:12px;align-items:center;margin:4px 12px 10px;padding:8px 14px;background:#0c1216e6;border:1px solid var(--line);border-radius:12px;font-size:.83rem;line-height:1.4}
+#ovInfo>div{flex:1}
+#ovInfo b{color:var(--acc2)} #ovInfo em{font-style:normal;font-weight:700;color:#ff9d90}
+#ovInfo small{display:block;color:var(--mute);font-size:.74rem;margin-top:3px}
+#ovInfo button{flex:none;max-width:150px;font-size:.8rem}
+
 /* livelli e percorso */
 .lvl{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card2)}
 .lvl button{border:0;border-radius:0;padding:6px 12px;background:transparent}
@@ -214,6 +238,7 @@ details.grp:not([open]){margin-bottom:8px}
   <div id="center">
     <div id="stageWrap">
       <canvas id="cv"></canvas>
+      <div id="ov"><div id="ovTabs"></div><div id="ovSubs"></div><svg id="ovSvg" viewBox="0 0 1000 560"></svg><div id="ovInfo"></div></div>
       <div id="help">
         <button id="btnPause" title="Pausa">⏸</button>
         <button id="btnReset" title="Valori normali">↺</button>
@@ -255,6 +280,7 @@ details.grp:not([open]){margin-bottom:8px}
 
 <dialog id="dlg"><button class="close" id="dlgClose">✕</button><div class="dlgb" id="dlgBody"></div></dialog>
 
+<script src="overview.js"></script>
 <script>
 /* ============================================================
    Rene e liquidi — modello del nefrone, calcolato in tempo reale
@@ -463,7 +489,7 @@ function hist(r) {
    ============================================================ */
 const cv = $('cv'), ctx = cv.getContext('2d');
 let W = 900, Hh = 600, DPR = 1;
-let view = 'kidney';
+let view = 'over';
 let hot = [];                 // zone cliccabili della vista corrente
 let highlight = null;         // elemento messo in evidenza dalla lezione
 
@@ -1070,7 +1096,8 @@ function frame(ts) {
   }
   ctx.clearRect(0, 0, W, Hh);
   hot = [];
-  if (view === '3d') render3D();
+  if (view === 'over') drawOver(dt);
+  else if (view === '3d') render3D();
   else if (view === 'kidney') drawKidney(R, ts);
   else if (view === 'glom') { drawGlomerulus(R, ts); legend(); }
   else if (view === 'neph') drawNephron(R, ts);
@@ -1236,12 +1263,12 @@ function readouts(r) {
 }
 
 /* ---------- viste ---------- */
-const VIEWS = [['kidney', 'Rene', 'Kidney'], ['glom', 'Glomerulo', 'Glomerulus'], ['neph', 'Nefrone', 'Nephron'], ['3d', 'Rene 3D', 'Kidney 3D'], ['charts', 'Grafici', 'Charts']];
+const VIEWS = [['over', 'Quadro', 'Overview'], ['kidney', 'Rene', 'Kidney'], ['glom', 'Glomerulo', 'Glomerulus'], ['neph', 'Nefrone', 'Nephron'], ['3d', 'Rene 3D', 'Kidney 3D'], ['charts', 'Grafici', 'Charts']];
 function buildViews() {
   $('views').innerHTML = VIEWS.filter(([k]) => ADV() || k !== 'charts').map(([k, it, en]) => `<button data-v="${k}" class="${view === k ? 'on' : ''}">${L(it, en)}</button>`).join('');
   [...$('views').children].forEach(b => b.onclick = () => setView(b.dataset.v));
 }
-function setView(v) { view = v; buildViews(); show3D(v === '3d'); }
+function setView(v) { view = v; buildViews(); show3D(v === '3d'); showOver(v === 'over'); }
 
 /* ---------- messaggi ---------- */
 let toastT = 0;
@@ -2234,6 +2261,40 @@ const LESSONS = [
       en: 'The other number that saves you is the *fractional excretion of sodium*: how much of the filtered sodium ends up in the urine. Below one per cent the kidney is holding salt back, so it is thirsty for volume: give fluids. Above two per cent the tubules are damaged and can no longer hold it: fluids are not enough.' },
     { set: { nephron: 100 }, it: 'Anatomia, biochimica e farmacologia sono la stessa storia vista da tre finestre: un gomitolo di capillari sotto pressione, un tubo che negozia molecole, e farmaci che spengono un trasportatore alla volta. Adesso prova i casi clinici.',
       en: 'Anatomy, biochemistry and pharmacology are one story seen from three windows: a ball of capillaries under pressure, a tube negotiating molecules, and drugs that switch off one transporter at a time. Now try the clinical cases.' }
+  ]},
+
+  /* ultima nell'elenco per non cambiare i numeri salvati in kidney-done; `first` la mostra per prima */
+  { it: 'Il rene in un colpo d\'occhio', en: 'The kidney at a glance', lv: 'base', first: true, min: 3, steps: [
+    { v: 'over', set: { map: 95, obstr: 0, aff: 100, eff: 100, nephron: 100, drug: 'none', reflex: true }, ov: { sc: 1, hl: 'open' },
+      it: 'Prima dei dettagli, il quadro generale. Immagina il rene come una *scatola*: per ora non la apriamo, guardiamo solo che cosa entra e che cosa esce.',
+      en: 'Before the details, the big picture. Imagine the kidney as a *box*: for now we do not open it, we only look at what goes in and what comes out.' },
+    { ov: { sc: 1, hl: ['art', 'orders'] },
+      it: 'Entra *sangue da pulire*, circa un litro al minuto per i due reni insieme: porta sostanze utili e scarti mescolati. Con il sangue arrivano anche gli *ordini* del corpo, cioè gli ormoni: trattieni acqua, trattieni sodio.',
+      en: '*Blood to be cleaned* goes in, about one litre a minute for the two kidneys together: it carries useful substances and waste mixed up. With the blood come the body\'s *orders*, the hormones: keep water, keep sodium.' },
+    { ov: { sc: 1, hl: ['vein', 'urine', 'horm'] },
+      it: 'Escono tre cose. *Sangue pulito*, che torna al cuore. *Urina*, circa un litro e mezzo al giorno, con gli scarti e quello che è di troppo. E *messaggi* per il corpo: per fare globuli rossi, sostenere la pressione, assorbire il calcio.',
+      en: 'Three things come out. *Clean blood*, which returns to the heart. *Urine*, about a litre and a half a day, with waste and whatever is in excess. And *messages* for the body: to make red cells, support blood pressure, absorb calcium.' },
+    { ov: { sc: 2, sub: 'h2o', hl: null },
+      it: 'Ora apriamo la scatola. In alto scorre il sangue, in basso il liquido che diventerà urina. In mezzo ci sono *quattro blocchi* che spostano le sostanze da una parte all\'altra.',
+      en: 'Now we open the box. Blood flows at the top, the fluid that will become urine at the bottom. In between are *four blocks* that move substances from one side to the other.' },
+    { ov: { sc: 2, sub: 'h2o', hl: 'b1' },
+      it: 'Primo blocco: *filtra*. La pressione spinge fuori dal sangue circa centottanta litri di liquido al giorno. Passa tutto ciò che è piccolo, utile o no. Proteine e cellule restano nel sangue.',
+      en: 'First block: it *filters*. Pressure pushes about one hundred and eighty litres of fluid a day out of the blood. Everything small goes through, useful or not. Proteins and cells stay in the blood.' },
+    { ov: { sc: 2, sub: 'glu', hl: 'b2' },
+      it: 'Secondo blocco: *riprende*. Quello che serve torna nel sangue. Guarda il glucosio: se ne filtrano centottanta grammi e se ne riprendono centottanta. Nelle urine normali non ce n\'è.',
+      en: 'Second block: it *returns*. What is needed returns to the blood. Look at glucose: one hundred and eighty grams are filtered and one hundred and eighty are taken back. Normal urine has none.' },
+    { ov: { sc: 2, sub: 'k', hl: 'b3' },
+      it: 'Terzo blocco: *aggiunge*. Alcune sostanze passano dal sangue all\'urina anche dopo il filtro: il potassio, gli acidi, molti farmaci. È un secondo modo per eliminarle.',
+      en: 'Third block: it *adds*. Some substances pass from the blood into the urine even after the filter: potassium, acids, many medicines. It is a second way to get rid of them.' },
+    { ov: { sc: 2, sub: 'h2o', hl: 'b4' },
+      it: 'Quarto blocco: *regola*. Qui decidono gli ormoni. Se sei disidratato, l\'ADH fa riprendere più acqua e l\'urina è poca e scura. Se hai bevuto molto, l\'urina è tanta e chiara.',
+      en: 'Fourth block: it *adjusts*. Here hormones decide. If you are dehydrated, ADH makes the kidney take back more water and urine is scarce and dark. If you drank a lot, urine is plentiful and pale.' },
+    { ov: { sc: 2, sub: 'cr', hl: null },
+      it: 'Tutto il rene sta in una riga: *urina uguale filtrato, meno ripreso, più aggiunto*. La creatinina è il caso più semplice: si filtra e non si riprende. Per questo, se sale nel sangue, sospetti che il filtro lavori meno.',
+      en: 'The whole kidney fits in one line: *urine equals filtered, minus returned, plus added*. Creatinine is the simplest case: filtered and not returned. So if it rises in the blood, you suspect that the filter is working less.' },
+    { ov: { sc: 1, hl: 'open' },
+      it: 'Tieni a mente questo schema: *filtra, riprende, aggiunge, regola*. Nelle prossime lezioni entriamo in ogni blocco, e saprai sempre dove ti trovi.',
+      en: 'Keep this picture in mind: *filters, returns, adds, adjusts*. In the next lessons we go inside each block, and you will always know where you are.' }
   ]}
 ];
 
@@ -2241,7 +2302,7 @@ const LESSONS = [
 const lesson = { on: false, li: 0, si: 0, timer: 0, playing: false };
 
 function buildLessons() {
-  $('lessons').innerHTML = LESSONS.map((l, i) => [l, i]).filter(([l]) => ADV() || l.lv === 'base').map(([l, i], n) =>
+  $('lessons').innerHTML = LESSONS.map((l, i) => [l, i]).filter(([l]) => ADV() || l.lv === 'base').sort((a, b) => !!b[0].first - !!a[0].first).map(([l, i], n) =>
     `<button class="item ${lesson.on && lesson.li === i ? 'on' : ''}" data-l="${i}"><b>${n + 1}. ${L(l.it, l.en)}</b><small>${l.steps.length} ${L('passaggi', 'steps')} · ${l.min} min</small></button>`).join('');
   [...$('lessons').children].forEach(b => b.onclick = () => startLesson(+b.dataset.l));
   const nq = quizPool().length;
@@ -2253,7 +2314,7 @@ function startLesson(i) {
   buildLessons(); nextStep();
 }
 function stopLesson() {
-  lesson.on = false; lesson.playing = false; lesson.ended = false; clearTimeout(lesson.timer); shutUp(); caption(''); highlight = null;
+  lesson.on = false; lesson.playing = false; lesson.ended = false; clearTimeout(lesson.timer); shutUp(); caption(''); highlight = null; if (OV.on) ovShow({});
   $('prog').firstElementChild.style.width = '0';
   buildLessons(); idleBar();
 }
@@ -2263,6 +2324,7 @@ function nextStep(delta = 1) {
   lesson.si = clamp(lesson.si + delta, 0, l.steps.length - 1);
   const s = l.steps[lesson.si];
   if (s.v) setView(s.v);
+  if (s.ov) { if (view !== 'over') setView('over'); ovShow({ sel: null, ...s.ov }); }
   if (s.set) { Object.assign(S, s.set); if ('drug' in s.set) buildDrug(); syncAll(); }
   if ('hl' in s) highlight = s.hl;
   $('lTitle').textContent = `${L(l.it, l.en)} — ${lesson.si + 1}/${l.steps.length}`;
@@ -2431,6 +2493,21 @@ function caseTick(r, dtReal) {
    8. QUIZ
    ============================================================ */
 const QUIZ = [
+  { lv: 'base', it: 'Che cosa esce dal rene, oltre all\'urina?', en: 'What comes out of the kidney, besides urine?',
+    a: ['Sangue pulito e ormoni come l\'eritropoietina', 'Sangue pulito e ormoni come l\'insulina', 'Solo le proteine filtrate dal glomerulo', 'Bile e urea dirette verso l\'intestino'],
+    aEn: ['Clean blood and hormones such as erythropoietin', 'Clean blood and hormones such as insulin', 'Only the proteins filtered by the glomerulus', 'Bile and urea on their way to the intestine'], c: 0,
+    itE: 'Dalla vena renale torna al cuore il sangue pulito. Il rene produce anche eritropoietina e renina e attiva la vitamina D. L\'insulina viene dal pancreas.',
+    enE: 'Clean blood returns to the heart through the renal vein. The kidney also makes erythropoietin and renin and activates vitamin D. Insulin comes from the pancreas.' },
+  { lv: 'base', it: 'Quale conto descrive la quantità di una sostanza che finisce nell\'urina?', en: 'Which sum gives the amount of a substance that ends up in the urine?',
+    a: ['Filtrato − ripreso + aggiunto', 'Filtrato + ripreso − aggiunto', 'Ripreso − filtrato + aggiunto', 'Filtrato + ripreso + aggiunto'],
+    aEn: ['Filtered − returned + added', 'Filtered + returned − added', 'Returned − filtered + added', 'Filtered + returned + added'], c: 0,
+    itE: 'Nell\'urina resta ciò che è stato filtrato, meno ciò che è tornato nel sangue (riassorbimento), più ciò che il tubulo ha aggiunto (secrezione).',
+    enE: 'Urine holds what was filtered, minus what returned to the blood (reabsorption), plus what the tubule added (secretion).' },
+  { lv: 'base', it: 'Il glucosio viene filtrato. Perché nelle urine normali non c\'è?', en: 'Glucose is filtered. Why is there none in normal urine?',
+    a: ['Perché il tubulo lo riprende tutto', 'Perché la vescica lo consuma tutto', 'Perché l\'ADH lo distrugge nel dotto', 'Perché il tubulo lo cambia in urea'],
+    aEn: ['Because the tubule takes it all back', 'Because the bladder uses it all up', 'Because ADH destroys it in the duct', 'Because the tubule turns it to urea'], c: 0,
+    itE: 'Il blocco «riprende» rimanda nel sangue tutto il glucosio filtrato. Se la glicemia è molto alta non ci riesce più, e il glucosio compare nelle urine.',
+    enE: 'The "returns" block sends all the filtered glucose back to the blood. If blood glucose is very high it cannot keep up, and glucose appears in the urine.' },
   { lv: 'base', it: 'Dove viene filtrato il sangue?', en: 'Where is the blood filtered?',
     a: ['Nei glomeruli, nella corticale', 'Nella pelvi renale', 'Nell\'uretere', 'Nella vescica'],
     aEn: ['In the glomeruli, in the cortex', 'In the renal pelvis', 'In the ureter', 'In the bladder'], c: 0,
@@ -2528,14 +2605,15 @@ function showQ() {
   }
   const q = QUIZ[qOrder[qi]];
   const answers = (lang === 'it' ? q.a : (q.aEn || q.a));
+  const order = answers.map((a, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);     // in QUIZ la giusta è sempre la prima
   dialog(`<h2 style="font-size:1rem;color:var(--mute)">${L('Domanda', 'Question')} ${qi + 1}/${qOrder.length}</h2>
     <p style="font-size:1.05rem">${L(q.it, q.en)}</p>
-    <div id="qa">${answers.map((a, i) => `<button class="qa item" data-i="${i}">${a}</button>`).join('')}</div>
+    <div id="qa">${order.map(i => `<button class="qa item" data-i="${i}">${answers[i]}</button>`).join('')}</div>
     <div id="qExp"></div>`);
   [...$('qa').children].forEach(b => b.onclick = () => {
     const i = +b.dataset.i, good = i === q.c;
     if (good) qScore++;
-    [...$('qa').children].forEach((x, j) => { x.disabled = true; if (j === q.c) x.classList.add('good'); });
+    [...$('qa').children].forEach(x => { x.disabled = true; if (+x.dataset.i === q.c) x.classList.add('good'); });
     if (!good) b.classList.add('bad');
     $('qExp').innerHTML = `<p class="note" style="color:var(--ink)">${good ? '✓ ' : '✗ '}${L(q.itE, q.enE)}</p>
       <button id="qNext">${qi + 1 < qOrder.length ? L('Avanti', 'Next') : L('Risultato', 'Result')} →</button>`;
@@ -2548,7 +2626,7 @@ function showQ() {
    8b. PERCORSO GUIDATO — un passo alla volta, diverso per livello
    ============================================================ */
 const PATH = {
-  base: [{ t: 'L', i: 0 }, { t: 'L', i: 1 }, { t: 'L', i: 3 }, { t: 'L', i: 4 }, { t: 'C', i: 0 }, { t: 'C', i: 2 }, { t: 'Q' }],
+  base: [{ t: 'L', i: 8 }, { t: 'L', i: 0 }, { t: 'L', i: 1 }, { t: 'L', i: 3 }, { t: 'L', i: 4 }, { t: 'C', i: 0 }, { t: 'C', i: 2 }, { t: 'Q' }],
   adv:  [{ t: 'L', i: 2 }, { t: 'L', i: 5 }, { t: 'L', i: 6 }, { t: 'L', i: 7 }, { t: 'C', i: 1 }, { t: 'C', i: 3 }, { t: 'C', i: 4 }, { t: 'Q' }]
 };
 let done = new Set(JSON.parse(localStorage.getItem('kidney-done') || '[]'));
@@ -2575,8 +2653,8 @@ function buildPath() {
   $('pathIntro').textContent = ADV()
     ? L('Per chi ha già le basi: autoregolazione, ormoni, diuretici, esami del sangue e i casi più difficili.',
         'For those who know the basics: autoregulation, hormones, diuretics, blood tests and the harder cases.')
-    : L('Un passo alla volta: quattro lezioni brevi, due casi da risolvere e un quiz. Ogni passo usa quello che hai visto prima.',
-        'One step at a time: four short lessons, two cases to solve and a quiz. Each step builds on the one before.');
+    : L('Un passo alla volta: cinque lezioni brevi, due casi da risolvere e un quiz. Ogni passo usa quello che hai visto prima.',
+        'One step at a time: five short lessons, two cases to solve and a quiz. Each step builds on the one before.');
   $('pathMeter').firstElementChild.style.width = (nDone / steps.length * 100) + '%';
   $('path').innerHTML = steps.map((s, j) => {
     const ok = done.has(stepKey(s)), inf = stepInfo(s);
@@ -2620,7 +2698,7 @@ function applyLevel(resetOpen) {
   document.body.classList.toggle('base', !ADV());
   [...$('lvl').children].forEach(b => b.classList.toggle('on', b.dataset.l === level));
   if (!ADV()) {
-    if (view === 'charts') view = 'kidney';
+    if (view === 'charts') setView('kidney');
     if (S.drug !== 'none') { S.drug = 'none'; buildDrug(); }
     if (activeCase >= 0 && CASES[activeCase].lv !== 'base') { activeCase = -1; caseDone = false; }
     if (lesson.on && LESSONS[lesson.li].lv !== 'base') stopLesson();
@@ -2637,8 +2715,8 @@ function welcome() {
            'A kidney that really works: change the blood pressure, the water you drink or a hormone, and watch filtration, urine and blood change straight away.')}</p>
     <p class="note">${L('Da dove vuoi partire? Puoi cambiare livello quando vuoi, in alto.', 'Where would you like to start? You can switch level at any time, at the top.')}</p>
     <div class="choice">
-      <button data-l="base"><b>🌱 ${L('Base', 'Basic')}</b><small>${L('Prima volta con il rene. Quattro lezioni brevi, due casi semplici, pochi comandi e solo i valori essenziali, con i loro valori normali.',
-        'First time with the kidney. Four short lessons, two simple cases, a few controls and only the essential values, with their normal ranges.')}</small></button>
+      <button data-l="base"><b>🌱 ${L('Base', 'Basic')}</b><small>${L('Prima volta con il rene. Cinque lezioni brevi, due casi semplici, pochi comandi e solo i valori essenziali, con i loro valori normali.',
+        'First time with the kidney. Five short lessons, two simple cases, a few controls and only the essential values, with their normal ranges.')}</small></button>
       <button data-l="adv"><b>🎓 ${L('Avanzato', 'Advanced')}</b><small>${L('Conosci già le basi. Tutti i comandi, ormoni e farmaci, gli esami completi, i grafici nel tempo e i casi difficili.',
         'You know the basics. Every control, hormones and drugs, the full lab panel, charts over time and the harder cases.')}</small></button>
     </div>`);
@@ -2729,7 +2807,7 @@ document.addEventListener('keydown', e => {
   if (e.key === ' ') { e.preventDefault(); $('btnPause').click(); }
   if (e.key === 'ArrowRight' && lesson.on) nextStep(1);
   if (e.key === 'ArrowLeft' && lesson.on) nextStep(-1);
-  const vv = e.key >= '1' && e.key <= '5' ? VIEWS[+e.key - 1] : null;
+  const vv = e.key >= '1' && e.key <= '6' ? VIEWS[+e.key - 1] : null;
   if (vv && (ADV() || vv[0] !== 'charts')) setView(vv[0]);
 });
 
@@ -2774,6 +2852,7 @@ else caption(ADV() ? L('Bentornata, bentornato. Muovi i comandi a sinistra e gua
                        'Welcome back. Move the controls on the left and watch what happens, or carry on with your path.')
                    : L('Bentornata, bentornato. Riprendi il percorso a sinistra, oppure premi ▶ qui sotto per il prossimo passo.',
                        'Welcome back. Carry on with your path on the left, or press ▶ below for the next step.'));
+setView(view);
 requestAnimationFrame(frame);
 
 </script>
