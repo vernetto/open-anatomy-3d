@@ -292,6 +292,8 @@ APPS.update({
     'pain': pratica('pain', 'Dolore', 'Pain',
                     'Follow a signal from skin to brain, tell nociceptive, neuropathic, nociplastic, referred and phantom pain apart, assess it at rest and moving, also in children, dementia and intubated people, and treat it safely: the WHO ladder and its critics, paracetamol, NSAIDs, opioids, sedation before slow breathing, naloxone, PCA, epidural, patches, cold, heat, distraction, TENS. A shift to run: assess, act, reassess.',
                     extra=['apps/oral-care/scenes.js', 'apps/alzheimer-parkinson/figures.js']),
+    'kidney-explained': pratica('kidney-explained', 'Il rene capito davvero', 'Understanding the kidney',
+                                'The kidney explained along a single thread: filter almost everything, then take back what is needed. Eighteen simple pictures, from the filter and its three pressures to the sodium pump, the loop of Henle, aldosterone and ADH, clearance, haemorrhage and two numbers to read at the bedside, with 87 questions that make you think.'),
     'flatfoot': pratica('flatfoot', 'Piede piatto', 'Flat foot',
                         'Flat feet from causes to return to sport: a moving 3D foot and leg, flexible or rigid, tibialis posterior and Charcot, assessment and red flags, animated step-by-step foot exercises, shoes and orthoses with honest evidence, rehabilitation of the whole leg in phases with criteria and a pain rule, and a programme to build for a runner, a painful tendon and a numb diabetic foot.',
                         extra=['apps/falls/scenes.js']),

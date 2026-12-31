@@ -36,7 +36,7 @@ window.OAG_NAMES = {
   'peripheral-nerves': ['I nervi, uno per uno', 'The nerves, one by one'],
   'pain': ['Dolore', 'Pain'],
   'dialysis': ['Dialisi e fistola', 'Dialysis and fistula'],
-  'basic-care': ['Cure di base', 'Basic care'],
+  'basic-care': ['Cure di base', 'Basic care'], 'kidney-explained': ['Il rene capito davvero', 'Understanding the kidney'],
   'nutrition': ['Nutrizione, PEG e nutrizione artificiale', 'Nutrition, PEG and artificial feeding'],
   'isolation': ['Isolamento e infezioni resistenti', 'Isolation and resistant infections'],
   'heart-lung': ['Scompenso cardiaco e BPCO', 'Heart failure and COPD'],
