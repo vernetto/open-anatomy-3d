@@ -7,6 +7,7 @@
    Percorso breve su un solo tema: OALecture.group('sh', 'La spalla | The shoulder') e poi add(id, titolo, testo, { g: 'sh', goal: 'obiettivo | goal', ask: DOMANDE }).
    DOMANDE, dopo la lezione: «? domanda | question», «+ giusta | right», due o più «- sbagliata | wrong», «= perché | why», «> comandi» (facoltativi, dopo la risposta);
    «! titolo del caso | case title» e la riga dopo «storia | story» aprono un caso: le domande che seguono sono sue.
+   APP.chapterEnd(c), facoltativo in un modulo kit: se dà true la lezione si ferma a fine capitolo (domande della figura); OALecture.toggle() la fa ripartire dal capitolo dopo.
    Indirizzo diretto: ?lez=<id del percorso o del gruppo>.
    La voce legge una frase alla volta con ../guide/voice.js; progressi in localStorage «oal-<app>». */
 (() => {
@@ -56,7 +57,7 @@
   function step(act = true) { S.q = null; S.f = 0; S.end = false; P.at[L().id] = [S.c, S.s]; P.last = L().id; save(); stopVoice(); if (act) run(st().c); if (S.play) speak(); paint(); }
   function next(auto) {
     if (S.s < ch().s.length - 1) S.s++;
-    else { if (auto) { P.done[dk(S.l, S.c)] = 1; save(); if (window.OAGuide) OAGuide.draw && OAGuide.draw(); } if (S.c < L().ch.length - 1) { S.c++; S.s = 0; } else { S.play = false; S.end = true; P.at[L().id] = [0, 0]; save(); stopVoice(); return paint(); } }
+    else { if (auto) { P.done[dk(S.l, S.c)] = 1; save(); if (window.OAGuide) OAGuide.draw && OAGuide.draw(); if (kit() && APP.chapterEnd && S.c < L().ch.length - 1 && APP.chapterEnd(S.c)) { S.play = false; stopVoice(); return paint(); } } if (S.c < L().ch.length - 1) { S.c++; S.s = 0; } else { S.play = false; S.end = true; P.at[L().id] = [0, 0]; save(); stopVoice(); return paint(); } }
     step();
   }
   function prev() { if (S.end) S.end = false; else if (S.s) S.s--; else if (S.c) { S.c--; S.s = ch().s.length - 1; } step(); }
