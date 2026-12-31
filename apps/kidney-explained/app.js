@@ -1,4 +1,4 @@
-/* Scheda delle 18 figure, come un player: figura con la zona accesa a sinistra; a destra tutto il testo della lezione, che scorre con la voce
+/* Scheda delle figure, come un player (la usa anche hypothalamus: build.py ne porta una copia): figura con la zona accesa a sinistra; a destra tutto il testo della lezione, che scorre con la voce
    (frase in corso evidenziata, clic su una frase per partire da lì, termini del glossario) e, sopra il testo, le domande della figura,
    con le frasi che le spiegano accese in verde. Un clic sulla figura mette in pausa e fa riprendere.
    La voce e la barra dei comandi sono quelle della lezione completa (guide/lecture.js): qui non c'è un secondo lettore. */
@@ -16,10 +16,10 @@ const X = Care.X, NF = KF.n, V = { f: 0, z: '', q: 0, a: null, quiz: false, wait
 .kx-b[hidden],.kx-g[hidden]{display:none}@media (max-width:900px){html body>#main:has(.kx-w){overflow:auto}.kx-w{height:auto}.kx-2{grid-template-columns:1fr}.kx-p{height:60vh;flex:none}}`; document.head.append(css); }
 const qs = f => QUIZ.map((q, i) => i).filter(i => QUIZ[i].l === f), right = () => store.get('right', []), figDone = f => { const r = right(); return qs(f).every(i => r.includes(i)); };
 const LS = () => OALecture.state, figTitle = f => LESSONS[f] ? t(LESSONS[f].t) : '';
-APP.valid = (k, v) => k === 'f' ? +v >= 1 && +v <= NF : k === 'z' ? v === '-' || Object.values(FIGZ).some(z => v in z) : false;
+APP.valid = (k, v) => k === 'f' ? +v >= 1 && +v <= NF : k === 'z' ? v === '-' || Object.values(FIGZ).some(z => v in z) : !!(APP.more && APP.more.valid(k, v));   // APP.more: comandi delle altre schede del modulo
 const FIGZ = Array.from({ length: NF }, (_, i) => KF.zones(i));
 function show(f) { if (f !== V.f) Object.assign(V, { f, q: 0, a: null }); V.z = ''; }
-APP.action = (k, v) => { if (!APP.valid(k, v)) return console.error('comando', k, v); if (k === 'f') { if (+v - 1 !== V.wait) V.wait = -1; show(+v - 1); } else V.z = v === '-' ? '' : v; };
+APP.action = (k, v) => { if (!APP.valid(k, v)) return console.error('comando', k, v); if (k !== 'f' && k !== 'z') return APP.more.action(k, v); if (k === 'f') { if (+v - 1 !== V.wait) V.wait = -1; show(+v - 1); } else V.z = v === '-' ? '' : v; };
 
 /* ---------- testo della lezione: un elemento solo, che resta lo stesso quando la scheda si ridisegna ---------- */
 const TX = document.createElement('div'); TX.className = 'kx-tx'; TX.tabIndex = 0;
