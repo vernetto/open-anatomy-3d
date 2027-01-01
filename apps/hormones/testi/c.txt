@@ -1,0 +1,346 @@
+= Troppo cortisolo, poco cortisolo | Too much cortisol, too little
+-: Stesso gioco della tiroide: che cosa succede se esagero, e che cosa se manca? | Same game as with the thyroid: what happens if I overdo it, and what if it is missing?
+troppo: Troppo, per mesi: sindrome di Cushing. Viso tondo, pancia grande con gambe sottili, pelle che si rompe e fa lividi, strie viola, glicemia e pressione alte. | Too much, for months: Cushing's syndrome. Round face, large belly with thin legs, skin that tears and bruises, purple stretch marks, high glucose and pressure.
+? Perché nella sindrome di Cushing le gambe si assottigliano? | Why do the legs get thin in Cushing's syndrome?
++ Il cortisolo consuma le proteine dei muscoli | Cortisol uses up muscle proteins
+- Il cortisolo svuota d'acqua tutte le vene | Cortisol empties the veins of water
+- Il cortisolo accorcia le ossa delle gambe | Cortisol shortens the leg bones
+- Il cortisolo blocca i nervi delle gambe | Cortisol blocks the leg nerves
+! I mattoni per fare glucosio vengono anche da lì. | The bricks for making glucose come from there too.
+farmaco: La causa più comune non è un tumore. È il cortisone preso a lungo come farmaco. | The most common cause is not a tumour. It is steroids taken for a long time as a drug.
+? Qual è la causa più comune di sindrome di Cushing? | What is the most common cause of Cushing's syndrome?
++ Cortisonici presi a lungo | Long-term steroid medicines
+- Un tumore del pancreas | A tumour of the pancreas
+- Un digiuno di due giorni | A two-day fast
+- La mancanza di iodio | A lack of iodine
+! Prima di cercare rarità, si legge la terapia. | Before hunting rarities, read the medication list.
+poco: Poco: la corteccia è distrutta, spesso da anticorpi. È la malattia di Addison: stanchezza, peso che cala, pressione bassa, voglia di sale. | Too little: the cortex is destroyed, often by antibodies. This is Addison's disease: tiredness, weight loss, low pressure, craving for salt.
+sali: Manca anche l'aldosterone, quindi il sodio scende e il potassio sale. | Aldosterone is missing too, so sodium falls and potassium rises.
+? Quali sali ti aspetti nella malattia di Addison? | Which salts do you expect in Addison's disease?
++ Sodio basso e potassio alto | Low sodium and high potassium
+- Sodio alto e potassio basso | High sodium and low potassium
+- Sodio alto e potassio alto | High sodium and high potassium
+- Sodio basso e calcio basso | Low sodium and low calcium
+! Senza aldosterone il sodio si perde e il potassio resta. | Without aldosterone sodium is lost and potassium stays.
+scura: E la pelle si scurisce, come un'abbronzatura senza sole, sulle pieghe e sulle cicatrici. Perché? Il freno manca, l'ipofisi grida ACTH, e l'ACTH accende anche le cellule del pigmento. Il feedback si vede sulla pelle. | And the skin darkens, like a tan without sun, in folds and on scars. Why? The brake is missing, the pituitary shouts ACTH, and ACTH also turns on the pigment cells. You can see feedback on the skin.
+? Perché nella malattia di Addison la pelle si scurisce? | Why does the skin darken in Addison's disease?
++ L'ACTH è molto alto e stimola il pigmento | ACTH is very high and stimulates pigment
+- Il cortisolo è molto alto e macchia la pelle | Cortisol is very high and stains the skin
+- Il sodio è molto alto e secca la pelle | Sodium is very high and dries the skin
+- Il fegato è malato e dà il colore giallo | The liver is ill and gives a yellow colour
+! Se invece il guasto è nell'ipofisi, l'ACTH è basso e la pelle resta chiara. | If the fault is in the pituitary, ACTH is low and the skin stays pale.
+crisi: Il pericolo vero è la crisi: vomito, pressione che crolla, confusione, dopo un'infezione o un cortisone interrotto di colpo. Serve idrocortisone subito, in vena o nel muscolo. Non si aspetta l'esame. | The real danger is the crisis: vomiting, collapsing pressure, confusion, after an infection or steroids stopped suddenly. Hydrocortisone is needed at once, into a vein or muscle. You do not wait for the test.
+? In una crisi surrenalica, che cosa non può aspettare? | In an adrenal crisis, what cannot wait?
++ L'idrocortisone | Hydrocortisone
+- La dieta senza sale | A salt-free diet
+- Il dosaggio dell'ACTH | The ACTH measurement
+- La visita oculistica | The eye examination
+! Il prelievo si fa se possibile, ma non deve ritardare la cura. | Blood is taken if possible, but it must not delay treatment.
+
+= Aldosterone: il sale e la pressione | Aldosterone: salt and blood pressure
+-: Questa è una staffetta. Parte dal rene, attraversa mezzo corpo e torna al rene. Seguiamo il testimone. | This is a relay race. It starts at the kidney, crosses half the body and returns to the kidney. Let us follow the baton.
+pressione: La pressione cala, o c'è poco sangue. Il rene se ne accorge per primo. | Pressure falls, or there is little blood. The kidney notices first.
+renina: Libera renina. Non è ancora il messaggio: è una forbice. | It releases renin. It is not the message yet: it is a pair of scissors.
+? Chi libera la renina? | Who releases renin?
++ Il rene, quando la pressione cala | The kidney, when pressure falls
+- Il fegato, quando la pressione sale | The liver, when pressure rises
+- Il polmone, quando manca l'ossigeno | The lung, when oxygen is short
+- Il cuore, quando batte troppo piano | The heart, when it beats too slowly
+! È la prima staffetta del sistema. | It is the first runner of the relay.
+ang1: La forbice taglia una proteina del fegato, sempre presente nel sangue, e nasce l'angiotensina uno. Da sola fa poco. | The scissors cut a liver protein, always present in blood, and angiotensin one is born. Alone it does little.
+ang2: Passando soprattutto dal polmone, un enzima chiamato ACE la trasforma in angiotensina due. Questa sì che è forte: stringe i vasi, fa venire sete, e chiama il surrene. | Passing mainly through the lung, an enzyme called ACE turns it into angiotensin two. This one is strong: it tightens vessels, makes you thirsty and calls the adrenal.
+? Che cosa fa l'angiotensina II? | What does angiotensin II do?
++ Stringe i vasi e chiama l'aldosterone | It tightens vessels and calls aldosterone
+- Allarga i vasi e spegne l'aldosterone | It widens vessels and turns aldosterone off
+- Taglia la proteina che viene dal fegato | It cuts the protein that comes from the liver
+- Elimina sodio e acqua attraverso il rene | It removes sodium and water by the kidney
+! Due mosse per la pressione: vasi più stretti, più volume. | Two moves for blood pressure: tighter vessels, more volume.
+aldo: Il surrene risponde con l'aldosterone. | The adrenal answers with aldosterone.
+rene: Nel rene l'aldosterone riprende sodio dal tubulo e lo riporta al sangue; l'acqua lo segue. In cambio elimina potassio. Più volume, la pressione risale. | In the kidney aldosterone takes sodium back from the tubule into the blood; water follows. In exchange it gets rid of potassium. More volume, and pressure comes back up.
+? Che cosa succede al potassio quando c'è molto aldosterone? | What happens to potassium when there is a lot of aldosterone?
++ Si perde di più con le urine | More is lost in the urine
+- Torna tutto dal tubulo al sangue | It all goes back from tubule to blood
+- Si accumula dentro le ossa | It builds up inside the bones
+- Resta uguale: non c'entra | It stays the same: no link
+! È lo scambio: dentro il sodio, fuori il potassio. | It is the exchange: sodium in, potassium out.
+farmaci: Ora capisci metà delle pastiglie del reparto. Gli ACE inibitori, quelli che finiscono in pril, bloccano la trasformazione; i sartani bloccano la serratura dell'angiotensina due. La pressione scende. | Now you understand half the tablets on the ward. ACE inhibitors, those ending in pril, block the conversion; sartans block the lock of angiotensin two. Pressure falls.
+? Un paziente prende ramipril. Quale passaggio blocca? | A patient takes ramipril. Which step does it block?
++ Da angiotensina I ad angiotensina II | From angiotensin I to angiotensin II
+- Dalla renina al taglio della proteina | From renin to cutting the protein
+- Dall'ACTH al cortisolo del surrene | From ACTH to the adrenal's cortisol
+- Dal sodio del tubulo a quello del sangue | From sodium in the tubule to the blood
+! I farmaci in -pril bloccano l'enzima ACE. | Drugs ending in -pril block the ACE enzyme.
+potassio: E capisci anche perché con questi farmaci si controlla il potassio: meno aldosterone, meno potassio eliminato. Può salire, ed è il cuore a pagarne il prezzo. | And you also see why potassium is checked with these drugs: less aldosterone, less potassium removed. It can rise, and the heart pays the price.
+? Perché con un ACE inibitore si controlla il potassio? | Why is potassium checked with an ACE inhibitor?
++ C'è meno aldosterone e può salire | There is less aldosterone and it can rise
+- C'è più aldosterone e può scendere | There is more aldosterone and it can fall
+- Il farmaco contiene molto potassio | The drug contains a lot of potassium
+- Il farmaco lo trasforma in sodio | The drug turns it into sodium
+! Il potassio alto disturba il ritmo del cuore. | High potassium disturbs the heart's rhythm.
+
+= Insulina e glucagone: l'altalena dello zucchero | Insulin and glucagon: the sugar seesaw
+-: Nel pancreas ci sono isolette grandi come un granello di sabbia. Qui nessuno prende ordini dall'ipofisi: le cellule assaggiano lo zucchero da sole. | In the pancreas there are islets as large as a grain of sand. Here nobody takes orders from the pituitary: the cells taste the sugar themselves.
+? Chi dice al pancreas quanta insulina liberare? | Who tells the pancreas how much insulin to release?
++ Lo zucchero del sangue, direttamente | Blood sugar, directly
+- L'ipofisi, con una tropina apposita | The pituitary, with a special hormone
+- La tiroide, attraverso la sua T4 | The thyroid, through its T4
+- Il surrene, attraverso l'aldosterone | The adrenal, through aldosterone
+! Le cellule delle isolette sono insieme sensore e ghiandola. | The islet cells are sensor and gland in one.
+pasto: Dopo un pasto lo zucchero sale. Le cellule beta liberano insulina. | After a meal sugar rises. The beta cells release insulin.
+insulina: L'insulina apre le porte di muscoli e grasso, e dice al fegato di mettere via le scorte. Lo zucchero scende. È l'ormone dell'abbondanza. | Insulin opens the doors of muscle and fat, and tells the liver to put away stores. Sugar falls. It is the hormone of plenty.
+? Che cosa fa l'insulina? | What does insulin do?
++ Fa entrare il glucosio nelle cellule | It lets glucose enter the cells
+- Fa uscire il glucosio dal fegato | It lets glucose out of the liver
+- Fa perdere il glucosio nelle urine | It makes glucose leave in the urine
+- Fa assorbire il glucosio al colon | It makes the colon absorb glucose
+! Soprattutto in muscoli e grasso. Il cervello lo prende anche senza. | Mostly into muscle and fat. The brain takes it up even without.
+digiuno: Fra un pasto e l'altro, di notte, lo zucchero tende a calare. Le cellule alfa liberano glucagone. | Between meals, at night, sugar tends to fall. The alpha cells release glucagon.
+glucagone: Il glucagone dice al fegato: apri la dispensa. Il glicogeno torna glucosio. È l'ormone dell'attesa. | Glucagon tells the liver: open the pantry. Glycogen becomes glucose again. It is the hormone of waiting.
+? Su quale organo lavora soprattutto il glucagone? | On which organ does glucagon mainly work?
++ Il fegato | The liver
+- Il cervello | The brain
+- La milza | The spleen
+- Il rene | The kidney
+! Svuota la dispensa del glicogeno. | It empties the glycogen pantry.
+equilibrio: Due ormoni opposti, un solo scopo: tenere la glicemia a digiuno fra 70 e 100 milligrammi per decilitro. | Two opposite hormones, one goal: keeping fasting glucose between 70 and 100 milligrams per decilitre.
+soli: Guarda però chi sta da quale parte. Ad alzare lo zucchero sono in quattro: glucagone, adrenalina, cortisolo, GH. Ad abbassarlo è sola l'insulina. | But look who stands on which side. Four hormones raise sugar: glucagon, adrenaline, cortisol, GH. Only insulin lowers it.
+? Quale ormone abbassa la glicemia? | Which hormone lowers blood glucose?
++ Solo l'insulina | Only insulin
+- Solo il cortisolo | Only cortisol
+- Solo il glucagone | Only glucagon
+- Solo l'adrenalina | Only adrenaline
+! Tutti gli altri la alzano: per questo se manca l'insulina nessuno la sostituisce. | All the others raise it: that is why nobody can replace insulin when it is missing.
+stress: Ecco perché un'infezione o un intervento fanno salire la glicemia anche a chi non ha il diabete, e fanno saltare i conti a chi ce l'ha. | That is why an infection or an operation raises glucose even in people without diabetes, and upsets the sums in those who have it.
+? Una persona con diabete ha la polmonite e mangia poco. La glicemia è 290. Perché? | A person with diabetes has pneumonia and eats little. Glucose is 290. Why?
++ Gli ormoni dello stress la alzano | Stress hormones raise it
+- Il digiuno la alza sempre così | Fasting always raises it like that
+- L'antibiotico è fatto di zucchero | The antibiotic is made of sugar
+- La tosse libera molta insulina | Coughing releases a lot of insulin
+! Cortisolo e adrenalina lavorano contro l'insulina: non si sospende da soli l'insulina basale. | Cortisol and adrenaline work against insulin: never stop basal insulin on your own.
+
+= Il calcio: quattro piselli di guardia | Calcium: four peas on guard
+-: Il calcio non serve solo alle ossa. Serve ai muscoli e ai nervi, in ogni istante, e il suo livello nel sangue deve restare quasi immobile. | Calcium is not just for bones. Muscles and nerves need it every instant, and its level in blood must stay almost still.
+paratiroidi: Le guardie sono le paratiroidi. Se il calcio scende anche di poco, liberano paratormone, il PTH. | The guards are the parathyroids. If calcium falls even slightly, they release parathyroid hormone, PTH.
+? Che cosa fa liberare il PTH? | What triggers the release of PTH?
++ Il calcio che scende nel sangue | Calcium falling in the blood
+- Il calcio che sale nel sangue | Calcium rising in the blood
+- Il TSH che arriva dall'ipofisi | TSH arriving from the pituitary
+- Lo iodio che manca nella dieta | Iodine missing from the diet
+! Nessun ordine dall'ipofisi: le paratiroidi misurano da sole. | No orders from the pituitary: the parathyroids measure by themselves.
+osso: Il PTH bussa a tre porte. L'osso: presta calcio al sangue. | PTH knocks on three doors. Bone: it lends calcium to the blood.
+rene: Il rene: smette di perderlo con le urine. | The kidney: it stops losing it in the urine.
+vitamina: E sempre nel rene accende la vitamina D, che fa assorbire il calcio dall'intestino. Anche la vitamina D attiva, in fondo, è un ormone. | And, again in the kidney, it switches on vitamin D, which makes the bowel absorb calcium. Active vitamin D too, in the end, is a hormone.
+? Come aumenta l'assorbimento di calcio dall'intestino? | How does calcium absorption from the bowel increase?
++ Con la vitamina D attivata nel rene | With vitamin D activated in the kidney
+- Con la bile prodotta dalla tiroide | With bile made by the thyroid
+- Con l'insulina liberata dopo i pasti | With insulin released after meals
+- Con la calcitonina fatta dall'osso | With calcitonin made by bone
+! Per questo chi ha i reni malati spesso ha problemi di ossa. | That is why people with diseased kidneys often have bone problems.
+freno: Il calcio torna a posto e spegne il PTH. Feedback negativo, senza nessun capo in mezzo. | Calcium returns to normal and turns PTH off. Negative feedback, with no boss in between.
+alto: Se una paratiroide lavora troppo, il calcio sale: ossa deboli, calcoli renali, stanchezza, sete. | If a parathyroid overworks, calcium rises: weak bones, kidney stones, tiredness, thirst.
+? Calcio alto, PTH alto, calcoli renali. Dov'è il guasto? | High calcium, high PTH, kidney stones. Where is the fault?
++ In una paratiroide che lavora troppo | In a parathyroid that works too much
+- In una paratiroide che non lavora più | In a parathyroid that no longer works
+- In una tiroide che non cattura iodio | In a thyroid that captures no iodine
+- In un surrene che perde molto sodio | In an adrenal that loses much sodium
+! Con calcio alto il PTH dovrebbe tacere. Se non tace, è lui la causa. | With high calcium PTH should be silent. If it is not, it is the cause.
+basso: Se invece mancano, il calcio crolla e i nervi si irritano: formicolio alle labbra e alle dita, poi crampi e spasmi. | If they are missing, calcium collapses and nerves become irritable: tingling in lips and fingers, then cramps and spasms.
+chirurgia: Succede soprattutto dopo un intervento alla tiroide: i quattro piselli sono lì attaccati, e si offendono facilmente. Se la persona dice «mi formicolano le labbra», non è ansia: si chiama il medico e si controlla il calcio. | It happens mainly after thyroid surgery: the four peas are attached right there and are easily upset. If the person says "my lips are tingling", it is not anxiety: call the doctor and check the calcium.
+? Il giorno dopo una tiroidectomia una donna sente formicolio alle labbra. Che cosa fai? | The day after a thyroidectomy a woman feels tingling in her lips. What do you do?
++ Avviso subito: può mancare calcio | I report it at once: calcium may be low
+- La rassicuro: è solo l'ansia passata | I reassure her: it is just past anxiety
+- Le do zucchero: può essere ipoglicemia | I give sugar: it may be low glucose
+- Aspetto la visita di domani mattina | I wait for tomorrow morning's round
+! Le paratiroidi possono essere state disturbate o tolte con la tiroide. | The parathyroids may have been disturbed or removed with the thyroid.
+
+= Il ciclo: una conversazione di ventotto giorni | The cycle: a twenty-eight-day conversation
+-: Di solito si impara come quattro curve da memorizzare. Invece è un dialogo fra ipofisi e ovaio, e ha una trama. | It is usually learnt as four curves to memorise. Instead it is a dialogue between pituitary and ovary, and it has a plot.
+mestruo: Giorno 1, il primo della mestruazione. Gli ormoni dell'ovaio sono bassi, quindi nessuno frena: l'ipofisi manda FSH. | Day 1, the first of menstruation. The ovary's hormones are low, so nobody brakes: the pituitary sends FSH.
+? Qual è il giorno 1 del ciclo? | What is day 1 of the cycle?
++ Il primo giorno di mestruazione | The first day of menstruation
+- L'ultimo giorno di mestruazione | The last day of menstruation
+- Il giorno in cui avviene l'ovulazione | The day on which ovulation happens
+- Il primo giorno del mese solare | The first day of the calendar month
+! Si conta da lì, anche per datare una gravidanza. | You count from there, also to date a pregnancy.
+estrogeni: L'FSH fa crescere alcuni follicoli. Uno vince, e crescendo produce estrogeni, che ricostruiscono la mucosa dell'utero. È la fase follicolare. | FSH makes a few follicles grow. One wins, and as it grows it makes oestrogens, which rebuild the lining of the uterus. This is the follicular phase.
+? Quale ormone domina la prima metà del ciclo? | Which hormone dominates the first half of the cycle?
++ Gli estrogeni, dal follicolo | Oestrogens, from the follicle
+- Il progesterone, dal corpo luteo | Progesterone, from the corpus luteum
+- L'hCG, dall'embrione impiantato | hCG, from the implanted embryo
+- La prolattina, dall'ipofisi | Prolactin, from the pituitary
+! Ricostruiscono la mucosa dell'utero. | They rebuild the lining of the uterus.
+lh: Gli estrogeni restano alti, e il freno diventa spinta: picco di LH. Il follicolo scoppia e l'ovocita esce. Ovulazione, intorno al giorno 14. | Oestrogens stay high, and the brake becomes a push: LH peak. The follicle bursts and the egg comes out. Ovulation, around day 14.
+corpo: Il follicolo vuoto non si butta: diventa giallo e si trasforma in una ghiandola nuova, il corpo luteo. | The empty follicle is not thrown away: it turns yellow and becomes a new gland, the corpus luteum.
+? Che cos'è il corpo luteo? | What is the corpus luteum?
++ Il follicolo vuoto diventato ghiandola | The empty follicle turned into a gland
+- L'ovocita dopo la fecondazione | The egg after fertilisation
+- La parte gialla della mucosa uterina | The yellow part of the uterine lining
+- Un follicolo che non ha mai ovulato | A follicle that never ovulated
+! Luteo vuol dire giallo. | Luteum means yellow.
+progesterone: Produce progesterone, l'ormone che prepara la casa: mucosa morbida, utero tranquillo, temperatura un po' più alta. È la fase luteinica. | It makes progesterone, the hormone that prepares the home: soft lining, quiet uterus, slightly higher temperature. This is the luteal phase.
+? Quale ormone domina la seconda metà del ciclo? | Which hormone dominates the second half of the cycle?
++ Il progesterone | Progesterone
+- L'FSH | FSH
+- L'ossitocina | Oxytocin
+- Il testosterone | Testosterone
+! Pro-gesterone: a favore della gestazione. | Pro-gesterone: in favour of gestation.
+fine: Il corpo luteo vive dieci, dodici giorni. Se nessuno si fa sentire, muore: il progesterone crolla, la mucosa si stacca, e si ricomincia. | The corpus luteum lives ten to twelve days. If nobody makes contact, it dies: progesterone collapses, the lining comes away, and it starts again.
+? Che cosa fa arrivare la mestruazione? | What brings on menstruation?
++ Il crollo del progesterone | The collapse of progesterone
+- Il picco di LH del giorno 14 | The LH peak on day 14
+- L'aumento degli estrogeni | The rise of oestrogens
+- L'arrivo dell'ossitocina | The arrival of oxytocin
+! Il corpo luteo muore e la mucosa perde il suo sostegno. | The corpus luteum dies and the lining loses its support.
+
+= La gravidanza: qualcuno si fa sentire | Pregnancy: somebody makes contact
+-: Torniamo a quel corpo luteo che sta per morire. Questa volta però un embrione si è annidato. Come fa ad avvisare? | Back to that corpus luteum about to die. This time, though, an embryo has settled in. How does it send word?
+hcg: Con un ormone suo: l'hCG. È una lettera dell'embrione al corpo luteo, e dice: non morire, ci sono. | With a hormone of its own: hCG. It is a letter from the embryo to the corpus luteum, and it says: do not die, I am here.
+? Chi produce l'hCG? | Who makes hCG?
++ L'embrione, poi la placenta | The embryo, then the placenta
+- L'ovaio, prima del ciclo | The ovary, before the cycle
+- L'ipofisi, di notte | The pituitary, at night
+- L'utero, dopo il parto | The uterus, after birth
+! Le cellule che formeranno la placenta: per questo fuori dalla gravidanza di solito non c'è. | The cells that will form the placenta: that is why it is usually absent outside pregnancy.
+luteo: Il corpo luteo resta vivo e continua a fare progesterone. La mucosa non si stacca: la mestruazione non arriva. | The corpus luteum stays alive and goes on making progesterone. The lining does not come away: the period does not arrive.
+? Perché in gravidanza la mestruazione non arriva? | Why does the period not arrive in pregnancy?
++ Il progesterone resta alto | Progesterone stays high
+- Il progesterone resta basso | Progesterone stays low
+- L'utero perde la mucosa | The uterus loses its lining
+- L'ovaio smette di esistere | The ovary ceases to exist
+! L'hCG tiene vivo il corpo luteo, che continua a produrlo. | hCG keeps the corpus luteum alive, and it goes on making it.
+test: L'hCG passa nelle urine. Il test di gravidanza cerca proprio lui. È presente solo se l'embrione si è annidato, e raddoppia ogni due, tre giorni. | hCG passes into the urine. The pregnancy test looks for exactly this. It is present only if the embryo has settled, and doubles every two or three days.
+? Che cosa cerca il test di gravidanza? | What does a pregnancy test look for?
++ L'hCG nelle urine | hCG in the urine
+- L'LH nella saliva | LH in the saliva
+- Il ferro nel sangue | Iron in the blood
+- L'FSH nelle urine | FSH in the urine
+! Lo stesso ormone si misura nel sangue per sapere quanto ce n'è. | The same hormone is measured in blood to know how much there is.
+presto: Per questo un test fatto troppo presto può essere negativo anche in gravidanza: si ripete dopo qualche giorno. | So a test done too early can be negative even in pregnancy: it is repeated after a few days.
+? Test negativo un giorno prima della mestruazione attesa. Si può escludere una gravidanza? | Negative test one day before the expected period. Can pregnancy be ruled out?
++ No: può essere presto, si ripete | No: it may be early, repeat it
+- Sì: il test non sbaglia mai | Yes: the test is never wrong
+- Sì: l'hCG c'è da prima del ciclo | Yes: hCG is there before the cycle
+- No: il test misura la prolattina | No: the test measures prolactin
+! All'inizio l'hCG è ancora poca e raddoppia ogni due o tre giorni. | At first there is still little hCG, and it doubles every two or three days.
+placenta: Dopo due, tre mesi il corpo luteo può riposare: la placenta fa da sola estrogeni e progesterone. È diventata la ghiandola più grande del corpo. | After two or three months the corpus luteum can rest: the placenta makes oestrogens and progesterone by itself. It has become the largest gland in the body.
+? Chi produce il progesterone negli ultimi mesi di gravidanza? | Who makes progesterone in the last months of pregnancy?
++ La placenta | The placenta
+- Il corpo luteo | The corpus luteum
+- La tiroide | The thyroid
+- L'ipofisi | The pituitary
+! Il passaggio avviene verso la fine del primo trimestre. | The handover happens towards the end of the first trimester.
+parto: E alla fine? La placenta se ne va, estrogeni e progesterone crollano in poche ore, e la prolattina, finalmente libera, fa arrivare il latte. Anche l'umore sente questo salto. | And at the end? The placenta leaves, oestrogens and progesterone collapse within hours, and prolactin, free at last, brings in the milk. Mood feels this drop too.
+
+= Il testicolo: due operai, due ordini | The testis: two workers, two orders
+-: Nell'uomo l'ipofisi manda gli stessi due ormoni, FSH e LH. Non c'è un ciclo mensile, ma la catena è identica. | In men the pituitary sends the same two hormones, FSH and LH. There is no monthly cycle, but the chain is identical.
+lh: L'LH parla alle cellule di Leydig. | LH talks to the Leydig cells.
+leydig: Loro producono testosterone. Per ricordarlo: L con L. | They make testosterone. To remember: L with L.
+? Quale ormone fa produrre testosterone? | Which hormone gets testosterone made?
++ L'LH, sulle cellule di Leydig | LH, on the Leydig cells
+- L'FSH, sulle cellule di Leydig | FSH, on the Leydig cells
+- L'LH, sulle cellule di Sertoli | LH, on the Sertoli cells
+- L'ACTH, sulle cellule di Sertoli | ACTH, on the Sertoli cells
+! L con L. | L with L.
+fsh: L'FSH parla alle cellule di Sertoli, le balie degli spermatozoi: li nutrono e li proteggono mentre maturano. Serve anche testosterone, tanto e vicino. | FSH talks to the Sertoli cells, the nurses of the sperm: they feed and protect them as they mature. Testosterone is needed too, plenty of it and close by.
+? Che cosa fanno le cellule di Sertoli? | What do Sertoli cells do?
++ Nutrono gli spermatozoi che maturano | They feed the maturing sperm
+- Producono il testosterone del sangue | They make the testosterone in blood
+- Immagazzinano l'urina della notte | They store the urine of the night
+- Liberano LH quando fa troppo caldo | They release LH when it is too hot
+! Sono le balie. Le chiama l'FSH. | They are the nurses. FSH calls them.
+effetti: Il testosterone fa la voce profonda, la barba, i muscoli, le ossa robuste, il desiderio. Ce n'è anche nelle donne, in quantità minore. | Testosterone gives the deep voice, beard, muscles, strong bones, desire. Women have it too, in smaller amounts.
+? Il testosterone c'è anche nelle donne? | Do women have testosterone too?
++ Sì, in quantità minore | Yes, in smaller amounts
+- No, mai in alcuna età | No, never at any age
+- Sì, in quantità maggiore | Yes, in larger amounts
+- Solo in gravidanza | Only in pregnancy
+! Viene da ovaie e surreni. | It comes from ovaries and adrenals.
+freno: E poi frena chi lo ha chiesto. Anche qui. | And then it holds back whoever asked for it. Here too.
+doping: Adesso una domanda da palestra. Chi si inietta testosterone per i muscoli, che cosa fa ai suoi testicoli? L'ipofisi sente che ce n'è troppo e tace. Senza LH e FSH i testicoli si riducono, e gli spermatozoi spariscono. | Now a question from the gym. If someone injects testosterone for muscle, what happens to their testes? The pituitary senses there is too much and goes silent. Without LH and FSH the testes shrink and sperm disappear.
+? Perché il testosterone preso come doping può rendere sterili? | Why can testosterone taken for doping cause infertility?
++ Spegne LH e FSH dell'ipofisi | It switches off the pituitary's LH and FSH
+- Scioglie gli spermatozoi maturi | It dissolves mature sperm
+- Trasforma il testicolo in ovaio | It turns the testis into an ovary
+- Blocca il sangue che va al pene | It blocks blood flow to the penis
+! È lo stesso feedback del cortisone che addormenta il surrene. | It is the same feedback as steroids putting the adrenal to sleep.
+regola: È la stessa storia del cortisone. Regola generale: un ormone preso da fuori addormenta la ghiandola che lo faceva. | It is the same story as with steroids. General rule: a hormone taken from outside puts to sleep the gland that used to make it.
+? Qual è la regola per un ormone preso come farmaco? | What is the rule for a hormone taken as a drug?
++ Addormenta la ghiandola che lo faceva | It puts to sleep the gland that made it
+- Risveglia la ghiandola che lo faceva | It wakes up the gland that made it
+- Non ha effetti sulla ghiandola naturale | It has no effect on the natural gland
+- Distrugge l'ipofisi dopo la prima dose | It destroys the pituitary after one dose
+! Vale per cortisone, testosterone, ormone tiroideo. | True for steroids, testosterone, thyroid hormone.
+
+= In reparto: gli ormoni nelle tue mani | On the ward: hormones in your hands
+-: Cinque momenti in cui conoscere gli ormoni cambia quello che fai. | Five moments when knowing hormones changes what you do.
+levo: La levotiroxina al mattino: a digiuno, con acqua, da mezz'ora a un'ora prima di colazione. Ferro e calcio ad almeno quattro ore di distanza, perché la bloccano nell'intestino. | Levothyroxine in the morning: on an empty stomach, with water, half an hour to an hour before breakfast. Iron and calcium at least four hours apart, because they block it in the bowel.
+? Come si prende di solito la levotiroxina? | How is levothyroxine usually taken?
++ A digiuno, prima della colazione | On an empty stomach, before breakfast
+- A metà del pranzo, con il formaggio | In the middle of lunch, with cheese
+- Insieme alla compressa di ferro | Together with the iron tablet
+- Solo nei giorni in cui si è stanchi | Only on days when you feel tired
+! Cibo, ferro e calcio ne riducono l'assorbimento. | Food, iron and calcium reduce its absorption.
+? La signora prende levotiroxina e ferro alle 8, insieme. Che cosa proponi? | A woman takes levothyroxine and iron together at 8. What do you suggest?
++ Separarli di almeno quattro ore | Keeping them at least four hours apart
+- Raddoppiare la levotiroxina | Doubling the levothyroxine
+- Sospendere del tutto il ferro | Stopping the iron altogether
+- Prenderli insieme ma a cena | Taking them together but at dinner
+! Il ferro blocca la levotiroxina nell'intestino. Si concorda l'orario con il medico o il farmacista. | Iron blocks levothyroxine in the bowel. Timing is agreed with the doctor or pharmacist.
+cortisone: Il cortisone preso da settimane: mai saltato, mai fermato di colpo. Se la persona vomita o è a digiuno per un intervento, chiedi subito come darlo. | Steroids taken for weeks: never skipped, never stopped suddenly. If the person is vomiting or fasting for surgery, ask at once how to give them.
+? Un paziente prende prednisone da mesi ed è a digiuno per un intervento. Che cosa fai? | A patient on prednisone for months is fasting for surgery. What do you do?
++ Chiedo subito come dare il cortisone | I ask at once how to give the steroid
+- Salto la dose, perché è a digiuno | I skip the dose, because of the fast
+- La do doppia il giorno dopo | I give a double dose the day after
+- Aspetto che lo chieda il paziente | I wait for the patient to ask
+! Il suo surrene dorme: durante l'intervento serve anzi più cortisone. | The adrenal is asleep: during surgery more steroid is needed, not less.
+collo: Dopo un intervento alla tiroide: guarda il collo e ascolta il respiro. Un collo che si gonfia, con voce strana e fatica a respirare, è un'emergenza. Poi chiedi delle labbra: formicolano? | After thyroid surgery: look at the neck and listen to the breathing. A swelling neck with a strange voice and laboured breathing is an emergency. Then ask about the lips: are they tingling?
+? Sei ore dopo una tiroidectomia il collo si gonfia e la persona respira male. Che cosa fai? | Six hours after a thyroidectomy the neck swells and the person struggles to breathe. What do you do?
++ Chiamo l'emergenza, resto con la persona | I call the emergency team and stay
+- Metto del ghiaccio e ricontrollo a cena | I apply ice and check again at dinner
+- Abbasso la testata del letto e aspetto | I lower the head of the bed and wait
+- Stringo la medicazione per fermare tutto | I tighten the dressing to stop it all
+! Un'emorragia nel collo può chiudere la trachea in pochi minuti. | Bleeding in the neck can close the windpipe within minutes.
+provetta: Il prelievo: scrivi l'ora, e chiedi degli integratori. La biotina, quella per capelli e unghie, può falsare gli esami della tiroide. | The blood sample: write the time, and ask about supplements. Biotin, the one for hair and nails, can distort thyroid tests.
+? Quale integratore può falsare gli esami della tiroide? | Which supplement can distort thyroid tests?
++ La biotina | Biotin
+- La fibra | Fibre
+- La camomilla | Camomile
+- Il magnesio | Magnesium
+! Disturba il metodo di misura, non la tiroide. Si chiede prima del prelievo. | It disturbs the measuring method, not the thyroid. Ask before sampling.
+ascolta: E ascolta le frasi buttate lì. «Ho sempre freddo.» «La fede non entra più.» «Bevo di notte.» «Ho voglia di sale.» Spesso la diagnosi comincia così. | And listen to throwaway remarks. "I am always cold." "My ring no longer fits." "I drink at night." "I crave salt." The diagnosis often starts like this.
+
+= Gli ormoni in otto frasi | Hormones in eight sentences
+-: Hai finito il giro. Ecco che cosa portare via. | You have completed the tour. Here is what to take away.
+f1: Uno. L'ormone passa davanti a tutti, risponde solo chi ha il recettore. | One. The hormone passes everyone, only those with the receptor answer.
+f2: Due. Solubile in acqua: suona il campanello ed è veloce. Solubile nel grasso: entra, legge il DNA ed è lento. | Two. Water-soluble: rings the bell and is fast. Fat-soluble: walks in, reads the DNA and is slow.
+? Quale ormone entra nella cellula e agisce sui geni? | Which hormone enters the cell and acts on genes?
++ Il cortisolo | Cortisol
+- L'insulina | Insulin
+- L'ADH | ADH
+- Il glucagone | Glucagon
+! È uno steroide. Gli altri tre si fermano alla membrana. | It is a steroid. The other three stop at the membrane.
+f3: Tre. Ipotalamo, ipofisi, ghiandola: la catena scende, il freno risale. | Three. Hypothalamus, pituitary, gland: the chain goes down, the brake comes up.
+f4: Quattro. Se l'ormone finale manca, chi comanda grida. Se grida a vuoto, il guasto è nella ghiandola; se tace, è più in alto. | Four. If the final hormone is missing, the boss shouts. If it shouts in vain, the fault is in the gland; if it is silent, the fault is higher up.
+? Cortisolo basso e ACTH molto alto. Dov'è il guasto? | Low cortisol and very high ACTH. Where is the fault?
++ Nel surrene | In the adrenal
+- Nell'ipofisi | In the pituitary
+- Nell'ipotalamo | In the hypothalamus
+- Nel fegato | In the liver
+! Stessa regola del TSH: il capo grida e la ghiandola non risponde. | Same rule as with TSH: the boss shouts and the gland does not answer.
+f5: Cinque. Tiroide: velocità. Surrene: sale, zucchero, allarme. Pancreas: zucchero. Paratiroidi: calcio. | Five. Thyroid: speed. Adrenal: salt, sugar, alarm. Pancreas: sugar. Parathyroids: calcium.
+? Quale abbinamento è giusto? | Which match is right?
++ Paratiroidi e calcio | Parathyroids and calcium
+- Tiroide e sodio | Thyroid and sodium
+- Pancreas e iodio | Pancreas and iodine
+- Surrene e latte | Adrenal and milk
+! La tiroide usa lo iodio, il surrene trattiene il sodio, il latte è della prolattina. | The thyroid uses iodine, the adrenal keeps sodium, milk belongs to prolactin.
+f6: Sei. Prolattina fa il latte, ossitocina lo spinge fuori. | Six. Prolactin makes milk, oxytocin pushes it out.
+f7: Sette. Prima metà del ciclo estrogeni, picco di LH, seconda metà progesterone. Se arriva l'hCG, la storia continua. | Seven. First half of the cycle oestrogens, LH peak, second half progesterone. If hCG arrives, the story goes on.
+? In quale ordine compaiono durante il ciclo? | In what order do they appear during the cycle?
++ Estrogeni, picco di LH, progesterone | Oestrogens, LH peak, progesterone
+- Progesterone, estrogeni, picco di LH | Progesterone, oestrogens, LH peak
+- Picco di LH, progesterone, estrogeni | LH peak, progesterone, oestrogens
+- Progesterone, picco di LH, estrogeni | Progesterone, LH peak, oestrogens
+! Il follicolo cresce, scoppia, diventa corpo luteo. | The follicle grows, bursts, becomes the corpus luteum.
+f8: Otto. L'ormone preso da fuori addormenta la ghiandola: non si ferma mai di colpo senza chiedere. | Eight. A hormone taken from outside puts the gland to sleep: never stop it suddenly without asking.
+-: Adesso prova il circuito: rompi qualcosa, e prima di guardare scommetti su chi sale e chi scende. Quando indovini senza pensarci, hai capito gli ormoni. | Now try the circuit: break something, and before looking bet on who goes up and who goes down. When you guess without thinking, you have understood hormones.

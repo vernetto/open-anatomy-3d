@@ -1,0 +1,29 @@
+/* Prove di «Gli ormoni capiti davvero»: node apps/hormones/tests/run.mjs  (dist/ servita su BASE; LG=it|en, PART=1|2|3, SHOT=cartella) */
+import { run } from '../../guide/tests/care.mjs';
+import { figure, part } from '../../kidney-explained/tests/figure.mjs';
+await run('hormones', async x => {
+  const { p, ck, ev, look, shot } = x;
+  if (part(1)) {
+  /* circuito: verso dei cambiamenti, che è quello che la scheda insegna */
+  const T = await ev(() => Object.fromEntries(Object.keys(SIT).map(k => [k, truth(k)]))), want = { stanca: [1, -1], sola: [-1, 1], ipofisi: [-1, -1], adenoma: [1, 1], cura: [0, 0], farmaco: [-1, 1], stop: [-1, -1] };
+  for (const [k, [a, b]] of Object.entries(want)) ck(T[k].p === a && T[k].h === b, 'circuito ' + k + ' ' + JSON.stringify(T[k]));
+  ck(await ev(() => Object.keys(SIT).every(k => loopRun(k).every(o => ['r', 'p', 'h', 's'].every(z => o[z] >= 0 && o[z] < 7)))), 'livelli fuori scala');
+  ck(await ev(() => { const g = k => loopRun(k).at(-1).s, w = loopRun('stop'); return g('stanca') > 1.2 && g('farmaco') < .6 && w.find(o => o.w >= 16).h < .7 && w.at(-1).h > w.find(o => o.w >= 17).h; }), 'dimensione della ghiandola e risveglio');
+  /* ghiandole: ognuna si tocca, anche da tastiera, e porta alla sua figura */
+  await ev(() => go('glands')); const gl = await ev(() => Object.keys(GL)); ck(gl.length === 8 && await ev(() => Object.keys(GL).every(k => KF.zones(2)[k])), 'zone delle ghiandole');
+  for (const k of gl) { await p.locator(`[data-hg="${k}"]`).first().click(); ck(await ev(k => H.g === k && document.querySelector('.ho-2 h3').textContent === t(GL[k][0]), k), 'ghiandola ' + k); await look('ghiandola ' + k); await shot('gh-' + k); }
+  await p.locator('[data-hg="tiroide"]').first().focus(); await p.keyboard.press('Enter'); ck(await ev(() => H.g === 'tiroide' && document.activeElement.dataset.hg === 'tiroide'), 'ghiandole da tastiera'); await p.click('#hoGo'); ck(await ev(() => tab === 'see' && V.f === 12), 'dalla ghiandola alla figura');
+  /* scommesse: animazione vera una volta, poi tutte con il movimento ridotto */
+  await ev(() => { store.set('bets', {}); localStorage.removeItem(APP.key + '-ex-loop'); H.ax = 'tiroide'; setSit('tiroide', 'stanca'); go('loop'); }); ck(await p.locator('#hoPlay').isDisabled(), 'prima si scommette'); await p.click('[data-hb="p,1"]'); await p.click('[data-hb="h,-1"]'); await p.click('#hoPlay'); await p.waitForTimeout(900); await shot('circuito-corsa'); ck(await ev(() => H.at > 1 && H.at < 26), 'animazione'); await p.waitForFunction(() => H.at >= 26 && document.querySelector('.cx-ok'), null, { timeout: 15000 }).catch(() => ck(false, 'fine della corsa')); await look('circuito'); await shot('circuito');
+  await p.emulateMedia({ reducedMotion: 'reduce' }); for (const a of await ev(() => Object.keys(AXES))) { await p.click(`[data-ha="${a}"]`); for (const s of Object.keys(want)) { await p.click(`[data-hs="${s}"]`); await p.click(`[data-hb="p,${want[s][0]}"]`); await p.click(`[data-hb="h,${want[s][1]}"]`); await p.click('#hoPlay'); ck(await p.locator('.cx-ok').count() === 1, `scommessa ${a} ${s}`); await look(a + ' ' + s); await shot(`c-${a}-${s}`); } }
+  ck(await ev(() => store.get('ex-loop') === 100), 'tutte le scommesse'); await p.click('#hoBet'); await p.click('[data-hb="p,0"]'); await p.click('[data-hb="h,0"]'); await p.click('#hoPlay'); ck(await p.locator('.cx-warn').count() === 1 && await p.locator('.ho-bet .good').count() === 2, 'scommessa persa'); await p.click('#hoBet'); await p.click('#hoSee'); await p.locator('#hoAt').fill('10'); ck(await ev(() => H.at === 10), 'cursore delle settimane'); await p.emulateMedia({ reducedMotion: 'no-preference' });
+  /* ciclo: tutti i giorni delle tre situazioni */
+  ck(await ev(() => { const f = (s, k, d) => CY(s, k, d); return f('no', 'lh', 14) > .8 && f('no', 'p', 21) > .8 && f('no', 'p', 28) < .2 && f('si', 'p', 28) > .8 && f('si', 'hcg', 28) < .2 && f('si', 'hcg', 40) > .9 && f('no', 'hcg', 28) === 0 && f('no', 'e', 12) > f('no', 'e', 3) * 3; }), 'curve del ciclo');
+  await ev(() => go('cycle')); for (const s of ['no', 'si', 'pillola']) { await p.click(`[data-hc="${s}"]`); const M = await ev(() => cyMax()); for (let d = 1; d <= M; d++) { await p.locator('#hoD').fill(String(d)); ck(await ev(() => !/NaN|undefined/.test(document.querySelector('#hoCy').innerHTML + document.querySelector('#hoCt').textContent)), `ciclo ${s} ${d}`); if ([3, 12, 14, 22, 27, 38].includes(d)) await shot(`ciclo-${s}-${d}`); } await look('ciclo ' + s); } await p.click('#hoB'); ck(await ev(() => H.d === 27), 'giorno prima');
+  /* chi sono: un giro tutto giusto, uno tutto sbagliato */
+  await ev(() => { localStorage.removeItem(APP.key + '-ex-who'); H.w = null; go('who'); }); await look('chi sono'); await shot('chi'); for (let i = 0; i < 8; i++) { await p.click(`[data-hw="${await ev(() => H.w.l[H.w.k])}"]`); ck(await p.locator('.opt.good').count() === 1, 'indovinato'); await p.click('#hoNext'); } ck(await ev(() => H.w.pts === 32 && store.get('ex-who') === 100), 'punti pieni'); await shot('chi-fine');
+  await p.click('#hoNew'); await p.click('#hoClue'); ck(await p.locator('.ho-clue').count() === 2, 'altro indizio'); for (let k = 0; k < 3; k++) { const w = await ev(() => H.w.o.find(i => i !== H.w.l[H.w.k] && !H.w.no.includes(i))); await p.click(`[data-hw="${w}"]`); } ck(await ev(() => H.w.done === 0 && H.w.pts === 0) && await p.locator('.opt.good').count() === 1, 'indizi finiti'); await look('chi sono, finito'); await shot('chi-sbagliato');
+  ck(await ev(() => WHO.length === 15 && WHO.every(h => h.c.length === 4 && h.c.every(c => c.length === 2 && c[0] && c[1])) && APP.valid('prova', 'stop') && APP.valid('ghiandola', 'surreni') && APP.valid('giorno', '40') && APP.valid('stato', 'si') && !APP.valid('prova', 'boh') && !APP.valid('giorno', '50')), 'indizi e comandi');
+  }
+  await figure(x, 30);
+});

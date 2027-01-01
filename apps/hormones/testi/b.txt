@@ -1,0 +1,367 @@
+= La tiroide: una farfalla che mangia iodio | The thyroid: a butterfly that eats iodine
+-: Scendiamo nel collo. La tiroide è la ghiandola che incontrerai più spesso: milioni di persone prendono una compressa per lei, ogni mattina. | Let us go down to the neck. The thyroid is the gland you will meet most often: millions of people take a tablet for it every morning.
+farfalla: Due ali e un ponte, l'istmo, davanti alla trachea, sotto il pomo d'Adamo. Quando deglutisci, sale e scende insieme alla laringe. | Two wings and a bridge, the isthmus, in front of the windpipe, below the Adam's apple. When you swallow, it goes up and down with the larynx.
+? Dove si trova la tiroide? | Where is the thyroid?
++ Davanti alla trachea, nel collo | In front of the windpipe, in the neck
+- Dietro l'esofago, nel torace | Behind the gullet, in the chest
+- Sopra la laringe, sotto la lingua | Above the larynx, under the tongue
+- Di fianco al timo, sullo sterno | Beside the thymus, on the breastbone
+! Una farfalla, sotto il pomo d'Adamo. | A butterfly, below the Adam's apple.
+iodio: È golosa di iodio, e lo cattura dal sangue. Lo iodio viene dal cibo: pesce, latte, e il sale iodato. A un adulto ne bastano 150 milionesimi di grammo al giorno. | It has a craving for iodine, and captures it from the blood. Iodine comes from food: fish, milk and iodised salt. An adult needs just 150 millionths of a gram a day.
+? Perché si aggiunge iodio al sale da cucina? | Why is iodine added to table salt?
++ Serve a fare gli ormoni tiroidei | It is needed to make thyroid hormones
+- Serve a conservare il sale asciutto | It is needed to keep the salt dry
+- Serve ad abbassare la pressione | It is needed to lower blood pressure
+- Serve a disinfettare gli alimenti | It is needed to disinfect the food
+! Senza iodio la tiroide non può costruire né T4 né T3. | Without iodine the thyroid can build neither T4 nor T3.
+numeri: Con lo iodio costruisce due ormoni. I nomi sono una conta: la T4 ha quattro atomi di iodio, la T3 ne ha tre. | With iodine it builds two hormones. The names are a count: T4 has four iodine atoms, T3 has three.
+? Che cosa indicano il 4 e il 3 in T4 e T3? | What do the 4 and the 3 in T4 and T3 stand for?
++ Gli atomi di iodio | The iodine atoms
+- Le ore di durata | The hours they last
+- Le dosi al giorno | The doses per day
+- I lobi della ghiandola | The lobes of the gland
+! La T4 perde uno iodio e diventa T3. | T4 loses one iodine and becomes T3.
+scorta: La tiroide ha una dispensa: dentro i follicoli, piccole sfere, tiene ormone pronto per settimane. Per questo una carenza di iodio si vede tardi. | The thyroid has a pantry: inside its follicles, tiny spheres, it keeps hormone ready for weeks. That is why an iodine shortage shows up late.
+? Lo iodio manca da pochi giorni. Perché gli ormoni sono ancora normali? | Iodine has been missing for a few days. Why are the hormones still normal?
++ La tiroide ha scorte per settimane | The thyroid has stores for weeks
+- Il corpo fabbrica da solo lo iodio | The body makes its own iodine
+- Il surrene prende il suo posto | The adrenal takes its place
+- Gli ormoni non hanno mai iodio | The hormones never contain iodine
+! La dispensa sono i follicoli. | The pantry is the follicles.
+calcitonina: Fra i follicoli ci sono altre cellule che producono calcitonina, un ormone del calcio. Nell'adulto conta poco: lo ritroveremo più avanti. | Between the follicles are other cells that make calcitonin, a calcium hormone. In adults it matters little: we will meet it again later.
+
+= L'asse della tiroide | The thyroid axis
+-: Ora applichiamo tutto quello che sai: catena, freno, piani. | Now let us apply everything you know: chain, brake, floors.
+trh: L'ipotalamo manda TRH. | The hypothalamus sends TRH.
+tsh: L'ipofisi risponde con TSH. | The pituitary answers with TSH.
+t4: La tiroide produce soprattutto T4: abbondante, ma quasi a riposo. È la scorta che viaggia nel sangue. | The thyroid makes mainly T4: plentiful, but almost at rest. It is the reserve that travels in the blood.
+t3: Arrivata nei tessuti, la T4 perde uno iodio e diventa T3, la forma che lavora davvero. La T4 è il denaro in banca, la T3 quello in tasca. | Once in the tissues, T4 loses one iodine and becomes T3, the form that really works. T4 is money in the bank, T3 is money in your pocket.
+? Qual è la differenza fra T4 e T3? | What is the difference between T4 and T3?
++ T4 è più abbondante, T3 più potente | T4 is more plentiful, T3 more potent
+- T4 è più potente, T3 più abbondante | T4 is more potent, T3 more plentiful
+- T4 viene dall'ipofisi, T3 dalla tiroide | T4 comes from the pituitary, T3 from the thyroid
+- T4 accelera il corpo, T3 lo rallenta | T4 speeds the body up, T3 slows it down
+! Gran parte della T3 nasce dalla T4, nei tessuti. | Most T3 is made from T4, in the tissues.
+freno: T4 e T3 risalgono e frenano TSH e TRH. È l'ansa lunga. | T4 and T3 go back up and hold back TSH and TRH. It is the long loop.
+? Nel sangue c'è troppa T4. Che cosa fa il TSH? | There is too much T4 in the blood. What does TSH do?
++ Scende | It falls
+- Sale | It rises
+- Resta uguale | It stays the same
+- Diventa T3 | It becomes T3
+! L'ormone finale frena chi lo ha chiesto. | The final hormone holds back whoever asked for it.
+legata: Quasi tutta la T4 viaggia attaccata a proteine, come in valigia. Agisce, e frena, solo quella libera. Per questo sul referto trovi FT4: F vuol dire free, libera. | Almost all T4 travels attached to proteins, as if in a suitcase. Only the free part acts, and brakes. That is why the report says FT4: F means free.
+? Che cosa vuol dire la F di FT4? | What does the F in FT4 mean?
++ Libera, non legata alle proteine | Free, not bound to proteins
+- Falsa, cioè da ripetere domani | False, to be repeated tomorrow
+- Finale, prodotta per ultima | Final, the last to be made
+- Femminile, misurata nelle donne | Female, measured in women
+! Conta la parte libera, meno dell'uno per cento del totale. | The free part counts, less than one per cent of the total.
+settimana: La T4 è lenta: ci mette circa una settimana a dimezzarsi. Quindi si prende una volta al giorno, e dopo un cambio di dose il TSH si ricontrolla dopo sei, otto settimane. | T4 is slow: it takes about a week to halve. So it is taken once a day, and after a change of dose TSH is checked again after six to eight weeks.
+? Hanno cambiato la dose tre giorni fa e il TSH è ancora alto. Che cosa pensi? | The dose was changed three days ago and TSH is still high. What do you think?
++ È presto: servono sei, otto settimane | Too early: it takes six to eight weeks
+- La dose è sbagliata: va raddoppiata | The dose is wrong: it must be doubled
+- Il farmaco è scaduto: va sostituito | The drug has expired: it must be replaced
+- La tiroide è guarita: si può smettere | The thyroid has healed: you can stop
+! L'ormone tiroideo è lento, e il TSH lo segue con calma. | Thyroid hormone is slow, and TSH follows at its leisure.
+
+= Che cosa fanno T4 e T3 | What T4 and T3 do
+-: Una frase sola: decidono a che velocità lavora il corpo. Sono il pedale del gas di quasi tutte le cellule. | One sentence: they decide how fast the body works. They are the accelerator pedal of almost every cell.
+calore: Le cellule bruciano di più e producono calore. È il metabolismo basale: l'energia che usi stando fermo. | Cells burn more and produce heat. This is the basal metabolic rate: the energy you use while lying still.
+? Che cos'è il metabolismo basale? | What is the basal metabolic rate?
++ L'energia che il corpo usa a riposo | The energy the body uses at rest
+- L'energia che si usa per correre | The energy you use for running
+- Lo zucchero contenuto nel sangue | The sugar contained in the blood
+- Il calore che arriva dall'ambiente | The heat coming from outside
+! Gli ormoni tiroidei lo alzano. | Thyroid hormones raise it.
+cuore: Il cuore batte più veloce e più forte, perché sente di più l'adrenalina. | The heart beats faster and harder, because it feels adrenaline more.
+? Perché gli ormoni tiroidei accelerano il cuore? | Why do thyroid hormones speed up the heart?
++ Lo rendono più sensibile all'adrenalina | They make it more sensitive to adrenaline
+- Gli tolgono l'ossigeno di cui vive | They take away the oxygen it lives on
+- Chiudono le valvole fra le sue camere | They close the valves between its chambers
+- Riempiono di calcio le sue arterie | They fill its arteries with calcium
+! Per questo i betabloccanti, che frenano l'adrenalina, calmano i sintomi. | That is why beta-blockers, which hold adrenaline back, ease the symptoms.
+intestino: L'intestino si muove di più. | The bowel moves more.
+mente: Il pensiero è sveglio, i riflessi pronti. | Thinking is alert, reflexes are brisk.
+crescita: Nel bambino permettono all'ormone della crescita di lavorare. Da sole non bastano, ma senza di loro non si cresce. Si dice che hanno un effetto permissivo. | In children they allow growth hormone to work. Alone they are not enough, but without them there is no growth. This is called a permissive effect.
+? Che cosa vuol dire effetto permissivo? | What does permissive effect mean?
++ Un ormone permette a un altro di agire | One hormone lets another one act
+- Un ormone prende il posto di un altro | One hormone takes the place of another
+- Un ormone distrugge quello precedente | One hormone destroys the previous one
+- Un ormone agisce soltanto se manca cibo | One hormone acts only if food is lacking
+! Gli ormoni tiroidei lo fanno con il GH e con l'adrenalina. | Thyroid hormones do so with GH and with adrenaline.
+neonato: E nel neonato costruiscono il cervello. Se mancano nelle prime settimane, il danno resta: una volta si chiamava cretinismo, oggi ipotiroidismo congenito. | And in the newborn they build the brain. If they are missing in the first weeks, the damage stays: it used to be called cretinism, today congenital hypothyroidism.
+tallone: Per questo a ogni neonato si prende una goccia di sangue dal tallone. Una puntura, una compressa al giorno, e quel bambino cresce come gli altri. È uno dei gesti più potenti che farai. | That is why every newborn gives a drop of blood from the heel. One prick, one tablet a day, and that child grows like the others. It is one of the most powerful things you will do.
+? Perché si cerca l'ipotiroidismo in tutti i neonati? | Why are all newborns tested for hypothyroidism?
++ Curato subito, il cervello si sviluppa bene | Treated at once, the brain develops well
+- Curato subito, il bambino cammina prima | Treated at once, the child walks earlier
+- Serve a scegliere il tipo di latte giusto | It helps to choose the right type of milk
+- Serve a sapere il gruppo sanguigno | It helps to know the blood group
+! I segni alla nascita sono pochi: aspettarli vuol dire arrivare tardi. | There are few signs at birth: waiting for them means arriving late.
+
+= Tiroide lenta, tiroide veloce | Slow thyroid, fast thyroid
+-: Adesso non devi imparare due elenchi di sintomi. Chiediti solo: che cosa succede se tolgo il piede dal gas, e se lo schiaccio a fondo? | Now you do not have to learn two lists of symptoms. Just ask: what happens if I take my foot off the accelerator, and what if I press it to the floor?
+poco: Poco ormone, ipotiroidismo: tutto rallenta. Troppo ormone, ipertiroidismo: tutto corre. | Little hormone, hypothyroidism: everything slows down. Too much hormone, hyperthyroidism: everything races.
+freddo: Temperatura: chi ne ha poco ha sempre freddo, chi ne ha troppo suda e apre le finestre. | Temperature: those with little are always cold, those with too much sweat and open the windows.
+? Una persona ha sempre freddo, è stanca e stitica, e il polso è 52. A che cosa pensi? | A person is always cold, tired and constipated, pulse 52. What do you think of?
++ Poco ormone tiroideo | Too little thyroid hormone
+- Troppo ormone tiroideo | Too much thyroid hormone
+- Troppo ormone della crescita | Too much growth hormone
+- Poca adrenalina nel sangue | Too little adrenaline in the blood
+! Tutto è rallentato: calore, intestino, cuore. | Everything is slowed: heat, bowel, heart.
+peso: Peso: con poco ormone aumenta un po', con troppo cala anche se si mangia di più. | Weight: with little hormone it goes up a bit, with too much it falls even when eating more.
+? Mangia più di prima e dimagrisce, suda, le tremano le mani. Quale asse controlli? | She eats more than before and loses weight, sweats, her hands shake. Which axis do you check?
++ Quello della tiroide: può correre troppo | The thyroid axis: it may be racing
+- Quello del latte: può mancare prolattina | The milk axis: prolactin may be missing
+- Quello della crescita: può essere fermo | The growth axis: it may have stopped
+- Quello del calcio: può essere esaurito | The calcium axis: it may be exhausted
+! Brucia più di quello che mangia. Anche il diabete fa dimagrire: si guarda pure la glicemia. | She burns more than she eats. Diabetes also causes weight loss: glucose is checked too.
+polso: Polso: lento sotto, veloce sopra, a volte irregolare. | Pulse: slow below, fast above, sometimes irregular.
+umore: Umore: da una parte stanchezza, pensieri lenti, tristezza; dall'altra ansia, insonnia, mani che tremano. | Mood: on one side tiredness, slow thoughts, sadness; on the other anxiety, sleeplessness, shaking hands.
+occhi: Gli occhi sporgenti appartengono a una malattia precisa, quella di Graves, la causa più comune di tiroide veloce. Un anticorpo imita il TSH e schiaccia il gas senza che nessuno lo abbia ordinato. | Bulging eyes belong to one particular disease, Graves' disease, the most common cause of a fast thyroid. An antibody imitates TSH and presses the accelerator with no order from anyone.
+? Nella malattia di Graves che cosa stimola la tiroide? | In Graves' disease what stimulates the thyroid?
++ Un anticorpo che imita il TSH | An antibody that imitates TSH
+- Un tumore che produce molto TSH | A tumour that makes a lot of TSH
+- Un virus che distrugge i follicoli | A virus that destroys the follicles
+- Un eccesso di ordini dall'ipotalamo | An excess of orders from the hypothalamus
+! Il TSH vero è basso: il freno funziona, ma nessuno lo ascolta. | The real TSH is low: the brake works, but nobody listens.
+anziano: Attenzione all'anziano. Una tiroide veloce può presentarsi con poco appetito e apatia, e sembrare depressione o demenza. Una lenta sembra «solo vecchiaia». | Watch older people. A fast thyroid may show up as poor appetite and apathy, and look like depression or dementia. A slow one looks like "just old age".
+? Perché in un anziano la tiroide veloce può sfuggire? | Why can a fast thyroid be missed in an older person?
++ Può sembrare depressione o demenza | It can look like depression or dementia
+- Può comparire solo di notte nel sonno | It can appear only at night during sleep
+- Può dare solo un forte mal di denti | It can cause only severe toothache
+- Può far crescere le mani e i piedi | It can make hands and feet grow
+! Nell'anziano i segni classici spesso mancano. | In older people the classic signs are often missing.
+
+= Leggere il TSH, e il gozzo | Reading TSH, and the goitre
+-: Prendi un referto: TSH e FT4. Con il trucco del freno lo leggi in dieci secondi. | Take a report: TSH and FT4. With the brake trick you can read it in ten seconds.
+primario: TSH alto, FT4 bassa. Il capo grida, la tiroide non risponde. Il guasto è nella tiroide, e la causa più comune è la tiroidite di Hashimoto, autoimmune. | High TSH, low FT4. The boss shouts, the thyroid does not answer. The fault is in the thyroid, and the most common cause is Hashimoto's thyroiditis, an autoimmune disease.
+? TSH alto e FT4 bassa: dov'è il guasto? | High TSH and low FT4: where is the fault?
++ Nella tiroide | In the thyroid
+- Nell'ipofisi | In the pituitary
+- Nell'ipotalamo | In the hypothalamus
+- Nel surrene | In the adrenal
+! Il capo grida e la ghiandola non risponde. | The boss shouts and the gland does not answer.
+iper: TSH basso, FT4 alta. Il capo tace e la tiroide fa da sola. Può essere anche troppa compressa. | Low TSH, high FT4. The boss is silent and the thyroid acts alone. It may also be too much medicine.
+? TSH quasi assente e FT4 alta in chi prende levotiroxina. Qual è la prima ipotesi? | TSH almost absent and high FT4 in someone on levothyroxine. What is the first guess?
++ La dose è troppo alta | The dose is too high
+- La dose è troppo bassa | The dose is too low
+- Il farmaco non si assorbe | The drug is not absorbed
+- Lo iodio è finito | Iodine has run out
+! L'ormone arriva da fuori, ma frena lo stesso. | The hormone comes from outside, but it brakes all the same.
+centrale: FT4 bassa e TSH basso, o «normale». Il capo dovrebbe gridare e invece tace: il guasto è in alto. Questo è quello che sfugge. | Low FT4 and low, or "normal", TSH. The boss should be shouting and is silent instead: the fault is higher up. This is the one that gets missed.
+? FT4 bassa, TSH «nella norma». È tutto a posto? | Low FT4, TSH "within range". Is everything fine?
++ No: il TSH dovrebbe essere alto | No: TSH ought to be high
+- Sì: basta che uno sia normale | Yes: one normal value is enough
+- Sì: la FT4 bassa non conta mai | Yes: a low FT4 never matters
+- No: il TSH dovrebbe essere zero | No: TSH ought to be zero
+! Un TSH che non grida quando serve indica ipofisi o ipotalamo. | A TSH that does not shout when needed points to pituitary or hypothalamus.
+gozzo: E il gozzo? Il TSH dice alla tiroide di produrre, ma anche di crescere. Se lo iodio manca, il TSH insiste per anni, e la ghiandola si ingrossa nel tentativo di obbedire. | And the goitre? TSH tells the thyroid to produce, but also to grow. If iodine is missing, TSH insists for years, and the gland enlarges as it tries to obey.
+? Perché la mancanza di iodio fa ingrossare la tiroide? | Why does a lack of iodine make the thyroid grow?
++ Il TSH resta alto e la fa crescere | TSH stays high and makes it grow
+- Lo iodio mancante lascia entrare acqua | Missing iodine lets water in
+- La T4 in eccesso si accumula dentro | Excess T4 builds up inside
+- Il collo si gonfia per l'infezione | The neck swells from infection
+! Obbedisce come può: più tessuto, per catturare più iodio. | It obeys as best it can: more tissue, to capture more iodine.
+attento: Un gozzo però non dice se la tiroide è lenta o veloce. Dice solo che è grande. Per la velocità servono gli esami. | A goitre, though, does not tell you whether the thyroid is slow or fast. It only says it is large. For the speed you need the tests.
+
+= L'ormone della crescita | Growth hormone
+-: Il GH ha un nome che inganna. Fa crescere i bambini, sì, ma lavora per tutta la vita. | GH has a misleading name. It makes children grow, yes, but it works for life.
+fegato: Parte dall'ipofisi e va soprattutto al fegato, che risponde con un secondo ormone, l'IGF-1. Molti effetti del GH sono in realtà suoi. | It leaves the pituitary and goes above all to the liver, which answers with a second hormone, IGF-1. Many effects of GH are really its doing.
+? Chi produce gran parte dell'IGF-1? | Who makes most of the IGF-1?
++ Il fegato, su ordine del GH | The liver, on the orders of GH
+- Il rene, su ordine del PTH | The kidney, on the orders of PTH
+- L'osso, su ordine del TSH | Bone, on the orders of TSH
+- Il cuore, su ordine dell'ADH | The heart, on the orders of ADH
+! L'IGF-1 è stabile nella giornata: per questo si misura lui, e non il GH a caso. | IGF-1 is stable through the day: that is why it is measured, rather than a random GH.
+osso: Nell'osso del bambino c'è una striscia di cartilagine, la cartilagine di accrescimento. GH e IGF-1 la fanno moltiplicare: l'osso si allunga. | In a child's bone there is a strip of cartilage, the growth plate. GH and IGF-1 make it multiply: the bone gets longer.
+chiusa: Alla fine della pubertà la striscia diventa osso. Da quel momento non ci si allunga più, qualunque cosa faccia il GH. | At the end of puberty the strip turns into bone. From then on you get no taller, whatever GH does.
+? Perché un adulto non cresce più in altezza? | Why does an adult no longer grow taller?
++ La cartilagine di accrescimento è chiusa | The growth plate has closed
+- Il GH scompare del tutto dopo i vent'anni | GH disappears completely after twenty
+- Il fegato smette di rispondere agli ormoni | The liver stops answering hormones
+- Le ossa dell'adulto non hanno più vasi | Adult bones no longer have vessels
+! Il GH c'è ancora, ma non ha più dove allungare. | GH is still there, but has nowhere left to lengthen.
+adulto: Nell'adulto mantiene muscoli e ossa, e mobilita il grasso. Fa salire un po' la glicemia. | In adults it maintains muscle and bone and mobilises fat. It raises blood glucose a little.
+? A che cosa serve il GH in un adulto? | What is GH for in an adult?
++ A mantenere muscoli e ossa | To maintain muscle and bone
+- A niente: è solo un residuo | Nothing: it is just a leftover
+- A regolare il sale nelle urine | To regulate salt in the urine
+- A far produrre il latte materno | To get breast milk made
+! Lavora per tutta la vita, in quantità minore. | It works for life, in smaller amounts.
+gigante: Troppo GH in un bambino, con la cartilagine aperta: gigantismo, si diventa altissimi. | Too much GH in a child, with an open growth plate: gigantism, they become very tall.
+acro: Troppo GH in un adulto: le ossa non si allungano, si ingrossano. Mani, piedi, mandibola. È l'acromegalia, e ci mette anni. L'anello che non entra più, le scarpe di un numero in più: a volte se ne accorge chi assiste. | Too much GH in an adult: the bones do not lengthen, they thicken. Hands, feet, jaw. This is acromegaly, and it takes years. The ring that no longer fits, shoes one size larger: sometimes the carer is the one who notices.
+? Un uomo di 50 anni ha dovuto allargare la fede e compra scarpe più grandi. A che cosa pensi? | A 50-year-old man has had his wedding ring widened and buys larger shoes. What do you think of?
++ A troppo GH in un adulto: acromegalia | Too much GH in an adult: acromegaly
+- A troppo GH in un adulto: gigantismo | Too much GH in an adult: gigantism
+- A poco GH in un adulto: nanismo | Too little GH in an adult: dwarfism
+- A poca T4 in un adulto: cretinismo | Too little T4 in an adult: cretinism
+! Se la cartilagine è chiusa, le ossa si allargano invece di allungarsi. | If the growth plate is closed, bones widen instead of lengthening.
+basso: Poco GH in un bambino: statura bassa, ma proporzioni giuste. Si può curare, se qualcuno misura l'altezza e si accorge che la curva si è fermata. | Too little GH in a child: short stature, but normal proportions. It can be treated, if someone measures height and notices that the curve has stopped.
+
+= Il latte: una lo fa, l'altra lo spinge | Milk: one makes it, the other pushes it
+-: Qui si confondono tutti. Due ormoni, tutti e due dall'ipofisi, tutti e due chiamati dalla bocca del bambino. Ma fanno due lavori diversi. | Here everyone gets confused. Two hormones, both from the pituitary, both called by the baby's mouth. But they do two different jobs.
+poppata: Il bambino succhia. Il segnale dal capezzolo sale al cervello e l'ipofisi risponde con due ormoni insieme. | The baby sucks. The signal from the nipple climbs to the brain and the pituitary answers with two hormones at once.
+prolattina: La prolattina, dalla parte anteriore, fa produrre il latte. Prepara la poppata successiva: è la cuoca. | Prolactin, from the anterior part, gets milk made. It prepares the next feed: it is the cook.
+? Che cosa fa la prolattina? | What does prolactin do?
++ Fa produrre il latte | It gets milk made
+- Fa uscire il latte | It lets milk out
+- Fa contrarre l'utero | It contracts the uterus
+- Fa maturare l'ovocita | It matures the egg
+! Pro-lattina: a favore del latte. È la cuoca. | Pro-lactin: in favour of milk. It is the cook.
+ossitocina: L'ossitocina, dalla parte posteriore, strizza le piccole sacche dove il latte aspetta, e lo fa uscire adesso: è la cameriera. | Oxytocin, from the posterior part, squeezes the little sacs where milk waits, and lets it out now: it is the waiter.
+? Il seno è pieno ma il latte non esce. Quale ormone fa fatica? | The breast is full but milk does not come out. Which hormone is struggling?
++ L'ossitocina | Oxytocin
+- La prolattina | Prolactin
+- Il progesterone | Progesterone
+- L'insulina | Insulin
+! Il latte c'è, manca la spinta. | The milk is there, the push is missing.
+stress: L'ossitocina è sensibile all'ambiente. Dolore, freddo, ansia possono bloccarla. Una sedia comoda, caldo e calma non sono gentilezze: sono fisiologia. | Oxytocin is sensitive to surroundings. Pain, cold and anxiety can block it. A comfortable chair, warmth and calm are not just kindness: they are physiology.
+? Che cosa aiuta la discesa del latte? | What helps milk let-down?
++ Calma, caldo e una posizione comoda | Calm, warmth and a comfortable position
+- Attendere che il seno faccia male | Waiting until the breast hurts
+- Bere poco nelle ore prima della poppata | Drinking little in the hours before feeding
+- Stare al freddo per qualche minuto | Staying in the cold for a few minutes
+! Dolore e ansia frenano l'ossitocina. | Pain and anxiety hold oxytocin back.
+domanda: Più il bambino succhia, più prolattina arriva, più latte si produce. È la domanda a fare l'offerta. Per questo saltare le poppate fa calare il latte. | The more the baby sucks, the more prolactin arrives, the more milk is made. Demand creates supply. That is why skipping feeds reduces milk.
+? Una mamma dice: ho poco latte, quindi lo attacco meno. Che cosa le spieghi? | A mother says: I have little milk, so I feed less often. What do you explain?
++ Succhiando più spesso il latte aumenta | More frequent sucking increases the milk
+- Saltando due poppate il seno si riempie | Skipping two feeds fills the breast up
+- Il latte dipende solo da ciò che mangia | Milk depends only on what she eats
+- Il latte è deciso alla nascita e basta | Milk is settled at birth, that is all
+! La suzione è l'ordine: senza ordine, la prolattina scende. | Sucking is the order: without it, prolactin falls.
+fuori: Se invece la prolattina è alta senza un bambino, compaiono latte e ciclo irregolare o assente. Può essere un piccolo tumore benigno dell'ipofisi, ma spesso è un farmaco. | If prolactin is high without a baby, milk appears and periods become irregular or stop. It may be a small benign pituitary tumour, but often it is a medicine.
+
+= ADH: tenere l'acqua | ADH: holding on to water
+-: Dall'ipofisi posteriore arriva anche l'ADH, l'ormone antidiuretico. Il nome dice tutto: contro l'urina. | From the posterior pituitary also comes ADH, antidiuretic hormone. The name says it all: against urine.
+sangue: Hai sudato, e il sangue è diventato più salato. | You have sweated, and your blood has become saltier.
+sensori: Nell'ipotalamo ci sono sensori del sale, gli osmocettori. Bastano variazioni dell'uno, due per cento. Il valore normale è fra 280 e 295 milliosmoli per chilo. | In the hypothalamus there are salt sensors, the osmoreceptors. Changes of one or two per cent are enough. The normal value is between 280 and 295 milliosmoles per kilo.
+? Qual è lo stimolo principale per liberare ADH? | What is the main stimulus for releasing ADH?
++ Il sangue troppo concentrato | Blood that is too concentrated
+- Il sangue troppo diluito | Blood that is too diluted
+- Il sangue troppo ossigenato | Blood with too much oxygen
+- Il sangue con poco zucchero | Blood with too little sugar
+! I sensori sentono variazioni dell'uno o due per cento. | The sensors feel changes of one or two per cent.
+adh: L'ipofisi libera ADH. | The pituitary releases ADH.
+rene: Nel rene, l'ADH apre dei passaggi per l'acqua nei dotti collettori. L'acqua torna dal tubulo al sangue, e l'urina diventa poca e scura. | In the kidney, ADH opens passages for water in the collecting ducts. Water goes back from the tubule to the blood, and urine becomes scarce and dark.
+? Che cosa fa l'ADH nel rene? | What does ADH do in the kidney?
++ Riporta acqua dal tubulo al sangue | It moves water from the tubule back to the blood
+- Spinge acqua dal sangue al tubulo | It pushes water from the blood into the tubule
+- Elimina potassio e trattiene sodio | It removes potassium and keeps sodium
+- Aumenta la quantità di sangue filtrato | It increases the amount of blood filtered
+! Sodio e potassio sono il lavoro dell'aldosterone. | Sodium and potassium are aldosterone's job.
+sete: Intanto hai sete. L'ADH risparmia l'acqua che hai; solo la sete ne fa entrare altra. | Meanwhile you are thirsty. ADH saves the water you have; only thirst brings more in.
+? L'ADH da solo può correggere una disidratazione? | Can ADH alone correct dehydration?
++ No: risparmia acqua, ma bisogna bere | No: it saves water, but you must drink
+- Sì: produce acqua nuova nel rene | Yes: it makes new water in the kidney
+- Sì: spegne la sete e basta quello | Yes: it turns off thirst and that is enough
+- No: fa perdere ancora più acqua | No: it makes you lose even more water
+! Chi non può bere da solo dipende da chi lo assiste. | Those who cannot drink by themselves depend on their carers.
+pressione: C'è un secondo allarme: il poco sangue. In un'emorragia l'ADH sale molto, e in dosi alte stringe anche i vasi. Da qui l'altro nome, vasopressina. | There is a second alarm: too little blood. In a haemorrhage ADH rises a lot, and at high levels it also tightens the vessels. Hence its other name, vasopressin.
+? Da dove viene il nome vasopressina? | Where does the name vasopressin come from?
++ A dosi alte stringe i vasi | At high levels it tightens vessels
+- Nasce nella parete dei vasi | It is born in the vessel wall
+- Viaggia solo nelle arterie | It travels only in arteries
+- Abbassa sempre la pressione | It always lowers pressure
+! Stesso ormone, due nomi: uno per il rene, uno per i vasi. | Same hormone, two names: one for the kidney, one for the vessels.
+manca: Se manca, l'urina esce a litri, chiara come acqua: è il diabete insipido. Se è troppo, l'acqua resta e diluisce il sodio. | If it is missing, urine comes out by the litre, clear as water: this is diabetes insipidus. If there is too much, water stays and dilutes the sodium.
+
+= Il surrene: due ghiandole in una | The adrenal: two glands in one
+-: Sopra ogni rene c'è un cappello da tre, quattro centimetri. Taglialo a metà: dentro ci sono due ghiandole che non si somigliano. | On top of each kidney sits a hat three or four centimetres wide. Cut it in half: inside are two glands that are nothing alike.
+midollare: Al centro, la midollare. È nervo trasformato in ghiandola: quando il sistema simpatico scatta, versa adrenalina e noradrenalina nel sangue. | In the centre, the medulla. It is nerve turned into gland: when the sympathetic system fires, it pours adrenaline and noradrenaline into the blood.
+? Che cosa produce la midollare del surrene? | What does the adrenal medulla make?
++ Adrenalina e noradrenalina | Adrenaline and noradrenaline
+- Aldosterone e cortisolo | Aldosterone and cortisol
+- Estrogeni e progesterone | Oestrogens and progesterone
+- Insulina e glucagone | Insulin and glucagon
+! È un pezzo di sistema nervoso simpatico diventato ghiandola. | It is a piece of sympathetic nervous system turned into a gland.
+corteccia: Intorno, la corteccia, in tre strati. Tutti fanno steroidi, ognuno il suo. | Around it, the cortex, in three layers. All make steroids, each its own.
+glomerulare: Fuori, la zona glomerulare: aldosterone. È lo strato del sale. | Outside, the zona glomerulosa: aldosterone. This is the salt layer.
+fascicolata: In mezzo, la più grande, la fascicolata: cortisolo. È lo strato dello zucchero. | In the middle, the largest, the zona fasciculata: cortisol. This is the sugar layer.
+reticolare: Dentro, la reticolare: androgeni, ormoni sessuali deboli. È lo strato del sesso. | Inside, the zona reticularis: androgens, weak sex hormones. This is the sex layer.
+trucco: Sale, zucchero, sesso: dall'esterno verso l'interno, sempre più dolce. Ora non li scambi più. | Salt, sugar, sex: from the outside inwards, sweeter and sweeter. Now you will not mix them up.
+? Dall'esterno verso l'interno, che cosa fanno i tre strati della corteccia? | From outside to inside, what do the three layers of the cortex make?
++ Aldosterone, cortisolo, androgeni | Aldosterone, cortisol, androgens
+- Cortisolo, androgeni, aldosterone | Cortisol, androgens, aldosterone
+- Androgeni, aldosterone, cortisolo | Androgens, aldosterone, cortisol
+- Adrenalina, cortisolo, aldosterone | Adrenaline, cortisol, aldosterone
+! Sale, zucchero, sesso. | Salt, sugar, sex.
+capi: E hanno capi diversi. Il cortisolo obbedisce all'ACTH; l'aldosterone obbedisce soprattutto alla renina e al potassio; l'adrenalina ai nervi. | And they have different bosses. Cortisol obeys ACTH; aldosterone obeys mainly renin and potassium; adrenaline obeys the nerves.
+? L'ipofisi non produce più ACTH. Quale ormone del surrene crolla? | The pituitary no longer makes ACTH. Which adrenal hormone collapses?
++ Il cortisolo | Cortisol
+- L'aldosterone | Aldosterone
+- L'adrenalina | Adrenaline
+- La renina | Renin
+! L'aldosterone ha un altro capo, la renina, e regge. | Aldosterone has another boss, renin, and holds up.
+? Chi comanda soprattutto l'aldosterone? | Who mainly commands aldosterone?
++ La renina e il potassio | Renin and potassium
+- Il TSH e lo iodio | TSH and iodine
+- L'FSH e gli estrogeni | FSH and oestrogens
+- Il GH e il glucosio | GH and glucose
+! Per questo resta quasi normale quando manca l'ACTH. | That is why it stays nearly normal when ACTH is missing.
+
+= Adrenalina: pronti in tre secondi | Adrenaline: ready in three seconds
+-: Attraversi la strada, e un'auto frena a un metro da te. Conta: uno, due, tre. Il cuore è già in gola. | You are crossing the road and a car brakes one metre from you. Count: one, two, three. Your heart is already in your throat.
+nervo: Non c'è stato tempo per una catena di ormoni. Un nervo simpatico è arrivato dritto alla midollare, e lei ha risposto. | There was no time for a chain of hormones. A sympathetic nerve went straight to the medulla, and it answered.
+? Perché l'adrenalina è più rapida del cortisolo? | Why is adrenaline faster than cortisol?
++ La comanda direttamente un nervo | A nerve commands it directly
+- La producono i globuli rossi | Red blood cells make it
+- Viaggia senza usare il sangue | It travels without using blood
+- È già presente in ogni cellula | It is already present in every cell
+! Il cortisolo invece aspetta CRH e ACTH. | Cortisol instead waits for CRH and ACTH.
+cuore: Il cuore batte più veloce e più forte. | The heart beats faster and harder.
+bronchi: I bronchi si aprono: più aria. | The airways open: more air.
+zucchero: Il fegato libera glucosio: carburante. | The liver releases glucose: fuel.
+? Dopo un grande spavento la glicemia sale. Perché? | After a big fright blood glucose rises. Why?
++ Il fegato libera glucosio nel sangue | The liver releases glucose into the blood
+- L'intestino assorbe il pasto di ieri | The bowel absorbs yesterday's meal
+- I muscoli restituiscono grasso al fegato | Muscles give fat back to the liver
+- Il rene produce più insulina del solito | The kidney makes more insulin than usual
+! Serve carburante pronto. Succede anche con infezioni e interventi. | Ready fuel is needed. It also happens with infections and surgery.
+intestino: L'intestino e la pelle aspettano: il sangue va ai muscoli. Per questo sei pallido e hai la bocca asciutta. | Bowel and skin wait: blood goes to the muscles. That is why you are pale and your mouth is dry.
+? Perché chi è spaventato è pallido? | Why is a frightened person pale?
++ Il sangue lascia la pelle per i muscoli | Blood leaves the skin for the muscles
+- Il sangue perde di colpo il suo colore | Blood suddenly loses its colour
+- Il cuore si ferma per qualche secondo | The heart stops for a few seconds
+- La temperatura scende di due gradi | Temperature falls by two degrees
+! Il simpatico stringe i vasi della pelle. | The sympathetic system tightens skin vessels.
+minuti: Poi passa. L'adrenalina si dimezza in un minuto o poco più, ma le mani tremano ancora un po'. | Then it passes. Adrenaline halves in a minute or so, but your hands go on shaking for a while.
+farmaco: È anche un farmaco salvavita. Nello shock anafilattico apre i bronchi e stringe i vasi: le due cose che servono. | It is also a life-saving drug. In anaphylactic shock it opens the airways and tightens the vessels: the two things needed.
+? Perché nell'anafilassi si dà adrenalina? | Why is adrenaline given in anaphylaxis?
++ Apre i bronchi e stringe i vasi | It opens the airways and tightens vessels
+- Chiude i bronchi e allarga i vasi | It closes the airways and widens vessels
+- Fa dormire e toglie la paura | It brings sleep and removes fear
+- Distrugge la sostanza allergica | It destroys the allergic substance
+! Il respiro si libera e la pressione risale. | Breathing clears and pressure comes back up.
+
+= Cortisolo: resistere | Cortisol: holding out
+-: L'adrenalina serve per i minuti. Ma se il problema dura ore, giorni? Un'infezione, un intervento, un digiuno. Serve il cortisolo. | Adrenaline is for minutes. But what if the problem lasts hours, days? An infection, an operation, a fast. You need cortisol.
+asse: CRH, ACTH, cortisolo. La catena la conosci, e anche il freno. | CRH, ACTH, cortisol. You know the chain, and the brake too.
+zucchero: Primo compito: lo zucchero. Durante il digiuno il fegato fabbrica glucosio nuovo, perché il cervello non resti senza. Si chiama gluconeogenesi. | First job: sugar. During a fast the liver makes new glucose, so the brain does not go without. This is called gluconeogenesis.
+? Che cos'è la gluconeogenesi? | What is gluconeogenesis?
++ La produzione di glucosio nuovo | The making of new glucose
+- La perdita di glucosio con le urine | The loss of glucose in the urine
+- L'ingresso di glucosio nel muscolo | The entry of glucose into muscle
+- La digestione degli zuccheri del pane | The digestion of the sugars in bread
+! Neo vuol dire nuovo: glucosio fatto da proteine e altro, non dal cibo. | Neo means new: glucose made from proteins and other things, not from food.
+muscoli: I mattoni vengono dalle proteine, anche quelle dei muscoli. Utile per qualche giorno; se dura mesi, le gambe si assottigliano. | The bricks come from proteins, including those of muscle. Useful for a few days; if it lasts months, the legs get thin.
+vasi: Secondo compito: la pressione. Il cortisolo permette ai vasi di rispondere all'adrenalina. Senza, la pressione cede. | Second job: blood pressure. Cortisol lets the vessels respond to adrenaline. Without it, pressure gives way.
+? Perché senza cortisolo la pressione crolla? | Why does pressure collapse without cortisol?
++ I vasi non rispondono più all'adrenalina | Vessels no longer respond to adrenaline
+- Il cuore smette di ricevere il glucosio | The heart stops receiving glucose
+- Il sangue diventa troppo ricco di sodio | The blood becomes too rich in sodium
+- I reni trattengono tutta l'acqua bevuta | The kidneys keep all the water drunk
+! È un altro effetto permissivo. | This is another permissive effect.
+difese: Terzo compito: calmare l'infiammazione, perché le difese non facciano danni. È il motivo per cui usiamo il cortisone come farmaco. | Third job: calming inflammation, so that the defences do no damage. This is why we use steroids as a drug.
+? Perché i cortisonici si usano nell'asma e nelle malattie autoimmuni? | Why are steroids used in asthma and autoimmune disease?
++ Frenano l'infiammazione | They hold back inflammation
+- Uccidono i batteri | They kill bacteria
+- Abbassano la glicemia | They lower blood glucose
+- Rinforzano le ossa | They strengthen bones
+! Il prezzo: infezioni più facili, glicemia alta, ossa fragili. | The price: easier infections, high glucose, fragile bones.
+prezzo: Ma se la calma dura troppo, le infezioni trovano la porta aperta, e spesso senza febbre: il cortisone la nasconde. | But if the calm lasts too long, infections find the door open, and often without fever: steroids hide it.
+? Una persona in cortisone da mesi è «strana» ma non ha febbre. Escludi un'infezione? | A person on steroids for months is "not right" but has no fever. Do you rule out infection?
++ No: il cortisone può nascondere la febbre | No: steroids can hide the fever
+- Sì: senza febbre non c'è mai infezione | Yes: without fever there is never infection
+- Sì: il cortisone uccide tutti i germi | Yes: steroids kill all germs
+- No: ma si aspetta che la febbre arrivi | No: but you wait for the fever to come
+! Si guardano gli altri segni: polso, respiro, pressione, coscienza. | Look at the other signs: pulse, breathing, pressure, alertness.

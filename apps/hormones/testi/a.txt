@@ -1,0 +1,332 @@
+= L'idea: un messaggio nel sangue | The idea: a message in the blood
+-: Hai mangiato, hai paura, hai sete, cresci, ti innamori. In ognuno di questi momenti qualcosa viaggia nel tuo sangue e avvisa organi lontani. Sono gli ormoni. | You have eaten, you are scared, you are thirsty, you grow, you fall in love. At each of these moments something travels in your blood and alerts distant organs. These are hormones.
+ghiandola: Un ormone è un messaggio chimico. Lo scrive una ghiandola endocrina, che lo versa direttamente nel sangue. | A hormone is a chemical message. It is written by an endocrine gland, which pours it straight into the blood.
+? Che cosa fa una ghiandola endocrina? | What does an endocrine gland do?
++ Versa il suo ormone nel sangue | It pours its hormone into the blood
+- Versa il suo succo nell'intestino | It pours its juice into the bowel
+- Manda un impulso lungo un nervo | It sends an impulse along a nerve
+- Filtra il sangue e fa l'urina | It filters blood and makes urine
+! Endocrina vuol dire che secerne dentro, cioè nel sangue. Sudore e saliva invece escono da un condotto. | Endocrine means it secretes inwards, into the blood. Sweat and saliva instead leave through a duct.
+sangue: Il sangue lo porta dappertutto: al piede, all'occhio, al fegato. In pochi minuti passa davanti a ogni cellula del corpo. | Blood carries it everywhere: to the foot, the eye, the liver. Within minutes it passes in front of every cell in the body.
+bersaglio: Ma non tutte rispondono. Risponde solo la cellula che ha la serratura giusta, il recettore. Quella è la cellula bersaglio. | But not all of them answer. Only the cell with the right lock, the receptor, answers. That is the target cell.
+? L'ormone passa davanti a tutte le cellule. Perché rispondono solo alcune? | The hormone passes every cell. Why do only some answer?
++ Solo quelle hanno il recettore adatto | Only those have the right receptor
+- Solo quelle sono vicine alla ghiandola | Only those are close to the gland
+- Solo quelle ricevono abbastanza sangue | Only those receive enough blood
+- Solo quelle sono collegate a un nervo | Only those are connected to a nerve
+! È una chiave che prova tutte le porte: si apre solo quella con la serratura giusta. | It is a key that tries every door: only the one with the right lock opens.
+sorda: Le altre non sono rotte. Semplicemente non hanno quella serratura, e il messaggio passa oltre. | The others are not broken. They simply do not have that lock, and the message passes by.
+nervi: Anche i nervi portano messaggi. Il nervo è una telefonata: arriva in un istante a una persona sola. L'ormone è un annuncio alla radio: arriva più piano, a tutti quelli sintonizzati, e dura di più. | Nerves carry messages too. A nerve is a phone call: it reaches one person in an instant. A hormone is a radio announcement: it arrives more slowly, to everyone tuned in, and lasts longer.
+? Rispetto a un nervo, come lavora di solito un ormone? | Compared with a nerve, how does a hormone usually work?
++ Arriva più piano e dura di più | It arrives more slowly and lasts longer
+- Arriva prima e dura un istante | It arrives sooner and lasts an instant
+- Arriva a una sola cellula per volta | It arrives at one single cell at a time
+- Arriva soltanto quando si dorme | It arrives only while you sleep
+! Il nervo è una telefonata, l'ormone un annuncio alla radio. | The nerve is a phone call, the hormone a radio announcement.
+frase: Per ogni ormone di questo corso fatti quattro domande: chi lo manda, a chi, per fare che cosa, e chi lo ferma. Se sai rispondere, lo hai capito. | For every hormone in this course ask four questions: who sends it, to whom, to do what, and who stops it. If you can answer, you have understood it.
+? Quali quattro domande bastano per capire un ormone? | Which four questions are enough to understand a hormone?
++ Chi lo manda, a chi, perché, chi lo ferma | Who sends it, to whom, why, who stops it
+- Quanto pesa, che colore ha, dove si compra | What it weighs, its colour, where it is sold
+- Chi l'ha scoperto, quando, dove, con chi | Who discovered it, when, where, with whom
+- Quanti atomi ha, di che tipo, in che ordine | How many atoms, of what type, in what order
+! È il filo di tutto il modulo. Il resto sono dettagli. | It is the thread of the whole module. The rest is detail.
+
+= Due modi di entrare | Two ways in
+-: Non tutte le chiavi sono uguali. La differenza più utile è una sola: l'ormone si scioglie nell'acqua o nel grasso? | Not all keys are the same. One difference is the most useful: does the hormone dissolve in water or in fat?
+acqua: Insulina, ADH, TSH, adrenalina: si sciolgono nell'acqua. Nel sangue viaggiano comodi, ma la membrana della cellula è di grasso e li respinge. | Insulin, ADH, TSH, adrenaline: they dissolve in water. They travel easily in blood, but the cell membrane is made of fat and keeps them out.
+fuori: Allora suonano il campanello. Il recettore è sulla membrana, all'esterno; dentro, altre molecole passano parola. L'effetto parte in secondi o minuti. | So they ring the doorbell. The receptor is on the membrane, on the outside; inside, other molecules pass the word on. The effect starts within seconds or minutes.
+? Dove trova il suo recettore l'insulina? | Where does insulin find its receptor?
++ Sulla membrana, all'esterno della cellula | On the membrane, outside the cell
+- Nel nucleo, attaccato al DNA della cellula | In the nucleus, attached to the cell's DNA
+- Nel plasma, sopra una proteina di trasporto | In plasma, on top of a transport protein
+- Nello stomaco, prima di entrare nel sangue | In the stomach, before it enters the blood
+! L'insulina si scioglie nell'acqua e non attraversa la membrana, che è di grasso. | Insulin dissolves in water and cannot cross the membrane, which is made of fat.
+grasso: Cortisolo, aldosterone, estrogeni, testosterone sono steroidi: derivano dal colesterolo e si sciolgono nel grasso. Nel sangue hanno bisogno di un passaggio, attaccati a una proteina. | Cortisol, aldosterone, oestrogens and testosterone are steroids: they come from cholesterol and dissolve in fat. In the blood they need a lift, attached to a protein.
+? Da che cosa derivano gli ormoni steroidei? | What are steroid hormones made from?
++ Dal colesterolo | From cholesterol
+- Dal glucosio | From glucose
+- Dallo iodio | From iodine
+- Dal calcio | From calcium
+! Per questo sono grassi, e attraversano la membrana. | That is why they are fatty and cross the membrane.
+dentro: Davanti alla cellula entrano senza bussare. Il recettore è dentro, e insieme vanno a leggere il DNA: la cellula costruisce proteine nuove. Ci vogliono ore, ma l'effetto resta. | At the cell they walk in without knocking. The receptor is inside, and together they go and read the DNA: the cell builds new proteins. It takes hours, but the effect lasts.
+? Perché l'effetto di uno steroide è più lento? | Why is the effect of a steroid slower?
++ Deve far costruire proteine nuove | It has to get new proteins built
+- Deve aspettare il pasto successivo | It has to wait for the next meal
+- Deve risalire un nervo fino al cervello | It has to climb a nerve to the brain
+- Deve prima passare dal rene due volte | It first has to pass the kidney twice
+! Lavora sui geni: leggere il DNA e costruire proteine richiede ore. | It works on genes: reading DNA and building proteins takes hours.
+tiroidei: Un'eccezione da ricordare: gli ormoni della tiroide. Nascono da un amminoacido, ma si comportano come i grassi: viaggiano legati a proteine e lavorano nel nucleo. | One exception to remember: thyroid hormones. They come from an amino acid but behave like the fatty ones: they travel bound to proteins and work in the nucleus.
+pillola: Ecco perché l'insulina si inietta: è una proteina, e in compressa lo stomaco la digerirebbe come una bistecca. Il cortisone e l'ormone tiroideo invece si possono prendere per bocca. | That is why insulin is injected: it is a protein, and as a tablet the stomach would digest it like a steak. Steroids and thyroid hormone, instead, can be taken by mouth.
+? Perché l'insulina di solito non si dà in compresse? | Why is insulin not usually given as a tablet?
++ Lo stomaco la digerirebbe come una proteina | The stomach would digest it like a protein
+- Il fegato la trasformerebbe in cortisolo | The liver would turn it into cortisol
+- La bocca la assorbirebbe troppo in fretta | The mouth would absorb it far too quickly
+- Il rene la eliminerebbe prima del pasto | The kidney would remove it before the meal
+! Insulina e altri ormoni proteici vengono spezzati dai succhi digestivi. | Insulin and other protein hormones are broken up by digestive juices.
+
+= Dove sono le ghiandole | Where the glands are
+-: Facciamo un giro del corpo, dall'alto in basso. Le ghiandole endocrine sono piccole e sparse: a tenerle insieme è il sangue. | Let us tour the body from top to bottom. Endocrine glands are small and scattered: it is the blood that holds them together.
+ipotalamo: Nella testa, l'ipotalamo. È cervello, ma produce ormoni: il punto in cui i nervi diventano chimica. | In the head, the hypothalamus. It is brain, but it makes hormones: the point where nerves become chemistry.
+ipofisi: Sotto, appesa a un gambo, l'ipofisi: grande come un fagiolo, comanda mezza compagnia. | Below it, hanging from a stalk, the pituitary: the size of a bean, it commands half the company.
+? Quale ghiandola, grande come un fagiolo, pende sotto l'ipotalamo? | Which gland, the size of a bean, hangs below the hypothalamus?
++ L'ipofisi | The pituitary
+- La tiroide | The thyroid
+- Il surrene | The adrenal
+- Il pancreas | The pancreas
+! È appesa a un gambo, il peduncolo. | It hangs from a stem, the stalk.
+tiroide: Nel collo, la tiroide, una farfalla davanti alla trachea. Regola la velocità a cui lavora il corpo. | In the neck, the thyroid, a butterfly in front of the windpipe. It sets the speed at which the body works.
+paratiroidi: Sulla sua faccia posteriore, quattro palline come piselli: le paratiroidi. Hanno un compito solo, il calcio. | On its back surface, four little balls like peas: the parathyroids. They have a single job, calcium.
+? Di che cosa si occupano le paratiroidi? | What do the parathyroids look after?
++ Del calcio nel sangue | Calcium in the blood
+- Del sodio nelle urine | Sodium in the urine
+- Del glucosio nel cervello | Glucose in the brain
+- Dello iodio nella dieta | Iodine in the diet
+! Stanno dietro la tiroide ma fanno tutt'altro lavoro. | They sit behind the thyroid but do a completely different job.
+surreni: Sopra i reni, come due cappelli, i surreni. Stress, sale e pressione passano da qui. | On top of the kidneys, like two hats, the adrenals. Stress, salt and blood pressure go through here.
+pancreas: Dietro lo stomaco, il pancreas. Quasi tutto fa succhi digestivi, ma contiene isolette che controllano lo zucchero. | Behind the stomach, the pancreas. Most of it makes digestive juices, but it contains small islets that control sugar.
+? Che cosa ha di speciale il pancreas? | What is special about the pancreas?
++ Fa sia succhi digestivi sia ormoni | It makes both digestive juices and hormones
+- Fa ormoni solo durante la gravidanza | It makes hormones only during pregnancy
+- Fa ormoni solo se lo ordina l'ipofisi | It makes hormones only if the pituitary orders
+- Fa un solo ormone in tutta la vita | It makes a single hormone in a lifetime
+! Le isolette versano insulina e glucagone nel sangue; il resto lavora per l'intestino. | The islets pour insulin and glucagon into the blood; the rest works for the bowel.
+gonadi: In basso le gonadi: ovaie o testicoli. Maturano le cellule riproduttive e producono gli ormoni sessuali. | Lower down the gonads: ovaries or testes. They mature the reproductive cells and make the sex hormones.
+altri: E non finisce qui. Il grasso manda la leptina, che dice al cervello: ho scorte. Lo stomaco vuoto manda la grelina: ho fame. Anche cuore, reni e placenta producono ormoni. Il corpo intero chiacchiera. | And that is not all. Fat sends leptin, which tells the brain: I have stores. The empty stomach sends ghrelin: I am hungry. Heart, kidneys and placenta make hormones too. The whole body chats.
+? Quale ormone viene dal tessuto grasso? | Which hormone comes from fat tissue?
++ La leptina | Leptin
+- La grelina | Ghrelin
+- L'insulina | Insulin
+- L'adrenalina | Adrenaline
+! Dice al cervello quante scorte ci sono. La grelina viene invece dallo stomaco vuoto. | It tells the brain how much is stored. Ghrelin instead comes from the empty stomach.
+
+= Il freno: feedback negativo | The brake: negative feedback
+-: Un messaggio che nessuno ferma diventa un problema. Per questo quasi ogni ormone ha un freno, e di solito il freno è il suo stesso risultato. | A message nobody stops becomes a problem. That is why almost every hormone has a brake, and usually the brake is its own result.
+misura: Pensa al termostato di casa. Misura 18 gradi, tu ne vuoi 20. | Think of the thermostat at home. It measures 18 degrees, you want 20.
+ordine: Accende la caldaia: è l'ordine. | It turns on the boiler: that is the order.
+effetto: La casa si scalda. | The house warms up.
+freno: Quando arriva a 20, è proprio il caldo a spegnere la caldaia. Il risultato frena chi lo ha chiesto: questo è il feedback negativo. | When it reaches 20, it is the warmth itself that switches the boiler off. The result holds back whoever asked for it: this is negative feedback.
+? Che cos'è il feedback negativo? | What is negative feedback?
++ Il risultato frena chi lo ha chiesto | The result holds back whoever asked for it
+- Il risultato spinge a chiederne ancora | The result pushes to ask for more
+- Il risultato danneggia chi lo riceve | The result harms whoever receives it
+- Il risultato arriva sempre in ritardo | The result always arrives late
+! Come il caldo che spegne la caldaia. | Like the warmth that switches off the boiler.
+parola: Negativo non vuol dire cattivo: vuol dire contrario al cambiamento. È il sistema che ti tiene in equilibrio, adesso, mentre ascolti. | Negative does not mean bad: it means against the change. It is the system keeping you in balance, right now, as you listen.
+? In «feedback negativo», che cosa vuol dire negativo? | In "negative feedback", what does negative mean?
++ Che si oppone al cambiamento | That it opposes the change
+- Che fa male all'organismo | That it harms the organism
+- Che il valore è sotto lo zero | That the value is below zero
+- Che l'esame non ha trovato nulla | That the test found nothing
+! Se il valore sale lo abbassa, se scende lo alza. | If the value rises it lowers it, if it falls it raises it.
+curva: Il valore non è mai fermo: ondeggia un poco intorno a quello voluto. Un esame normale è una foto di questa onda. | The value is never still: it sways a little around the target. A normal test is a snapshot of this wave.
+? Due prelievi dello stesso ormone danno valori un po' diversi. Perché? | Two samples of the same hormone give slightly different values. Why?
++ Il valore ondeggia intorno a quello voluto | The value sways around the target
+- Uno dei due prelievi è sempre sbagliato | One of the two samples is always wrong
+- Il feedback funziona solo un'ora al giorno | Feedback works only one hour a day
+- L'ormone si consuma dentro la provetta | The hormone is used up in the tube
+! L'equilibrio è un continuo aggiustamento, non una linea dritta. | Balance is constant adjustment, not a straight line.
+frase: Da qui nasce il trucco più utile di tutti. Se il risultato manca, chi comanda grida. Se il risultato è troppo, chi comanda tace. | This gives the most useful trick of all. If the result is missing, the boss shouts. If there is too much, the boss goes quiet.
+? Una ghiandola non produce più il suo ormone. Che cosa fa chi la comanda? | A gland no longer makes its hormone. What does its boss do?
++ Grida: il suo ordine aumenta | It shouts: its order increases
+- Tace: il suo ordine si spegne | It goes quiet: its order stops
+- Produce l'ormone al suo posto | It makes the hormone instead
+- Non se ne accorge in alcun modo | It does not notice at all
+! Senza il risultato manca il freno, quindi l'ordine sale. | Without the result there is no brake, so the order rises.
+
+= Il contrario: spingere fino in fondo | The opposite: pushing to the end
+-: Qualche volta però il corpo non vuole equilibrio. Vuole arrivare in fondo, e in fretta. Allora usa il feedback positivo. | Sometimes, though, the body does not want balance. It wants to get to the end, and quickly. Then it uses positive feedback.
+testa: L'esempio più bello è il parto. La testa del bambino preme sul collo dell'utero. | The finest example is birth. The baby's head presses on the cervix.
+ossitocina: Il messaggio sale al cervello, e l'ipofisi posteriore libera ossitocina. | The message climbs to the brain, and the posterior pituitary releases oxytocin.
+spinta: L'ossitocina fa contrarre l'utero, la testa preme di più, e arriva altra ossitocina. Ogni giro è più forte del precedente. | Oxytocin makes the uterus contract, the head presses harder, and more oxytocin arrives. Each round is stronger than the last.
+? Perché durante il parto le contrazioni diventano sempre più forti? | Why do contractions get stronger and stronger during birth?
++ Ogni contrazione fa liberare altra ossitocina | Each contraction releases more oxytocin
+- Ogni contrazione consuma tutta l'ossitocina | Each contraction uses up all the oxytocin
+- L'utero si abitua e non sente più il segnale | The uterus gets used to it and stops feeling it
+- La placenta smette di frenare il cuore | The placenta stops holding back the heart
+! È feedback positivo: il risultato aumenta l'ordine. | This is positive feedback: the result increases the order.
+fine: E come si ferma? Con un evento: il bambino nasce, la testa non preme più, il cerchio si spezza. Un feedback positivo ha sempre bisogno di una fine. | How does it stop? With an event: the baby is born, the head no longer presses, the circle breaks. Positive feedback always needs an ending.
+? Che cosa ferma il feedback positivo del parto? | What stops the positive feedback of birth?
++ La nascita: la testa non preme più | Birth: the head no longer presses
+- L'ossitocina stessa, quando è tanta | Oxytocin itself, when there is a lot
+- Il cortisolo del mattino successivo | The cortisol of the next morning
+- La fine delle scorte dell'ipofisi | The pituitary running out of stock
+! Serve un evento esterno che spezzi il cerchio. | It takes an outside event to break the circle.
+lh: Secondo esempio, ogni mese. Quando gli estrogeni restano alti per un paio di giorni, smettono di frenare e cominciano a spingere: l'LH schizza in alto e l'ovaio libera l'ovocita. | A second example, every month. When oestrogens stay high for a couple of days, they stop braking and start pushing: LH shoots up and the ovary releases the egg.
+? Che cosa provoca il picco di LH a metà ciclo? | What causes the LH peak in mid-cycle?
++ Gli estrogeni rimasti alti per giorni | Oestrogens that stay high for days
+- Il progesterone crollato di colpo | Progesterone that suddenly collapses
+- Il cortisolo alto del mattino presto | The high cortisol of early morning
+- La prolattina liberata nella notte | Prolactin released during the night
+! È il momento in cui il freno diventa acceleratore. | It is the moment when the brake becomes an accelerator.
+frase: Quindi: negativo per restare, positivo per arrivare. Il primo lavora tutto il giorno, il secondo in poche occasioni speciali. | So: negative to stay, positive to arrive. The first works all day, the second on a few special occasions.
+? Quale dei due feedback è il più comune negli ormoni? | Which of the two kinds of feedback is more common in hormones?
++ Quello negativo | Negative feedback
+- Quello positivo | Positive feedback
+- Sono pari | They are equal
+- Nessuno dei due | Neither of them
+! Il positivo serve solo quando bisogna arrivare in fondo: parto, ovulazione. | The positive kind serves only when something must be completed: birth, ovulation.
+
+= Il direttore e il suo assistente | The director and the assistant
+-: Saliamo nella testa. Ipotalamo e ipofisi lavorano sempre insieme: uno decide, l'altra trasmette. | Let us go up into the head. Hypothalamus and pituitary always work together: one decides, the other passes it on.
+ipotalamo: L'ipotalamo riceve notizie da tutto il corpo: temperatura, sale, stress, luce, energia. Poi manda ordini, in quantità minuscole. | The hypothalamus receives news from the whole body: temperature, salt, stress, light, energy. Then it sends orders, in tiny amounts.
+peduncolo: Gli ordini scendono lungo il peduncolo, il gambo che li unisce. | The orders go down the stalk, the stem that joins them.
+anteriore: L'ipofisi è in realtà due ghiandole incollate. Quella davanti, l'ipofisi anteriore o adenoipofisi, è una vera ghiandola: fabbrica sei ormoni. | The pituitary is really two glands stuck together. The front one, the anterior pituitary or adenohypophysis, is a true gland: it manufactures six hormones.
+? Che cosa fa l'ipofisi anteriore? | What does the anterior pituitary do?
++ Fabbrica i suoi ormoni | It manufactures its own hormones
+- Conserva quelli del surrene | It stores those of the adrenal
+- Distrugge gli ormoni vecchi | It destroys old hormones
+- Filtra il liquor del cervello | It filters the brain's fluid
+! È una vera ghiandola, al contrario della parte posteriore. | It is a true gland, unlike the posterior part.
+posteriore: Quella dietro, l'ipofisi posteriore o neuroipofisi, è fatta di nervo. Non fabbrica niente: conserva e libera due ormoni nati nell'ipotalamo. | The back one, the posterior pituitary or neurohypophysis, is made of nerve. It manufactures nothing: it stores and releases two hormones born in the hypothalamus.
+? Dove vengono prodotti ADH e ossitocina? | Where are ADH and oxytocin made?
++ Nell'ipotalamo | In the hypothalamus
+- Nell'ipofisi posteriore | In the posterior pituitary
+- Nell'ipofisi anteriore | In the anterior pituitary
+- Nella corteccia del surrene | In the adrenal cortex
+! L'ipofisi posteriore li conserva e li libera, ma non li fabbrica. | The posterior pituitary stores and releases them but does not make them.
+due: Quei due sono l'ADH, che trattiene l'acqua, e l'ossitocina, che fa contrarre l'utero e uscire il latte. | Those two are ADH, which holds on to water, and oxytocin, which contracts the uterus and lets milk out.
+? Quali sono i due ormoni liberati dall'ipofisi posteriore? | Which two hormones are released by the posterior pituitary?
++ ADH e ossitocina | ADH and oxytocin
+- TSH e prolattina | TSH and prolactin
+- GH e cortisolo | GH and cortisol
+- FSH e insulina | FSH and insulin
+! L'acqua da trattenere e il latte da far uscire. | Water to hold on to and milk to let out.
+vie: Due parti, due strade. Davanti gli ordini arrivano con il sangue, dietro gli ormoni scendono dentro le fibre nervose. | Two parts, two roads. At the front orders arrive by blood; at the back hormones travel down inside nerve fibres.
+? Come arrivano gli ordini all'ipofisi anteriore? | How do orders reach the anterior pituitary?
++ Con il sangue, in piccoli vasi | By blood, in small vessels
+- Con i nervi, dentro gli assoni | By nerve, inside the axons
+- Con la linfa, in piccoli dotti | By lymph, in small ducts
+- Con il liquor, nei ventricoli | By fluid, in the ventricles
+! Gli assoni portano invece ADH e ossitocina alla parte posteriore. | Axons instead carry ADH and oxytocin to the posterior part.
+
+= Una scorciatoia di vasi | A shortcut of vessels
+-: Gli ordini dell'ipotalamo sono poche gocce. Se finissero nel sangue di tutto il corpo, si perderebbero come inchiostro in piscina. | The hypothalamus's orders are a few drops. If they ended up in the blood of the whole body, they would be lost like ink in a swimming pool.
+portale: Per questo c'è una scorciatoia: due reti di capillari in fila. La prima raccoglie gli ordini, la seconda li consegna subito all'ipofisi. Si chiama sistema portale. | So there is a shortcut: two networks of capillaries in a row. The first collects the orders, the second delivers them straight to the pituitary. It is called the portal system.
+? A che cosa serve il sistema portale dell'ipofisi? | What is the pituitary's portal system for?
++ A consegnare gli ordini senza diluirli | To deliver orders without diluting them
+- A raffreddare il sangue del cervello | To cool the blood of the brain
+- A eliminare gli ormoni già usati | To get rid of used hormones
+- A portare ossigeno alla retina | To carry oxygen to the retina
+! Due reti di capillari in fila: poche gocce bastano. | Two capillary networks in a row: a few drops are enough.
+rh: Gli ordini hanno nomi facili da leggere: finiscono spesso in RH, releasing hormone, ormone che fa liberare. La lettera davanti dice che cosa. | The orders have names that are easy to read: they often end in RH, releasing hormone. The letter in front says what gets released.
+? Che cosa vuol dire RH in TRH e CRH? | What does RH mean in TRH and CRH?
++ Ormone che ne fa liberare un altro | Hormone that releases another one
+- Ormone che nasce nel rene destro | Hormone born in the right kidney
+- Ormone che frena il suo recettore | Hormone that blocks its receptor
+- Ormone che riduce la frequenza | Hormone that reduces the heart rate
+! Releasing hormone: il TRH fa liberare TSH, il CRH fa liberare ACTH. | Releasing hormone: TRH releases TSH, CRH releases ACTH.
+trh: TRH: fa liberare TSH, diretto alla tiroide. | TRH: it releases TSH, bound for the thyroid.
+crh: CRH: fa liberare ACTH, diretto al surrene. | CRH: it releases ACTH, bound for the adrenal.
+gnrh: GnRH: fa liberare FSH e LH, diretti a ovaie e testicoli. | GnRH: it releases FSH and LH, bound for ovaries and testes.
+? Quale ordine dell'ipotalamo fa liberare FSH e LH? | Which hypothalamic order releases FSH and LH?
++ Il GnRH | GnRH
+- Il TRH | TRH
+- Il CRH | CRH
+- Il GHRH | GHRH
+! Gn sta per gonadotropine: gli ormoni che nutrono le gonadi. | Gn stands for gonadotropins: the hormones that nourish the gonads.
+gh: GHRH: fa liberare il GH, l'ormone della crescita. La somatostatina lo frena. | GHRH: it releases GH, growth hormone. Somatostatin holds it back.
+dopa: E la prolattina fa al contrario: l'ipofisi la produrrebbe sempre, ma la dopamina la tiene ferma. Un freno tirato, che si allenta quando serve il latte. | Prolactin works the other way round: the pituitary would always make it, but dopamine holds it still. A brake left on, eased when milk is needed.
+? Che cosa tiene bassa la prolattina di solito? | What usually keeps prolactin low?
++ La dopamina | Dopamine
+- L'ossitocina | Oxytocin
+- Il TRH | TRH
+- L'adrenalina | Adrenaline
+! È l'unico ormone dell'ipofisi anteriore tenuto soprattutto a freno. | It is the only anterior pituitary hormone mainly kept under a brake.
+
+= I sei ormoni dell'ipofisi anteriore | The six hormones of the anterior pituitary
+-: Questa è la figura da saper rifare a occhi chiusi. Sei ormoni, sei indirizzi. | This is the picture to be able to redraw with your eyes closed. Six hormones, six addresses.
+tsh: TSH, la T di tiroide. Le dice di produrre, e anche di crescere. | TSH, T for thyroid. It tells it to produce, and also to grow.
+acth: ACTH, con la C di corteccia. Va alla corteccia del surrene e chiede cortisolo. | ACTH, with C for cortex. It goes to the adrenal cortex and asks for cortisol.
+? Qual è il bersaglio dell'ACTH? | What is the target of ACTH?
++ La corteccia del surrene | The adrenal cortex
+- La corteccia del cervello | The cerebral cortex
+- La midollare del surrene | The adrenal medulla
+- La corticale dell'osso | The cortical bone
+! La C sta per corteccia, quella del surrene. | The C stands for cortex, the adrenal one.
+fsh: FSH: fa maturare i follicoli nell'ovaio e gli spermatozoi nel testicolo. | FSH: it matures the follicles in the ovary and the sperm in the testis.
+lh: LH: fa scattare l'ovulazione nella donna, e chiede testosterone nell'uomo. | LH: it triggers ovulation in women, and asks for testosterone in men.
+? Quale ormone fa scattare l'ovulazione? | Which hormone triggers ovulation?
++ L'LH | LH
+- L'ACTH | ACTH
+- Il TSH | TSH
+- Il GH | GH
+! L'FSH fa maturare il follicolo, l'LH lo fa scoppiare. | FSH matures the follicle, LH makes it burst.
+tropine: Questi quattro sono tropine: ormoni che comandano altre ghiandole. Li riconosci perché il loro effetto è un altro ormone. | These four are tropic hormones: hormones that command other glands. You recognise them because their effect is another hormone.
+? Che cos'è una tropina? | What is a tropic hormone?
++ Un ormone che comanda un'altra ghiandola | A hormone that commands another gland
+- Un ormone che nasce nei climi più caldi | A hormone born in hotter climates
+- Un ormone che viaggia solo nei nervi | A hormone that travels only in nerves
+- Un ormone che distrugge altri ormoni | A hormone that destroys other hormones
+! TSH, ACTH, FSH e LH: il loro effetto è un altro ormone. | TSH, ACTH, FSH and LH: their effect is another hormone.
+prl: La prolattina lavora direttamente: alla mammella, fa produrre il latte. | Prolactin works directly: at the breast, it gets milk made.
+gh: E il GH parla con quasi tutti: ossa, muscoli, grasso e soprattutto fegato. | And GH talks to almost everyone: bones, muscles, fat and above all the liver.
+? Quale coppia ormone e bersaglio è giusta? | Which pair of hormone and target is right?
++ Prolattina e mammella | Prolactin and breast
+- TSH e surrene | TSH and adrenal
+- ACTH e tiroide | ACTH and thyroid
+- FSH e pancreas | FSH and pancreas
+! Le altre tre sono scambiate. Il pancreas non prende ordini dall'ipofisi. | The other three are swapped. The pancreas takes no orders from the pituitary.
+
+= Tre freni, uno dopo l'altro | Three brakes, one after another
+-: Mettiamo insieme catena e freno. Ipotalamo, ipofisi, ghiandola: tre piani, e il messaggio scende. Ma qualcosa risale. | Let us put chain and brake together. Hypothalamus, pituitary, gland: three floors, and the message goes down. But something comes back up.
+catena: La catena amplifica: pochissimo ormone in alto, di più a metà, molto in fondo. Come un sussurro che diventa un annuncio. | The chain amplifies: very little hormone at the top, more in the middle, a lot at the bottom. Like a whisper that becomes an announcement.
+? Perché conviene una catena a tre piani? | Why is a three-floor chain useful?
++ Un segnale minuscolo diventa grande | A tiny signal becomes a large one
+- Un segnale grande diventa minuscolo | A large signal becomes a tiny one
+- Il segnale si cancella a ogni piano | The signal is erased at every floor
+- Il segnale può evitare il sangue | The signal can avoid the blood
+! E in più ogni piano è un punto in cui si può frenare. | And each floor is also a point where you can brake.
+lunga: L'ansa lunga. L'ormone finale, per esempio il cortisolo, torna in alto e frena sia l'ipofisi sia l'ipotalamo. È il freno più importante. | The long loop. The final hormone, for example cortisol, goes back up and holds back both pituitary and hypothalamus. It is the most important brake.
+? Nell'ansa lunga, chi frena chi? | In the long loop, who holds back whom?
++ L'ormone finale frena i due piani sopra | The final hormone holds back the two floors above
+- L'ipotalamo frena la ghiandola in fondo | The hypothalamus holds back the gland at the bottom
+- L'ipofisi frena l'ormone finale nel sangue | The pituitary holds back the final hormone in blood
+- La ghiandola frena le cellule bersaglio | The gland holds back the target cells
+! Per esempio il cortisolo, che riduce CRH e ACTH. | For example cortisol, which reduces CRH and ACTH.
+corta: L'ansa corta. L'ormone dell'ipofisi, per esempio l'ACTH, frena l'ipotalamo: un piano solo. | The short loop. The pituitary hormone, for example ACTH, holds back the hypothalamus: one floor only.
+? Nell'ansa corta, che cosa frena l'ipotalamo? | In the short loop, what holds back the hypothalamus?
++ L'ormone dell'ipofisi | The pituitary hormone
+- L'ormone della ghiandola | The gland's hormone
+- Lo zucchero del sangue | Blood sugar
+- L'ordine dell'ipotalamo | The hypothalamus's order
+! Un piano solo: dall'ipofisi all'ipotalamo. | One floor only: from pituitary to hypothalamus.
+ultra: L'ansa ultracorta. L'ipotalamo sente il proprio ormone e si frena da solo, senza uscire di casa. | The ultra-short loop. The hypothalamus senses its own hormone and holds itself back, without leaving home.
+? Che cosa succede nell'ansa ultracorta? | What happens in the ultra-short loop?
++ L'ipotalamo si frena con il suo ormone | The hypothalamus brakes itself with its own hormone
+- L'ipofisi si frena con l'ormone tiroideo | The pituitary brakes itself with thyroid hormone
+- Il surrene si frena con la sua adrenalina | The adrenal brakes itself with its adrenaline
+- Il rene si frena con la sua stessa renina | The kidney brakes itself with its own renin
+! Il segnale parte e arriva nello stesso posto. | The signal starts and arrives in the same place.
+frase: Il nome dice solo quanta strada fa il segnale per tornare indietro: lunga, corta, cortissima. | The name only tells you how far the signal travels on its way back: long, short, very short.
+
+= Gli ormoni hanno un orario | Hormones keep a timetable
+-: Un ormone non è un rubinetto aperto. Ha un ritmo, e se non lo conosci leggi male gli esami. | A hormone is not a running tap. It has a rhythm, and if you do not know it you misread the tests.
+impulsi: Molti escono a impulsi. Il GH, per esempio: di giorno poco, poi un'ondata nel primo sonno profondo. | Many come out in pulses. GH, for example: little by day, then a wave in the first deep sleep.
+? Quando c'è l'ondata più grande di GH? | When does the largest wave of GH come?
++ Nel primo sonno profondo | In the first deep sleep
+- Subito dopo la colazione | Right after breakfast
+- A metà del pomeriggio | In the middle of the afternoon
+- Al suono della sveglia | When the alarm rings
+! Per questo un GH misurato a caso di giorno dice poco. | That is why a GH measured at random by day says little.
+giorno: Il cortisolo segue le ventiquattro ore. Sale prima dell'alba, è al massimo intorno al risveglio, e a mezzanotte è quasi a terra. È lui che ti mette in piedi. | Cortisol follows the twenty-four hours. It rises before dawn, peaks around waking and at midnight is almost on the floor. It is what gets you on your feet.
+? A che ora il cortisolo è di solito al massimo? | At what time is cortisol usually highest?
++ Intorno al risveglio | Around waking
+- Intorno a mezzanotte | Around midnight
+- Nel tardo pomeriggio | In the late afternoon
+- È uguale a tutte le ore | The same at all hours
+! A mezzanotte è al minimo, in chi dorme di notte. | At midnight it is at its lowest, in people who sleep at night.
+mese: Gli ormoni dell'ovaio seguono il mese. Lo stesso valore di progesterone è normale al giorno 21 e strano al giorno 5. | The ovary's hormones follow the month. The same progesterone value is normal on day 21 and odd on day 5.
+? Che cosa serve per leggere un progesterone? | What do you need to read a progesterone result?
++ Sapere in che giorno del ciclo siamo | Knowing which day of the cycle it is
+- Sapere quanto pesa oggi la persona | Knowing how much the person weighs today
+- Sapere se il braccio era il sinistro | Knowing whether it was the left arm
+- Sapere quante ore ha dormito la notte | Knowing how many hours she slept
+! Al giorno 21 è alto, al giorno 5 è basso: tutti e due normali. | On day 21 it is high, on day 5 it is low: both normal.
+prelievo: Ecco la parte che tocca a noi. Sulla provetta l'orario non è burocrazia: un cortisolo senza ora è un numero senza significato. | Here is our part. On the tube the time is not red tape: a cortisol without a time is a number without meaning.
+? Mandi in laboratorio un cortisolo. Che cosa non deve mancare? | You send a cortisol to the lab. What must not be missing?
++ L'ora esatta del prelievo | The exact time of sampling
+- Il gruppo sanguigno | The blood group
+- L'altezza della persona | The person's height
+- Il colore delle urine | The colour of the urine
+! Lo stesso numero può essere normale alle 8 e troppo alto a mezzanotte. | The same number can be normal at 8 am and too high at midnight.
+turni: E chi lavora di notte o dorme male in ospedale ha un orologio confuso: anche i suoi ormoni lo sono. | And those who work nights or sleep badly in hospital have a confused clock: so do their hormones.
