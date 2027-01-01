@@ -176,8 +176,9 @@ python3 build.py && npm test        # every tests/run.mjs under apps/; only some
 npm run lint                        # ESLint, inline scripts of the pages included
 ```
 
-On every push to `main` GitHub Actions runs the browser tests (`test.yml`, in parallel parts, software rendering), ESLint (`lint.yml`),
-CodeQL (`codeql.yml`) and OpenSSF Scorecard (`scorecard.yml`). They do not hold back the deploy.
+On every push to `main` GitHub Actions runs the browser tests (`test.yml`, in parallel parts, software rendering) and ESLint (`lint.yml`).
+The tests are skipped when only the home page (`site/`) or Markdown files change, or when the commit message contains `[no test]` (small text or style edits).
+CodeQL (`codeql.yml`) and OpenSSF Scorecard (`scorecard.yml`) run once a week. None of them holds back the deploy.
 Five modules with real-time 3D (`bones`, `flatfoot`, `joints`, `muscles`, `peripheral-nerves`) need a graphics card and are left out there: run `npm test` on your computer before changing them. npm is used only for these tools: the site has no npm dependencies.
 
 ## Credits

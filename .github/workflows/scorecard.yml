@@ -1,10 +1,10 @@
 # OpenSSF Scorecard: rates the security practices of the repository and publishes the score shown in the README badge.
+# Once a week, not on every push.
 name: scorecard
 on:
-  push:
-    branches: [main]
   schedule:
     - cron: '41 5 * * 1'
+  workflow_dispatch:
 permissions: read-all
 jobs:
   analysis:

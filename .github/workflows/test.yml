@@ -1,8 +1,10 @@
 # Browser tests of the modules, in headless Chrome on the freshly built site, split over parallel jobs.
+# Skipped when only the home page (site/) or Markdown files change, or when the commit message contains [no test].
 name: tests
 on:
   push:
     branches: [main, 'ci-*']
+    paths-ignore: ['site/**', '**.md']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -12,6 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   browser:
+    if: ${{ !contains(github.event.head_commit.message, '[no test]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:

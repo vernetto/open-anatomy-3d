@@ -1,11 +1,11 @@
 # CodeQL: looks for security flaws in the JavaScript, in the Python build and in the workflows. Results: Security > Code scanning.
+# Once a week and on pull requests, not on every push.
 name: codeql
 on:
-  push:
-    branches: [main, 'ci-*']
   pull_request:
   schedule:
     - cron: '23 4 * * 1'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
