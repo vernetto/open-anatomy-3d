@@ -15,7 +15,7 @@ if (!existsSync(join(dist, 'index.html'))) { console.error('dist/ is missing: ru
 const skip = new Set(['procedures']);
 /* real-time 3D animations: they check what has happened after a set time, and without a graphics card they run too slowly.
    Left out with SOFTWARE_GL=1 (CI) and listed in the output; to be run on a computer with a GPU */
-const gpu = new Set(['bones', 'circulation', 'flatfoot', 'joints', 'muscles', 'peripheral-nerves']);
+const gpu = new Set(['bones', 'circulation', 'flatfoot', 'joints', 'muscles', 'peripheral-nerves', 'pulses']);
 const name = f => f.replaceAll('\\', '/').replace(/^apps\//, '').replace(/\/tests\/run\.mjs$/, '');
 let tests = globSync('apps/**/tests/run.mjs', { cwd: root, exclude: f => f === 'node_modules' }).filter(f => !skip.has(name(f))).sort();
 if (only.length) tests = tests.filter(f => only.includes(name(f)));
