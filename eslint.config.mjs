@@ -24,7 +24,7 @@ const rules = { ...Object.fromEntries(errors.map(r => [r, 'error'])), 'no-self-a
 
 /* files loaded with <script type="module"> or import */
 const modules = ['apps/body/app.js', 'apps/bones/{app,scene,search}.js', 'apps/{cranium,elbow,hand,hip-fracture,jaw,joints,landmarks}/scene.js', 'apps/foramina/stage.js',
-  'apps/guide/joint.js', 'apps/muscles/muscle.js', 'apps/peripheral-nerves/nerve.js'];
+  'apps/guide/joint.js', 'apps/muscles/muscle.js', 'apps/peripheral-nerves/nerve.js', 'apps/circulation/vessel.js'];
 
 export default [
   { ignores: ['dist/**', '**/vendor/**', '**/*.min.js', '**/node_modules/**', 'apps/{procedures,catheter}/js/model.*.js'] },

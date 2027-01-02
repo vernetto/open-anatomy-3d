@@ -11,7 +11,7 @@ const stem = (w, l) => { if (w.length < 4 || /\d/.test(w)) return [w, w.length <
 const DATA = {};
 const load = l => DATA[l] = DATA[l] || fetch(`/search-${l}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { d.x = d.r.map(r => [norm(r[2]), norm(r[3]), norm(r[4])]); d.b = d.x.map(x => x[0] + '\n' + x[2]); return d; }).catch(e => { delete DATA[l]; throw e; });
 /* moduli che sanno già aprire una scheda dall'indirizzo */
-const HINT = { muscles: 'm', 'peripheral-nerves': 'n', bones: 'bone', procedures: 'proc' };
+const HINT = { muscles: 'm', 'peripheral-nerves': 'n', circulation: 'v', bones: 'bone', procedures: 'proc' };
 const PAGE = new Set(['pacemaker', 'ventricular-ap', 'calcium', 'ecg', 'ecg-advanced']);
 
 function search(d, l, q) {

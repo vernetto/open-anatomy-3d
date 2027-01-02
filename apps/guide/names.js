@@ -34,6 +34,7 @@ window.OAG_NAMES = {
   'joints': ['Le articolazioni', 'The joints'],
   'muscles': ['I muscoli', 'The muscles'],
   'peripheral-nerves': ['I nervi, uno per uno', 'The nerves, one by one'],
+  'circulation': ['Il sistema circolatorio', 'The circulatory system'],
   'pain': ['Dolore', 'Pain'],
   'dialysis': ['Dialisi e fistola', 'Dialysis and fistula'],
   'basic-care': ['Cure di base', 'Basic care'], 'kidney-explained': ['Il rene capito davvero', 'Understanding the kidney'], 'hypothalamus': ['L\'ipotalamo capito davvero', 'Understanding the hypothalamus'], 'hormones': ['Gli ormoni capiti davvero', 'Understanding hormones'],
